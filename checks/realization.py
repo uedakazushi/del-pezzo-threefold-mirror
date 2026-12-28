@@ -101,7 +101,40 @@ def check_cones():
     print('Two valuation cones, cover degree 1..64 and multiplicity 0..7 checked.')
 
 
+def check_twists():
+    """Test common zeroes, incl. over F4, and the two strands in the annulus."""
+    u = sp.Symbol('u')
+    choices = [
+        (0, 1, u, u**2, u**2+u+1),  # d=1,2,3
+        (0, 2, -1, -1, u),
+        (0, 1, -1, -1, u),          # d=5, d=6 flag
+        (0, 1, u, u, u**2+u+1),    # d=6 product, transformed basis
+        (0, 1, u, -1/u, u**2+u-1),
+        (0, 1, 1, -1, u),
+    ]
+    selected = [choices[i] for i in (0, 0, 0, 1, 2, 2, 3, 4, 5)] + [choices[2]]
+    for (i, j, s, t, rel), row in zip(selected, data[:9]+[data[10]]):
+        for k in (i, j):
+            val = sum(sp.sympify(s)**a*sp.sympify(t)**b for a, b in row[4][k])
+            num, den = sp.fraction(sp.cancel(val))
+            assert sp.rem(num, rel, u) == 0
+            assert sp.gcd(den, rel, u) == 1
+            assert sp.gcd(den, rel, u, modulus=2) == 1
+
+    # Crossing levels b=(k-theta)/n for theta=1/4 and 3/4.
+    # Follow the left branch down, then the right branch up.  The remaining
+    # crossing at the top cap is positive in the angular direction.
+    for n in range(1, 257):
+        levels = [[4*k-a for k in range(1, n+1)] for a in (1, 3)]
+        assert sorted(sum(levels, [])) == list(range(1, 4*n, 2))
+        word = [1] + [-1]*n + [1]*n
+        assert len(word) == 2*n+1 and sum(word) == 1
+        assert sum(x != y for x, y in zip(word, word[1:]+word[:1])) == 2
+    print('Common characters for 10 rows and crossing order for 1..256 twists checked.')
+
+
 if __name__ == "__main__":
     counts = [check(*row) for row in data]
     assert sum(counts[:9]) == 53 and sum(counts[9:]) == 6
     check_cones()
+    check_twists()
