@@ -39,7 +39,9 @@ def invariants(g):
 
 def check_nodes():
     # Recover the reduced two-point intersection over Q in each I_2.
-    for d, lam, delta in [(6, 3, -3), (7, 1, 5), (8, 0, 4)]:
+    for d, lam, delta, leading in [(6, 3, -3, sp.Rational(1, 81)),
+                                   (7, 1, 5, -sp.Rational(1, 625)),
+                                   (8, 0, 4, -sp.Rational(1, 256))]:
         eq = sp.Poly(polynomials[d] + lam*x*y, x, y, domain=sp.QQ)
         scale, factors = eq.factor_list()
         assert scale == 1 and len(factors) == 2
@@ -54,7 +56,11 @@ def check_nodes():
                             basis.reduce(sp.expand(x*y*jac))[1], x)
         assert norm != 0
         assert minimal.is_irreducible == (d != 8)
-        print("I2: d =", d, " incidence =", list(basis), "disc =", delta)
+        i, _, disc, _ = invariants(polynomials[d])
+        term = disc.exquo(sp.Poly((w - lam)**2, w)).eval(lam)
+        assert term == 256 * i.eval(lam)**3 * leading
+        print("I2: d =", d, "incidence =", list(basis), "disc =", delta,
+              "leading 1/j =", leading)
 
 
 def main():

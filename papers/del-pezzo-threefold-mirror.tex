@@ -1,6 +1,7 @@
 \input{preamble.inc}
+\newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.28}
+\newcommand{\PaperVersion}{0.30}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -24,8 +25,10 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 その超平面に沿う巡回分岐被覆と Rabinowitz 深谷圏に拡張する。
 二枚のミラーの解消について相対特異点圏を取ると、一枚を戻した圏になる。
 この商と Rabinowitz 圏への移行を一つの引き戻し図に組み込む。
-一枚を戻すと、固定した分岐次数で九型のうち三型が同じ圏を与え、
-七同値類となる。
+さらに圏同値を標数零の係数体に拡張する。
+一枚を戻した後、分岐次数ごとの同値類の数は
+有理数体上で九、実数体上で八、複素数体上で七となる。
+直和因子を加えた圏の Grothendieck 群への作用が節点の置換を検出する。
 二枚の補集合については連結有限被覆の圏も分類する。
 解消上の微分形式の独立な計算により、中心の原点に台を持つ寄与が
 選ばれたファイバーの各成分の重複度から生じることを示す。
@@ -224,6 +227,17 @@ Brieskorn--Pham の表示 \cite{LUR} を、同稿の HMS 定理に依存せず�
 同時に使うと、解消の相対特異点圏から通常の特異点圏への関手が
 Rabinowitz 圏への標準関手になる。
 
+第\ref{sec:rational}、\ref{sec:fielddisk}節では、係数を標数零の体に替える。
+停止付き曲面の例外列に標識を付けて有理数上に降下させ、
+高次数では節点の剰余体上で周期作用素を持ち上げる。
+こうして二枚と一枚の両方の同値を有理数上で得る（定理\ref{th:field}）。
+第\ref{sec:fieldk}節では非連結 $K$ 理論の局所化を用いる。
+特異曲線の $K_{-1}$ と直和因子との関係には \cite[第2、3節]{KPS} がある。
+ここではこの群が wrapped 圏と Rabinowitz 圏の両方の
+Grothendieck 群への Galois 作用をどう変えるかを調べる。
+実際 $n=2$ の三型は、有理数上では全ての分岐次数について区別され、
+実数上では二型だけが同値になる（系\ref{cor:fieldcount}）。
+
 \subsection{二つの側での数値の意味}
 表\ref{tab:mirror}の $n,b$ は
 \[
@@ -333,6 +347,9 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/pham}
 \input{sections/covers}
 \input{sections/excision}
+\input{sections/rational}
+\input{sections/fielddisk}
+\input{sections/fieldk}
 \input{sections/torelli}
 \input{sections/hodge}
 \input{sections/perverse}

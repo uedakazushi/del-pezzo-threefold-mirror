@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.29　研究中
+2026-12-29 / v0.30　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -22,7 +22,8 @@
 - **停止付きの同定**　[鎖の変異](papers/sections/hurwitz.tex) を用いると、各成分の重複度が例外対の個数として現れる。全臨界値を含む円板と挿入を逐次爆発によって同定する第二の証明案である。[一超平面補集合](papers/sections/single.tex) の Rabinowitz 深谷圏は零ファイバーの特異点圏に対応する。
 - **二枚と一枚の関手**　[解消の相対特異点圏](papers/sections/excision.tex) を使い、一枚を戻す商と Rabinowitz 圏への標準関手を一つの引き戻し図に記述する。解消からの押し出しで消える部分が、一枚を戻した圏の固有対象に対応する。全 9 型と任意の巡回分岐次数が対象である。
 - **分岐と零因子**　[一枚を戻す操作](papers/sections/branched.tex) と戻す切断に沿う $h$ 重巡回分岐被覆に対して、ミラーの $x^h=0$ の $\mathbb G_m$ 同変特異点圏を用いる。[重みごとの射の比較](papers/sections/weights.tex) から $y\ne0$ への制限が Rabinowitz 圏への標準関手になる。次数 1〜3 では [Brieskorn–Pham 型の別表示](papers/sections/pham.tex) とも比較した。
-- **一枚を戻した後の分類**　[負二次の元の作用](papers/sections/shfill.tex) と [境界の周期軌道](papers/sections/reeb.tex) により、分岐後の Rabinowitz Floer 群の次元は全次数で $3h+n-3$ と得られる。wrapped 圏では各 $h$ で 7 同値類が残る。$I_2$ を持つ 3 型は第二 Betti 数が異なるが同値になる。
+- **一枚を戻した後の分類（複素係数）**　[負二次の元の作用](papers/sections/shfill.tex) と [境界の周期軌道](papers/sections/reeb.tex) により、分岐後の Rabinowitz Floer 群の次元は全次数で $3h+n-3$ と得られる。wrapped 圏では各 $h$ で 7 同値類が残る。$I_2$ を持つ 3 型は第二 Betti 数が異なるが同値になる。
+- **係数体と直和因子**　[曲面の標識](papers/sections/rational.tex) と [節点の剰余体](papers/sections/fielddisk.tex) を用い、二枚と一枚の同値を有理数上で構成する証明案を得た。一枚を戻した後、任意の分岐次数 $h$ で同値類は有理数体上で 9、実数体上で 8、複素数体上で 7 となる。[Grothendieck 群](papers/sections/fieldk.tex) の行列式が節点の交換を検出する。代数閉体上で Rabinowitz 圏の $K_0$ の捩れは $(\mathbb Z/h\mathbb Z)^2$ である。
 - **被覆への拡張**　[単元の根と巻数](papers/sections/covers.tex) では $t=s^h$ に対して $xy=f_d^h$ の解消を取り、次数 8 の基本群の捩れから来る被覆も扱う。[中心の一般点](papers/sections/torelli.tex) の楕円曲線と二つの付値によって、連結有限被覆を含めた圏の同値類と自己同値の中心への像を記述した。
 - **圏同値を前提にしない計算**　[A 側](papers/sections/hochschild.tex) で次数環から全 9 型を区別する証明を記した。[B 側](papers/sections/hodge.tex) では解消上の微分形式から同じ階数と捩れを検査する。零ファイバーの成分数を $n$、重複度の和を $b$ とすると、原点上の有限長部分の次元は $2(b-n)=b_3(Z)$ である。
 - **通常のコホモロジー**　[mirror $P=W$ の四変数等式](papers/sections/perverse.tex) と、[Gysin 写像とモノドロミーの比較](papers/sections/relative.tex) を全型で示した。閉三様体の HMS は含まない。
