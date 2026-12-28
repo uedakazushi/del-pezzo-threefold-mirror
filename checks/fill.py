@@ -3,7 +3,10 @@ from collections import Counter
 from itertools import product
 from math import prod
 
-from fibres import check, STAR_ARMS
+from sympy import ZZ, eye, zeros
+from sympy.matrices.normalforms import smith_normal_form
+
+from fibres import check, intersections, STAR_ARMS
 from numerics import table, v5_chi
 
 
@@ -96,12 +99,64 @@ def lefschetz_count(d, rho, b, h):
         assert 3*h+1-3*h == 1
 
 
+def node_pushforward(d, rho, n, count):
+    """K0 of the components versus that of the normalisation.
+
+    Use point classes, the other n coordinates are ranks. A non-split
+    intersection gives one closed point of degree two over Q.
+    """
+    form, edges = intersections(d, rho)
+    nonsplit = (d, rho) in {(6, 3), (7, 2)}
+    push = zeros(n, edges - int(nonsplit))
+    col = 0
+    for i in range(n):
+        for j in range(i):
+            degree_count = int(form[i, j])
+            if nonsplit:
+                degree_count //= 2
+            for _ in range(degree_count):
+                deg = 2 if nonsplit else 1
+                push[i, col], push[j, col] = deg, -deg
+                col += 1
+    assert col == push.cols
+    diag = smith_normal_form(push, domain=ZZ)
+    factors = [abs(diag[i, i]) for i in range(min(diag.shape)) if diag[i, i]]
+    assert factors == ([2] if nonsplit else [1]*(n-1))
+    assert edges - (n-1) == (d >= 5)
+    assert count - 2*n + push.cols > 0
+    if nonsplit:
+        assert count == 4 and push.applyfunc(lambda a: a % 2).is_zero_matrix
+    return edges, push.cols
+
+
+def sheet_coordinates(h):
+    """Adjacent differences extend to an integral basis, for each thimble."""
+    base = eye(h)
+    for j in range(h-1):
+        base[j+1, j] = -1
+    assert base.det() == 1
+    assert [sum(base[:, j]) for j in range(h)] == [0]*(h-1)+[1]
+
+
 if __name__ == "__main__":
+    for h in range(1, 65):
+        sheet_coordinates(h)
     print("d rho h  SH3 SH2 RFH rank")
     for row in table():
         d, rho, _, k, r, _ = row
         n, b, *_ = check(*row)
+        edges, closed = node_pushforward(d, rho, n, 2*b)
         for h in range(1, 65):
+            count = 2*b*h
+            rank_proper = count - 2*n + edges
+            rank_qq = count - 2*n + closed
+            difference = 2*b*(h-1)
+            assert rank_qq - difference == 2*b - 2*n + closed
+            b3 = count - n - 1
+            assert rank_proper == b3 + (d >= 5)
+            assert b3 + 11 - d - (rho-1) == count
+            if edges != closed:
+                assert rank_qq == difference + 1 == b3
             lefschetz_count(d, rho, b, h)
             values = branched(d, rho, n, b, h)
             if h == 1:
@@ -113,4 +168,5 @@ if __name__ == "__main__":
                 assert link_fixed(p, h) == mu-values[3]
             if h in (1, 2):
                 print(f"{d} {rho:3} {h} " + " ".join(f"{x:4}" for x in values))
-    print("All nine types, 1 <= h <= 64, Pham links and seven Lefschetz counts passed.")
+    print("All nine types, 1 <= h <= 64, Pham links, seven Lefschetz counts, "
+          "K0 lattices and degrees of nodes passed.")

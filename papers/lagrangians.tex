@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.2}
+\newcommand{\PaperVersion}{0.3}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -24,9 +24,14 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 正標数の量子積を用い、閉完全次数付きのものの位相型を三次元球面に絞る。
 また、二つの非存在例を除く七型で、斉次な方程式の族のモノドロミーから
 全固有対象を生成する閉完全ラグランジュを構成する。
-この生成は一枚を戻す際の任意の次数の巡回分岐被覆にも成り立つ。
+分岐次数が二以上の巡回被覆では、非存在の二型も含め、
+隣り合うシートの同じ消滅路を結んだ球面だけで固有対象を厚く生成する。
+固有対象の代数的 $K$ 理論を正規化と局所化から求め、
+これらの球面での生成には直和因子を取る操作が必要であることを示す。
 部分領域への制限を用いて、その生成系を二枚の補集合へ持ち上げ、
 ミラーの解消からの押し出しの核を幾何的に実現する。
+また二枚の補集合と巻数による被覆の三次ホモロジーにおいて、
+球面の基本類が生成する部分群を決定する。
 \end{abstract}
 \tableofcontents
 
@@ -77,6 +82,28 @@ $h=1$ のとき、球面の代わりに有理ホモロジー球面を許せば�
 他の二型では全ての閉完全ラグランジュが切断の比に対して
 非零の巻数を持つ（系\ref{cor:winding}）。
 
+一方、戻した超平面に沿う $h$ 重巡回分岐被覆で $h\ge2$ ならば
+\textbf{九型の全てに球面による生成系がある}（定理\ref{th:adjacent}）。
+一枚での固有対象を幾何的に構成する必要はない。
+二枚の間の恒等射の錐を取り、元の核は直和因子として取り出す。
+さらに、厚い生成と直和因子を取らない三角生成との差を整数で測る。
+この部分では \cite[第19--21、26--28節]{DPX} の円板とその商の同定を用いる。
+第\ref{sec:propkt}節では正規化の両側での局所化と
+Burklund--Levy \cite[定理1.3]{BuL} によって核の代数的 $K$ 理論を
+各成分と節点の寄与に分ける。
+とくに型 $\sixp,7$ の非自明な巡回分岐被覆では、
+全てのラグランジュ三球面を使っても直和因子が要る（系\ref{cor:nospheretri}）。
+
+最後に整数係数の基本類を扱う。
+定理\ref{th:sphclasses}では $h\ge2$ の分岐被覆での球面の類を計算する。
+型 $\sixp,7,8$ では、押し出しの偶数性から指数二の部分群となる。
+型 $\sixp,7$ での上からの制約には、有理数上の閉点の次数と
+thimble との交点数を用いる。逆に消滅路を一周させて二倍を実現する。
+定理\ref{th:opengroup}では、同じ計算を二超平面補集合と
+切断の比の $h$ 乗根を取る被覆に移す。
+除くファイバーを近づける道の選び方を変えた差を
+法円束として計算し、巻数のキャップ積による制約の鋭さを示す。
+
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
 $A$ 型 Milnor ファイバーの有限商である有理ホモロジー球体のうち
@@ -106,7 +133,11 @@ $A$ 型 Milnor ファイバーのラグランジュ有理ホモロジー球面�
 \input{sections/closedlag}
 \input{sections/compgen}
 \input{sections/spheres}
+\input{sections/pairkernel}
+\input{sections/propkt}
+\input{sections/sphclasses}
 \input{sections/handle}
+\input{sections/slits}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

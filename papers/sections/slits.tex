@@ -1,0 +1,222 @@
+% !TeX root = ../lagrangians.tex
+\section{二超平面補集合の球面類と巻数}\label{sec:slits}
+
+ここでは $X^{(h)}$ を $X_{1,h}$ の開部分として見る。
+包含を $j_h$、$s$ の巻数の類を $\eta_s\in H^1(X^{(h)})$ とする。
+次のキャップ積と通常の押し出しを合わせる。
+\[
+ \lambda_h\colon H_3(X^{(h)})\longrightarrow H_2(X_{1,h}),\qquad
+                  u\longmapsto j_{h*}(\eta_s\frown u).
+\]
+$X^{(h)}$ の埋め込まれた閉完全ラグランジュ三球面の基本類で生成される
+部分群を $B_h^\times$ と書く。ここでも全て整数係数である。
+
+\begin{theorem}\label{th:opengroup}
+$\lambda_h$ は全射で、$\ker\lambda_h$ は階数 $Nh$ の自由群である。
+型 $1,2,3,4,5,\sixf$ では $h\ge1$ に対し
+\[
+                            B_h^\times=\ker\lambda_h.
+\]
+残りの型 $\sixp,7,8$ では $B_1^\times=0$ であり、$h\ge2$ なら
+\[
+ B_h^\times=\{u\in\ker\lambda_h\mid
+             p_{h*}j_{h*}u\in 2H_3(X_1)\}.
+\]
+これは $\ker\lambda_h$ の指数二の部分群である。
+\end{theorem}
+
+例えば分岐なしの元の問題 $h=1$ で次数一から五では、
+全三次ホモロジーが閉完全ラグランジュ三球面の基本類で生成される。
+旗では巻数のキャップ積によって自由階数一が残る。
+
+\subsection{法円と切れ目の選択}
+
+$Y^\circ=X_{1,h}$ と書き、$s\colon Y^\circ\to\AAf^1$ の原点の
+ファイバーを $M$ とする。$M$ の法円を取る操作を $\tau$ とすると
+\begin{equation}\label{eq:slitexact}
+          0\to H_2(M)\xrightarrow{\tau}H_3(X^{(h)})
+                   \xrightarrow{j_{h*}}H_3(Y^\circ)\to0
+\end{equation}
+が完全である。実際、$H_4(Y^\circ)=0$ であり、
+$M$ の法束は $s$ で自明化されている。Gysin 列の次の矢
+$H_3(Y^\circ)\to H_1(M)$ が零であることを確認すればよい。
+最後の零性には次の直接の議論を使う。
+原点から無限遠へ、臨界値を通らない単純な切れ目 $\Gamma$ を取る。
+基底の補集合は全臨界値を含む開円板である。
+$Y^\circ\setminus s^{-1}(\Gamma)$ から $Y^\circ$ への包含は
+ホモトピー同値である。実際、臨界値を含む小さい閉円板をこの開円板内に取り、
+両方の全空間をこの閉円板の逆像へ縮められる。
+正則な襟での移送は水平境界を含む滑らかな対の上で行う。
+従って $j_{h*}$ は全射である。ここでは次数八の
+$H_1(M)$ の捩れも問題にならない。
+
+$\lambda_h\tau$ は符号を除いて包含による
+$H_2(M)\to H_2(Y^\circ)$ であり、後者は全射である。
+補題\ref{lem:matchhom}での付着の記述により、その核 $P$ は
+全ての消滅二球面 $v_i$ の類によって生成される。
+同じ組が $h$ 回繰り返されるので、
+$H_2(Y^\circ)\simeq H_2(X_1)$ であり、これは階数 $\rho-1$ の自由群である。
+後者は $H_1(T)=0$ と、$H_2(Z)$ から $T$ との交点数を取る写像の
+核であることによる。$H_2(M)$ は階数 $11-d$ の自由群、
+$H_3(Y^\circ)$ は階数 $Nh-(11-d)+\rho-1$ の自由群だから、
+式\eqref{eq:slitexact}で $\ker\lambda_h$ の階数も従う。
+
+\begin{lemma}\label{lem:slit}
+切れ目 $\Gamma$ による式\eqref{eq:slitexact}の分裂を
+$b_\Gamma$ とする。このとき
+\[
+ B_h^\times\subset\ker\lambda_h,\qquad
+ j_{h*} B_h^\times\subset B_h,\qquad
+ b_\Gamma B_h\subset B_h^\times .
+\]
+\end{lemma}
+\begin{proof}
+球面への $\eta_s$ の制限は零である。
+さらに $\phi_T=-\log\|s_T\|^2$ とすれば、$X^{(h)}$ のポテンシャルは
+$2p_h^*\phi_T-h\log|s|^2$ である。
+球面のコンパクトな近傍では $p_h^*\phi_T$ による形式は
+定数倍を除いて同じである。補題\ref{lem:unbranchlift}と同じく微小な
+正の基底項を加え Moser 同位を使えば $Y^\circ$ 内の球面となる。
+これで二つ目までの包含を得る。
+
+逆向きの主張には、球面の類 $u$ と $b_\Gamma u$ の代表鎖を取る。
+$Y^\circ$ でこの二つを結ぶコンパクトな四鎖も選ぶ。
+$\Gamma$ の十分遠い点 $c$ を取れば、これら全てが
+$Y^\circ\setminus s^{-1}(c)$ にある。
+ここで $s^{-1}(c)$ を除いた空間の完全構造には
+\[
+      p_h^*\phi_T+\epsilon\log(1+|s|^2)-\epsilon'\log|s-c|^2
+                    \qquad(\epsilon,\epsilon'>0)
+\]
+を用いる。$\epsilon$ は $Y^\circ$ のもとと同じ正数を使い、
+$\epsilon'$ は十分小さくする。最後の項は二形式を変えないから、
+元の球面は閉完全ラグランジュのままである。
+$Y^\circ$ の完備化から球面を入れるときは、先に負の流れで内部に置く。
+
+$c$ を $\Gamma$ に沿って零まで動かす。
+全区間で狭義多重劣調和性を保ち、正規交叉のコンパクト化での
+水平境界、無限遠、動くファイバーにおける対数係数は正である。
+実際、無限遠で $p_h^*\phi_T$ の係数は $h$ であり、
+これに $\epsilon-\epsilon'$ を加える。
+従って大きな切断で Liouville 変形を得る。
+$c=0$ では $X^{(h)}$ のポテンシャルと凸補間できる。
+移送された球面の類は $b_\Gamma u$ である。
+実際、代表鎖は動いている全てのファイバーを避けているため、
+族のホモロジーにおいて一定の切断を与える。
+\end{proof}
+
+\begin{lemma}\label{lem:slitdiff}
+原点から内側の thimble を定める $Nh$ 本の消滅路を取り、
+$u\in H_3(Y^\circ)$ の相対 thimble 基底での座標を $c_i$ とする。
+各路の両隣の隙間を通る切れ目 $\Gamma_-,\Gamma_+$ を
+他の全ての路と交わらないように取れる（図\ref{fig:slits}）。このとき
+\[
+                       b_{\Gamma_+}u-b_{\Gamma_-}u
+                                      =\pm c_i\,\tau(v_i).
+\]
+\end{lemma}
+\begin{proof}
+基底上で路の木を放射状に取り、隙間から外へ延びる半直線を切れ目にする。
+原点の小円板で束を自明化し、各 thimble を小円周まで切る。
+小円周上の端にある二サイクルを $V_i$ と書く。
+$\sum c_i V_i$ は $M$ で零に相同であるため、これを埋める
+三鎖を $M$ 内で一つ決める。
+各切れ目に対して、全ての端から同じ補助点まで小円周に沿い
+切れ目を通らない道を取り、$c_i V_i$ との積を足してその三鎖で閉じる。
+これは $b_\Gamma u$ の代表である。実際、原点に縮めれば $u$ を与える。
+切れ目を $i$ 番目の端の前後に動かすとき、補助点はその短い区間を避けて取る。
+他の端からの道は変わらず、$i$ 番目の道の差は小円一周となる。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.96, font=\small,
+   route/.style={blue!65!black,very thick},
+   slit/.style={red!70!black,dashed,thick}]
+\foreach \dx/\alpha/\beta/\sgn in {0/-26/180/-,7.3/26/-180/+}{
+\begin{scope}[xshift=\dx cm]
+\draw[gray!65] (0,0) circle (1.48);
+\foreach \arg in {0,64,130,221,298}{
+  \draw[gray!65] (0,0)--(\arg:2.23);
+  \fill (\arg:2.23) circle (1.8pt);
+}
+\fill (0,0) circle (1.5pt) node[below left] {$0$};
+\draw[slit,->] (0,0)--(\alpha:2.8) node[right] {$\Gamma_{\sgn}$};
+\draw[route,->] (0:2.23)--(0:1.48) arc (0:\beta:1.48);
+\fill[blue!65!black] (-1.48,0) circle (2pt) node[left] {補助点};
+\node[above right] at (2.23,0) {$i$};
+\end{scope}
+}
+\end{tikzpicture}
+\caption{同じ thimble の端から補助点へ、赤の切れ目を避けて進む。
+青の二つの弧の差が原点を一周する。他の端からの弧は共通に取れる。}
+\label{fig:slits}
+\end{figure}
+
+\subsection{一枚のときの反射}
+
+\begin{proof}[定理\ref{th:opengroup}の証明]
+式\eqref{eq:slitexact}と補題\ref{lem:slit}により、
+$\tau(P)\subset B_h^\times$ を示せば
+\[
+           B_h^\times=(j_{h*})^{-1}(B_h)\cap\ker\lambda_h
+\]
+である。$h\ge2$ なら各 $v_i$ について、隣り合う二枚の
+matching sphere を一つ選び、その座標 $c_i$ を一にできる。
+従って補題\ref{lem:slitdiff}で所要の包含を得る。
+指数については定理\ref{th:sphclasses}と、
+$\lambda_h\tau$ が全射なので $\ker\lambda_h$ からも
+$H_3(Y^\circ)$ に全射になることを使う。
+
+$h=1$、型 $1,2,3,4,5,\sixf$ とする。
+$H_3(X_1)$ は正の階数を持ち、補題\ref{lem:b1}で $B_1$ に等しい。
+この群は $\ZZ^N\to H_2(M)$ の核であり、$H_2(M)$ は自由なので、
+座標 $(c_i)$ の最大公約数が一の $u\in B_1$ を取れる。
+従って全ての $i$ について $c_i\tau(v_i)\in B_1^\times$ を得る。
+これを個々の $\tau(v_i)$ に替える。
+
+\proofstep{消滅類の射影}
+$M=S\setminus E$ とし $P\subset H_2(M)$ の $H_2(S)$ への像は
+$\Xi=\ker(H_2(S)\to H_2(Z))$ 全体である。
+実際、$\Xi$ は $[E]$ と直交するから、Gysin 列でその全ての元が
+$H_2(M)$ に持ち上がる。さらに $H_2(X_1)\to H_2(Z)$ は単射である。
+従って持ち上げは $P$ に入る。逆包含は明らかである。
+$\Xi$ はこの順で負定値の
+$E_8,E_7,E_6,D_5,A_4,A_2$ 根格子である
+\cite[定理1.9、1.11]{KP}、\cite[第2節]{DPX}。
+各 $v_i$ は自己交点 $-2$ の根に移り、それらはこの格子を整数上で生成する。
+$M$ のコンパクトな二サイクルの交点数は $S$ 上で計算できる。
+
+\proofstep{一つの軌道}
+$\tau^{-1}(B_1^\times)$ は、各 $v_i$ による反射
+\[
+                  v\longmapsto v+(v\cdot v_i)v_i
+\]
+で保たれる。実際、除く正則ファイバーを一つの臨界値のまわりで動かす。
+補題\ref{lem:slit}のポテンシャルはこのループにも使え、
+完全同型による作用なので球面で生成される部分群を保つ。
+法円を取る操作は滑らかな対の移送に自然であり、
+$M$ 上の移送は Picard--Lefschetz の反射である。
+これは水平境界を避けた Morse 球の捻りであり、
+交点形式の根基を含む $H_2(M)$ での式である。
+直接には、変化は捻りの台の二球面の整数倍で、
+捻りが $v_i$ を $-v_i$ に送り交点数を保つことから係数が決まる。
+
+$|v_i\cdot v_j|=1$ なら、二反射の積は $v_i$ を符号を除き $v_j$ に送る。
+この条件で作るグラフは連結である。
+実際、射影した根の符号を同一視したグラフでは、
+相異なる根の間の非零交点は絶対値一である。
+非連結なら、生成する根格子が直交直和に分かれ既約性に反する。
+階数は二以上なので孤立点はなく、
+同じ根に移る二つの頂点も共通の隣を持つ。
+従って全ての $i,j$ について $c_i\tau(v_j)\in B_1^\times$ である。
+最大公約数が一なので $\tau(v_j)$ を全て得た。
+残る $h=1$ の三型については系\ref{cor:winding}により球面が存在しない。
+\end{proof}
+
+\begin{remark}
+この証明で使う $j_{h*}$ は空間の包含による通常のホモロジーの写像である。
+命題\ref{prop:cuthandle}の圏の制限と同一視する必要はない。
+また、$B_h^\times$ の計算は基本類の整数結合についてのものであり、
+各元を一つの球面で表すという主張を含まない。
+\end{remark}

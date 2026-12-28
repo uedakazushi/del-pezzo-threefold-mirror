@@ -112,10 +112,15 @@ $\mathfrak f_h$ はこの $D$ 上でまさに停止解除である。
 \end{proof}
 
 \begin{theorem}\label{th:exceptional}
-型 $1,2,3,4,5,\sixf,8$、$h\ge1$ とする。
-$X^{(h)}$ のミラーの解消 $r$ に対し、$\ker Rr_*$ は
+$X^{(h)}$ のミラーの解消 $r$ に対し、次が成り立つ。
+\begin{enumerate}
+\item 型 $1,2,3,4,5,\sixf,8$、$h\ge1$ では、$\ker Rr_*$ は
 式\eqref{eq:generators}の個数の、実際に $X^{(h)}$ に埋め込んだ
 閉完全次数付き部分多様体とその局所系で厚く生成される。
+\item $h\ge2$ では全九型について、$\ker Rr_*$ は
+式\eqref{eq:matchcount}の個数の $X^{(h)}$ の閉完全次数付き
+ラグランジュ三球面で厚く生成される。
+\end{enumerate}
 特に $h=1$ で型 $5,\sixf,8$ のときは、例外曲線 $C_p$ の各々の
 $\OO_{C_p}(-1)$ をシフトを除き実現する。
 型 $8$ では一つの $\RR\PP^3$ の自明局所系と符号局所系で二曲線を得る。
@@ -124,7 +129,7 @@ $\OO_{C_p}(-1)$ をシフトを除き実現する。
 \cite[定理25.1、系25.3]{DPX} の二つの縦の核の比較によって、
 $\ker\mathfrak f_h$ の右直交は $\ker Rr_*$ であり、そこから
 $\Cat(X_{1,h})_{\mathrm{prop}}$ へは $\mathfrak f_h$ が同値を与える。
-命題\ref{prop:cuthandle}を定理\ref{th:actual}の対象に使えばよい。
+命題\ref{prop:cuthandle}を定理\ref{th:actual}、\ref{th:adjacent}の対象に使えばよい。
 最後の三型では、\cite[例25.4]{DPX} の各曲線の $(-1)$ 次の直線束と
 定理\ref{th:actual}の対象が、どちらも全ての因子の $\Lambda/(\beta)$ に
 一回ずつ移る。次数八での二つの局所系の区別には

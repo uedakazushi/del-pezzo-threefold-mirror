@@ -1,0 +1,147 @@
+% !TeX root = ../lagrangians.tex
+\section{三角生成と直和因子の差}\label{sec:propkt}
+
+ここでの $K$ は非連結代数的 $K$ 理論である。
+標数零の体 $k$ に対し $\mathcal K_{h,k}=\Cat_k(X_{1,h})_{\mathrm{prop}}$
+と書く。前節で $F$ は非被約でもよい。
+被約台 $F_{\mathrm{red}}$ の成分の数を $n$、その節点の被約スキームを
+$\Sigma$ とする。$\Sigma$ は $F$ 全体の特異点集合とは異なり得る。
+九型の $F_{\mathrm{red}}$ は有理曲線の木またはサイクルである。
+各成分は $k$ 上の射影直線であり、閉点としての節点 $p$ で、
+その二枝はともに剰余体 $k_p$ の上で定まる。
+
+\begin{theorem}\label{th:propk}
+全九型と $h\ge1$ についてスペクトルの同値
+\begin{equation}\label{eq:propK}
+             K(\mathcal K_{h,k})\simeq
+                  K(k)^{Nh-2n}\oplus\bigoplus_{p\in|\Sigma|}K(k_p)
+\end{equation}
+を得る。特に $K_0$ は自由である。
+代数閉包に係数を拡大した圏の $K_0$ 上で、絶対 Galois 群は
+自明な $\ZZ^{Nh-2n}$ と幾何学的な節点上の置換表現の直和として作用する。
+\end{theorem}
+
+比較のため、\cite[定理28.1]{DPX} は一枚の補集合の wrapped 圏と
+Rabinowitz 圏そのものの $K_0$ を計算している。
+式\eqref{eq:propK}は、その間の関手の核を扱う。
+例えば代数閉体上では、核と wrapped 圏の $K_0$ は階数こそ等しいが、
+包含による写像は同型にならない。
+以下では押し出しが関与するので、曲線の完全複体と有界連接複体を区別する。
+
+\begin{proof}
+\proofstep{正規化による計算}
+$G(B)=K(\Db(B))$ と書く。
+$C=F_{\mathrm{red}}$、その正規化を
+$\nu\colon\widetilde C=\coprod_i C_i\to C$ とする。
+押し出しによる同値 $G(C)\simeq G(hF)$ がある。
+また $\Sigma$ に台を持つ $C$ 上の有界連接圏の $K$ 理論は
+$G(\Sigma)$ であり、$\nu^{-1}\Sigma$ と $\widetilde C$ でも同じである。
+いずれも閉埋め込みの押し出しが心において充満忠実で、
+イデアルの冪によるろ過とコホモロジー層への切断で像が生成するから、
+\cite[定理1.3]{BuL} により連結 $K$ 理論について従う。
+心が Noether なので負次数は \cite[定理1.2]{AGH} で消える。
+
+支持付き部分圏を取る局所化 \cite[補題2.2]{orlov-formal} と
+非連結 $K$ 理論の局所化 \cite[定理2.10]{KST} を使う。
+正規化による押し出しは $\Sigma$ の外では同値なので、
+次はホモトピー押し出しである。
+\[
+ \begin{array}{ccc}
+ G(\nu^{-1}\Sigma)&\longrightarrow&G(\widetilde C)\\
+ \downarrow&&\downarrow\\
+ G(\Sigma)&\longrightarrow&G(C).
+ \end{array}
+\]
+実際、各行の余錐が $G(C\setminus\Sigma)$ で、縦の比較は恒等である。
+$\nu^{-1}\Sigma$ は各節点の二つのコピーであり、左の縦射は和である。
+各点で一方の枝を選んで和の写像を分裂させれば、次の完全三角を得る。
+\begin{equation}\label{eq:Gcurve}
+ \bigoplus_{p\in|\Sigma|} K(k_p)
+     \xrightarrow{\partial} \bigoplus_{i=1}^n G(C_i)
+     \xrightarrow{\nu_*}G(hF)\longrightarrow
+               \left(\bigoplus_{p\in|\Sigma|} K(k_p)\right)[1].
+\end{equation}
+$\partial$ は各節点での二つの押し出しの差である。
+$C_i$ から $hF$ への写像には被約台の包含も合成した。
+この計算で節点を二つの $k$ 有理点として扱う必要はない。
+
+\proofstep{円板からの押し出し}
+式\eqref{eq:properdisk}と局所化により、求めるスペクトルは
+$K(\cD_h)\to G(hF)$ のファイバーである。
+$\cD_h$ には一枚分の爆発の例外対を $h$ 回連結した
+長さ $Nh$ の充満例外列を取る。
+$K(\cD_h)$ は各項から来る $K(k)$ の直和である。
+$G_h$ で各項を送ると対応する成分上の線束の押し出しになる。
+実際、$Y$ 上の一つの層に押し出されることから分かる。
+従って $K$ 理論上の写像は
+\[
+         K(k)^{Nh}\xrightarrow{\pi}
+                \bigoplus_i G(C_i)\xrightarrow{\nu_*}G(hF)
+\]
+と分解する。ここでは各例外項で定まる $\Perf(k)$ からの関手を
+個別に比較すればよい。$G_h$ 全体が正規化を経由するとは主張しない。
+
+各成分ごとに一つの例外対を選ぶ。その対の二つの線束は
+$\Db(C_i)$ の充満例外列なので、選んだ $2n$ 項からの $\pi$ は同値である。
+ゆえに、残りの各項からの射をこの分裂を使って引けば、
+$\pi$ は $K(k)^{Nh-2n}$ を核とする直和射影に取れる。
+式\eqref{eq:Gcurve}により所要のファイバーは式\eqref{eq:propK}である。
+
+各段の同値は係数拡大に整合的に選べる。
+実際、局所化と押し出しの図式は平坦基底変換と可換で、
+各成分の例外対と節点ごとの枝の順序は既に $k$ 上で選べる。
+$\bar k$ への拡大では $k_p\otimes_k\bar k$ が幾何学的な点に対応して
+分裂するので、$K_0$ 上の作用の主張を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:direct}
+$h\ge2$ とし、定理\ref{th:adjacent}の球面からシフト、有限直和、錐だけで
+生成した充満三角部分圏を $\mathcal T$ とする。同型な対象を全て含める。
+このとき
+\[
+  K_0(\mathcal K_{h,k})\big/\im K_0(\mathcal T)
+           \simeq\ZZ^{\,N-2n+\#|\Sigma|}.
+\]
+特に $\mathcal T\ne\mathcal K_{h,k}$ である。
+$\mathcal K_{h,k}$ の対象が $\mathcal T$ に入るための必要十分条件は、
+その類が上記の商群で零になることである。
+\end{corollary}
+\begin{proof}
+$\ker R_h\to\cD_h$ を通して球面の類を見る。
+一枚に $(B_l)$ の例外基底を取り、$e_{j,l}$ をその $j$ 枚目での類とする。
+式\eqref{eq:connect}により各球面の類は、符号を除いて
+$e_{j+1,l}-e_{j,l}$ である。
+従って $N(h-1)$ 個の類は独立であり、
+$\ZZ^{Nh}$ において直和因子を張る。
+この直和因子への射影を $K_0(\ker R_h)$ からの射と合成すれば、
+元の群でも直和因子を張ると分かる。
+$\im K_0(\mathcal T)$ はちょうどその部分群である。
+定理\ref{th:propk}との差を取れば商の式を得る。
+$N\ge2n$ であり、どの型にも節点があるから右辺は零でない。
+最後に、定理\ref{th:adjacent}から $\mathcal T$ は稠密である。
+従って Thomason の分類 \cite[定理4.1]{orlov-formal} が適用できる。
+\end{proof}
+
+\begin{corollary}\label{cor:nospheretri}
+型 $\sixp,7$ で $h\ge2$ とする。
+複素係数の全固有対象は、埋め込まれた閉完全次数付き
+ラグランジュ三球面を\textbf{全て}用いても、
+直和因子を取らずには三角生成されない。
+\end{corollary}
+\begin{proof}
+球面は自明な階数一の局所系で有理数上に定義される。
+有限階数の局所系も自明なものの直和である。
+従って $\QQ$ 上の代数閉包を用いるか、
+そのまま $\operatorname{Aut}(\kk/\QQ)$ を作用させれば、
+全ての球面の $K_0$ 類は固定される。
+一方、定理\ref{th:propk}で二節点を交換する元が存在する。
+従って球面の類で張る群は $K_0$ の全体より小さい。
+\end{proof}
+
+\begin{example}
+型 $\sixp,7$ で $h=2$ とする。複素数体上の $K_0$ は階数六であり、
+四つの三球面の類が張る直和因子の余りは階数二である。
+二節点の置換の符号がこの余りに現れる。
+有理数体上では $K_0$ の階数は五となり、
+四つの三球面だけではなお一つの類が足りない。
+\end{example}
