@@ -1,12 +1,12 @@
 # 研究方針
 
-2026-12-28 / v0.5　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-28 / v0.6　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
 滑らかな del Pezzo 三様体の半反標準系から横断的な滑らかな二元を除く。標準の完全シンプレクティック構造、対数体積形式による整数次数、複素係数で、直和因子完備な wrapped 深谷圏と明示的な代数幾何学的ミラーの完全複体の圏との増強付き同値を目指す。指数 4 の $\mathbb P^3$ を含めて 9 型。次数 1, 2 での「超平面」は偏極の切断である。
 
-[幾何](papers/sections/geometry.tex) と [中心上の加群](papers/sections/hochschild.tex) に、9 型を分離する証明を記した。Picard 数が増えると二つの面をつなぐ線形写像が必要になる。行列を決定しなくても次数・Picard 数・第三 Betti 数は復元できる。全型の HMS について追加の標識仮定を置かない証明案を記した。[高次数](papers/sections/high.tex) は節点の剛性、[次数 4](papers/sections/degree-four.tex) は二重被覆と対合、[次数 1〜3](papers/sections/order.tex) は三本の腕の標識と巡回被覆を使う。[全型の解消](papers/sections/uniform.tex) は有理楕円曲面の特定のファイバーを $xy$ で引き戻す。さらに [解消上の微分形式](papers/sections/hodge.tex) から、HMS と独立に中心上の加群を計算した。また、[mirror $P=W$](papers/sections/perverse.tex) と [相対コホモロジー](papers/sections/relative.tex) では全型の Hodge 数、Gysin 写像とモノドロミーを比較した。これらは圏同値の証明案に依存しない。独立検証と新規性確認を残す。
+[幾何](papers/sections/geometry.tex) と [中心上の加群](papers/sections/hochschild.tex) に、9 型を分離する証明を記した。Picard 数が増えると二つの面をつなぐ線形写像が必要になる。行列を決定しなくても次数・Picard 数・第三 Betti 数は復元できる。全型の HMS について追加の標識仮定を置かない証明案を記した。[高次数](papers/sections/high.tex) は節点の剛性、[次数 4](papers/sections/degree-four.tex) は二重被覆と対合、[次数 1〜3](papers/sections/order.tex) は三本の腕の標識と巡回被覆を使う。[全型の解消](papers/sections/uniform.tex) は有理楕円曲面の特定のファイバーを $xy$ で引き戻す。さらに [解消上の微分形式](papers/sections/hodge.tex) から、HMS と独立に中心上の加群を計算した。また、[mirror $P=W$](papers/sections/perverse.tex) と [相対コホモロジー](papers/sections/relative.tex) では全型の Hodge 数、Gysin 写像とモノドロミーを比較した。[ポテンシャル](papers/sections/potential.tex) を閉三様体の量子周期と照合し、[K3 の格子](papers/sections/lattice.tex) を楕円曲面の基底変換から求めた。これらは圏同値の証明案に依存しない。独立検証と新規性確認を残す。
 
 ## 優先課題
 

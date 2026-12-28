@@ -1,0 +1,244 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{閉三様体の量子周期とポテンシャル}\label{sec:potential}
+
+二つの座標の相対的な規格化を選ぶと、開三様体のミラーから
+もとの Fano 三様体の Laurent 多項式を得る。
+この比較も圏同値の証明案を用いない。
+\cite[定義1.5]{ILP} と \cite[定義6]{Prz} では weak という語の
+範囲が異なるので、周期、Calabi--Yau コンパクト化、トーリック退化を区別する。
+
+\subsection{二変数の定数項への帰着}
+
+$d\le4$ では $\varepsilon_d=1$、$d\ge5$ では $\varepsilon_d=-1$ として
+\[
+    \varphi=\varepsilon_d f_d,\qquad
+    \mathfrak w=x+\varepsilon_d y,\qquad xy=f_d
+\]
+とおく。$x\ne0$ の積 $Y_d\times\GG_m$ の稠密トーラス上で
+$\mathfrak w=z+\varphi(s,t)/z$、$z=x$ となる。
+ここで $\varphi$ は表\ref{tab:periods}の Laurent 多項式である。
+実際、次数一から三では $s=A_1/A_3,\ t=A_2/A_3$ とし、
+次数四では第\ref{sec:high}節の次数八のトーラス座標を $s_8,t_8$ として
+$s=s_8/t_8,\ t=s_8t_8$ とする。これは商の指標格子の基底であり、
+$w_8^2=(1+s)^2(1+t)^2/(st)$ となる。次数五以上では
+$-\!f_d=g_d/(st)+\lambda$ を展開した。
+以後の式で $\mathrm{CT}$ は該当する全変数の定数項を表す。
+
+\begin{table}[htbp]\centering
+\caption{二変数の Laurent 多項式とその冪の定数項}
+\label{tab:periods}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$d$ & $\varphi(s,t)$ & $M_h=\mathrm{CT}(\varphi^h)$\\
+\midrule
+$1,2,3$ & $(1+s+t)^m/(s^{b_1}t^{b_2})$ &
+ $(mh)!/\prod_i(b_i h)!$\\
+$4$ & $(1+s)^2(1+t)^2/(st)$ & $\binom{2h}h^2$\\
+$5$ & $(1+s)(1+t)(1+s+t)/(st)$ & $\sum_{j=0}^h\binom hj^2\binom{h+j}j$\\
+$6$ 旗 & $(1+s)(1+t)(1+st)/(st)$ & $\sum_{j=0}^h\binom hj^3$\\
+$6$ 積 & $(1+s+st)(1+t+st)/(st)$ &
+ $\sum_{i+j+l=h}\binom{h}{i,j,l}^2$\\
+$7$ & $(1+s+t)(1+st)/(st)$ &
+ $\sum_{2j\le h}(h!)^2/((j!)^3(h-2j)!(h-j)!)$\\
+$8$ & $s+t+s^{-1}+t^{-1}$ &
+ $h$ 偶数で $\binom{h}{h/2}^2$、奇数で $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$G_Z=\sum c_i q^i$ を \cite[第B節]{CCGK} の量子周期、
+$\widehat G_Z=\sum i!c_i q^i$ をその正則化とする。
+すなわち $c_0=1,\ c_1=0$、$i\ge2$ では反標準次数 $i$ の有効曲線類にわたり
+一点の挿入と $\psi^{i-2}$ を持つ種数零の一標点 Gromov--Witten 不変量を足す。
+
+\begin{theorem}\label{th:periods}
+全九型について
+\begin{equation}\label{eq:periods}
+        \widehat G_Z(q)=
+        \sum_{j\ge0}\mathrm{CT}(\mathfrak w^j)q^j
+          =\sum_{h\ge0}\binom{2h}h M_h q^{2h}.
+\end{equation}
+さらに同じトーラスで $\varphi$ を $a'\varphi+b'$ に取り換え、
+$q^2,q^4,q^6$ の三係数が変わらないなら、$b'=0$ で $a'=1$ である。
+ただし次数八では $a'=-1$ も許され、対合 $\sigma$ により両者は同一視される。
+\end{theorem}
+\begin{proof}
+$z$ で定数項をとれば第二の等号を得る。表の左欄の多項式から
+$M_h$ を計算する。次数五では $(1+s+t)^h$ を
+$t^{h-j}(1+s)^j$ に分け、次数六の旗では $(1+st)^h$ を展開する。
+積では $\varphi=(1+s+st)(1+s^{-1}+(st)^{-1})$ を用いる。
+次数七では $(1+st)^h$ で $(st)^{h-j}$ を選ぶと
+$(1+s+t)^h$ から $s^jt^j$ を取ることになる。
+残りも二項、多項展開である。次数八の偶数冪では
+$\sum_j\binom{h/2}j^2=\binom{h}{h/2}$ を使う。
+
+\cite[第1、3--7、49、52、80節]{CCGK} の各公式において
+$c_{2h}(h!)^2$ をとる。次数五以外では直ちに表の右欄になる。
+次数五では調和数 $H_j=\sum_{i=1}^j1/i$ を用いて
+\[
+     (h!)^2c_{2h}=(-1)^h\sum_{j=0}^h
+        \binom hj^5\big(1+5(h-2j)H_j\big)
+         =\sum_{j=0}^h\binom hj^2\binom{h+j}j .
+\]
+最後の等号は Chu--De Donno \cite[表II、項16、定理12]{CD} の恒等式である。
+これで全係数の一致を得る。
+
+最初の三係数から $M_1,M_2,M_3$ が決まる。
+$\psi_0=\varphi-M_1$ とすれば $\mathrm{CT}(\psi_0^2)>0$ であり、
+$d\ne8$ では $\mathrm{CT}(\psi_0^3)>0$ でもある。
+実際、全係数は非負であり、相反する二項と、指数の和が零の三項が表から取れる。
+次数八では前者だけを使う。よって $a'^2=1$、次数八以外ではさらに $a'^3=1$
+である。$M_1$ を比較し、次数八では $M_1=0$ を使えば $b'=0$ となる。
+\end{proof}
+
+\begin{remark}
+特に同じ次数六の楕円曲面の原点を区別する量は
+$\mathrm{CT}(\mathfrak w^2)=4,6$ である。
+定理は固定したトーラス表示での関数の規格化に関するもので、
+対数 PSS 写像で持ち上げた二生成元の係数を指定しない。
+\end{remark}
+
+\cite[表1、行11--14]{ILP} は次数一から四で同じ式を与える。
+同表の行15、17の式を変数 $u,v,h'$ で書くと、それぞれ
+\[
+ u+v+h'+u^{-1}+v^{-1}+h'^{-1}+uvh',\qquad
+ u+v+h'+(uvh')^{-1}
+\]
+である。$u=s z_0,\ v=t z_0,\ h'=z_0^{-1}$ とすれば
+$z_0 A(s,t)+B(s,t)/z_0$ の形となる。
+$z=z_0 A$ と変えたとき、積 $AB$ は前者で $s,t$ を反転すれば
+次数五の $\varphi$、後者ではそのまま次数八の $\varphi$ となる。
+従ってこれらの模型とは有理変数変換で関係している。
+
+\subsection{ファイバーのコンパクト化}
+
+\begin{proposition}\label{prop:K3family}
+$\mathfrak w\colon U\to\AAf^1$ は滑らかな準射影三様体 $\mathcal K$ 上の
+射影平坦な射 $\bar{\mathfrak w}\colon\mathcal K\to\AAf^1$ に延びる。
+$\omega_{\mathcal K}\simeq\OO$ であり、境界は基底上の $I_{2d}$ の族である。
+一般ファイバーは $\bar Y$ の分岐二重被覆の最小解消である K3 曲面となる。
+\end{proposition}
+\begin{proof}
+$\bar Y\times\PP^1_x\times\AAf^1_c$ 内に
+\begin{equation}\label{eq:K3}
+               \varphi(y_0)=x(c-x), \qquad y_0\in\bar Y
+\end{equation}
+の閉包を取る。右辺は $x=\infty$ を含めて $\PP^1$ への射であり、
+左辺は楕円束の座標である。一致軌跡は
+$\bar Y$ のファイバー類と $\PP^1_x$ の二点の類の和を持つ反標準因子である。
+有限部で $y=\varepsilon_d(c-x)$ と書けば式\eqref{eq:uniformW}になる。
+
+無限遠では $a'=1/x$ として $1/\varphi=(a')^2/(ca'-1)$ である。
+輪の滑らかな部分の上では全空間は滑らかである。
+節点では $uv=1/\varphi$ と書け、単元を吸収すると
+$uv=(a')^2$ と $c$ 軸との積になる。各節点の上の特異直線を吹けば
+$A_1$ の最小解消の族を得る。これはクレパントであり、輪は $I_{2d}$ になる。
+有限部の解消は補題\ref{lem:repeat}による。
+これは $x=c=0$ の上だけを変えるので無限遠の解消と貼り合わさる。
+射影性も保たれる。実際、同補題で使った例外因子の全変換の負の適切な
+正係数和は、爆発の合成について相対豊富であり、有限部の解消にも
+相対豊富に制限される。各因子の台は $x=0$ に写るので無限遠で零として延び、
+無限遠の爆発の相対豊富束と合わせればよい。
+これで標準束が自明な滑らかな三様体を得る。
+整な全空間から滑らかな曲線への優勢射ゆえ平坦である。
+一般ファイバーについては補題\ref{lem:K3line}の議論がそのまま適用できる。
+\end{proof}
+
+\subsection{Newton 多面体の与える退化}
+
+$P$ を $\varphi$ の Newton 多角形とし、$\Delta$ を $\mathfrak w$ の
+Newton 多面体とする。従って
+\[
+               \Delta=\operatorname{conv}((0,0,1),P\times\{-1\}).
+\]
+$\Delta$ の真の面を原点から張る扇のトーリック三様体を $Z_\Delta$ と書く。
+\begin{proposition}\label{prop:tor}
+各行に対し、$Z_\Delta$ を特殊ファイバーに、指定した $Z$ を一つの滑らかな
+ファイバーに持つ平坦射影族がある。一般ファイバーは $Z$ と同じ変形型である。
+\end{proposition}
+\begin{proof}
+$P^*=\{u\mid\langle u,v\rangle\ge-1\ (v\in P)\}$ とし
+\[
+ R_P=\kk[\,(u,k)\mid k\ge0,\ u\in kP^*\cap\ZZ^2\,]
+\]
+を次数 $k$ の半群環とする。$Z_\Delta=\operatorname{Proj}R_P[h_0]$、
+$\deg h_0=1$ である。
+実際、右辺の次数 $k$ の格子点は
+$0\le l\le k,\ u\in(k-l)P^*$ と書ける。
+切断多面体の内向き法線は $(0,0,1)$ と $(v,-1)$、
+$v$ は $P$ の頂点である。底面および頂点に対応する錐を調べると
+扇は $\Delta$ の面を張るものになる。この計算は $P^*$ が有理多角形のときも
+十分な Veronese 部分環を使って成り立つ。
+
+\proofstep{次数一から四}
+これは \cite[定理2.2]{ILP} の特別な場合である。環を具体的に記す。
+次数三以下で $u=(u_1,u_2),\ u_3=0$ とおき、
+$e_i=mu_i+k-b_1u_1-b_2u_2$ とする。三つの非負条件は $u\in kP^*$ を表す。
+$e_i$ は互いに $m$ を法として合同、$\sum b_i e_i=mk$ である。
+逆にこの条件から $u_i=(e_i-e_3)/m$ で格子点を復元できる。
+従って半群は $(1,1,1)$ と各軸の $m$ 倍で生成され、環は
+\[
+ R_P=\kk[v,a_1,a_2,a_3]/(v^m-a_1a_2a_3),
+            \qquad \deg v=1,\quad\deg a_i=b_i .
+\]
+関係式で $v$ の指数を $m$ 未満にでき、そこで表示は一意である。
+次数四では $P^*$ は座標単位ベクトルと負号を付けたものの凸包で、
+\[
+          R_P=\kk[v,a,b,c,e]/(ab-v^2,ce-v^2)
+\]
+と全て次数一で書ける。実際、逆向きの二変数の積を $v^2$ に換える。
+$h_0$ を加えるといずれも表\ref{tab:types}の重みと次数の完全交叉である。
+与えられた滑らかな方程式へ線形に補間し、正しい余次元の開集合に限れば
+相対完全交叉で平坦である。
+
+\proofstep{次数五}
+$P^*$ の頂点は順に
+$(1,0),(0,1),(-1,0),(-1,-1),(0,-1)$ である。
+これらに $a,b,c,e,g$ を対応させ、原点を $v$ とする。
+全て次数一で
+\begin{equation}\label{eq:pf}
+        ac=v^2,\quad be=cv,\quad cg=ev,\quad ea=gv,\quad gb=v^2
+\end{equation}
+が定義関係式をなす。実際、相隣らない二頂点の積は上の式で
+頂点からの因子を減らせる。隣り合う二頂点と原点の三角形は全て
+単模であり、残る標準単項式は全ての格子点を一度ずつ表す。
+$\Gr(2,5)$ の Plücker 座標に
+\[
+  \begin{pmatrix}
+    p_{12}&p_{13}&p_{14}&p_{15}\\
+          &p_{23}&p_{24}&p_{25}\\
+          &      &p_{34}&p_{35}\\
+          &      &      &p_{45}
+  \end{pmatrix}=
+  \begin{pmatrix}
+   v&a&b&v\\
+    &0&c&e\\
+    & &v&g\\
+    & & &0
+  \end{pmatrix}
+\]
+を代入すれば五つの Plücker 関係式がちょうど式\eqref{eq:pf}となる。
+ここで $h_0$ を含む七変数の一般の一次式の行列へ変形する。
+一般には $\PP^6$ の線形埋め込みを経て滑らかな $\Gr(2,5)$ の切断となる。
+特殊化での平坦性は Hilbert 多項式から分かる。実際、
+$P^*$ の $k$ 倍の格子点数は $1+5k(k+1)/2$ であり、
+次数五の del Pezzo 曲面の反標準環の各次数の次元に等しい。
+$h_0$ を加えた環は三様体の超平面切断列と消滅定理により同じ Hilbert 関数を持つ。
+両端を含む平坦な開集合をとればよい。
+
+\proofstep{次数六以上}
+$P$ の頂点を射線とする扇はそれぞれ次数六、七の滑らかなトーリック
+del Pezzo 曲面、および $\PP^1\times\PP^1$ の扇である。
+実際、次数六では六角形、七では五角形、八では菱形で、
+隣り合う頂点の行列式は一である。
+従って $R_P$ は $S$ の反標準環である。次数六では両型に同じ曲面を使う。
+$Z$ の $H$ 切断環を $S$ に沿う消滅次数でろ過する。
+$H^1(Z,\OO_Z((k-1)H))=0$ が $k\ge0$ で成り立つので、
+随伴次数環は $R_P[h_0]$ である。$h_0$ は $S$ の方程式の初項である。
+従って Rees 代数で所望の平坦退化を得る。
+\end{proof}
+
+以上で \cite[定義6]{Prz} の周期条件と Calabi--Yau 条件、および
+変形族としてのトーリック退化を同じ Laurent 多項式について確認した。
+次数四以下の構成では平滑化の滑らかな部分が等自明であるとは限らない。

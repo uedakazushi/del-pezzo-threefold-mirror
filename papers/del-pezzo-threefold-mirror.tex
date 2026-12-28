@@ -74,7 +74,7 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Specan}{Specan}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.5}
+\newcommand{\PaperVersion}{0.6}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -96,6 +96,8 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 選ばれたファイバーの各成分の重複度から生じることを示す。
 さらに全型で mirror $P=W$ 等式を証明し、境界の Gysin 写像を
 ミラーの相対コホモロジーとモノドロミーから復元する。
+二座標の符号を選んで和を取ると、閉三様体の量子周期を持つ
+Landau--Ginzburg 模型となる。K3 ファイバーの固定格子を楕円束の二重被覆から決定する。
 \end{abstract}
 \tableofcontents
 
@@ -249,6 +251,22 @@ $H^1(\Omega^1)$ と $H^2(\Omega^2)$ からそれぞれ $b-n$ 次元ずつ生じ�
 二つの相対コホモロジーの接続写像と各座標のモノドロミーを同時に決定する。
 これは圏同値の証明案とは独立の結果である。
 
+\subsection{Fano 三様体のミラーとの関係}
+第\ref{sec:potential}節では $x'+\varepsilon_d y'$ という関数を取る。
+次数四以下で $\varepsilon_d=1$、それ以外で $-1$ である。
+稠密トーラス上の定数項を \cite{CCGK} の量子周期と全係数で比較し、
+無限遠の輪だけを戻す K3 曲面族と Newton 多面体への平坦退化を構成する。
+Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
+\cite{ILP,CCGK,Prz,Mod} で研究されている。ここでは同じポテンシャルを
+二超平面補集合のミラー上で実現し、既存の方程式との変数変換も与える。
+
+第\ref{sec:lattice}節の定理\ref{th:lattice}では、\cite[定理1.4]{Mod} による
+標準模型の固定格子の双対性を、楕円曲面の特異ファイバーを使って計算する。
+二重被覆の反不変部分には middle convolution が現れる。
+特に次数六の二型で非常に一般の K3 ファイバーはどちらも Picard 数十九だが、
+零点に選ばなかった有限可約ファイバーがモノドロミーで交換されるため、
+固定格子の階数は十八と十七に分かれる。
+
 \input{sections/geometry}
 \input{sections/hochschild}
 \input{sections/cartier}
@@ -267,6 +285,8 @@ $H^1(\Omega^1)$ と $H^2(\Omega^2)$ からそれぞれ $b-n$ 次元ずつ生じ�
 \input{sections/hodge}
 \input{sections/perverse}
 \input{sections/relative}
+\input{sections/potential}
+\input{sections/lattice}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
