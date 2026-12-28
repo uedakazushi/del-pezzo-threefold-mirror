@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.12}
+\newcommand{\PaperVersion}{0.13}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -29,7 +29,9 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 さらに全型で mirror $P=W$ 等式を証明し、境界の Gysin 写像を
 ミラーの相対コホモロジーとモノドロミーから復元する。
 二座標の符号を選んで和を取ると、閉三様体の量子周期を持つ
-Landau--Ginzburg 模型となる。K3 ファイバーの固定格子を楕円束の二重被覆から決定する。
+Landau--Ginzburg 模型となる。完全トーラスの局所系の族と最高重みを用いて、
+対数 PSS の二つの生成元をこの符号で規格化した座標に対応させる。
+K3 ファイバーの固定格子を楕円束の二重被覆から決定する。
 \end{abstract}
 \tableofcontents
 
@@ -226,6 +228,13 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 \cite{ILP,CCGK,Prz,Mod} で研究されている。ここでは同じポテンシャルを
 二超平面補集合のミラー上で実現し、既存の方程式との変数変換も与える。
 
+第\ref{sec:normalization}節では定理\ref{th:uniform}の同値を使い、
+対数 PSS の二元を $x',\varepsilon_d y'$ に合わせられることを示す。
+鍵は完全な三トーラス上の階数一局所系を動かすと、ミラーの一般楕円曲線上に
+点の族が得られることである。この構成と最高重みでの留数により、
+円板ポテンシャルの定数項を保つ双有理変換を得る。これを
+\cite[定理1.1]{Tdesc} と比較すると二つの変数の積の規格化が決まる。
+
 第\ref{sec:lattice}節の定理\ref{th:lattice}では、\cite[定理1.4]{Mod} による
 標準模型の固定格子の双対性を、楕円曲面の特異ファイバーを使って計算する。
 二重被覆の反不変部分には middle convolution が現れる。
@@ -261,6 +270,7 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 \input{sections/perverse}
 \input{sections/relative}
 \input{sections/potential}
+\input{sections/normalization}
 \input{sections/lattice}
 \bibliographystyle{alpha}
 \bibliography{references}
