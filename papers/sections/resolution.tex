@@ -1,0 +1,116 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{小解消による標準模型}\label{sec:resolution}
+
+$F=w^{-1}(\lambda)=C_1+\cdots+C_n$ は型 $I_n$、$n\ge2$ とする。
+成分に任意の全順序を入れる。$B=Y\times\AAf^1_z$ において
+零切断内の $C_1$ を吹き、以後、零切断の狭義変換 $Y$ の中の $C_i$ を
+この順に吹く。各中心はその $Y$ 上で Cartier なので $Y$ の同定は自然である。
+合成を $p\colon\widehat B\to B$、最終の狭義変換を $j\colon Y\to\widehat B$、
+$z$ の零因子を $jY+L'$ とし、
+\[
+ \widetilde W=\widehat B\setminus jY,\qquad
+ W=\{zv=w-\lambda\}\subset Y\times\AAf^2_{z,v}
+\]
+とおく。
+
+\begin{theorem}\label{th:small}
+$\widetilde W\to W$ は $n$ 個の通常二重点の射影的小クレパント解消である。
+仮定\ref{ass:disk}を満たし、対応する $F$ がこの $I_n$ であれば
+\[
+ N=2n,\qquad \Cat_J\simeq\Perf(\widetilde W).
+\]
+特に得られる圏は成分の全順序に依存しない。
+\end{theorem}
+
+\begin{proof}
+\proofstep{局所式}
+節点では単元を吸収して $w-\lambda=st$ と取れる。先に $s=0$ の成分を吹けば、
+第一のチャートは $s=zs'$ で $v=s't$、残るチャートは $z=sz'$ である。
+後者で $(z',t)$ を吹き、最後の狭義変換を除くと $t=z'v,\ z=sz'$ という
+チャートを得る。二枚は通常二重点 $zv=st$ の標準小解消である。
+成分の滑らかな点では $st$ を $s$ に替えた一回の操作で同型となる。
+大域的にはイデアル $(z,w-\lambda)$ の引き戻しが可逆になるため
+$\widehat B$ はその爆発を経由し、$W$ の逆像が $\widetilde W$ である。
+これにより射影性も分かる。解消が小さく $W$ が Gorenstein なのでクレパントである。
+
+\proofstep{例外列}
+各段の例外因子の包含を $e_i$、射影を $q_i$ とする。
+後の段の引き戻しを省略すると、双対化した爆発公式 \cite[定理C]{Khan} は
+\[
+ \Perf(\widehat B)=
+ \langle p^*\Perf(B),\,\cD_0\rangle,\qquad
+ \cD_0=\langle e_{1*}q_1^*\Perf(C_1),\ldots,e_{n*}q_n^*\Perf(C_n)\rangle
+\]
+を与える。各 $C_i\simeq\PP^1$ 上の $\OO(-1),\OO$ を用いると
+$\cD_0$ は長さ $2n$ の充満例外列を持ち、滑らかで固有である。
+実際、各ブロックは滑らかで固有であり、混合射は有限次元・有界である。
+従って混合両側加群も完全で、上三角和は滑らかである。
+
+$R_0=j^*|_{\cD_0}$ とする。第 $i$ 段の例外因子はその段の狭義変換と
+横断的に $C_i$ で交わるので、$R_0$ は二つの対象を $Y$ 上の
+$\OO_{C_i}(-1),\OO_{C_i}$ に送る。法束は $\OO(-2)$ だから両者の自己射は
+次数 $0,2$ に一つずつで、順方向では法束項 $H^*(\OO(-1))$ が消える。
+異なる段 $i<j'$ では第 $j'$ 段での随伴により、以前の対象 $D$ から
+$e_{j'*}q_{j'}^*A'$ への射は
+\[
+ \RHom_{C_{j'}}((R_0D)|_{C_{j'}},A')
+   \simeq\RHom_Y(R_0D,(\iota_{j'})_*A')
+\]
+である。$\iota_{j'}$ は曲線の包含で、制限は導来制限である。
+この比較射は $j^*$ 自身による。従って仮定\ref{ass:disk}の第二条件を満たす。
+
+\proofstep{随伴の計算}
+$\pi=\pr_Y p$ と書く。$D'\in\cD_0$ に対し
+\begin{equation}\label{eq:p}
+ p_*(D'(-jY))=0,\qquad p_*D'\simeq b_*R_0D',\qquad
+ p_*\OO_{\widehat B}(L')=\OO_B
+\end{equation}
+である。実際、$-jY\sim L'$ であり、$L'$ は各段の例外因子の全変換の和である。
+各段で例外因子の一倍を加えても構造層の押し出しは変わらない。
+生成元の段まで戻るとその段の例外因子上に相対 $\OO(-1)$ が現れ、
+押し出しは消える。第二式は第一式と狭義変換への制限三角から従う。
+
+$J_0P=\pi^*P\otimes\OO_{L'}$ と定める。
+$p_*\OO_{L'}(L')=0$ と Cartier 双対性から
+$\RHom(J_0P,p^*B_1)=0$ なので $J_0P\in\cD_0$ である。
+$\pi^*P\to J_0P$ のファイバーは $\pi^*P(jY)$ であり、
+\eqref{eq:p}から
+\[
+ \RHom_{\cD_0}(J_0P,D')\simeq\RHom_{\widehat B}(\pi^*P,D')
+     \simeq\RHom_Y(P,R_0D')
+\]
+となる。$j^*L'=F$ より $R_0J_0P=i_*i^*P$ で、単位は制限である。
+従って余捻りは $(-)\otimes\OO_Y(-F)\simeq\id$ である。
+
+逆方向では半直交性と $j$ の列から
+\[
+ \begin{aligned}
+ \RHom_{\cD_0}(D',J_0P)
+ &\simeq\RHom_{\widehat B}(D',\pi^*P(jY))[1]\\
+ &\simeq\RHom_Y(R_0D',P\otimes\OO_Y(-F))[1] .
+ \end{aligned}
+\]
+最初は $J_0P\to\pi^*P(jY)[1]$、次は狭義変換への制限による。
+最初の射を $j^*$ で引くと $i_*i^*P\to P(-F)[1]$ となるので、
+この同型が標準の随伴比較によることも分かる。よって第一条件も満たす。
+この確認には $J_0$ の左随伴を別途仮定する必要はない。
+
+\proofstep{同じ押し出し}
+定理\ref{th:rigid}を二つのデータに適用すると
+$(\cD,J)\simeq(\cD_0,J_0)$ となる。$K_0$ の階数を比較すれば $N=2n$ である。
+また\eqref{eq:p}から順向きの両側加群は
+\[
+ \RHom_{\widehat B}(p^*B_1,D')\simeq\RHom_B(B_1,b_*R_0D')
+ \simeq\int^{P\in\cP}\RHom_B(B_1,b_*P)\otimes\RHom_{\cD_0}(J_0P,D')
+\]
+である。構造射 $p^*b_*P\to J_0P$ は $jY+L'$ から $L'$ への制限である。
+そのファイバーは $j_*(P(-F))$ であるから、補題\ref{lem:bl}の
+上三角和と局所化の議論を再び使えば、押し出しは
+$\Perf(\widehat B\setminus jY)$ となる。
+\end{proof}
+
+\begin{remark}
+ここで一意に決まるのは関手を備えた圏である。
+節点ごとの二通りの小解消を同一の多様体と主張してはいない。
+特に全順序を選ぶ構成では射影性を確保できる。
+\end{remark}

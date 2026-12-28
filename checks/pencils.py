@@ -1,0 +1,59 @@
+"""Finite discriminants, Kodaira--Spencer numerator, and selected fibres."""
+import sympy as sp
+
+x, y, w = sp.symbols("x y w")
+
+# Equations on the dense torus, multiplied by x*y.
+polynomials = {
+    5: y**2 + x*y**2 + x**2*y + x**2 + 2*x + 1 + 2*y,
+    6: 1 + x + y + x**2*y + x*y**2 + x**2*y**2,
+    7: x**2*y + x + 1 + y + y**2*x,
+    8: x**2*y + x + y + x*y**2,
+}
+finite = {
+    5: (w - 3)**5 * (w**2 + 5*w - 25),
+    6: (w - 3)**2 * (w - 2)**3 * (w + 6),
+    7: (w - 1)**2 * (w**3 - w**2 - 18*w + 43),
+    8: w**2 * (w - 4) * (w + 4),
+}
+fibres = {
+    (5, 3): (1 + x) * (1 + y) * (1 + x + y),
+    (6, 2): (1 + x) * (1 + y) * (1 + x*y),
+    (6, 3): (1 + x + x*y) * (1 + y + x*y),
+    (7, 1): (x + y + 1) * (x*y + 1),
+    (8, 0): (x + y) * (1 + x*y),
+}
+
+
+def invariants(g):
+    qa, qb, qc = sp.Poly(g + w*x*y, y).all_coeffs()
+    q = sp.Poly(qb**2 - 4*qa*qc, x)
+    assert q.degree() <= 4
+    a, b, c, d, e = [q.nth(i) for i in reversed(range(5))]
+    i = 12*a*e - 3*b*d + c**2
+    j = 72*a*c*e + 9*b*c*d - 27*a*d**2 - 27*b**2*e - 2*c**3
+    delta = sp.Poly(sp.expand((4*i**3 - j**2) / 27), w)
+    numerator = sp.Poly(2*i*j.diff(w) - 3*j*i.diff(w), w)
+    return sp.Poly(i, w), sp.Poly(j, w), delta, numerator
+
+
+def main():
+    for (degree, parameter), factors in fibres.items():
+        assert sp.expand(polynomials[degree] + parameter*x*y - factors) == 0
+    for degree, polynomial in polynomials.items():
+        i, j, delta, numerator = invariants(polynomial)
+        assert delta.monic() == sp.Poly(finite[degree], w, domain=sp.QQ)
+        assert delta.degree() + degree == 12
+        assert sp.gcd(i, delta).degree() == 0
+        assert sp.gcd(i, j).degree() == 0
+        # Order n-1 of the numerator at a multiplicative I_n fibre.
+        smooth_part = numerator.exquo(sp.gcd(delta, delta.diff()))
+        expected = 7*w - 17 if degree == 7 else 1
+        assert smooth_part.monic() == sp.Poly(expected, w, domain=sp.QQ).monic()
+        assert sp.gcd(smooth_part, delta).degree() == 0
+        print("d =", degree, " Delta =", sp.factor(delta.as_expr()),
+              " KS numerator =", sp.factor(numerator.as_expr()))
+
+
+if __name__ == "__main__":
+    main()

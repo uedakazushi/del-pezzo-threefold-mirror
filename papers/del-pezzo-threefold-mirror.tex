@@ -47,6 +47,7 @@
 \newcommand{\Db}{D^b_{\mathrm{coh}}}
 \newcommand{\Dsg}{D_{\mathrm{sg}}}
 \newcommand{\dual}{^{\vee}}
+\DeclareMathOperator{\Ind}{Ind}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\Gr}{\operatorname{Gr}}
 \newcommand{\Cone}{\operatorname{Cone}}
@@ -73,7 +74,7 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Specan}{Specan}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -86,6 +87,10 @@
 中心の座標を指定せずに偏極三様体の九つの変形型を区別する。
 Picard 数が一より大きいとき、二つの境界から来る部分を結ぶ行列が現れる。
 この行列を先に決定しなくても、捩れ加群の局所構造から次数と Picard 数を復元できる。
+さらに次数五以上では、有理楕円曲面の特定のファイバーを二変数の積で
+引き戻して得られる三様体の小解消を用い、圏同値の証明案を与える。
+球面関手から Cartier 因子を取り出し、中心上有限性で基底の一次性を、
+節点での射の周期性で貼り合わせの一意性を示す。
 \end{abstract}
 \tableofcontents
 
@@ -122,9 +127,35 @@ Hacking--Keating \cite[定理4.9、第6.3節]{HK} によって与えられる。
 の Picard 数一での計算を拡張する。証明は第\ref{sec:sh}節に与える。
 同じ行のすべての対は滑らかな対として変形同値であり、同じ圏を与える。
 
+\subsection{圏同値の証明の構成}
+本稿の高次数での主張は定理\ref{th:high}である。
+式\eqref{eq:high}は三次元の wrapped 圏全体を扱う。同値を導く議論は研究段階の
+証明案であり、独立の検証と先行研究に対する新規性の確定を要する。
+特に、降下に用いる完備化と、節点での圏の復元は個別に検証できるよう分けて示す。
+計算機による有限個の方程式の確認はこれらの証明の代替にはならない。
+
+補集合を超平面束のファイバーに沿って切ると、
+Ganatra--Pardon--Shende \cite{GPS} の降下と Sylvan \cite{Sy} の球面性により
+一つの円板に対する関手が残る（第\ref{sec:pencil}節）。
+第\ref{sec:cartier}、\ref{sec:linear}節では、この関手を抽象化し、
+そのモナドの台が楕円曲面の一つのファイバーであることを示す。
+Gammage--Le \cite{GL} の滑らかな中心での爆発と貼り合わせを
+主 Cartier 因子に対して用いるため、完全複体での議論を補う。
+第\ref{sec:nodes}節では、特異点圏への関手の形を予め指定せず、
+例外列の順向きの射と二次元の双対性を使って求める。
+第\ref{sec:resolution}節で同じ特徴付けを満たす幾何学的な模型を構成し、
+第\ref{sec:high}節で曲面の HMS と \cite{PR} の特異ファイバー表を用いて
+三様体ごとの方程式を決める。
+
 \input{sections/geometry}
 \input{sections/hochschild}
+\input{sections/cartier}
 
+\input{sections/linear}
+\input{sections/nodes}
+\input{sections/resolution}
+\input{sections/pencil}
+\input{sections/high}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

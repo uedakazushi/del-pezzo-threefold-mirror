@@ -1,0 +1,184 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{次数五から八のミラー}\label{sec:high}
+
+\subsection{楕円曲面の選択}
+$5\le d\le8$ に対して次の多項式を取る。ここで $s,t$ は二次元トーラスの座標である。
+\begin{align*}
+ g_5&=t^2+st^2+s^2t+s^2+2s+1+2t,\\
+ g_6&=1+s+t+s^2t+st^2+s^2t^2,\\
+ g_7&=s^2t+s+1+t+t^2s,\\
+ g_8&=s^2t+s+t+st^2 .
+\end{align*}
+$g_d/(st)$ の Newton 多角形に対応するトーリック曲面（法扇を用いる）を
+最小解消し、反標準束の鉛筆
+\[
+                  g_d(s,t)+wst=0
+\]
+の基点を無限近点も含めて吹く。有理楕円曲面 $\bar Y_d$ が得られる。
+$Y_d=\bar Y_d\setminus w^{-1}(\infty)$ から $\AAf^1_w$ への射を再び $w$ と書く。
+以下のデータは Grassi--Gugiatti--Lutz--Petracci
+\cite[構成4.5、第5.2、5.5、5.7、5.11節、表2]{PR} による。
+
+\begin{table}[htbp]\centering
+\caption{楕円曲面と選択される有限ファイバー。$n=N/2$。}
+\label{tab:high}
+\begin{tabular}{@{}clcccl@{}}
+\toprule
+$d$ & $Z$ & 多角形 & $\lambda$ & $I_n$ & 他の有限特異ファイバー\\
+\midrule
+5 & $V_5$ & $P_{7a}$ & 3 & $I_5$ & $2I_1$\\
+6 & 旗多様体 & $P_{6a}$ & 2 & $I_3$ & $I_2,\ I_1$\\
+6 & $(\PP^1)^3$ & $P_{6a}$ & 3 & $I_2$ & $I_3,\ I_1$\\
+7 & $\Bl_p\PP^3$ & $P_{5a}$ & 1 & $I_2$ & $3I_1$\\
+8 & $\PP^3$ & $P_{4a}$ & 0 & $I_2$ & $2I_1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[高次数の HMS]\label{th:high}
+表\ref{tab:high}の各行について $\widetilde W_d$ を
+\[
+             zv=w-\lambda,\qquad (y,z,v)\in Y_d\times\AAf^2
+\]
+の第\ref{sec:resolution}節の小解消とする。ここで $w=w(y)$ である。
+このとき
+\begin{equation}\label{eq:high}
+                \Cat(X)\simeq\Perf(\widetilde W_d)
+\end{equation}
+となる。
+\end{theorem}
+
+\begin{proof}
+\proofstep{曲面の HMS の適用}
+$\bar Y_d$ の無限遠は $d$ 本の $(-2)$ 曲線の輪 $I_d$ で反標準因子である。
+各辺上の係数は二項係数だから、長さ $b$ の辺に対応する開軌道上では
+切断は単項式を除いて $(1+t')^b$ である。
+基点イデアルの局所形は $(s',(1+t')^b)$ で $s'=0$ が境界を表す。
+従って基点は $-1$ とその狭義変換上の無限近点である。
+これは \cite[定義2.5とその直前]{HK} の distinguished な複素構造である。
+$Y_d$ は滑らかで $\omega_{Y_d}\simeq\OO$、$w$ は連結ファイバーを持つ固有射で
+$w_*\OO=\OO$ を満たす。
+
+\cite[定理4.9、命題6.4とその直後]{HK} により、
+$M$ の wrapped 圏の完全包を $\Perf(Y_d)$ と同定できる。
+同定は増強付きで取れる。ここでは三角圏としての同値に
+準射影スキームの完全圏の増強の一意性 \cite[定理2.12]{LO} を用いてもよい。
+$M$ 上の次数は $H^1(M;\ZZ)=0$ により一意である。
+次数 $8$ に限り、この時点では二つの曲面のいずれかとしておき、
+$P_{4b}$ から来る可能性も含める。
+実際、二つの distinguished な型は $I_8$ の他の可約ファイバーの有無で異なり、
+\cite[第5.2、5.3節、表2]{PR} の二つで尽くされる。
+$\PP^3$ 上の滑らかな二次曲面は $\PP^1\times\PP^1$ である。
+
+\proofstep{特異ファイバーの決定}
+第\ref{sec:geom}節の変形により一般の束を取る。
+命題\ref{prop:cutcat}で仮定\ref{ass:disk}を得る。
+式\eqref{eq:co}、命題\ref{prop:module}により定理\ref{th:linear}が適用でき、
+$F$ は有限ファイバー一つとなる。
+各 $V_i=i_*W_i$ の Euler 自己対は $2$ である。
+もし $F$ が既約なら、$V_i$ の一次 Chern 類はファイバー類の倍数である。
+階数零の固有台複体について Riemann--Roch をコンパクト化上で使えば
+\[
+             \chi_Y(V_i,V_i)=-c_1(V_i)^2=0
+\]
+となり矛盾する。従って $F$ は可約である。次数 $8$ のもう一つの型
+$P_{4b}$ は有限特異ファイバーが全て $I_1$ なので除かれる。
+
+いずれも可約有限ファイバーは $I_n$ である。第\ref{sec:resolution}節の
+定理\ref{th:small}により $2n=N$ だから、次数 $6$ でも一意に選べる。
+パラメータは表\ref{tab:high}の通りであり、同じ定理で同値を得る。
+\end{proof}
+
+\begin{example}\label{ex:factor}
+次数 $6$ の二つのファイバーは
+\[
+ g_6+2st=(1+s)(1+t)(1+st),\qquad
+ g_6+3st=(1+s+st)(1+t+st)
+\]
+で見分けられる。一方、次数 $5$ では
+$g_5+3st=(1+s)(1+t)(1+s+t)$ は三成分にしか見えない。
+$(0,-1),(-1,0)$ の二つの基点を解消する際に一成分ずつ加わり
+五角形になる \cite[第5.11節]{PR}。トーラス内での既約因子の個数だけでは
+貼るべき節点数を数えられない。
+\end{example}
+
+\subsection{鏡による二次の関係の決定}
+
+\begin{proposition}\label{prop:B}
+命題\ref{prop:module}で $a>0$ のとき、$B$ は非零スカラー行列である。
+式\eqref{eq:high}を通じて、二つの軸は順序を除き $z=0,\ v=0$ に写る。
+中心を幾何学的座標 $z,v$ で書くと、$L_B$ に当たる加群は
+\[
+ \bigl(\kk[z,v]/(zv-c)\bigr)^a,\qquad
+ c=
+ \begin{cases}
+  1 & (d=6,\ \rho=2),\\
+ -1 & (d=6,\ \rho=3),\\
+ 10/7 & (d=7).
+ \end{cases}
+\]
+これは $x,y$ の積の規格化まで固定する主張ではない。
+\end{proposition}
+
+\begin{proof}
+$z\ne0$ では小解消は $Y_d\times\GG_m$ で $w=\lambda+zv$ である。
+$v\ne0$ でも同様である。
+Hochschild--Kostant--Rosenberg 同型により、この開部分で
+$H^1(Y_d,T_{Y_d})\otimes\kk[z,z^{-1}]$ は二次の直和因子である。
+開集合への局所化は定理\ref{th:linear}の対角の議論、または
+多重ベクトル場のコホモロジーの局所化から従う。
+$\omega_{Y_d}\simeq\OO$ により $T_{Y_d}\simeq\Omega^1_{Y_d}$ である。
+全ての有限特異ファイバーは半安定であり、節点全体を $P$ とすると
+\[
+ 0\longrightarrow\OO_{Y_d}\xrightarrow{\mathrm dw}\Omega^1_{Y_d}
+       \longrightarrow\mathcal I_P\longrightarrow0
+\]
+が完全である。最後の写像は $\mathrm dw$ との外積であり、
+節点での像は $(s,t)$ である。
+
+$w$ による押し出しを取る。各ファイバーの算術種数は一であり、
+$R^1 w_*\OO$ は線束である。$\mathcal I_P$ の列から、
+$I_b$ の点で $R^1w_*\mathcal I_P$ は剰余体 $b-1$ 個を部分加群として持つ。
+実際、$\OO_{\AAf^1}\to w_*\OO_P$ は各点で対角写像である。
+一方、連結写像
+\[
+ \partial\colon w_*\mathcal I_P\longrightarrow R^1w_*\OO
+\]
+は滑らかな軌跡上で Kodaira--Spencer 写像の縮約であり、$j$ 不変量が
+定数でないから生成点で同型である。従って
+$R^1w_*\Omega^1_{Y_d}\to R^1w_*\mathcal I_P$ は全射で核は捩れである。
+ここでファイバー次元一を使った。捩れ部分に制限しても全射である。
+従って選ばれた $I_n$ から両軸の一般点で少なくとも $n-1=k$ ずつ、
+次数 $6$ の他の $I_b$ から $zv=\lambda'-\lambda$ 上に
+少なくとも $b-1=a$ 個の剰余体商を得る。
+$\lambda'$ は他方の可約ファイバーの位置である。
+
+次数 $7$ では滑らかなファイバーで $\partial$ が消える点を求める。
+$g_7+wst=A(s)t^2+B(s)t+C(s)$ として、
+$B^2-4AC=a_4s^4+a_3s^3+a_2s^2+a_1s+a_0$ の不変量を
+\[
+ \begin{aligned}
+ I&=12a_4a_0-3a_3a_1+a_2^2,\\
+ J'&=72a_4a_2a_0+9a_3a_2a_1-27a_4a_1^2-27a_3^2a_0-2a_2^3
+ \end{aligned}
+\]
+とする。二重被覆の $j$ 不変量は $1728\cdot4I^3/(4I^3-(J')^2)$ である。
+これは四分岐点を $\infty,0,1,\ell'$ に移して Legendre 形で比較すればよい。
+直接計算で
+\[
+ \begin{aligned}
+ (4I^3-(J')^2)/27&=-256(w-1)^2(w^3-w^2-18w+43),\\
+ 2I\,\partial_w J'-3J'\,\partial_w I&=3456(w-1)(7w-17).
+ \end{aligned}
+\]
+$w=17/7$ では $I,J'$ と判別式はいずれも非零で、$j$ の微分が消える。
+この点では $j$ が楕円曲線の変形の局所座標なので $\partial$ が消える。
+従ってその余核が $zv=17/7-1$ 上で少なくとも長さ一を与える。
+
+最後に命題\ref{prop:module}と照合する。台に両座標軸が含まれるから、
+相交わる二成分の一意性により $x,y$ は順序と非零定数倍を除き $z,v$ に一致する。
+軸以外の成分に使える長さの和は高々 $a$ である。
+今得た下界がこの値を使い尽くす。次数 $6$ で $a=2$ の場合にも
+剰余体が二つ商に現れるので長さ二の非自明な Jordan ブロックはない。
+従って主張を得る。
+\end{proof}

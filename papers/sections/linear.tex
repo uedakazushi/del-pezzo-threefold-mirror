@@ -1,0 +1,143 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{中心上有限性と基底の一次式}\label{sec:linear}
+
+$B=Y\times\AAf^1_z$、$b\colon Y\hookrightarrow B$ を零切断とし、
+\begin{equation}\label{eq:push}
+ \Cat_J=\Perf(B)\amalg^h_{\cP}\cD,\qquad
+      \Perf(B)\xleftarrow{b_*}\cP\xrightarrow{J}\cD
+\end{equation}
+と書く。この押し出しを計算する第一段階では、$J$ の値が生成する部分だけを使う。
+第二段階で特異点にある情報を戻す。
+
+\subsection{特異な中心を許すブローアップ}
+
+\begin{lemma}\label{lem:bl}
+命題\ref{prop:cartier}の記号で
+\[
+ W_f=\{zv=f(w)\}\subset Y\times\AAf^2_{z,v},\qquad
+ \Cat_0=\Perf(B)\amalg^h_{\cP}\Perf(F)
+\]
+とおく。右脚を $i^*$ とすると $\Cat_0\simeq\Perf(W_f)$ であり、
+$\Perf(B)$ からの関手は射影の引き戻しとなる。
+\end{lemma}
+\begin{proof}
+滑らかな中心での \cite[定理4.13]{GL} の方法を用いる。
+$(z,f)$ を中心に $p\colon\widetilde B\to B$ を吹く。正則列なので
+通常の爆発でよく、例外因子 $e\colon E'\hookrightarrow\widetilde B$ は
+$q\colon E'\to F$ という射影直線束である。$bY$ の狭義変換 $jY$ は
+$Y$ と同型である。$z$ を主生成元とするチャートが $W_f$ である。
+もう一方のチャートは $z=f(w)l$ で、$jY$ は $l=0$ となる。
+特に $\widetilde B$ は $jY$ の近傍で滑らかである。
+
+Khan の分解 \cite[定理C]{Khan} を完全複体の双対で移すと
+\[
+ \Perf(\widetilde B)=
+ \langle p^*\Perf(B),\, e_*q^*\Perf(F)\rangle .
+\]
+双対で $e^!\OO=\OO_{E'}(-1)[-1]$ を使う。順向きの両側加群は
+$B_1\in\Perf(B),\,A_1\in\Perf(F)$ について
+\[
+ \RHom_F(i^*b^*B_1,A_1)\simeq
+ \int^{P\in\cP}\RHom_B(B_1,b_*P)\otimes\RHom_F(i^*P,A_1)
+\]
+である。この導来余米田表示により、構造射
+$p^*b_*P\to e_*q^*i^*P$ を全て可逆化した圏が押し出しとなる。
+詳しくは、半直交和の右加群は両成分の右加群 $M_B,M_F$ と
+$M_F(i^*P)\to M_B(b_*P)$ という自然変換で記述される。
+混合射を使えるのは一度だけなので、混合作用とその整合性を与えることは
+上の余端の普遍性でちょうどこの自然変換を与えることである。
+可逆化後には自然変換が同値となり、右随伴側の引き戻しの普遍性を得る。
+コンパクト対象をとれば主張の押し出しである。
+
+構造射のファイバーは $j_*(P\otimes\OO_Y(-F))$ である。
+実際、全変換の式 $z=fl$ で $E'$ への制限の核は
+$(f)/(fl)$ である。$z$ は爆発後も非零因子なのでこの計算は導来的にも正しい。
+狭義変換上に台を持つ完全複体はこれらで生成される。コホモロジー層を
+$l$ のイデアルの冪でろ過すれば、各商は滑らかな $Y$ からの押し出しであり、
+$Y$ は Cartier 因子なのでそれらは完全である。従って局所化と直和因子完備化で
+$\Perf(W_f)$ を得る。$E'$ や $F$ が被約とは仮定していない。
+\end{proof}
+
+\begin{lemma}\label{lem:ff}
+$h$ による自然な関手 $\Cat_0\to\Cat_J$ は充満忠実である。
+\end{lemma}
+\begin{proof}
+小さい圏とその $\Ind$ 延長上の関手を同じ文字で書く。
+右随伴による極限表示では、$\Ind\Cat_J$ の対象は
+$(M,D,\ b^!M\simeq R_JD)$ であり、$\Ind\Cat_0$ では
+$(M,A',\ b^!M\simeq i_*A')$ となる。$h$ の $\Ind$ 延長の右随伴を $h^R$ とする。
+$\Ind$ 圏で $R_J=i_*h^R$ かつ $h^Rh\simeq\id$ である。
+従って前者から後者への $(M,D)\mapsto(M,h^RD)$ は
+$(M,A')\mapsto(M,hA')$ を左随伴に持ち、単位は同値である。
+実際、各組の間の射は二成分の射の和から共通の第三成分での射への
+差のファイバーであり、随伴でこの式が一致する。
+右随伴は図式の制限関手だから、この左随伴が自然な押し出し間の関手の
+$\Ind$ 延長である。これによりコンパクト対象についても主張を得る。
+\end{proof}
+
+\subsection{局所化と整閉性}
+
+\begin{theorem}\label{th:linear}
+仮定\ref{ass:disk}のもとで $\Cat_J$ が滑らかで、負次数の Hochschild
+コホモロジーが消え、中心 $R=\HH^0(\Cat_J)$ が二変数多項式環であり、
+任意の二対象間の射の全コホモロジーが $R$ 上有限生成であるとする。
+このとき
+\[
+ R\xrightarrow{\ \sim\ }\kk[w,z,v]/(zv-f(w)),\qquad \deg_w f=1 .
+\]
+従って $F$ は $w$ の一つのスキーム論的ファイバーである。
+\end{theorem}
+\begin{proof}
+$\OO_B$ の $\Cat_J$ における像を $U$ とする。
+補題\ref{lem:bl}、\ref{lem:ff}と $w_*\OO_Y=\OO_{\AAf^1}$ から
+\[
+ \End^0_{\Cat_J}(U)=H^0(W_f,\OO)=B_f:=\kk[w,z,v]/(zv-f(w)).
+\]
+実際、$W_f$ から $Y$ へのアフィン射での押し出しは $\OO_Y$ 上で
+$1,z^j,v^j\ (j>0)$ を基底に持つ。$f\ne0$ なので
+$B_f$ は $\kk[w,z,z^{-1}]$ の部分環である。
+
+\proofstep{中心元の構成}
+押し出しからの二関手上に、それぞれ $z$ 倍と零変換を取る。
+共通部分では $zb_*=0$ の自然な零ホモトピーがある。
+関手圏の引き戻し表示によりこれらは $\zeta\in R$ を定める。
+ここで用いるのは関手の間の自然変換まで含む普遍性である。
+これは任意の小さい安定圏とのテンソル積が余極限を保つことからも従う。
+評価 $R\to B_f$ は $\zeta$ を $z$ に送る。
+
+\proofstep{局所化}
+$\zeta$ を可逆化することは $\cD$ の像を消すことに等しい。
+実際、$\cD$ 上で $\zeta$ は零であり、逆に $\cD$ を消すと全ての $b_*P$
+が消える。これらは $z=0$ に台を持つ部分を生成するため、押し出しの普遍性から
+\[
+ \Cat_J[\zeta^{-1}]\simeq\Perf(Y\times\GG_m)
+\]
+を得る。この同値で $U$ は構造層に移る。
+
+ここで絶対 Hochschild コホモロジーも局所化することを確認する。
+負次数消滅により \cite[補題5.45、系5.46]{P} のように中心上の線形模型を取り、
+各射複体を $\zeta$ で局所化できる。この操作は $\zeta$ 倍の錐を消す
+森田局所化を与える。両側加群としての対角 $\Delta_{\Cat_J}$ は滑らかさにより
+コンパクトである。局所化のグラフとその転置の合成は、局所化先では対角、
+元の圏上では
+$\operatorname*{colim}(\Delta_{\Cat_J}\xrightarrow{\zeta}\Delta_{\Cat_J}\to\cdots)$
+となる。前者は二重局所化が一回と同じことによる。
+従って局所化先の対角の自己射は随伴により元の対角からこの余極限への射であり、
+$\HH^*(\Cat_J)[\zeta^{-1}]$ に等しい。
+特に $R[\zeta^{-1}]\to B_f[z^{-1}]$ は構造層上での関数の評価となり、
+$\kk[w,z,z^{-1}]$ への同型である。
+
+\proofstep{整閉性}
+$R$ は整域で $\zeta\ne0$ なので $R\to B_f$ は単射かつ双有理である。
+射の有限性の仮定を $U$ に使えば $B_f$ は $R$ 上有限である。
+$R$ は整閉なので $R=B_f$ を得る。$z$ はこの環で既約である。
+実際、分解の各因子は $z$ を逆にすれば $c z^j$ の形であり、
+$B_f$ に $z^{-1}$ はない。$B_f$ は今や一意分解整域なので $(z)$ は素である。
+$B_f/(z)=\kk[w,v]/(f)$ であり、$\kk$ は代数閉だから $f$ は一次式に限る。
+\end{proof}
+
+\begin{remark}
+この議論は $\zeta$ と対数フィルトレーションの生成元 $x,y$ との同定を使わない。
+また一次性は、$w$ のファイバー自身が被約であることを意味しない。
+加法的な Kodaira ファイバーには重複成分があり得る。
+\end{remark}

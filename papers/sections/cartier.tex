@@ -1,0 +1,132 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{球面関手からの Cartier 因子の復元}\label{sec:cartier}
+
+\subsection{設定}
+以下の三節は代数的な議論である。記号 $Y$ を改め、
+$w\colon Y\to\AAf^1$ を滑らかな連結準射影曲面からの固有全射で
+$w_*\OO_Y=\OO_{\AAf^1}$、$\omega_Y\simeq\OO_Y$ とする。
+$\cP=\Perf(Y)$ と書く。関手、随伴、自然変換、極限と余極限には
+導来版を用いる。小さい圏の貼り合わせは安定な冪等完備圏で取る。
+例えば $\Ind\Perf(Y)$ は準連接複体の圏である。制限、押し出し、
+テンソル積から導来の記号を適宜省略する。
+
+\begin{assumption}\label{ass:disk}
+$\cD$ は長さ $N>0$ の充満例外列 $D_1,\ldots,D_N$ を持つ滑らかで
+固有な圏とする。関手
+\[
+ J\colon\cP\longrightarrow\cD,\qquad L\dashv J\dashv R_J
+\]
+について、次を仮定する。
+\begin{enumerate}
+\item 余捻り $C_J=\fib(\id\to R_J J)$ は恒等と同値であり、
+標準射 $R_J\to R_J JL\to C_J L[1]$ は同値である。
+\item $V_i=R_J D_i$ は固有な台を持ち、$\Hom_Y^*(V_i,V_i)$ は
+次数 $0,2$ に一個ずつの $\kk$ からなる。
+$i<j$ のとき $R_J$ は $D_i$ から $D_j$ への射複体上で擬同型を誘導する。
+\end{enumerate}
+\end{assumption}
+最初の標準射の条件は球面関手の随伴比較
+\cite[定理5.1、式(5.12)]{al} である。ここでは個々の $V_i$ の同定は要求しない。
+
+\begin{proposition}\label{prop:cartier}
+仮定\ref{ass:disk}のもとで、非定数多項式 $f\in\kk[w]$ が定数倍を除いて決まり、
+$i\colon F=(f=0)\hookrightarrow Y$ と書くと
+\[
+ \Perf(F)\xrightarrow{\ h\ }\cD\xrightarrow{\ G\ }\Db(F),
+ \quad h\text{ は充満忠実},\quad
+ J\simeq h i^*,\quad R_J\simeq i_*G,\quad Gh\simeq\text{自然な包含}
+\]
+を得る。$B,B'\in\cD$ の一方が $h\Perf(F)$ に入るとき、
+$G$ はその間の射複体を保つ。$F$ はここではスキーム論的に取る。
+\end{proposition}
+
+\begin{proof}
+\proofstep{余捻りの射}
+$\Ind$ 延長により自然変換を核で計算する
+\cite[定理8.9]{ToenMorita}。余捻りを恒等と同一視すると
+$C_J\to\id$ は
+$\Hom^0_{Y\times Y}(\OO_\Delta,\OO_\Delta)=\kk[w]$ の元 $f$ である。
+自明化の差は単元なので定数倍だけが残る。$R_J$ の値の台は $V_i$ の台の和に入る。
+その外では $\id\to R_J J$ の終域が消えるため $f$ は可逆であり、特に零多項式でない。
+$f$ が単元なら $R_J J=0$、随伴から $J=0$ となり $V_i\ne0$ に反する。
+よって $F$ は空でない有効 Cartier 因子である。
+
+\proofstep{モナド}
+単位付き関手 $R_J J$ の核は三角
+$\OO_\Delta\xrightarrow{f}\OO_\Delta\to\Delta_*\OO_F$ で与えられる。
+この単位のもとでモナド構造は一意である。実際、核の $b$ 重合成は
+$\OO_F$ の $\OO_Y$ 上での $b$ 重導来テンソル積の対角押し出しである。
+そのコホモロジーは非正次数にあり、$b>0$ なら零次が $\Delta_*\OO_F$ である。
+これから $\Delta_*\OO_F$ への写像空間の正のホモトピー群は零で、
+連結成分の集合は零次層間の射である。従って単位律で通常の積に決まり、
+高次の整合条件にも選択は残らない。これで $i_*i^*$ とのモナドとしての同値を得る。
+
+\proofstep{二つの比較関手}
+自由対象間では
+\[
+ \RHom_{\cD}(JP,JQ)\simeq\RHom_Y(P,R_J JQ)
+ \simeq\RHom_F(i^*P,i^*Q)
+\]
+であり、合成もモナドの積で一致する。$i^*\Perf(Y)$ は $\Perf(F)$ を
+厚く生成する。例えば制限した豊富な線束の全冪を使えばよい。
+従って自由対象の圏の完全包から $h$ を得る。
+$B\in\cD$ に右加群 $\RHom_{\cD}(h(-),B)$ を対応させる。
+$\Perf(F)$ の右加群の圏を準連接複体と同一視すると、得られた複体 $GB$ の
+$i_*$ は自由対象での随伴から $R_J B$ である。閉埋め込みの押し出しは
+完全で忠実であり、コホモロジー層の連接性も検出するので $GB\in\Db(F)$ である。
+米田により $Gh$ は包含となり、始域が $h$ の像にある混合射の比較も従う。
+
+\proofstep{逆向きの混合射}
+終域を $JP$ として調べる。$i^!P\simeq i^*P[-1]$ を $f$ で自明化した法束で書くと
+\[
+ \RHom_F(GB,i^*P)\simeq\RHom_Y(R_J B,P[1]).
+\]
+この同型は $i_*$ の後に $i_*i^*P\to P[1]$ を合成する写像である。
+従って $\RHom_{\cD}(B,JP)$ からの比較は、
+随伴で $\RHom_Y(LB,P)$ と同一視すれば
+$R_J B\to R_J JLB\to LB[1]$ との合成に一致する。
+仮定\ref{ass:disk}によりこれは擬同型である。
+生成と直和因子で一般の終域に拡張する。
+\end{proof}
+
+\subsection{特異点圏での引き戻し}
+$(-)^\natural$ を冪等完備化とする。次の貼り合わせは \cite{EL} の
+「混合射による引き戻し」の議論をここで必要な形で記すものである。
+
+\begin{lemma}\label{lem:pullback}
+命題\ref{prop:cartier}のもとで
+\[
+ \cQ=(\cD/h\Perf(F))^\natural,\qquad
+ \cS=(\Db(F)/\Perf(F))^\natural
+\]
+とおくと、自然な関手は同値
+\begin{equation}\label{eq:pull}
+ \cD\simeq\Db(F)\mathop{\times}\limits^h_{\cS}\cQ
+\end{equation}
+を与える。$h$ は $P\mapsto(P,0)$ に対応する。
+\end{lemma}
+\begin{proof}
+$G$ は商の間の関手 $\bar G$ を誘導する。Drinfeld 商 \cite[第1、3節]{drinfeld}
+で $B$ から $B'$ への射複体は
+\[
+ \int^{P\in\Perf(F)}\RHom_{\cD}(B,hP)\otimes
+                \RHom_{\cD}(hP,B')\longrightarrow\RHom_{\cD}(B,B')
+\]
+の余錐である。左辺は導来余端で、商の bar 複体で部分圏を一度以上通る部分に
+対応する。$\Db(F)$ 側への比較で左辺が擬同型となるので、
+射複体についてホモトピー引き戻しとなる。これで充満忠実性を得る。
+
+引き戻しの対象は $(W,U,\alpha\colon\bar G U\simeq qW)$ である。
+ここで $q\colon\Db(F)\to\cS$ は商とする。
+まず $U$ が $B\in\cD$ から来るとき、同型を Verdier 商で
+$GB\xleftarrow{u}W_1\xrightarrow{v}W$ と書ける。
+両錐は完全である。$GB\to\Cone(u)$ を第二変数が完全な混合射の比較で
+持ち上げ、そのファイバー $B_1$ を取る。
+次に $\Cone(v)[-1]\to W_1$ を第一変数が完全な比較で持ち上げて
+余錐 $B_2$ を取る。$B\leftarrow B_1\to B_2$ は商で可逆で、
+$G$ で指定の屋根に移る。従って三つ組を実現する。ここで同型の可換性は
+$H^0$ で十分であり、可換ホモトピーを選べば引き戻しの同型になる。
+一般の $U$ については、ある $B$ の商像の冪等元 $e$ の像と書けば
+$U\oplus U[1]$ は $1-e$ の錐であり完備化前の商で実現される。
+三つ組とそのシフトとの直和に前段を適用し、直和因子を取ればよい。
+\end{proof}
