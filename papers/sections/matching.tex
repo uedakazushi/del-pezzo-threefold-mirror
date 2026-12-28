@@ -29,6 +29,51 @@ $e_3$ は上三点を時計回りに囲んで右下に至る路である。
 両者とも上三点の時計回りの一周を取り消す。同じ記号で対応する球面を表す。
 この補助束の路の順と、元の $P_h$ の消滅球面としての順とは別の情報である。
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  match/.style={line width=1.2pt,blue!60!black,line join=round},
+  ray/.style={line width=.65pt,black!55}]
+ \foreach \shiftx/\first/\last/\letter in {0/210/180/A,7.3/180/150/B}{
+  \begin{scope}[shift={(\shiftx,0)}]
+   \draw[black!40] (0,0) circle (2.55);
+   \draw[black!35,dashed] (0,0) circle (1.65);
+   \foreach \ang/\name in {120/r_1,90/q_1,60/p_1,30/r_2,0/r_3,
+       -30/q_2,-60/q_3,-90/p_2,-120/p_3,210/e_1,180/e_2,150/e_3}{
+      \draw[ray] (\ang:1.65)--(\ang:2.55);
+      \node at (\ang:2.88) {$\name$};
+   }
+   \draw[match] (\first:1.65)--(45:1.65)--(45:2.12)
+                    arc (45:135:2.12)--(135:1.65)--(\last:1.65);
+   \draw[match,->] (80:2.12) arc (80:100:2.12);
+   \foreach \ang in {0,30,...,330}{\fill (\ang:1.65) circle (1.5pt);}
+   \node at (127:1.33) {$u'$};
+   \node at (31:1.39) {$v'$};
+   \node[blue!60!black] at (-90:.92) {$\letter$};
+   \draw[line width=1.7pt] (132:2.55) arc (132:138:2.55);
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{補助束の区別路を半径に直した後の中央の二弧。図は $p=q=r=3$。
+黒の太い短い弧を根とし、破線上の臨界値から外へ引いた灰色の線で
+旗の係数を測る。どちらの弧も上三点の外向き半径だけを横切る。
+内側の弦の端と外側の弧のつなぎ目は滑らかに丸める。}
+\label{fig:centralpaths}
+\end{figure}
+
+ここで向きの取り方を確認する。
+補題\ref{lem:flag}の三角形で根を $2$ とし、停止を反時計回りに $0,1,2$ とする。
+$I_0[-1]\to I_1\to I_2[1]$ から右随伴の三角を回転すると
+$I_0^R[1]\to I_2^R\to I_1^R[1]$ である。
+従って根の係数はまず $0$、次いで $1$ の係数を用いて作られる。
+これは根から時計回りに見る $1,0$ の逆である。
+基点からの区別路の木を細く膨らませると、基点での巡回順は
+外周での葉の巡回順に等しい。特に図\ref{fig:centralpaths}の根は
+$e_3$ と $r_1$ の間であり、$r_1$ が例外列の先頭となる。
+$W^{-1}$ は $p_1$ 側から $r_1$ 側へ外を通る。
+$e_1$ から $e_2$、あるいは $e_2$ から $e_3$ の間でこの部分を通ると、
+式\eqref{eq:arcs}の語を得る。
+
 \begin{proposition}\label{prop:match}
 一つの同値 $\Perf\cW(M)\simeq\Perf(Y_d)$ の下で、個々のシフトを除き
 \begin{equation}\label{eq:objects}

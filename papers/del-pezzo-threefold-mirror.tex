@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[margin=25mm]{geometry}
 \usepackage{graphicx,booktabs}
+\usepackage{tikz}
 \usepackage[unicode,pdfusetitle,colorlinks=true,
   linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -74,7 +75,7 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Specan}{Specan}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.7}
+\newcommand{\PaperVersion}{0.8}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -93,6 +94,8 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 節点での射の周期性で貼り合わせの一意性を示す。
 低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
 また、鎖上の例外列の変異によって、全型で停止付き円板と挿入を同定する。
+この記述から、一枚の超平面だけを除いたときの Rabinowitz 深谷圏を求める。
+二枚の補集合については連結有限被覆の圏も分類する。
 解消上の微分形式の独立な計算により、中心の原点に台を持つ寄与が
 選ばれたファイバーの各成分の重複度から生じることを示す。
 さらに全型で mirror $P=W$ 等式を証明し、境界の Gysin 写像を
@@ -231,6 +234,14 @@ $Z\setminus T$ の Rabinowitz 深谷圏が $F_d$ の特異点圏になる。
 この比較には \cite{GGV} の標準関手と、十分低い次数での射の一致を使う。
 次数一から三では Brieskorn--Pham の他の表示 \cite{LUR} とも比較する。
 
+第\ref{sec:covers}、\ref{sec:torelli}節では全ての連結有限被覆に移る。
+単元の $h$ 乗根を取れば、$x'y'=f_d^h$ の解消がミラーで、
+中心は $x'y'=w^h$ の曲面である。
+巻数と拡大縮小を比較し、次数八で基本群の捩れに由来する被覆も扱う。
+中心の一般点の楕円曲線から基底の一次元の部分環を復元して、
+被覆の圏を標識を忘れたまま分類し、自己同値の中心への像を決める。
+これは \cite{EL} での巡回被覆と中心の一般点の議論の拡張である。
+
 \subsection{二つの側での数値の意味}
 表\ref{tab:mirror}の $n,b$ は
 \[
@@ -293,6 +304,8 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 \input{sections/uniform}
 \input{sections/hurwitz}
 \input{sections/single}
+\input{sections/covers}
+\input{sections/torelli}
 \input{sections/hodge}
 \input{sections/perverse}
 \input{sections/relative}
