@@ -37,7 +37,28 @@ def invariants(g):
     return sp.Poly(i, w), sp.Poly(j, w), delta, numerator
 
 
+def check_nodes():
+    # Recover the reduced two-point intersection over Q in each I_2.
+    for d, lam, delta in [(6, 3, -3), (7, 1, 5), (8, 0, 4)]:
+        eq = sp.Poly(polynomials[d] + lam*x*y, x, y, domain=sp.QQ)
+        scale, factors = eq.factor_list()
+        assert scale == 1 and len(factors) == 2
+        assert all(power == 1 for f, power in factors)
+        f, g = (f.as_expr() for f, power in factors)
+        basis = sp.groebner([f, g], y, x, order="lex", domain=sp.QQ)
+        assert len(basis) == 2 and sp.diff(basis[0], y) == 1
+        minimal = sp.Poly(basis[1], x, domain=sp.QQ)
+        assert minimal.degree() == 2 and minimal.discriminant() == delta
+        jac = sp.diff(f, x)*sp.diff(g, y) - sp.diff(f, y)*sp.diff(g, x)
+        norm = sp.resultant(minimal.as_expr(),
+                            basis.reduce(sp.expand(x*y*jac))[1], x)
+        assert norm != 0
+        assert minimal.is_irreducible == (d != 8)
+        print("I2: d =", d, " incidence =", list(basis), "disc =", delta)
+
+
 def main():
+    check_nodes()
     for (degree, parameter), factors in fibres.items():
         assert sp.expand(polynomials[degree] + parameter*x*y - factors) == 0
     for degree, polynomial in polynomials.items():

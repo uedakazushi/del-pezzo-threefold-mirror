@@ -1,0 +1,95 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sixp}{6_{\mathrm p}}
+\newcommand{\sixf}{6_{\mathrm f}}
+\title{del Pezzo 三様体の超平面補集合における\\閉完全ラグランジュと係数体}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+反標準類が偏極の二倍である滑らかな三様体から一枚の滑らかな
+超平面を除く。次数六の三重積、次数七、次数八では、複素係数の
+wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
+これに対し有理数係数の零次シンプレクティックコホモロジーは、
+順に二次体 $\QQ(\sqrt{-3})$、$\QQ(\sqrt5)$、直積 $\QQ\times\QQ$
+となるという証明案を与える。これには二超平面補集合のミラー対称性で
+現れる楕円曲面上の二節点の置換を使う。
+さらに六次元での Viterbo 制限と向き二重被覆を用いた障害により、
+初めの二例には向き付けや Maslov 類の仮定なしに閉完全ラグランジュ
+部分多様体が存在しないことを導く。次数五と旗多様体では、既約局所系の個数と
+正標数の量子積を用い、閉完全次数付きのものの位相型を三次元球面に絞る。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+複素数体上の滑らかな射影三様体 $Z$ と豊富な Cartier 因子 $H$ で
+$-K_Z\sim 2H$ となるものを取り、滑らかな $T\in|H|$ を選ぶ。
+$X_1=Z\setminus T$ に切断の二乗ノルムの負の対数で定める
+Liouville 構造を入れる。計量は正曲率とし、十分大きな正則レベルで
+完備化する。次数には極 $2T$ の有理体積形式を使う。
+$Z$ と $T$ の同一の型で、計量と滑らかな対の選択を変えても
+完全シンプレクティック同型を除いて同じである
+\cite[第2節、定理20.1の証明]{DPX}。
+$H^3=d$ を次数と呼び、次数六では旗多様体を $\sixf$、
+$(\PP^1)^3$ を $\sixp$ と区別する。
+次数七は $\PP^3$ の一点での爆発、八は $\PP^3$ に二次の偏極を入れたものである。
+閉とはコンパクトで境界を持たないことを意味し、部分多様体は埋め込まれているとする。
+
+\begin{theorem}\label{th:arith}
+型 $\sixp,7,8$ について
+\begin{equation}\label{eq:fields}
+\begin{array}{c|ccc}
+     &\sixp&7&8\\ \hline
+ \SH^0(X_1;\QQ)&\QQ(\sqrt{-3})&\QQ(\sqrt5)&\QQ\times\QQ
+\end{array}
+\end{equation}
+が単位的代数として成り立つ。
+従って複素係数で同値な三つの $\Perf\cW(X_1)$ は、有理数係数では
+互いに同値でない。型 $\sixp,7$ の $X_1$ は閉完全ラグランジュ部分多様体を
+含まない。型 $8$ には $\RR\PP^3$ がある。
+\end{theorem}
+
+複素係数の同値は増強付きで、シフト、有限錐、直和因子を加えた後のものである。
+次数一から八の九つの型のうち他の六つの $\dim\SH^0$ は順に
+$9,8,7,6,5,3$ である \cite[定理22.1、$h=1$]{DPX}。
+従って有理数係数では九つ全てを区別できる。
+以下で使う \cite{DPX} は二枚の切断の補集合と一枚の補集合の
+圏の計算に対する証明案である。本稿の定理\ref{th:arith}は
+同稿の高次数の計算、特に定理7.1、第9--12節、定理20.1に依存する。
+\textbf{有理数体上のミラー同値は仮定しない。}
+複素係数の停止付き同値で、複素数体の自己同型による作用を追跡する。
+
+\subsection{関連する結果}
+Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
+$A$ 型 Milnor ファイバーの有限商である有理ホモロジー球体のうち
+$p\ne2$ の例で、シンプレクティックコホモロジーの非消滅と
+閉完全ラグランジュの非存在を示した。
+本稿で扱うのは実六次元の単連結な二例である。
+実際、閉三様体は単連結で、補集合の基本群はメリディアンで正規生成される。
+これは閉三様体内の零ホモトピーを $T$ と横断的にすれば分かる。
+$H$ 次数一の直線でこの元を消せる。
+非存在の判定では零次の積と有理数体を使う。
+Husin \cite[定理1.1、1.2]{Hus} が示すように、一般の Weinstein 領域で
+閉完全性だけから Maslov 類の消滅を仮定することはできない。
+命題\ref{prop:augment}ではこの類を一つの整数重みに使う。
+
+一方、Seidel \cite[定理1.4、1.5、例1.6]{SeA} は
+$A$ 型 Milnor ファイバーのラグランジュ有理ホモロジー球面に
+付けた局所系からその基本群を制約した。
+ここでは複素係数の直積分解での台を使い、次いで
+閉三様体における量子積を使う。これによって次数五と $\sixf$ の
+連結な閉完全整数次数付きラグランジュは $S^3$ に限る
+（定理\ref{th:spaceform}）。例えば次数五の閉多様体での
+正八面体の例 \cite[補題3.9]{SmithPlat} は最小 Maslov 数が二であり、
+上記の補集合での結論とは両立する。
+
+\input{sections/augmentation}
+\input{sections/galois}
+\input{sections/closedlag}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
