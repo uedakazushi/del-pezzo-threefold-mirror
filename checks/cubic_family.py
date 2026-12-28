@@ -70,3 +70,32 @@ for d, e in product(range(1, 51), range(2, 51)):
     assert (2*d - 1) + e - 1 <= 2*(d+e-1) - 1
     assert e - 1 + e*(2*d - 1) == 2*(e*d) - 1
 print("30 action differences on 81 sheets, strict bounds and arity samples OK")
+
+# Mixed curvature cost and external cut-offs in the preferred-point model.
+delta = Q(1, 1000)
+for d0, p0 in product(range(1, 21), range(5)):
+    if d0-1+p0 == 0:
+        continue
+    assert (d0+1)*delta/10 < delta*(d0-1+p0)
+    for d1, p1 in product(range(1, 21), range(5)):
+        assert (d0-1+p0)+(d1-1+p1) == (d0+d1-1)-1+(p0+p1)
+
+# Check all diagonal rephasings, including the wrap from exponent 2 to 0.
+for i, j in product(range(3), repeat=2):
+    phase = {l: (i*l[2]+j*l[3]) % 3 for l in letters}
+    for l in letters:
+        assert (phase[translate(l, 2)]-phase[l]) % 3 == i
+        assert (phase[translate(l, 3)]-phase[l]) % 3 == j
+# Closed insertion words of zero winding, evaluated by actual sheet shifts.
+closed = set()
+origin = (0, 0, 0, 0)
+row = origin
+for i in range(41):
+    l = row
+    for j in range(41):
+        if l == origin and i-j == 0:
+            closed.add((i, j))
+        l = translate(l, 3)
+    row = translate(row, 2)
+assert closed == {(3*n, 3*n) for n in range(14)}
+print("mixed gluing costs, rephasing and closed weight-zero words OK")
