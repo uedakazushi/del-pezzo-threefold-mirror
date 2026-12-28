@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.17　研究中
+2026-12-29 / v0.18　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -34,6 +34,8 @@
 
 [独立稿 v0.3](papers/cubic-threefold-mirror.tex) はコンパクトな球面の二変数変形から全 wrapped HMS を導く**条件付き**の議論である。五因子の相対代数から全二重点の作用差を計算した。正の作用を持つ変形について、Gao のはめ込みの圏と Jeong–Karabas–Lee の各点での生成から族の射の比較を導く（命題3.3、6.6）。二出力の多項式性は不要。仮定6.5の (i) コンパクトな模型の比較と (ii) 一接触の変形類の中心への持ち上げが未完である。Rabah の仮定4.61(2)は二因子に使えない。主稿の停止付き同定には依存しない。固有台を持つ全対象への通常の制限 Yoneda の非充満性も示す。
 
+[停止解除の研究ノート v0.1](papers/cubic-stop.tex) は Fermat 型で $W=(V/U)^3$ とする別の**条件付き**の帰着である。平面三次曲線の補集合の三重被覆から、八つの消滅球面を個別に標識せずに挿入関手を求める。全空間に三枚の停止を残した圏は商スタック上の一回の爆発に対応し、停止解除は零切断の狭義変換を除く開制限になる。主稿と円環の方法を共有する。仮定4.1の停止付き切断を検証する必要がある。
+
 ## 可約切断を許すとき
 
 [別稿 v0.2](papers/reducible.tex) は $S+T$ が被約単純正規交叉かつ少なくとも一元が可約の場合を扱う。[成分の組](papers/sections/split.tex) は次数 6〜8 の 16 通りで、8 通りはトーラスまたはトーラスと曲面の積である。さらに 7 通りに対し、[直線に沿う一次式](papers/sections/affine.tex) の近くで [消滅球面の交点と次数](papers/sections/scaling.tex) を計算し、[球面対象の同時標識](papers/sections/compact.tex) と [爆発公式](papers/sections/attach.tex) による証明案を記した。旗多様体で両方が可約な最後の組は正方形の四項式になる。[内周の組紐](papers/sections/square.tex) を線束とのテンソルに同定し、[円環での操作](papers/sections/rotate.tex) から通常二重点の小解消の開部分をミラーとする証明案を記した。全 16 通りから得る同値類は [中心の因子類群を含めて比較](papers/sections/centres.tex) すると 10 個になる。滑らかな二元の 9 個と合わせて 19 個である。これとは独立に [可約な場合の mirror $P=W$](papers/sections/splitpw.tex) も全ての組で計算した。
@@ -46,6 +48,7 @@
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/del-pezzo-threefold-mirror.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reducible.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-threefold-mirror.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-stop.tex"
 python3 checks/numerics.py
 python3 checks/pencils.py
 python3 checks/order.py
