@@ -99,3 +99,25 @@ for i in range(41):
     row = translate(row, 2)
 assert closed == {(3*n, 3*n) for n in range(14)}
 print("mixed gluing costs, rephasing and closed weight-zero words OK")
+
+# Each simple root in the U=1 chart goes to one of the three factors.
+counts = Counter((u.count(0)-1, u.count(1)-1) for u in product(range(3), repeat=3))
+assert sum(counts.values()) == 27 and len(counts) == 10
+assert {e for e in counts if counts[e] == 1} == {(-1, -1), (2, -1), (-1, 2)}
+print("cubic torus: 27 allocations, 10 exponents, 3 singleton vertices OK")
+
+# Partition the outer and inner words and distribute two auxiliary points.
+for outer, inner, p in product(range(1, 10), range(9), range(3)):
+    budget = outer + inner + 1 + 2
+    for left in range(outer):
+        for right in range(outer-left):
+            c = 1 + left + right
+            for start in range(inner+1):
+                for stop in range(start, inner+1):
+                    delta_in = c + stop - start
+                    eval_in = 2 + (outer-c) + start + (inner-stop)
+                    assert delta_in + p + eval_in - 1 + (2-p) == budget
+                    assert delta_in + 2 < 10*(delta_in + p)
+                    assert eval_in + 1 < 10*(eval_in - 1 + (2-p))
+    assert outer + p + inner + 1 + (2-p) == budget
+print("thin and long annulus budget samples OK (no analytic gluing test)")
