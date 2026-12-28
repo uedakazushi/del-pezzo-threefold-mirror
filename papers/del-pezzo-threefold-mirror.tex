@@ -74,7 +74,7 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Specan}{Specan}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.3}
+\newcommand{\PaperVersion}{0.4}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -87,11 +87,13 @@
 中心の座標を指定せずに偏極三様体の九つの変形型を区別する。
 Picard 数が一より大きいとき、二つの境界から来る部分を結ぶ行列が現れる。
 この行列を先に決定しなくても、捩れ加群の局所構造から次数と Picard 数を復元できる。
-九つの型に対して圏同値の証明案を与える。次数五以上では、有理楕円曲面の
-特定のファイバーを二変数の積で引き戻して得られる三様体の小解消を用いる。
+九つの型について、有理楕円曲面を二変数の積で引き戻して得られる
+三様体のクレパント解消を用いた圏同値の証明案を与える。
 球面関手から Cartier 因子を取り出し、中心上有限性で基底の一次性を、
 節点での射の周期性で貼り合わせの一意性を示す。
 低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
+解消上の微分形式の独立な計算により、中心の原点に台を持つ寄与が
+選ばれたファイバーの各成分の重複度から生じることを示す。
 \end{abstract}
 \tableofcontents
 
@@ -118,6 +120,13 @@ $X$ の Liouville 構造は $S+T$ を定める切断の正曲率計量による�
 \cite{EL} である。同稿の三次型と二次式による例を、$Z$ 上の超平面束という
 共通の視点で捉える。$S\setminus E$ の曲面ミラーは
 Hacking--Keating \cite[定理4.9、第6.3節]{HK} によって与えられる。
+Varolgüneş \cite[定理1.4、1.12、楕円型]{Var} はアフィン対数
+Calabi--Yau 曲面全体について、次数構造を保つ完全シンプレクティック同型と
+代数的ミラーの構成手順を与えた。特に $\PP^1\times\PP^1$ の場合の明示的な
+トーリック模型を次数八で参照する。
+del Pezzo 曲面と無限遠 $I_d$ の有理楕円曲面との関係には、
+格子偏極の立場 \cite[第3、4節]{DT} と SYZ の立場
+\cite[定理1.6]{CJL} からの研究もある。
 三次元の問題にはさらに、束の特異値でどの圏を貼り合わせるかという情報が要る。
 その制約として、まずミラー同値を使わずに全次数の不変量を求める。
 \begin{theorem}\label{th:distinguish}
@@ -129,8 +138,48 @@ Hacking--Keating \cite[定理4.9、第6.3節]{HK} によって与えられる。
 同じ行のすべての対は滑らかな対として変形同値であり、同じ圏を与える。
 
 \subsection{圏同値の証明の構成}
-本稿の圏同値の主張は定理\ref{th:high}、\ref{th:four}、\ref{th:low}である。
-いずれも三次元の wrapped 圏全体を扱う。同値を導く議論は研究段階の
+$Y_d$ を無限遠に $I_d$ を持つ有理楕円曲面からその無限遠を除いたものとし、
+$f_d\colon Y_d\to\AAf^1$ をその楕円束の座標とする。
+方程式と原点の選択は次数一から三では第\ref{sec:tubular}節、
+四では補題\ref{lem:i1star}、五以上では表\ref{tab:high}で指定する。
+$F_d=(f_d=0)$ の型は表\ref{tab:mirror}の通りである。
+次数六では同じ楕円曲面上で異なる原点を使う。
+
+\begin{table}[htbp]\centering
+\caption{ミラーで選ぶファイバー。$n$ は異なる成分数、$b$ は重複度の和。}
+\label{tab:mirror}
+\begin{tabular}{@{}crlcrr@{}}
+\toprule
+$d$ & $\rho$ & $F_d$ & 他の有限特異ファイバー & $n$ & $b$\\
+\midrule
+1 & 1 & $\mathrm{II}^*$ & $I_1$ & 9 & 30\\
+2 & 1 & $\mathrm{III}^*$ & $I_1$ & 8 & 18\\
+3 & 1 & $\mathrm{IV}^*$ & $I_1$ & 7 & 12\\
+4 & 1 & $I_1^*$ & $I_1$ & 6 & 8\\
+5 & 1 & $I_5$ & $2I_1$ & 5 & 5\\
+6 & 2 & $I_3$ & $I_2,\ I_1$ & 3 & 3\\
+6 & 3 & $I_2$ & $I_3,\ I_1$ & 2 & 2\\
+7 & 2 & $I_2$ & $3I_1$ & 2 & 2\\
+8 & 1 & $I_2$ & $2I_1$ & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[九つの型の HMS]\label{th:uniform}
+表\ref{tab:mirror}の各行について
+\[
+ W_d=\big\{(y,x',y')\in Y_d\times\AAf^2\mid x'y'=f_d(y)\big\}
+\]
+とする。$Y_d\times\AAf^1_{x'}$ の零切断内で $F_d$ の各成分を
+重複度の回数だけ順に吹き、最後の零切断の狭義変換を除く。
+得られる $\widetilde W_d$ は $W_d$ の射影的クレパント解消であり、
+\[
+                      \Cat(X)\simeq\Perf(\widetilde W_d).
+\]
+この右辺は解消の順序に依存しない。
+\end{theorem}
+
+これは三次元の wrapped 圏全体を扱う。同値を導く議論は研究段階の
 証明案であり、独立の検証と先行研究に対する新規性の確定を要する。
 特に、降下に用いる完備化と、節点での圏の復元は個別に検証できるよう分けて示す。
 計算機による有限個の方程式の確認はこれらの証明の代替にはならない。
@@ -144,7 +193,12 @@ Gammage--Le \cite{GL} の滑らかな中心での爆発と貼り合わせを
 主 Cartier 因子に対して用いるため、完全複体での議論を補う。
 第\ref{sec:nodes}節では、特異点圏への関手の形を予め指定せず、
 例外列の順向きの射と二次元の双対性を使って求める。
-第\ref{sec:resolution}節で同じ特徴付けを満たす幾何学的な模型を構成し、
+球面関手を通じた Picard--Lefschetz 理論には
+Katzarkov--Pandit--Spaide \cite[定理1.18、1.19]{SC} もある。
+節点曲線の Auslander 層代数による圏論的解消と部分的に包んだ
+曲面の深谷圏との比較は Lekili--Polishchuk \cite[定理A、B]{LP} による。
+ここで必要なのは、与えられた円板の圏と挿入の組をこの節点曲線から復元する
+一意性である。第\ref{sec:resolution}節で同じ特徴付けを満たす幾何学的な模型を構成し、
 第\ref{sec:high}節で曲面の HMS と \cite{PR} の特異ファイバー表を用いて
 三様体ごとの方程式を決める。
 
@@ -154,17 +208,31 @@ Gammage--Le \cite{GL} の滑らかな中心での爆発と貼り合わせを
 二節点の自由軌道からこの対合を円板の圏に延長する。
 次数一から三では、Keating \cite[命題2.2]{Ke} の
 三点穿孔トーラスをファイバーとする補助束を使う。
-\cite{Ke} は曲面とその有向圏のミラーを与える。
+\cite[定理7.1]{KeT} は元の特異点の有向圏を、
+\cite[系5.2、定理6.3]{Ke} は補助束の有向圏と全空間の wrapped 圏を扱う。
 三次元の降下にはさらに、元の Milnor ファイバーの区別基底を
 一つの同値で同時に同定し、時計回りの順を扱う必要がある。
 第\ref{sec:tubular}--\ref{sec:order}節では
 \cite{EL} の三次型の標識を三種の指数へ拡張する。
 逆順の除外には Euler 形式と次数付き射の増大を併用する。
+第\ref{sec:uniform}節で McKay 対応とフロップを経て
+定理\ref{th:uniform}の共通の表示に移る。
+
+\subsection{二つの側での数値の意味}
+表\ref{tab:mirror}の $n,b$ は
+\[
+           n-1=10-d-\rho,\qquad 2b=-\chi(X),\qquad 2(b-n)=b_3(Z)
+\]
+を満たす。第\ref{sec:hodge}節の定理\ref{th:Bside}では、
+圏同値を用いず解消上の微分形式のコホモロジーを計算する。
+特に三次 Hochschild コホモロジーの原点での有限長部分は、
+$H^1(\Omega^1)$ と $H^2(\Omega^2)$ からそれぞれ $b-n$ 次元ずつ生じる。
+一方、第\ref{sec:sh}節で同じ部分は $H^3(Z)$ の定数軌道から来る。
+次数六と七で現れる軸外の捩れの位置と長さも鏡側で計算する。
 
 \input{sections/geometry}
 \input{sections/hochschild}
 \input{sections/cartier}
-
 \input{sections/linear}
 \input{sections/nodes}
 \input{sections/resolution}
@@ -176,6 +244,8 @@ Gammage--Le \cite{GL} の滑らかな中心での爆発と貼り合わせを
 \input{sections/milnor}
 \input{sections/matching}
 \input{sections/order}
+\input{sections/uniform}
+\input{sections/hodge}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

@@ -184,3 +184,42 @@ $\beta$ の非零スカラー倍も始域の自己同値で吸収できる。
 \eqref{eq:pull}で $\Db(F)$ とその商写像を固定してこの表示を使えば
 $\cD$ と $h$ が定まる。最後に $J=h i^*$ を使う。
 \end{proof}
+
+\subsection{曲線への局所化の核}
+
+\begin{corollary}\label{cor:kernel}
+定理\ref{th:rigid}の状況で $G$ は $\Db(F)$ への Verdier 局所化である。
+核は節点一つにつき一個の、互いに直交する三次元球面対象 $K_p$ で厚く生成される。
+さらに $h\colon\Perf(F)\to\cD$ は $G$ の完全複体への制限に関する
+左右両方の随伴である。
+\end{corollary}
+\begin{proof}
+引き戻し\eqref{eq:pull}で $G$ の核は
+$\cQ\to\cS$ の核と同一視され、各成分で
+$\kk=\Lambda/(\beta)$ を厚く生成元とする。
+実際、$\beta$ の錐を殺す局所化が Laurent 代数を与える。
+$\cS$ の全対象は生成元のシフトの直和で $\cQ$ に持ち上がるから、
+$G$ は本質的全射である。
+$K$ が核に入れば、$K$ が一方の変数である射複体は引き戻しの公式から
+$\cQ$ だけで計算できる。従って核による Drinfeld 商の射複体の公式で
+核を通る導来余端が $\cD$ と $\cQ$ で一致する。
+$\cQ$ の商は $\cS$ であるから、\eqref{eq:pull}の射複体の三角により
+$\cD$ の商から $\Db(F)$ への関手は充満忠実である。
+
+$K_p$ を第 $p$ 成分の $\kk$ に対応させる。
+自由分解 $\Lambda[2]\xrightarrow{\beta}\Lambda$ より
+\[
+   \RHom_\Lambda(\kk,\Lambda)=\kk[-3],\qquad
+   \RHom_\Lambda(\kk,\kk)=\kk\oplus\kk[-3].
+\]
+従って全ての完全 $\Lambda$ 加群 $L'$ について合成による双対性
+$\RHom_\Lambda(\kk,L')=\RHom_\Lambda(L',\kk)^\vee[-3]$ がある。
+これは $\cD$ における球面性を与える。
+最後の随伴は命題\ref{prop:cartier}の二つの混合射の比較そのものである。
+\end{proof}
+
+高次元の通常二重点では \cite[定理5.8]{KS} と \cite[定理1.1]{CG}
+に類似の核の記述がある。これらの定理は次元二以上を仮定している。
+節点三次曲線については \cite[第3、4節]{Sung} も参照。
+ここでは曲線上で、さらに局所化と対になる $\cQ\to\cS$ を
+例外列の像の射から決定することを使った。

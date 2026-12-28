@@ -1,0 +1,311 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{解消上の微分形式からの独立な計算}\label{sec:hodge}
+
+定理\ref{th:uniform}を使わずに、右辺の Hochschild コホモロジーを
+中心上の加群として計算する。これにより表\ref{tab:mirror}の重複度が
+どの次数に現れるかが分かる。この節では $x',y'$ を $x,y$、
+$Y_d,\widetilde W_d,f_d$ を $Y,U,f$ と略記する。
+$R=\kk[x,y]$、$A_0=\kk[t]$、$t=xy=f$ とする。
+$n,b$ は表\ref{tab:mirror}の記号であり、
+$F=\sum_{l=1}^b C_l$ と重複を含めた成分のリストを使う。
+
+\begin{theorem}\label{th:Bside}
+$\HH^0(\Perf U)=R$ である。次の $A_0$ 加群 $T'$ と $R$ 加群 $T_U$ を取る。
+\[
+ \begin{aligned}
+ T'&=
+ \begin{cases}
+    A_0/(t-1)&(d=6,\ \rho=2),\\
+    (A_0/(t+1))^2&(d=6,\ \rho=3),\\
+    A_0/(t-10/7)&(d=7),\\
+    0&\text{その他},
+ \end{cases}\\
+ T_U&=(R/(x))^{n-1}\oplus(R/(y))^{n-1}\oplus(R\otimes_{A_0}T').
+ \end{aligned}
+\]
+このとき $H^q(U,\Omega^p_U)$ は次表の通りである。
+$\kk_0=R/(x,y)$ と書く。
+\begin{equation}\label{eq:hodge}
+ \begin{array}{c|cccc}
+   q\backslash p&0&1&2&3\\\hline
+  0&R&R^2&R^2&R\\
+  1&R&R^2\oplus T_U\oplus\kk_0^{b-n}&R^2\oplus T_U&R\\
+  2&0&0&\kk_0^{b-n}&0
+ \end{array}
+\end{equation}
+これ以外は零である。従って $\HH^i(\Perf U)$ は式\eqref{eq:hh}の
+$T$ を $T_U$ に、$r$ を $2(b-n)$ に置き換えたものに一致する。
+\end{theorem}
+
+\subsection{楕円曲面の一次形式}
+
+\begin{lemma}\label{lem:surfaceH}
+$V_p^q=H^q(Y,\Omega^p_Y)$ と書く。
+$V_0^0,V_0^1,V_2^0,V_2^1$ は $A_0$ 上階数一の自由加群である。
+$V_1^0=A_0\,\mathrm dt$ で、切断の因子類を $e$ とすると
+\begin{equation}\label{eq:V}
+ V_1^1=A_0 e\oplus T_0\oplus T',
+          \qquad T_0=(A_0/(t))^{n-1}.
+\end{equation}
+$q\ge2$ の項は全て零である。
+$T_0$ は $F$ の成分の類で生成され、
+$\mathrm dt\wedge e$ は $V_2^1$ の基底である。
+\end{lemma}
+\begin{proof}
+$f$ は固有でファイバー次元一、底はアフィンなので高次消滅を得る。
+$\omega_Y=\OO_Y$ と相対双対性から $V_0^q,V_2^q$ の主張は従う。
+実際、有理楕円曲面上の全ファイバーは算術種数一の連結な反標準因子で、
+$0\to\omega_{\bar Y}\to\OO_{\bar Y}\to\OO_{F'}\to0$ と有理性から
+$h^0(\OO_{F'})=h^1(\OO_{F'})=1$ である。
+切断があり、無限遠には $I_d$ があるので $j$ 不変量は定数でない。
+一般ファイバー $E'$ 上での余接束列
+$0\to\OO_{E'}\to\Omega^1_{\bar Y}|_{E'}\to\omega_{E'}\to0$
+は Kodaira--Spencer 類により非分裂となる。
+従って $\bar f\colon\bar Y\to\PP^1$ に関して
+$\bar f_*\Omega^1_{\bar Y}=\Omega^1_{\PP^1}$ である。
+実際、生成点で基底形式しかなく、切断で引き戻すと正則性を検査できる。
+
+自然な相対微分への写像 $\Omega^1_{\bar Y}\to\omega_{\bar Y/\PP^1}$ と
+トレースから
+$R^1\bar f_*\Omega^1_{\bar Y}\to\OO_{\PP^1}$
+を得る。この射は切断の類 $e$ を $1$ に送る。
+一般ファイバーで次数を取ることと両辺の正則性による。
+従って核は捩れであり、長さは
+\[
+          h^1(\bar Y,\Omega^1_{\bar Y})
+          -h^1(\PP^1,\Omega^1_{\PP^1})-1=10-1-1=8 .
+\]
+ここで Leray 列と有理楕円曲面の第二 Betti 数を用いた。
+有限部ではトレースに先立つ写像は $\mathrm dt$ との外積であるから、
+$\mathrm dt\wedge e$ が基底になることも分かる。
+
+異なる $n'$ 成分のファイバーは、その点で少なくとも $n'-1$ 本の
+剰余体を核に与える。実際、成分類はファイバー外で消え、局所座標倍は零である。
+後者は因子の類が対数留数列の $1$ の接続像であることによる。
+これらの制限の次数は成分の交点行列であり、階数は $n'-1$ である。
+例えば重複度ベクトルが核に入り、各行と列を対応する重複度で掛けると
+連結グラフの重み付き Laplace 行列の負になる。
+従って無限遠から $d-1$ 本、零点から $n-1$ 本、次数六の別の可約ファイバーから
+さらに一または二本を得る。次数七を除けばこれで長さ八を使い尽くす。
+
+次数七の残りの長さ一を求める。
+$g_7+wst=A(s)t^2+B(s)t+C(s)$（この式では $t$ はトーラスの第二座標）とし、
+$B^2-4AC=a_4s^4+a_3s^3+a_2s^2+a_1s+a_0$ の不変量を
+\[
+ \begin{aligned}
+ I&=12a_4a_0-3a_3a_1+a_2^2,\\
+ J'&=72a_4a_2a_0+9a_3a_2a_1-27a_4a_1^2-27a_3^2a_0-2a_2^3
+ \end{aligned}
+\]
+とする。$j$ 不変量は $1728\cdot4I^3/(4I^3-(J')^2)$ である。
+四分岐点を $\infty,0,1,\ell'$ に移して Legendre 形で比較すればよい。
+直接計算で
+\[
+ \begin{aligned}
+ (4I^3-(J')^2)/27&=-256(w-1)^2(w^3-w^2-18w+43),\\
+ 2I\,\partial_w J'-3J'\,\partial_w I&=3456(w-1)(7w-17).
+ \end{aligned}
+\]
+$w=17/7$ では $I,J'$ と判別式はいずれも非零で、$j$ の微分が消える。
+この点では $j$ が楕円曲線の変形の局所座標なので Kodaira--Spencer 写像が消える。
+滑らかな軌跡上で余接束列を押し出すと、この写像の余核が
+$R^1\bar f_*\Omega^1_{\bar Y}$ の捩れとして入る。
+従って $f=w-1=10/7$ で長さ一が現れ、他の寄与はない。
+\end{proof}
+
+\subsection{解消の二つのチャートと重み零}
+
+$\widehat B$ を補題\ref{lem:repeat}の最後の狭義変換 $D_0$ を除く前の
+三様体とする。$x$ の拡大による重みを取り、関数の引き戻しで $x$ の重みを一、
+$y$ の重みを負一とする。$D_0$ の近傍には最後のチャート
+\[
+       B_\infty=Y\times\AAf^1_u,\qquad x=fu,\qquad D_0=(u=0)
+\]
+がある。実際、各爆発で $x$ をその成分の局所方程式で順に割ったチャートを選ぶ。
+最後の積は大域関数 $f$ であり $u$ は大域的に決まる。
+従って $\widehat B=U\cup B_\infty$、
+$U\cap B_\infty=Y\times\GG_{m,y}$ で $u=1/y$ である。
+$U$ にはもう一つ $Y\times\GG_{m,x}$ が開集合として入る。
+
+重複を含めた成分への制限を
+\[
+              r_p^q\colon V_p^q\longrightarrow
+                         \bigoplus_{l=1}^b H^q(C_l,\Omega_{C_l}^p)
+\]
+と書く。範囲外の添字の項は零とする。
+\begin{lemma}\label{lem:wt}
+$H^q(U,\Omega_U^p)$ の正の重み $j$ の部分は $x\ne0$ への制限で
+\[
+           x^j\big(V_p^q\oplus\mathrm d\log x\wedge V_{p-1}^q\big)
+\]
+となる。負の重み $-j$ は $y\ne0$ への制限で $x$ を $y$ に替えた同じ式になる。
+重み零の部分 $M_p^q$ には次の完全列がある。
+\begin{equation}\label{eq:wtzero}
+ 0\to V_p^q\oplus\coker r_{p-1}^{q-1}\longrightarrow M_p^q
+              \longrightarrow \ker r_{p-1}^q\to0.
+\end{equation}
+最後の射は $y\ne0$ 上で $\mathrm d\log u$ の係数を取る射である。
+\end{lemma}
+\begin{proof}
+\proofstep{爆発の計算}
+滑らかな三様体 $B_1$ の滑らかな曲線 $C$ を中心とする爆発
+$\pi\colon B_2\to B_1$ の例外因子を $a\colon E\to B_2$、
+その射影を $b'\colon E\to C$ とする。
+\begin{equation}\label{eq:blH}
+ H^q(B_2,\Omega^p_{B_2})=
+ \pi^*H^q(B_1,\Omega^p_{B_1})
+ \oplus a_!(b')^*H^{q-1}(C,\Omega^{p-1}_C).
+\end{equation}
+ここで $a_!$ は対数留数列の接続準同型である。
+非固有の場合も使うため確認する。
+$\pi^*\Omega^1_{B_1}\to\Omega^1_{B_2}$ の余核は
+$a_*\Omega^1_{E/C}$ である。中心の座標を $s_1,s_2$ とし
+$s_2=s_1v$ のチャートをとると余核は $s_1\,\mathrm dv=0$ で与えられる。
+外冪でも包含であり、余核は $E$ 上にあって
+\[
+  (b')^*\Omega^{p-1}_C\otimes\Omega^1_{E/C},
+ \qquad
+  (b')^*\Omega^{p-2}_C\otimes\OO_E(1)\otimes\Omega^1_{E/C}
+\]
+を逐次商とする。実際、$\mathrm dv$ を持つ項を $\mathrm ds_1$ の有無で分け、
+法余接が $\OO_E(1)$ であることを使う。
+第二項の導来直像は各ファイバーで $\OO(-1)$ なので零である。
+第一項は相対トレースで $\Omega^{p-1}_C[-1]$ に移る。
+また $R\pi_*\OO=\OO$ である。$a_!(b')^*$ を余核に射影してトレースを取れば、
+$\OO_E(E)$ のファイバー上の次数 $-1$ を掛ける写像であり、
+同型である。これは留数列の局所的な分裂の差が定義方程式の比の
+対数微分であることからも従う。よって式\eqref{eq:blH}を得る。
+各段に適用すると、加わる全ての項は重み零である。
+
+\proofstep{狭義変換からの接続写像}
+開被覆 $U,B_\infty$ に Mayer--Vietoris 列を使う。
+$U$ 以外の二項の間の写像
+\[
+ H^q(B_\infty,\Omega^p)\longrightarrow H^q(U\cap B_\infty,\Omega^p)
+\]
+は単射である。その余核は正の重みでは零、負の重みでは右辺全体、
+重み零では $\mathrm d\log u\wedge V_{p-1}^q$ である。
+また $H^q(\widehat B,\Omega^p)$ は負の重みを持たない。
+正の重みは式\eqref{eq:blH}から $Y\times\AAf^1_x$ と同じなので、
+制限による二つの同型が従う。
+
+重み零の接続写像は $\mathrm d\log u\wedge\eta$ に対し
+$D_0$ からの Gysin 写像であり、$\eta$ は $Y$ から大域的に引けるので
+$[D_0]\wedge\eta$ である。ここで $[D_0]$ は因子類の一次 Chern 類とする。
+$x$ の全零因子は $D_0$ と各段の例外因子の全変換の和であり、主因子である。
+各段で留数列の射影公式を使うと、この写像は
+式\eqref{eq:blH}の例外項だけに入り、符号を除いて $r_{p-1}^q$ である。
+従って重み零の完全列が従う。
+\end{proof}
+
+\subsection{二軸と原点の分離}
+
+\begin{proof}[定理\ref{th:Bside}の証明]
+\proofstep{制限の像}
+各 $C_l$ は射影直線である。$r_0^0$ は $t=0$ での評価の対角写像、
+$r_1^1$ は各成分上の次数を取る写像で、それ以外は零である。
+$r_1^1$ の像は同じ成分の繰り返しの間で値が等しい $n$ 次元空間である。
+実際、成分類が張る交点行列の階数は $n-1$ で、
+切断の類は重複度との内積が一だからこれに独立である。
+よって
+\[
+                \ker r_1^1=t A_0 e\oplus T',
+                \qquad \dim\coker r_1^1=b-n.
+\]
+補題\ref{lem:wt}から、$q=2$ で残るのは $p=2$ の重み零のこの余核だけであり、
+$x,y$ のいずれもこれを殺す。
+
+\proofstep{構造層と大域形式}
+$p=0$ の $q=0,1$ では補題\ref{lem:wt}から $V_0^q$ の基底を引き戻した
+階数一の自由 $R$ 加群になる。
+$U$ は非消滅三形式 $\Omega\wedge\mathrm d\log x$ を持つため $p=3$ も同じである。
+ここで $\Omega$ は $Y$ 上の非消滅二形式である。
+$q=0$ の一次形式の二つの基底を $\mathrm dx,\mathrm dy$ に、
+二次形式のものを $\Omega,\mathrm dx\wedge\mathrm dy$ に取れる。
+実際、$x\ne0$ では $\mathrm dt=x\,\mathrm dy+y\,\mathrm dx$ によって
+補題\ref{lem:wt}の正の各重みで基底になる。負でも両変数を交換すればよい。
+重み零では $y\,\mathrm dx,x\,\mathrm dy$ の和は $\mathrm dt$ であり、
+前者の $\mathrm d\log u$ 係数は $t$ で $\ker r_0^0=tA_0$ を生成する。
+二次では $\mathrm dx\wedge\mathrm dy=\mathrm d\log u\wedge\mathrm dt$
+が $V_1^0$ の基底へ写る。
+
+\proofstep{一次コホモロジーの二形式}
+$H^1(U,\Omega^2)$ の自由な二つの生成元を
+$\mathrm dx\wedge e,\mathrm dy\wedge e$ に取る。
+重み零では上と同じ計算で、和に対応する $\mathrm dt\wedge e$ が $V_2^1$ の基底、
+$y\,\mathrm dx\wedge e$ の留数が $te$ である。
+正負の各重みでも自由部分を尽くす。従って係数比較によりこの二本は
+自由であり、その商の重み零は $T'$、非零の各重みは $T_0\oplus T'$ である。
+ここで自由部分とは補題\ref{lem:surfaceH}の分解で
+$e$ と $\mathrm dt\wedge e$ に対応する成分をいう。
+
+$t\ne0$ に台を持つ寄与については $t$ による一次分解が使える。
+すなわち $T'$ の各点 $c\ne0$ に対し、重み零の完全列の右から
+$T'$ の成分を持ち上げるとき、$\mathrm dt\wedge e$ の自由な項に拡大が
+生じないことを確かめる。$t$ を逆にすれば $x,y$ がともに可逆で、
+上の開集合で既に直和分解がある。$t-c$ で消える元をそこで取れば、
+$t$ の冪を掛けて大域化でき、その積の $t-c$ 倍をさらに $t$ の冪で消せる。
+$c$ が可逆なので元の値を復元できる。従ってこの直和因子は
+$R\otimes_{A_0}T'$ となる。
+残る $T_0$ 成分は各正負の重みで $\mathrm d\log x$ または
+$\mathrm d\log y$ と組にして得られる。第一の正の重みから $x$ 倍は
+次の同じ成分への同型で、$y$ 倍は零になる。
+重み零に落ちる場合にも、重み零の $t$ 捩れがないので零である。
+負の重みも同様で、二つの軸上でそれぞれ $n-1$ 本の自由加群を得る。
+
+\proofstep{一次コホモロジーの一形式}
+式\eqref{eq:wtzero}で $p=q=1$ のとき
+\[
+   0\longrightarrow V_1^1\oplus(\kk^b/\kk\mathbf 1)
+     \longrightarrow M_1^1\longrightarrow V_0^1\longrightarrow0 .
+\]
+$V_0^1$ は自由なので、$e$ と $V_0^1$ の基底の一つの持ち上げを選ぶ。
+これらは $R$ 上自由で、各重みで捩れを除いた部分を生成する。
+実際、$y\ne0$ での対数係数は符号を除いて指定した基底であり、
+$x\ne0$ での係数も符号を除いて同じである。
+後者は $t\ne0$ 上での $\mathrm d\log u=\mathrm d\log x-\mathrm d\log t$
+と $V_0^1$ の無捩れ性による。従って各重みで二列は自由商の基底となる。
+$T'$ の項は上と同様である。
+
+残る重み零の $t$ 捩れは
+$T_0\oplus(\kk^b/\kk\mathbf1)$ である。
+これを $x\ne0,\ y\ne0$ での二つの $T_0$ へ制限する写像は
+\begin{equation}\label{eq:tworestrictions}
+  (v,(\lambda_l))\longmapsto
+          \left(v,\ v+\sum_l\lambda_l [C_l]\right).
+\end{equation}
+実際、各例外因子の全変換は $x\ne0$ で空、
+$B_\infty$ では該当する $C_l$ の引き戻しである。
+$\sum_l[C_l]=[F]=0$ なので式は商上で定まる。
+成分の類が $T_0$ を張るのでこれは全射であり、核の次元は $b-n$ である。
+核は $x,y$ を掛けると消える。なぜなら正負の各重みの値は、
+補題\ref{lem:wt}によって対応する制限で検出できるためである。
+二つの $T_0$ の基底を別々に持ち上げれば、互いに独立な二軸の加群と、
+原点上の $\kk_0^{b-n}$ を得る。これで式\eqref{eq:hodge}が従う。
+
+\proofstep{Hochschild コホモロジー}
+$U$ は滑らかな準射影三様体である。
+対角核と Hochschild--Kostant--Rosenberg 同型
+\cite[定理4.1]{Cal} により
+\[
+ \HH^i(\Perf U)\simeq
+   \bigoplus_{a+q=i} H^q(U,\textstyle\bigwedge^a T_U^{\mathrm{tan}})
+   \simeq \bigoplus_{a+q=i}H^q(U,\Omega^{3-a}_U).
+\]
+$T_U^{\mathrm{tan}}$ は接束を表す。この同型は大域関数を係数とする加群の同型で、
+最後に体積形式による縮約を用いた。表から主張が従う。
+\end{proof}
+
+\begin{corollary}\label{prop:B}
+定理\ref{th:uniform}の同値のもと、命題\ref{prop:module}の両軸は順序を除き
+式\eqref{eq:uniformW}の両軸に一致する。$a>0$ ならば行列 $B$ は
+非零スカラー行列であり、ミラーの座標で $L_B$ は
+$R\otimes_{A_0} T'$ となる。
+\end{corollary}
+\begin{proof}
+捩れの台のうち他の成分と交わる二成分の素イデアルは内在的である。
+従って二組の変数は順序とそれぞれの非零定数倍を除き一致する。
+残る台では、定理\ref{th:Bside}により、一つの非零の $t=c$ だけが現れ、
+その既約方程式が加群を消す。従って $B$ は非零スカラー行列となる。
+これは対数生成元の積の規格化まで指定する主張ではない。
+\end{proof}
