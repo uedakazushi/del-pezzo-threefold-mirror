@@ -1,6 +1,12 @@
 # 研究ノート
 
-2026-12-29 / v0.19　[方針](00_research_plan.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex)
+2026-12-29 / v0.20　[方針](00_research_plan.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex)
+
+## 重み付きの頁と対角回転
+
+[球面上の頁](papers/sections/hopf.tex) では $\sum r^{-2b_i}|a_i|^2=1$ で半径を取り、$\mathrm d^c r^2$ を使うと接触構造を保ったまま Reeb 流が重み付きになる。基底の項を足した時の Liouville 場の水平成分は正の倍率しか変わらない。これを [超平面束の切断](papers/sections/pencil.tex) の指数型の基底項と組み合わせる。Sylvan 1908.02317 の定理1.3でのシフト付き双対余捻りと双対捻りを、有限位数の次数付き対角回転と区別する。後者の持ち上げを使うと両側とも同じ指標になる。
+
+[中間被覆と同変圏](papers/sections/order.tex) の数値的な検査は [反射の計算](checks/order.py) に含めた。軌道点の位数 $p$ は部分群で $s=\gcd(p,m/e)$ に変わり、$es/p$ 個に分裂する。$K_0$ では $S_{i,1}$ が粗点の引き戻しから他の指標の和を引いた類であり、$L_j$ に双対化層を掛けた類は $[L_{j+1}]-\sum_i[S_{i,0}]$ となる。全ての列ベクトルで積の作用を比較できる。
 
 ## 三次の停止解除と二種類の被覆
 

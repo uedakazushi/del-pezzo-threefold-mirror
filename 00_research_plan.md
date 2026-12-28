@@ -1,12 +1,14 @@
 # 研究方針
 
-2026-12-29 / v0.19　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.20　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
 滑らかな del Pezzo 三様体の半反標準系から横断的な滑らかな二元を除く。標準の完全シンプレクティック構造、対数体積形式による整数次数、複素係数で、直和因子完備な wrapped 深谷圏と明示的な代数幾何学的ミラーの完全複体の圏との増強付き同値を目指す。指数 4 の $\mathbb P^3$ を含めて 9 型。次数 1, 2 での「超平面」は偏極の切断である。
 
 [幾何](papers/sections/geometry.tex) と [中心上の加群](papers/sections/hochschild.tex) に、9 型を分離する証明を記した。Picard 数が増えると二つの面をつなぐ線形写像が必要になる。行列を決定しなくても次数・Picard 数・第三 Betti 数は復元できる。全型の HMS について追加の標識仮定を置かない証明案を記した。[高次数](papers/sections/high.tex) は節点の剛性、[次数 4](papers/sections/degree-four.tex) は二重被覆と対合、[次数 1〜3](papers/sections/order.tex) は三本の腕の標識と巡回被覆を使う。[停止付きの同定](papers/sections/hurwitz.tex) は低次数での三次元の商を経ずに、被覆で繰り返された列を重複度の個数の例外対に変異する。[一超平面を戻すとき](papers/sections/single.tex) の Rabinowitz 圏を特異点圏に同定し、固有対象をクレパント解消の押し出しの核とする証明案も得た。さらに [分岐被覆](papers/sections/branched.tex) を含め、ミラーの座標関数の冪による表示と Rabinowitz 圏への制限関手を得た。次数 1〜3 では第四の指数を任意の $l\ge2$ にして [Brieskorn–Pham の表示](papers/sections/pham.tex) に比較した。[導来微分形式](papers/sections/shfill.tex) と [周期軌道の計算](papers/sections/reeb.tex) により分岐次数 $h$ の一超平面補集合で $\mathrm{SH}^*$ を負二次の元上の加群として記述し、$\mathrm{RFH}^j$ は全て $3h+n-3$ 次元となる証明案を得た。$n$ は異なる成分数で、各 $h$ で一超平面補集合は 7 同値類になる。
+
+次数 1〜3 の [重み付き回転](papers/sections/hopf.tex) と [中間被覆](papers/sections/order.tex) では、停止の挿入と可換な回転を中心の因子の指標と同定した。位数 $e$ の部分群で同変化すると、曲面の基底変換 $w=q^e$ と $xy=q^e$ の解消が得られる。この回転は正則ファイバーに作用し、次の被覆のシートの巡回とは区別する。
 
 二超平面補集合の [巡回被覆](papers/sections/covers.tex) と [中心の一般点](papers/sections/torelli.tex) では全ての連結有限被覆を扱い、標識を忘れた圏の分類と自己同値の中心への作用を求めた。
 
@@ -26,7 +28,7 @@
 
 ## 優先課題
 
-停止解除の経路では、仮定4.1の三条件を [超平面束の切断](papers/sections/pencil.tex) の襟の変形で確認する。まず $|P|\le\delta$ の頁を Hopf 回転で交換する模型に合わせ、三重被覆の各シートで第三の停止の挿入を保つ。補題2.1の局所化、補題2.2の指標作用、命題3.1のモナドも独立に点検する。
+停止解除の経路では、仮定4.1の三条件についての主稿の [重み付き回転](papers/sections/hopf.tex) の証明案を検証する。三重被覆の各シートでの外部停止の同時比較と、[超平面束の切断](papers/sections/pencil.tex) での凸化の襟の標識に注意する。補題2.1の局所化、補題2.2の指標作用、命題3.1のモナドも独立に点検する。
 
 三次の独立稿では (i) 小さな作用損失の比較をはめ込みの Morse 模型に構成する。補題7.1に続き、勾配線の退化と向きを調べる。(ii) 一接触の標点付き計数（命題6.3）を対数 PSS の閉開像に同定するため、式(7.1)の円筒の端を検証する。[ノート](01_research_notes.md) の三次の節から再開する。主稿と可約境界の別稿では次を優先する。
 
