@@ -74,7 +74,7 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Specan}{Specan}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.4}
+\newcommand{\PaperVersion}{0.5}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -94,6 +94,8 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
 解消上の微分形式の独立な計算により、中心の原点に台を持つ寄与が
 選ばれたファイバーの各成分の重複度から生じることを示す。
+さらに全型で mirror $P=W$ 等式を証明し、境界の Gysin 写像を
+ミラーの相対コホモロジーとモノドロミーから復元する。
 \end{abstract}
 \tableofcontents
 
@@ -230,6 +232,23 @@ $H^1(\Omega^1)$ と $H^2(\Omega^2)$ からそれぞれ $b-n$ 次元ずつ生じ�
 一方、第\ref{sec:sh}節で同じ部分は $H^3(Z)$ の定数軌道から来る。
 次数六と七で現れる軸外の捩れの位置と長さも鏡側で計算する。
 
+さらに、通常のコホモロジーに残る情報を比較する。
+\begin{theorem}\label{th:pwintro}
+九組全てで、アフィン化に関する Harder--Katzarkov--Przyjalkowski
+\cite[予想1.2]{HKP} の mirror $P=W$ 等式が成り立つ。
+また、$V=(x'+y'=c)\subset\widetilde W_d$ を一般のファイバーとすると
+\[
+       h^{3-p,q}(Z)=\dim\Gr_F^p H^{p+q}(\widetilde W_d,V).
+\]
+\end{theorem}
+この二つを第\ref{sec:perverse}節で、重みと旗を直接計算して証明する。
+第\ref{sec:relative}節では \cite[予想5.13]{Lee} の正方形に対応する
+図式を作る。二座標のうち片方を動かすと他方の特異値が動くので、
+同文献の hybrid Landau--Ginzburg 模型に対する仮定をそのまま課せない。
+積 $x'y'$ の平面上で二重被覆を二枚の平面の和と比較し、
+二つの相対コホモロジーの接続写像と各座標のモノドロミーを同時に決定する。
+これは圏同値の証明案とは独立の結果である。
+
 \input{sections/geometry}
 \input{sections/hochschild}
 \input{sections/cartier}
@@ -246,6 +265,8 @@ $H^1(\Omega^1)$ と $H^2(\Omega^2)$ からそれぞれ $b-n$ 次元ずつ生じ�
 \input{sections/order}
 \input{sections/uniform}
 \input{sections/hodge}
+\input{sections/perverse}
+\input{sections/relative}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

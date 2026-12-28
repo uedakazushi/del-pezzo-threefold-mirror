@@ -2,6 +2,7 @@
 
 Run as 'python3 checks/fibres.py'.  Requires SymPy.
 """
+from collections import Counter
 from math import gcd, prod
 
 from sympy import Matrix, eye, ones, zeros
@@ -43,6 +44,46 @@ def intersections(d, rho):
     return intersection, len(edges)
 
 
+def check_hodge(d, rho, r, n, b):
+    """Compare the polynomials, computing X and U with separate inputs."""
+    # Entries of X are (degree, Hodge i, Hodge j, multiplicity).
+    a = rho - 1
+    x = [(0, 0, 0, 1), (1, 1, 1, 1), (2, 1, 1, a),
+         (3, 2, 1, r // 2), (3, 1, 2, r // 2), (3, 2, 2, 2*(9-d)-a),
+         (3, 3, 2, 1), (3, 2, 3, 1)]
+    mirror = Counter()
+    for s, i, j, e in x:
+        mirror[3-i, 3+s-2*i, 3-s, i+j-s] += e
+    # On U count Hodge-Tate classes before and after restriction to a
+    # general line and a point. Each entry records (degree, type, ranks).
+    u = [(0, 0, (1, 1, 1)), (2, 1, (9-d+b, 10-d+n-1, 1)),
+         (2, 2, (1, 1, 0)), (3, 2, (10-d-n, 0, 0)),
+         (3, 3, (1, 0, 0)), (4, 2, (b-n, 0, 0))]
+    actual = Counter()
+    relative = Counter()
+    # V has one H^0, and in H^2 a K3 lattice minus I_(2d) plus top weight.
+    for p, e in enumerate((1, 20-2*d, 1+1)):
+        relative[p, 3-p] += e
+    relative[0, 1] += 1
+    for s, p, ranks in u:
+        for h, (e, f) in enumerate(zip(ranks, ranks[1:] + (0,))):
+            assert e >= f >= 0
+            actual[p, s, 2*p-s, h] += e-f
+        relative[p, s-p] += ranks[0]-ranks[1]
+        relative[p, s-p+1] -= ranks[1]
+    assert +actual == +mirror
+    assert all(e >= 0 for e in relative.values())
+    expected = Counter({(p, 3-p): e for p, e in enumerate((1, rho, rho, 1))})
+    expected[1, 1] = expected[2, 2] = r // 2
+    assert +relative == +expected
+    # Jordan blocks on H^3(U,V) from ranks of powers, compared with
+    # hard Lefschetz on H^even(Z).
+    ranks = [sum(v for (p, q), v in relative.items() if p+q == 3),
+             (11-d-n)+2, 2, 1, 0, 0]
+    blocks = [ranks[i-1] - 2*ranks[i] + ranks[i+1] for i in range(1, 5)]
+    assert blocks == [0, rho-1, 0, 1]
+
+
 def check(d, rho, a, k, r, count):
     q, edges = intersections(d, rho)
     n = q.rows
@@ -82,6 +123,7 @@ def check(d, rho, a, k, r, count):
         assert sum(weights) == m and m * prod(pi - 1 for pi in p) == count
         assert all(gcd(weights[i], weights[i - 1]) == 1 for i in range(3))
         assert prod(pi**wi for pi, wi in zip(p, weights)) == [432, 64, 27][d - 1]
+    check_hodge(d, rho, r, n, b)
     return n, b, determinant, b - n, tuple(map(int, multiplicities))
 
 

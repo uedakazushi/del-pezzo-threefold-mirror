@@ -1,0 +1,185 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{アフィン化と mirror \texorpdfstring{$P=W$}{P=W}}\label{sec:perverse}
+
+ここからは有理係数の混合 Hodge 構造とその複素化を使う。
+前節の正則微分形式のコホモロジーと、通常のコホモロジーの
+Hodge ろ過を区別する。$U=\widetilde W_d,\ Y=Y_d,\ f=f_d$ とし、
+$\pi=(x,y)\colon U\to\AAf^2$ をとる。
+これは $f$ の基底変換と解消の合成だから射影的で、
+$H^0(U,\OO)=\kk[x,y]$ によりアフィン化である。
+$U$ は単純正規交叉反標準境界を持つ射影的コンパクト化を持つ。
+実際、$\bar Y\times\PP^1$ に無限遠の輪と零、無限遠の両切断を境界として置き、
+補題\ref{lem:repeat}の各中心を吹いて境界を狭義変換する。
+中心は余次元二で境界の一成分だけに含まれる。
+$d=1$ では先に $\bar Y$ の無限遠の節点を吹き、例外曲線も境界に入れる。
+いずれの操作も対数標準類を保つ。
+
+滑らかな多様体 $M$ のアフィン化が固有なとき、その perverse Leray ろ過を
+$P$ とする。局所系に次元のシフトを入れる前の定数層から出発し、
+\cite[定義2.14]{Lee} の添字に従って
+\[
+  PW_M(u,t,w,p)=
+   \sum_{i,s,j,h}
+    \dim \Gr_F^i\Gr^W_{s+j}\Gr^P_{s+h}H^s(M)\ u^it^sw^jp^h
+\]
+と書く。ここで $F$ は Hodge ろ過である。
+\cite[定義1.1]{HKP} の旗の添字はこの $h$ である。
+
+\begin{theorem}\label{th:pw}
+表\ref{tab:types}と表\ref{tab:mirror}で対応する全ての $X,U$ について
+\begin{equation}\label{eq:pw}
+             PW_U(u,t,w,p)=u^3t^3PW_X(u^{-1}t^{-2},t,p,w).
+\end{equation}
+従ってこの九組は \cite[予想1.2]{HKP}、\cite[予想2.16]{Lee}
+の mirror $P=W$ 等式を満たす。これは定理\ref{th:uniform}を仮定しない。
+\end{theorem}
+
+\subsection{開三様体と一般直線の逆像}
+
+$\mathbb Q(-i)$ は型 $(i,i)$ の一次元構造を表す。
+\begin{lemma}\label{lem:topU}
+$U$ の通常のコホモロジーは Hodge--Tate 型であり、非零となり得る部分は
+次の表に尽きる。成分は $\mathbb Q(-i)$ の重複度である。
+\[
+\begin{array}{c|rrrr}
+  &i=0&i=1&i=2&i=3\\\hline
+ H^0(U)&1&0&0&0\\
+ H^2(U)&0&b+9-d&1&0\\
+ H^3(U)&0&0&a&1\\
+ H^4(U)&0&0&b-n&0
+\end{array}
+\]
+$x\ne0$ の開集合 $Y\times\GG_m$ への制限は
+\begin{equation}\label{eq:residueU}
+  H^3(U)\xrightarrow{\ \sim\ }
+  \ker\left(H^2(Y)\longrightarrow\bigoplus_{l=1}^b H^2(C_l)\right)(-1)
+  \subset H^2(Y)(-1)
+\end{equation}
+を与える。$y\ne0$ についても同じである。
+\end{lemma}
+\begin{proof}
+無限遠の輪 $D_\infty=I_d$ は $H^1=\mathbb Q(0)$、
+$H^2=\mathbb Q(-1)^d$ を持つ。節点の正規化列を使えば $d=1$ も同様である。
+$\bar Y$ の二次から後者への制限は、成分の交点行列と切断の類により全射である。
+$\bar Y$ の有理性、コンパクト台の長完全列と双対性から、
+$Y$ では零次と二次だけが残り
+\[
+     \Gr^W_2H^2(Y)=\mathbb Q(-1)^{10-d},\qquad
+     \Gr^W_4H^2(Y)=\mathbb Q(-2).
+\]
+同様の交点計算で $H^2(Y)\to\bigoplus_l H^2(C_l)$ は階数 $n$ であり、
+$[C_l]$ の張る部分 $L_C\subset H^2(Y)$ は次元 $n-1$ である。
+実際、重複度込みの和は主因子であり、異なる成分の交点行列は階数 $n-1$ を持つ。
+
+$\widehat B$ を補題\ref{lem:repeat}の爆発後の全空間、$D_0\simeq Y$ を
+零切断の最後の狭義変換とする。爆発公式により
+\[
+    H^j(\widehat B)=H^j(Y)\oplus\bigoplus_l H^{j-2}(C_l)(-1).
+\]
+$D_0$ の類は各段の例外因子の全変換の和の負である。
+$H^*(D_0)$ の任意の類を $Y$ から引き戻して延長できるので、
+射影公式により $D_0$ の Gysin 写像は第一成分で零、
+後の成分で各 $C_l$ への制限の負である。零次で階数一、二次で階数 $n$ となる。
+$10-d-n=a$ を使うと $\widehat B\setminus D_0$ の表を得る。
+
+三次の同定は $D_0$ での留数で与えられる。
+これを制限と比較するため、$D_0$ の近傍の座標 $u=x/f=1/y$ を使う。
+最後のチャートは $Y\times\AAf^1_u$ で、留数は $y\ne0$ の積への制限に
+符号を付けたものである。$x\ne0$ については解消の順を逆にして
+$x,y$ を交換すればよい。実際、第 $l$ チャートの二座標は局所式で
+$x/(t_1\cdots t_{l-1})$ と $y/(t_{l+1}\cdots t_b)$ であり、積が $t_l$
+になるから、交換は同じ解消のチャートを逆順に与える。
+\end{proof}
+
+\begin{lemma}\label{lem:K3line}
+一般の直線の逆像 $V$ は K3 曲面から $I_{2d}$ を除いたものである。
+零次を除けば $H^2(V)$ だけが非零で、
+混合 Hodge 数を型と重複度の組で書くと
+\[
+             (2,0)^1,\quad(1,1)^{20-2d},\quad (0,2)^1,\quad(2,2)^1
+\]
+となる。$H^2(U)\to H^2(V)$ の核は $\mathbb Q(-1)^{b-n}$ である。
+\end{lemma}
+\begin{proof}
+直線を $y=c+mx$ とし、$mc\ne0$ で $t=x(c+mx)$ の有限分岐値が
+$f$ の正則値であるとする。直線は原点を避けるから
+$V=Y\times_{\AAf^1_t}\AAf^1_x$ である。コンパクト化は $\bar Y$ の
+二重被覆で、分岐は一つの滑らかなファイバーと無限遠の輪である。
+節点上にだけ $A_1$ 特異点を持ち、解消後の無限遠は $I_{2d}$ になる。
+分岐因子が $-2K_{\bar Y}$ に線形同値であるから標準束は自明となる。
+構造層の直像 $\OO_{\bar Y}\oplus\omega_{\bar Y}$ と有理特異点性より
+不正則数は零である。従って K3 曲面を得る。
+輪と切断を用いて補題\ref{lem:topU}と同じ長完全列を使えば表を得る。
+
+$H^2(U)$ は $H^2(Y)$ と $b$ 本の例外因子の全変換の類を取り、
+後者で対角線を割ったものである。$V\to Y$ の引き戻しは
+トレースにより単射である。各全変換は $x=0$ の側のファイバーの
+対応する $C_l$ に制限される。これは $y\ne0$ で全変換が
+$C_l\times\GG_m$ であることによる。これらの張る空間は次元 $n-1$ である。
+さらに、$Y$ からの引き戻しは $y=0$ の側にも同じ次数を持つ。
+従って $x=0$ の側の成分類の結合が引き戻しなら、各成分との交点が零になり、
+重複度ベクトルの関係によってその結合は零である。よって核は
+$(b-1)-(n-1)=b-n$ 次元で、全て因子類である。
+\end{proof}
+
+\subsection{旗の計算}
+
+\begin{proof}[定理\ref{th:pw}の証明]
+$X$ は滑らかなアフィン三様体ゆえ、$P$ は添字 $3$ に集中する。
+補題\ref{lem:res}で捻りを戻すと次の表の左側を得る。
+三次の重み三では Fano 性により $h^{3,0}(Z)=0$ である。
+右側は $U$ で対応する項であり、$(i',i')$ はその Hodge 型、$e'$ は $P$ の添字とする。
+\begin{equation}\label{eq:pwtable}
+\begin{array}{ccc|c|ccc}
+ \multicolumn{3}{c|}{X}&\text{重複度}&\multicolumn{3}{c}{U}\\
+ s&i&j&&s'&i'&e'\\\hline
+ 0&0&0&1&3&3&3\\
+ 1&1&1&1&2&2&3\\
+ 2&1&1&a&3&2&3\\
+ 3&1&2&r/2&4&2&4\\
+ 3&2&1&r/2&2&1&2\\
+ 3&2&2&2k+a&2&1&3\\
+ 3&2&3&1&2&1&4\\
+ 3&3&2&1&0&0&2
+\end{array}
+\end{equation}
+左の $i,j$ は Hodge 型 $(i,j)$ の二つの添字である。
+
+右側を計算する。一般の旗に対する逆像を $V_0=U,\ V_1=V,\ V_2=E'$、
+$V_3=\varnothing$ とする。$E'$ は滑らかな楕円ファイバーである。
+\cite[定理4.1.3]{dCM} の添字を増加ろ過に移すと
+\[
+   P_{s+h}H^s(U)=\ker\big(H^s(U)\longrightarrow H^s(V_{h+1})\big).
+\]
+これは混合 Hodge 構造の射の核である。
+零次は $E'$ まで残る。二次では初めの核が補題\ref{lem:K3line}の
+$b-n=r/2$ 本、点の逆像への制限像は切断の類による一本である。
+残りの型 $(1,1)$ の重複度は $b+9-d-(b-n)-1=2k+a$ となる。
+三次、四次は既に $V$ で消える。これで補題\ref{lem:topU}から右側を得た。
+全ての行で
+\[
+     s'=3+s-2i,\qquad i'=3-i,\qquad
+     2i'-s'=3-s,\qquad e'-s'=i+j-s
+\]
+であり、これが式\eqref{eq:pw}である。
+\end{proof}
+
+\begin{corollary}\label{cor:FH}
+一般の $c$ に対し $V=(x+y=c)$ とすると
+\begin{equation}\label{eq:Frel}
+          \dim\Gr_F^pH^{p+q}(U,V)=h^{3-p,q}(Z).
+\end{equation}
+\end{corollary}
+\begin{proof}
+補題\ref{lem:K3line}の条件は $x+y=c$ でも成り立つ。
+対の長完全列により二次、四次はそれぞれ $\mathbb Q(-1)^{b-n}$、
+$\mathbb Q(-2)^{b-n}$ である。三次では $H^2(U)\to H^2(V)$ の余核が
+型 $(2,0),(1,1),(0,2)$ に重複度 $1,\rho,1$ を持つ。
+これは補題\ref{lem:K3line}と $11-d-n=\rho$ による。
+残る商は $H^3(U)$ なので Hodge ろ過の重複度は
+$p=0,1,2,3$ の順に $1,\rho,\rho,1$ となる。他の次数は全て零である。
+\end{proof}
+この系は \cite[式(3)]{HKP} に対応する相対コホモロジーの等式である。
+同文献の $p,q$ の取り方を入れ替えても、この場合の数表は変わらない。
+$U\to\AAf^1_{x+y}$ は固有でないので、滑らかな反標準因子に関する
+同文献の定理2.1を適用してはいない。

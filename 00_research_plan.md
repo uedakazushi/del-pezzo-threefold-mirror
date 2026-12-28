@@ -1,16 +1,16 @@
 # 研究方針
 
-2026-12-28 / v0.4　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-28 / v0.5　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
 滑らかな del Pezzo 三様体の半反標準系から横断的な滑らかな二元を除く。標準の完全シンプレクティック構造、対数体積形式による整数次数、複素係数で、直和因子完備な wrapped 深谷圏と明示的な代数幾何学的ミラーの完全複体の圏との増強付き同値を目指す。指数 4 の $\mathbb P^3$ を含めて 9 型。次数 1, 2 での「超平面」は偏極の切断である。
 
-[幾何](papers/sections/geometry.tex) と [中心上の加群](papers/sections/hochschild.tex) に、9 型を分離する証明を記した。Picard 数が増えると二つの面をつなぐ線形写像が必要になる。行列を決定しなくても次数・Picard 数・第三 Betti 数は復元できる。全型の HMS について追加の標識仮定を置かない証明案を記した。[高次数](papers/sections/high.tex) は節点の剛性、[次数 4](papers/sections/degree-four.tex) は二重被覆と対合、[次数 1〜3](papers/sections/order.tex) は三本の腕の標識と巡回被覆を使う。[全型の解消](papers/sections/uniform.tex) は有理楕円曲面の特定のファイバーを $xy$ で引き戻す。さらに [解消上の微分形式](papers/sections/hodge.tex) から、HMS と独立に中心上の加群を計算した。独立検証と新規性確認を残す。
+[幾何](papers/sections/geometry.tex) と [中心上の加群](papers/sections/hochschild.tex) に、9 型を分離する証明を記した。Picard 数が増えると二つの面をつなぐ線形写像が必要になる。行列を決定しなくても次数・Picard 数・第三 Betti 数は復元できる。全型の HMS について追加の標識仮定を置かない証明案を記した。[高次数](papers/sections/high.tex) は節点の剛性、[次数 4](papers/sections/degree-four.tex) は二重被覆と対合、[次数 1〜3](papers/sections/order.tex) は三本の腕の標識と巡回被覆を使う。[全型の解消](papers/sections/uniform.tex) は有理楕円曲面の特定のファイバーを $xy$ で引き戻す。さらに [解消上の微分形式](papers/sections/hodge.tex) から、HMS と独立に中心上の加群を計算した。また、[mirror $P=W$](papers/sections/perverse.tex) と [相対コホモロジー](papers/sections/relative.tex) では全型の Hodge 数、Gysin 写像とモノドロミーを比較した。これらは圏同値の証明案に依存しない。独立検証と新規性確認を残す。
 
 ## 優先課題
 
-1. [超平面束の切断](papers/sections/pencil.tex) の正則な円環の次数を、積模型の部分的に包んだ圏からも検証する。とくに一周のシフトを確認する。
+1. [超平面束の切断](papers/sections/pencil.tex) の円環の次数は停止解除後の非周期性でも確認した。切断の端と降下の関手の自然性を検証する。
 2. 低次数では補助束での弧の向き、次数構造と停止解除、二重被覆の作用の同変性を重点的に検証する。
 3. [節点](papers/sections/nodes.tex) での商の復元、[増強付きの局所化](papers/sections/linear.tex) の普遍性を点検する。別々の方法で出た不変量の一致と圏同値の証明を区別する。
 
