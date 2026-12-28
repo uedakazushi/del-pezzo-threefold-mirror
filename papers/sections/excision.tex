@@ -1,0 +1,222 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{一枚を戻す操作の相対特異点圏と二つの局所化}\label{sec:excision}
+
+\subsection{二つの補集合を結ぶ関手}
+
+前節の連結被覆 $X^{(h)}$ と第\ref{sec:branched}節の分岐被覆 $X_{1,h}$ は
+$s=0$ を戻す操作で結ばれている。
+同じ $h$ で、二超平面補集合に対する解消を
+\[
+     r\colon U=U_{d,h}\longrightarrow W=W_{d,h}=\{xy=f_d^h\},
+        \qquad F=hF_d
+\]
+と書く。右辺の方程式は $Y_d\times\AAf^2$ 内に取る。
+以下、商の後には直和因子を加える。
+Burban--Kalck \cite[式(2)]{BKrel} の非可換解消での定義にならい、
+\[
+          \Delta(r)=\big(\Perf(U)/r^*\Perf(W)\big)^\natural
+\]
+をこの解消の相対特異点圏と呼ぶ。
+
+\begin{theorem}\label{th:excision}
+全九型、全 $h\ge1$ に対して
+\[
+       \Perf\cW(X_{1,h})\simeq\Delta(r),\qquad
+       \Perf\mathcal{RW}(X_{1,h})\simeq\Dsg(W)^\natural
+\]
+である。二つの同値は次の図に入り、図はホモトピー引き戻しかつ
+ホモトピー押し出しである。
+\begin{equation}\label{eq:excision}
+\begin{array}{ccc}
+  \Cat(X^{(h)})\simeq\Perf(U)
+       &\xrightarrow{\ \mathfrak f_h\ }&\Perf\cW(X_{1,h})\\
+ {\scriptstyle Rr_*}\downarrow &&\downarrow{\scriptstyle \mathrm{can}}\\
+  \Db(W)&\xrightarrow{\qquad q_W\qquad}&
+            \Dsg(W)^\natural\simeq\Perf\mathcal{RW}(X_{1,h}) .
+\end{array}
+\end{equation}
+全ての矢は局所化であり、右辺の縦矢は標準関手である。
+上の横矢は切断による降下で、内端の正則円環を零に、
+一停止付き円板をその停止解除に送る関手である。
+横矢の二つの核の比較は $\Perf(W)$ の恒等、縦矢の二つの核の比較は
+\[
+                 \ker Rr_*\simeq\big(\Perf\cW(X_{1,h})\big)_{\mathrm{prop}}
+\]
+となる。
+\end{theorem}
+
+\begin{remark}
+$\mathfrak f_h$ は切断を指定して作る。
+$X^{(h)}\subset X_{1,h}$ を同じ次数付き Liouville 構造での
+セクターの包含とする仮定は置かない。
+例えば体積形式の違いを与える $s$ は全体では対数を持たない。
+また、特異点圏への商だけでは三次元の整数次数の情報が失われる。
+$\Delta(r)$ を使うと、下の行と一超平面補集合の標準関手から
+二超平面補集合の圏を復元できる。
+\end{remark}
+
+非可換解消に関する Kalck--Yang \cite[定理1.1]{KYrel} は、
+有限大域次元の環と冪等元を用い、相対特異点圏を
+右側で次数有界な対象により割ると特異点圏を得る。
+ここでは $W$ は非アフィンであり、特異点集合は曲線を含み得る。
+解消の傾斜束を仮定せず、上の二つの関手を同時に計算する。
+補題\ref{lem:neg}から、この場合は右側で次数有界な対象と固有対象が一致する。
+
+\subsection{相対商と停止解除}
+
+\begin{proof}[定理\ref{th:excision}の証明]
+\proofstep{上の横矢}
+$\cD_h$ を補題\ref{lem:ramified}の円板とし、
+$\cP=\Perf(Y_d)$、$B=Y_d\times\AAf^1_x$ とおく。
+定理\ref{th:root}の第一の同値で
+\[
+      \Perf(U)=\Perf(B)\amalg^h_{\cP}\cD_h
+\]
+と取れる。右脚は $J_h$ で、その像は $h_F\Perf(F)$ を厚く生成する。
+ここでは命題\ref{prop:cartier}の関手を $h_F$ と書く。
+$\Perf(B)$ の像を消すことは、押し出しの普遍性により
+$\cD_h$ で $J_h$ の像を消すことと同じである。
+これは補題\ref{lem:ramified}の外部停止の解除で $\cQ_h$ を与える。
+実際、両方で同じ円板を使える。
+$X^{(h)}$ 側の円板は原点を避けて $h$ 枚を細い帯で連結したもので、
+$X_{1,h}$ 側ではこれに正則な襟を追加する。
+臨界値を全て含む円板から外周までの正則な領域に原点を含ませてよい。
+両者の次数は最初の円板上で $s$ の対数を選んで比較できる。
+従って得た商関手は主張した $\mathfrak f_h$ である。
+
+$\pi\colon W\to B$ はアフィン射なので
+$\pi^*\Perf(B)$ は $\Perf(W)$ を厚く生成する。
+実際、$\pi_*$ は準連接複体上保守的であり、完全複体の引き戻しは完全である。
+よって $\Perf(B)$ の像が厚く生成するのは $r^*\Perf(W)$ である。
+この $r^*$ は充満忠実であることも確認する。
+命題\ref{prop:null}と同じく、一括の爆発 $B_0$ と逐次爆発 $\widehat B$ の比較を
+$r_0\colon\widehat B\to B_0$ とする。$h$ 回の重複を許しても、
+一括の例外因子 $E'$ の引き戻しは各段の例外因子の全変換の和 $L'$ である。
+従って $r_0^*e_*q^*$ の $\Perf(F)$ への制限は
+$i^*P$ で $\pi_Y^*P\otimes\OO_{L'}$ となる。
+ここで $i\colon F\hookrightarrow Y_d$、$\pi_Y\colon\widehat B\to Y_d$ である。
+この制限が充満忠実であることは、$J_h$ の随伴での単位が
+$\OO_{Y_d}\to i_*\OO_F$ であることと、自由対象の合成を計算した
+命題\ref{prop:cartier}による。詳しくは $i^*P$ から $i^*P'$ への射を
+上の関手で移し、$j^*$ と随伴を使うと、
+もとの射を $i_*$ で移して $P\to i_*i^*P$ を前置したものとなる。
+これは閉埋め込みの随伴同型である。従ってこの関手を $h_F$ に取れる。
+一括の構造射を引き戻すと、全変換から $L'$ への制限になる。
+補題\ref{lem:bl}、\ref{lem:ff}の充満忠実関手が
+開部分での $r^*$ そのものであることが従う。
+
+\proofstep{下の横矢との可換性}
+$\Perf(W)$ を $\Db(W)$ へ送る自然な包含と $Rr_* r^*$ は一致する。
+実際、$r^*$ の充満忠実性から随伴の単位が完全複体からの射で同型となり、
+完全複体は準連接複体の零性を検出する。
+従って $Rr_*$ から $\Delta(r)\to\Dsg(W)^\natural$ が誘導される。
+
+$\cD_h$ の対象 $D'$ に対し
+\[
+                     Rr_{0*}D'\simeq e_*q^*GD'
+                     \quad\text{in }\Db(B_0)
+\]
+である。実際、命題\ref{prop:null}の二つの爆発の比較では
+$F$ の被約性を使っていない。式\eqref{eq:p}と射影公式から
+\[
+             Rp_{0*}((Rr_{0*}D')(-j_0Y_d))=0
+\]
+なので $Rr_{0*}D'\simeq e_*q^*A'$ である。右辺の係数 $A'$ を求めるには
+$P\in\Perf(F)$ を取って
+\[
+ \RHom_F(P,A')\simeq\RHom_{\widehat B}(r_0^* e_*q^*P,D')
+        =\RHom_{\cD_h}(h_FP,D')\simeq\RHom_F(P,GD')
+\]
+を使えばよい。従ってこの表示は関手として成り立つ。
+$x$ のチャートに制限すると
+\[
+ F\xleftarrow{\ \pr\ } F\times\AAf^1_y
+                      \xrightarrow[\ x=0\ ]{\ k\ } W
+\]
+という対応で $Rr_*(D'|_U)\simeq k_*\pr^*GD'$ となる。
+
+$k_*\pr^*$ は特異点圏で同値
+\[
+        \mathrm{Kn}\colon\Dsg(F)^\natural
+                        \xrightarrow{\ \sim\ }\Dsg(W)^\natural
+\]
+を誘導する。これは \cite[定理3.1]{OrlovKn} において
+滑らかな周囲を $B$、滑らかな因子を $x=0$、
+その上の関数を $f_d^h$、追加項を $-xy$ としたものである。
+前者の関数は因子上で非定数であり、$F$ の被約性を要しない。
+導来関手自体が商に作用するので、全シフトでの充満忠実性は
+増強上の擬充満忠実性を与える。従って上記の誘導関手は
+$\mathrm{Kn}\circ\bar G$ である。商の後にもこの同定が成り立つのは
+$\cD_h$ 上の同定が完全複体からの部分を零に送る終域での同定だからである。
+補題\ref{lem:ramified}により、これが Rabinowitz 圏への標準関手である。
+
+\proofstep{縦の局所化と二つの普遍性}
+$Rr_*$ は局所化である \cite[定理2.14]{BKS}。
+実際、$r$ は準射影スキームの間の射影射で、
+$Rr_*\OO_U=\OO_W$ は上で確認した。
+各段の中心は元の $B$ に閉埋め込みで写るので、
+一点上のファイバーでは各段で高々一点を射影直線に置き換える。
+従って $r$ の幾何学的ファイバーの次元は一以下である。
+
+$P\in\Perf(W)$、$A\in\Perf(U)$ とする。
+$Rr_*$ は $r^*P$ から $A$ への射を随伴により保ち、
+$A$ から $r^*P$ への射も保つ。
+実際、両三様体は Gorenstein で標準束が自明であり、
+固有射の双対性 \cite{StacksDual} から $r^!\OO_W\simeq\OO_U$ を得る。
+$P$ の双対可能性と射影公式で $r^!P\simeq r^*P$ となる。
+トレース $Rr_*r^!\OO_W\to\OO_W$ は二つの構造層の間の射で、
+$r$ が同型である滑らかな開集合上で可逆である。
+補集合は余次元二以上で $W$ は正規なので全体で可逆である。
+これを $P$ とテンソルすれば、逆向きの随伴比較も $Rr_*$ によるものになる。
+従って補題\ref{lem:pullback}の混合射の証明を
+\[
+                  \Perf(W)\xrightarrow{\,r^*\,}\Perf(U)
+                                   \xrightarrow{\,Rr_*\,}\Db(W)
+\]
+に適用でき、式\eqref{eq:excision}が引き戻しとなる。
+特に縦の核が対応する。
+横の核の同定と左縦の局所化から、図は押し出しでもある。
+実際、$\Perf(U)$ からの関手が両方の核を消すことは、左縦の商を取り、
+さらに $\Perf(W)$ を消すことと同じである。
+\end{proof}
+
+\subsection{二つの核と例外曲線}
+
+\begin{corollary}\label{cor:kernelind}
+$\mathfrak f_h$ は $\ker Rr_*$ を右辺の固有対象の圏に充満忠実に写す。
+$\ker\mathfrak f_h$ と $\ker Rr_*$ は両方向に直交する。
+これら二つを同時に消す商は $\Perf\mathcal{RW}(X_{1,h})$ である。
+さらに、$\mathcal H$ を $\Perf(U)$ の自己同値で
+$r^*\Perf(W)$ を保つものとすると、$\mathcal H$ は $\ker Rr_*$ も保つ。
+\end{corollary}
+\begin{proof}
+前半は定理\ref{th:excision}と随伴から従う。
+実際、$Rr_*A$ が零であるための必要十分条件は
+$P\in\Perf(W)$ の全てについて $\RHom_U(r^*P,A)=0$ となることである。
+逆向きの射も上の双対性で消える。従って右直交としての記述が後半を与える。
+\end{proof}
+
+\begin{example}\label{ex:kncurve}
+$h=1$、$d\ge5$ とする。式\eqref{eq:excision}の左縦の核は
+例外曲線 $C_p\simeq\PP^1$ 上の $\OO_{C_p}(-1)$ で厚く生成される。
+これらは上の横矢により、式\eqref{eq:q}の各 $\Lambda$ 上の
+$\Lambda/(\beta)$ に順序とシフトを除いて対応する。
+\end{example}
+\begin{proof}
+$C_p$ は通常二重点の小解消の例外曲線で、法束は $\OO(-1)^{\oplus2}$ である。
+実際、局所式 $xy=st$ で $(x,s)$ を吹くと二つのチャートの
+例外曲線の法座標は $(x,t)$ と $(s,y)=(s/x)(x,t)$ である。
+従って $H^*(C_p,\OO(-1))=0$ から押し出しが消え、
+法束の外冪のコホモロジーから自己射の総次元は二である。
+異なる曲線は交わらず両向きに直交する。
+
+一方、$\Perf(\Lambda)$ の固有対象はシフトを除き
+$\Lambda/(\beta^j)$、$j\ge1$ の有限直和である。
+実際、有限長の次数付きコホモロジー加群の各巡回直和因子について
+生成元の閉代表と、その $\beta^j$ 倍の零ホモトピーを選べば、
+二項自由分解からの射でこの分解を実現できる。
+有限長の次数付き加群の分解には次数を合わせた Jordan 鎖を使う。
+各直既約因子の全自己射の次元は自由分解から $2j$ である。
+よって各 $\OO_{C_p}(-1)$ は一つの成分の $j=1$ に対応し、
+直交性から異なる成分を占める。節点数と成分数が等しいので全てを得た。
+\end{proof}

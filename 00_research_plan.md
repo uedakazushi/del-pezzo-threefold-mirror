@@ -1,12 +1,14 @@
 # 研究方針
 
-2026-12-29 / v0.21　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.22　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
 滑らかな del Pezzo 三様体の半反標準系から横断的な滑らかな二元を除く。標準の完全シンプレクティック構造、対数体積形式による整数次数、複素係数で、直和因子完備な wrapped 深谷圏と明示的な代数幾何学的ミラーの完全複体の圏との増強付き同値を目指す。指数 4 の $\mathbb P^3$ を含めて 9 型。次数 1, 2 での「超平面」は偏極の切断である。
 
 [幾何](papers/sections/geometry.tex) と [中心上の加群](papers/sections/hochschild.tex) に、9 型を分離する証明を記した。Picard 数が増えると二つの面をつなぐ線形写像が必要になる。行列を決定しなくても次数・Picard 数・第三 Betti 数は復元できる。全型の HMS について追加の標識仮定を置かない証明案を記した。[高次数](papers/sections/high.tex) は節点の剛性、[次数 4](papers/sections/degree-four.tex) は二重被覆と対合、[次数 1〜3](papers/sections/order.tex) は三本の腕の標識と巡回被覆を使う。[停止付きの同定](papers/sections/hurwitz.tex) は低次数での三次元の商を経ずに、被覆で繰り返された列を重複度の個数の例外対に変異する。[一超平面を戻すとき](papers/sections/single.tex) の Rabinowitz 圏を特異点圏に同定し、固有対象をクレパント解消の押し出しの核とする証明案も得た。さらに [分岐被覆](papers/sections/branched.tex) を含め、ミラーの座標関数の冪による表示と Rabinowitz 圏への制限関手を得た。次数 1〜3 では第四の指数を任意の $l\ge2$ にして [Brieskorn–Pham の表示](papers/sections/pham.tex) に比較した。[導来微分形式](papers/sections/shfill.tex) と [周期軌道の計算](papers/sections/reeb.tex) により分岐次数 $h$ の一超平面補集合で $\mathrm{SH}^*$ を負二次の元上の加群として記述し、$\mathrm{RFH}^j$ は全て $3h+n-3$ 次元となる証明案を得た。$n$ は異なる成分数で、各 $h$ で一超平面補集合は 7 同値類になる。
+
+高次数では、[中心への延長](papers/sections/linear.tex) によって、一意分解整域という仮定から基底の一次性が従う。[一つの球面だけでの検査](papers/sections/transport.tex) で、実次元 2 以上の消滅球面は thimble と挿入の清浄交叉から同定できる。さらに [相対特異点圏](papers/sections/excision.tex) を用い、正則円環を消す商と解消からの押し出しが共通の Rabinowitz 圏への引き戻しと押し出しをともに与える証明案を得た。
 
 次数 1〜3 の [重み付き回転](papers/sections/hopf.tex) と [中間被覆](papers/sections/order.tex) では、停止の挿入と可換な回転を中心の因子の指標と同定した。位数 $e$ の部分群で同変化すると、曲面の基底変換 $w=q^e$ と $xy=q^e$ の解消が得られる。この回転は正則ファイバーに作用し、次の被覆のシートの巡回とは区別する。
 
@@ -34,7 +36,7 @@
 
 1. [超平面束の切断](papers/sections/pencil.tex) の円環の次数は停止解除後の非周期性でも確認した。切断の端と降下の関手の自然性を検証する。
 2. 低次数では補助束での弧の向き、次数構造と停止解除、二重被覆の作用の同変性を重点的に検証する。
-3. [節点](papers/sections/nodes.tex) での商の復元、[増強付きの局所化](papers/sections/linear.tex) の普遍性を点検する。別々の方法で出た不変量の一致と圏同値の証明を区別する。
+3. [節点](papers/sections/nodes.tex) での商の復元、[増強付きの局所化](papers/sections/linear.tex) の普遍性を点検する。相対特異点圏の表示で、解消からの押し出しの核を実際のコンパクト Lagrange 部分多様体で生成できるか調べる。別々の方法で出た不変量の一致と圏同値の証明を区別する。
 4. [重み付きの局所化](papers/sections/weights.tex) と [負二次の作用](papers/sections/shfill.tex) の自然性を検証する。閉弦と圏で次数ごとの次元を別々に計算した。三系列については [他の表示](papers/sections/pham.tex) の指標と照合する。
 5. [可約境界の別稿](papers/reducible.tex) では [拡大極限](papers/sections/scaling.tex) の同時比較、[二対の整合性](papers/sections/compact.tex) を点検する。四項式では半回転の中心への作用、円環上の次数と組紐の符号を別の方法でも確認する。
 6. [円板と対数 PSS](papers/sections/normalization.tex) の比較では法線の巻数、向きと引き伸ばしの自然性を再検査する。[二つの入力の衝突](papers/sections/lines.tex) での非定数境界軌道を含む面積評価を検証する。標準表示からの完全トーラスの構成では、平滑化と正則性、符号と周期の比較を点検する。全ての曲面チャートでの逆向きの実現と幾何的変異を調べる。無限列では清浄交叉の向き、平行移送による係数、円錐的な弧の扱いを再検査し、特別な局所系のミラーを調べる。

@@ -1,5 +1,5 @@
 % !TeX root = ../del-pezzo-threefold-mirror.tex
-\section{中心上有限性と基底の一次式}\label{sec:linear}
+\section{中心への延長と基底の一次式}\label{sec:linear}
 
 $B=Y\times\AAf^1_z$、$b\colon Y\hookrightarrow B$ を零切断とし、
 \begin{equation}\label{eq:push}
@@ -75,65 +75,94 @@ $(M,A')\mapsto(M,hA')$ を左随伴に持ち、単位は同値である。
 $\Ind$ 延長である。これによりコンパクト対象についても主張を得る。
 \end{proof}
 
-\subsection{局所化と整閉性}
+\subsection{零切断で消える作用の延長}
+
+$\Cat_J$ の中心 $R=\HH^0(\Cat_J)$ だけから $f$ を制約する。
+ここでは $\Cat_J$ の滑らかさも、任意の二対象間の射の中心上の有限性も
+仮定しない。
+\[
+       B_f=\kk[w,z,v]/(zv-f(w)),\qquad
+       \pi\colon W_f\to B,\qquad
+       U=\text{$\OO_B$ の $\Cat_J$ での像}
+\]
+とおく。押し出しへの関手を $\iota_B,\iota_{\cD}$、共通部分からの関手を
+$\iota=\iota_B b_*\simeq\iota_{\cD}J$ と書く。
+
+\begin{lemma}\label{lem:conductor}
+中心の $U$ での評価を $\epsilon$ と書くと
+\[
+ \epsilon\colon R\longrightarrow\End^0_{\Cat_J}(U)=B_f,\qquad
+                     zB_f\subseteq\epsilon(R)\subseteq B_f .
+\]
+$\iota_B$ 側で $z$ 倍、$\iota_{\cD}$ 側で零となる $\zeta\in R$ が一意に存在し、
+$\ker\epsilon$ は $\zeta$ で消える。
+特に $\epsilon$ の像と $B_f$ は同じ分数体を持つ。
+\end{lemma}
+
+\begin{proof}
+補題\ref{lem:bl}、\ref{lem:ff}により、$\iota_B$ は充満忠実関手の前で
+$\pi^*$ である。従って
+$\End^0(U)=H^0(W_f,\OO)=B_f$ となる。
+実際、$W_f$ から $Y$ へのアフィン射での押し出しは $\OO_Y$ 上で
+$1,z^j,v^j\ (j>0)$ を基底に持ち、$w_*\OO_Y=\OO_{\AAf^1}$ である。
+$f\ne0$ なので $B_f$ は $\kk[w,z,z^{-1}]$ の部分環である。
+
+\proofstep{関手の自己射}
+押し出しの普遍性は自然変換まで含む。実際、固定した小さい安定圏との
+テンソル積は余極限を保つので、$\Cat_J$ からの完全関手の圏は
+関手圏の引き戻しである。恒等関手の自己射を取ると、複体のファイバー列
+\begin{equation}\label{eq:centresequence}
+ \RHom(\id_{\Cat_J},\id_{\Cat_J})
+ \longrightarrow \RHom(\iota_B,\iota_B)\oplus
+                  \RHom(\iota_{\cD},\iota_{\cD})
+ \xrightarrow{\ \mathrm{res}_1-\mathrm{res}_2\ }
+                  \RHom(\iota,\iota)
+\end{equation}
+を得る。第一項のコホモロジーが $\HH^*(\Cat_J)$ である。
+中央の第一成分と右端は $\Perf(W_f)$ を終域として計算できる。
+$\Ind$ 延長と \cite[定理8.9]{ToenMorita} を使うと、
+$\pi^*$ の核はグラフの構造層であり、その零次自己射は $B_f$ である。
+すなわちこの成分への制限は $U$ での評価そのものである。
+$\pi^* b_*$ の核は $W_f\times_B Y$ の構造層である。
+ここで $Y$ は零切断であり、その方程式 $z$ は $W_f$ でも非零因子だから
+導来ファイバー積は通常のものでよい。従って右端の負次数は消える。
+
+\proofstep{延長}
+任意の $b'\in B_f$ に対し $\iota_B$ の上に $zb'$ 倍、
+$\iota_{\cD}$ の上に零変換を取る。共通の核上では $z=0$ であるため
+両者の制限は一致する。従って式\eqref{eq:centresequence}により
+この組は一意に中心に延びる。特に $b'=1$ で $\zeta$ を得る。
+$\epsilon$ の核と $\zeta$ の積は両成分への制限がともに零なので零である。
+最後に $b'=(zb')/z$ を使えば分数体の主張を得る。
+\end{proof}
 
 \begin{theorem}\label{th:linear}
-仮定\ref{ass:disk}のもとで $\Cat_J$ が滑らかで、負次数の Hochschild
-コホモロジーが消え、中心 $R=\HH^0(\Cat_J)$ が二変数多項式環であり、
-任意の二対象間の射の全コホモロジーが $R$ 上有限生成であるとする。
-このとき
+仮定\ref{ass:disk}のもとで $R$ が Noether 環ならば、
+$B_f$ は $R/\ker\epsilon$ の正規化である。
+特に $R$ が正規な Noether 整域ならば
 \[
- R\xrightarrow{\ \sim\ }\kk[w,z,v]/(zv-f(w)),\qquad \deg_w f=1 .
+                      R\xrightarrow{\ \sim\ } B_f .
 \]
-従って $F$ は $w$ の一つのスキーム論的ファイバーである。
+さらに $R$ が一意分解整域であれば $f$ は一次式となり、
+$F$ は $w$ の一つのスキーム論的ファイバーである。
 \end{theorem}
 \begin{proof}
-$\OO_B$ の $\Cat_J$ における像を $U$ とする。
-補題\ref{lem:bl}、\ref{lem:ff}と $w_*\OO_Y=\OO_{\AAf^1}$ から
-\[
- \End^0_{\Cat_J}(U)=H^0(W_f,\OO)=B_f:=\kk[w,z,v]/(zv-f(w)).
-\]
-実際、$W_f$ から $Y$ へのアフィン射での押し出しは $\OO_Y$ 上で
-$1,z^j,v^j\ (j>0)$ を基底に持つ。$f\ne0$ なので
-$B_f$ は $\kk[w,z,z^{-1}]$ の部分環である。
+$\overline R=\epsilon(R)$ とおく。
+補題\ref{lem:conductor}によれば $zB_f$ は $\overline R$ のイデアルで、
+$\overline R$ 加群として $B_f$ と同型である。従って
+$\overline R$ が Noether なら $B_f$ はその上で有限である。
+$B_f$ は超曲面環であり、特異点は $z=v=f(w)=f'(w)=0$ に限るから
+正規である。分数体が一致するので正規化の主張を得る。
+$R$ が整域なら $\zeta\ne0$ と補題\ref{lem:conductor}から
+$\ker\epsilon=0$ であり、さらに正規なら $R=B_f$ である。
 
-\proofstep{中心元の構成}
-押し出しからの二関手上に、それぞれ $z$ 倍と零変換を取る。
-共通部分では $zb_*=0$ の自然な零ホモトピーがある。
-関手圏の引き戻し表示によりこれらは $\zeta\in R$ を定める。
-ここで用いるのは関手の間の自然変換まで含む普遍性である。
-これは任意の小さい安定圏とのテンソル積が余極限を保つことからも従う。
-評価 $R\to B_f$ は $\zeta$ を $z$ に送る。
-
-\proofstep{局所化}
-$\zeta$ を可逆化することは $\cD$ の像を消すことに等しい。
-実際、$\cD$ 上で $\zeta$ は零であり、逆に $\cD$ を消すと全ての $b_*P$
-が消える。これらは $z=0$ に台を持つ部分を生成するため、押し出しの普遍性から
-\[
- \Cat_J[\zeta^{-1}]\simeq\Perf(Y\times\GG_m)
-\]
-を得る。この同値で $U$ は構造層に移る。
-
-ここで絶対 Hochschild コホモロジーも局所化することを確認する。
-負次数消滅により \cite[補題5.45、系5.46]{P} のように中心上の線形模型を取り、
-各射複体を $\zeta$ で局所化できる。この操作は $\zeta$ 倍の錐を消す
-森田局所化を与える。両側加群としての対角 $\Delta_{\Cat_J}$ は滑らかさにより
-コンパクトである。局所化のグラフとその転置の合成は、局所化先では対角、
-元の圏上では
-$\operatorname*{colim}(\Delta_{\Cat_J}\xrightarrow{\zeta}\Delta_{\Cat_J}\to\cdots)$
-となる。前者は二重局所化が一回と同じことによる。
-従って局所化先の対角の自己射は随伴により元の対角からこの余極限への射であり、
-$\HH^*(\Cat_J)[\zeta^{-1}]$ に等しい。
-特に $R[\zeta^{-1}]\to B_f[z^{-1}]$ は構造層上での関数の評価となり、
-$\kk[w,z,z^{-1}]$ への同型である。
-
-\proofstep{整閉性}
-$R$ は整域で $\zeta\ne0$ なので $R\to B_f$ は単射かつ双有理である。
-射の有限性の仮定を $U$ に使えば $B_f$ は $R$ 上有限である。
-$R$ は整閉なので $R=B_f$ を得る。$z$ はこの環で既約である。
-実際、分解の各因子は $z$ を逆にすれば $c z^j$ の形であり、
-$B_f$ に $z^{-1}$ はない。$B_f$ は今や一意分解整域なので $(z)$ は素である。
+$B_f$ の元 $z$ は既約である。実際、分解の各因子は $z$ を逆にすれば
+$c z^j$ の形であり、$B_f$ には $z^{-1}$ はない。
+よって一意分解整域なら $(z)$ は素である。
 $B_f/(z)=\kk[w,v]/(f)$ であり、$\kk$ は代数閉だから $f$ は一次式に限る。
+一意分解整域の部分だけなら Noether 性も外せる。
+実際、$z(b')^j\in R$ が $b'\in B_f$ と全ての $j\ge1$ で成り立つ。
+分数体での $b'$ の既約分母の任意の冪が $z$ を割るから分母は単元である。
 \end{proof}
 
 \begin{remark}
@@ -141,3 +170,71 @@ $B_f/(z)=\kk[w,v]/(f)$ であり、$\kk$ は代数閉だから $f$ は一次式�
 また一次性は、$w$ のファイバー自身が被約であることを意味しない。
 加法的な Kodaira ファイバーには重複成分があり得る。
 \end{remark}
+
+\subsection{全次数の比較と重複度}
+
+\begin{corollary}\label{cor:centreloc}
+$R$ に条件を課さず、$\iota_B$ への制限
+\[
+       \HH^*(\Cat_J)\longrightarrow
+       \Ext^*_{B\times W_f}(\OO_{\Gamma_\pi},\OO_{\Gamma_\pi})
+\]
+の核は $\zeta^2$、余核は $\zeta$ で消える。局所化は
+\[
+       \HH^*(\Cat_J)[\zeta^{-1}]\simeq
+                         \HH^*(\Perf(Y\times\GG_m))
+\]
+を与える。ここで $\Gamma_\pi$ は $\pi$ のグラフである。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:centresequence}は、値を取る圏 $\Cat_J$ 上の中心の作用と可換である。
+$\zeta$ は中央の第二成分と右端のコホモロジーに零、第一成分には
+$z$ 倍で作用する。従って第一成分の任意の元の $z$ 倍は零と組にして
+長完全列で持ち上がる。第一成分で消える元に $\zeta$ を掛けると
+第二成分でも消え、右端の一つ低い次数から来るから、
+もう一度 $\zeta$ を掛ければ零である。
+
+$\Gamma_\pi$ は滑らかな射 $B\times W_f\to W_f$ の切断なので
+構造層は完全である。従ってその自己射を $z$ で局所化すると、
+$W_f$ 側で $z\ne0$ に制限した自己射となる。
+実際、内部 $\RHom$ が開制限と可換で、
+有限アフィン被覆での大域切断も局所化と可換である。
+グラフの台で $B$ 側の $z$ も非零だから両側を開制限できる。
+そこでは $\pi$ が同型で核は対角構造層である。
+これらは合成を保つ比較なので環同型を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:centredata}
+$R$ を正規な Noether 整域とする。
+$f=c\prod_{j=1}^s(w-\lambda_j)^{d_j}$ と相異なる根に分けると
+\[
+              \mathrm{Cl}(R)=\ZZ^s/\ZZ(d_1,\ldots,d_s).
+\]
+標識を忘れた $R$ から $\{d_j\}$ が重複込みで決まる。
+$\zeta$ の定数倍までを記録すれば、$f$ も変数のアフィン変換と
+全体の定数倍を除いて決まる。
+\end{corollary}
+\begin{proof}
+$z$ を逆にした環は一意分解整域なので、$z=0$ にある
+素因子 $L_j=(z,w-\lambda_j)$ で類群が生成される。
+その間の関係は局所化環の単元 $c'z^r$ の主因子に限る。
+$v$ は各 $L_j$ の一般点で可逆なので、
+$\mathrm{div}(z)=\sum d_j L_j$ となる。
+これで式を得て、階数から $s$ が戻る。
+$d_j>1$ のとき、ただ一つの点 $z=v=w-\lambda_j=0$ に
+$A_{d_j-1}$ 特異点がある。例えば完備局所環の方程式とその偏微分で
+割った長さは $d_j-1$ であり、微分加群の Fitting イデアルで測れる。
+これで重根を全て読み、残りを単根とすればよい。
+
+標識付き同型ではスカラー倍を直して両側で同じ $z$ を使う。
+次数一の場合は既に明らかなので、両多項式の次数を二以上とする。
+局所化すると $\kk[z^{\pm1}]$ 上の一変数多項式環の同型だから、
+他方の変数 $w'$ は $c'z^r w+g(z)$ に移る。
+$r\ge0$ なら $g(z)$ は Laurent 多項式であるとともに $B_f$ の元なので
+多項式である。実際、負の冪の項があれば最低次数を零へ動かして
+$z=0$ 上で矛盾する。$r>0$ なら $w'$ は $(z)$ を法として定数となるが、
+$\kk[w',v']/(f'(w'))$ では変数は定数にならない。
+ここで $f'$ は他方の多項式を表す。逆同型でも同様なので $r=0$ である。
+よって $z=0$ 上で $w'=c'w+g(0)$ となり、
+各側の変数の消去イデアルがちょうど定義多項式であることから結論を得る。
+\end{proof}
