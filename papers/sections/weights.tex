@@ -1,0 +1,229 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\subsection{解消の零因子上の連続した指標}\label{sec:weights}
+
+ここでは二つの模型を同時に扱う。$\mathcal T$ は滑らかな準射影曲面
+またはその有限群商スタック、$\mathcal N$ はその上の線束、
+$u$ は零因子 $\mathcal A$ が空でない正則切断とする。
+次のいずれかを使う。
+\begin{enumerate}
+\item $\mathcal T=Y_d$、$\mathcal N=\OO$、$u=f_d$、$l=h$ とする。
+このとき $\mathcal A=F_d$ である。
+\item 次数一から三で、第\ref{sec:tubular}節の
+$\mathcal T,\mathcal A,u$ と $\mathcal N$ を定める指標 $\chi$ を使い、
+任意の $l\ge2$ を使う。$\mathcal N^m=\OO$ である。
+\end{enumerate}
+どちらでも $\mathcal A_l=(u^l=0)$ は Cartier 因子である。
+第二の場合には主因子とは限らない。
+$\mathcal A=C_1+\cdots+C_b$ と滑らかな因子の和に書く。
+第一の場合には重複を許し、第二の場合には $b=1,\ C_1=\mathcal A$ とする。
+
+$\mathcal T\times\AAf^1_z$ の零切断内で $C_i$ を順に吹き、
+$\widehat B$ と零切断の最終狭義変換 $j\mathcal T$、その補集合 $U$ を取る。
+したがって $U$ は $zv=u$ の解消で、$v$ は $\mathcal N$ に値を取る。
+第二の場合は $U=[\mathcal V_d/Q]$ そのものである。
+$\GG_m$ が $z$ に重み一、$v$ に重み負一で作用する。以下では
+\begin{equation}\label{eq:zerochart}
+   \mathcal B=[U/\GG_m],\qquad
+   \mathcal Z_l=[\{z^l=0\}_U/\GG_m],\qquad
+   \mathcal Z_l|_{v\ne0}=\mathcal A_l
+\end{equation}
+とする。$\mathcal B$ とその閉部分での $(r)$ は標準指標の $r$ 乗を掛ける操作である。
+例えば $z$ は $\OO(1)$ の切断である。
+$p\colon\mathcal Z_l\to\mathcal A_l$ を自然な射、
+$G_l$ を $v\ne0$ への制限とする。
+
+各段の例外因子の全変換を $\widehat E_i$ とし、その射影
+$\widehat E_i\to C_i$ による $A\in\Perf(C_i)$ の引き戻しの
+$\widehat B$ への押し出しを $D_i(A)$ とする。後段の爆発による
+例外ブロックの引き戻しと一致する。実際、例外因子の局所方程式は
+引き戻して非零因子なので、因子の基底変換は Tor 独立である。
+中心での指標を零として線形化する。
+$\widehat E_i|_U$ はスキームとして $\mathcal Z_l$ の中にあるので、
+同じ引き戻しをここへ押し出し、指標 $r$ を掛けた対象を $D_{i,r}(A)$ と書く。
+次の部分圏を取る。
+\[
+       \mathcal D(l)=
+        \thick_{\Db(\mathcal Z_l)}\langle
+                 D_{i,r}(A)\mid 1-l\le r\le0,\ 1\le i\le b\rangle .
+\]
+
+\begin{proposition}\label{prop:window}
+$\mathcal D(l)$ と $i_{l*} G_l$ は、一回の爆発列の例外部分と
+$j^*$ を $l$ 回連結した旗と末尾評価である。
+ここで $i_l\colon\mathcal A_l\to\mathcal T$ とする。
+$i_{l*}G_l$ の左随伴は $p^*i_l^*$ である。
+また次の同値を $v\ne0$ への制限と両立するように取れる。
+\begin{equation}\label{eq:windowsg}
+       \big(\mathcal D(l)/p^*\Perf(\mathcal A_l)\big)^\natural
+                          \simeq\Dsg(\mathcal Z_l)^\natural .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\proofstep{二チャートの重み}
+$\widehat B$ は $U$ と $\mathcal N^{-1}$ の全空間 $V$ で覆われる。
+後者の座標は $b'=z/u=1/v$ で、$j\mathcal T$ がその零切断である。
+これは補題\ref{lem:repeat}で常に第二のチャートを選べば分かる。
+このチャートで $\widehat E_i$ は $C_i$ の逆像であり、
+$D_i(A)$ は $R_iA=(C_i\hookrightarrow\mathcal T)_* A$ の引き戻しとなる。
+
+$D,D'$ をこの二つのブロックの任意の生成元、$R=j^*$ とし、
+$H(a)=\RHom_{\mathcal B}(D|_U,D'|_U(a))$ と書く。すると
+\begin{equation}\label{eq:hweight}
+ H(a)\simeq
+ \begin{cases}
+  0 & a>0,\\
+  \RHom_{\widehat B}(D,D') & a=0,\\
+  \RHom_{\mathcal T}(RD,RD'\otimes\mathcal N^a)& a<0 .
+ \end{cases}
+\end{equation}
+零では制限による同型、負ではさらに $v\ne0$ へ制限した同型である。
+実際、$\widehat B$ 上の射には重み零しかない。
+同一ブロックでは爆発公式、異なるブロックでは半直交性と
+第\ref{sec:resolution}節の順向きの比較による。
+$V$ 上で不変部分に寄与するのは $b'$ の $a$ 次の項であり、
+$a\ge0$ でだけ現れる。$U\cap V$ では全ての整数冪が現れる。
+その係数はちょうど右辺第三行の複体である。
+従って二開集合の Mayer--Vietoris 三角で式\eqref{eq:hweight}を得る。
+第一変数を $\mathcal T$ からの引き戻しに替えても同じ比較が成り立つ。
+全体での重み零は式\eqref{eq:p}による。この場合は $a=0$ でも
+$v\ne0$ への制限が同型である。
+
+\proofstep{自己交叉と旗}
+$E=D_{i,r}(A),\ E'=D_{j,s}(A')$ とおき、
+$L(k)=\RHom_{\mathcal Z_l}(E,E'(k))$ とする。
+補題\ref{lem:period}の余法束を残した形は
+\begin{equation}\label{eq:periodw}
+       L(k+l)[-2]\longrightarrow L(k)\longrightarrow H(s-r+k)
+\end{equation}
+という三角を与える。
+実際、$\mathcal Z_l$ の余法束は $\OO(-l)$ であり、
+自己交叉の三角の第一項は $E(-l)[1]$ となる。
+$k\ge l$ では $s-r+k>0$ である。従って式\eqref{eq:periodw}を
+繰り返すと $L(k)=0$ である。どの捻りにも共通の負次数での消滅を使った。
+従って $L(0)\simeq H(s-r)$ となる。
+
+指標を $0,-1,\ldots,1-l$ の順とする。
+同一指標では一回の爆発列の例外部分がそのまま現れる。
+異なる指標では逆向きの射は零、順向きの射は $v\ne0$ への制限と
+$i_{l*}$ で保たれる。後者は $U\cap V$ 上の
+$\mathcal Z_l$ の押し出しが $i_{l*}$ となることによる。
+ここで
+\[
+             i_{l*}G_lD_{i,r}(A)=R_i A\otimes\mathcal N^r
+\]
+である。各ブロックであらかじめ $\mathcal N^{-r}|_{C_i}$ を掛ければ、
+末尾の像は全て同じ列となる。一回の列の中の充満例外列には、
+第一の場合に各曲線での二項、第二の場合に式\eqref{eq:strong}を取る。
+これで補題\ref{lem:flag}の旗と末尾評価の証明が使える。
+
+\proofstep{左随伴}
+$\Pi\colon\widehat B\to\mathcal T$ を射影とする。
+任意の $P\in\Perf(\mathcal T)$ に対し
+$(\Pi^*P)|_{\mathcal Z_l}=p^*i_l^*P$ は $\mathcal D(l)$ に入る。
+実際、$z^l=0$ の $z$ 進ろ過には $z=0$ の捻り $0,-1,\ldots,1-l$ が現れる。
+$U$ では $z=0$ は $\sum_i\widehat E_i$ である。
+この和の構造層を一番後の因子から順に外すと、
+$\widehat E_i$ 上に $-\sum_{j<i}\widehat E_j$ の捻りを持つ項が現れる。
+その捻りは第 $i$ 段での中心からの引き戻しで、以前の因子の方程式には
+狭義変換上で重みが付かない。従って全て指定した生成元の形である。
+$\mathcal A_l$ 上では $i_l^*\Perf(\mathcal T)$ が完全複体を厚く生成する。
+曲面の豊富な束の冪を使い、有限群商のときはさらに正則表現を掛ければよい。
+
+随伴により $p^*i_l^* P$ から $E$ への射は $\mathcal B$ で
+$\Pi^*P$ から $D|_U(r)$ への射となる。
+式\eqref{eq:hweight}の直後の比較を $r\le0$ に使うと、
+これは $\RHom_{\mathcal T}(P,i_{l*}G_l E)$ である。
+比較は制限なので生成元以外にも自然であり、左随伴が得られた。
+
+\proofstep{特異点圏の射}
+次の四角形で任意の二対象間の射複体がホモトピー引き戻しとなることを示す。
+\begin{equation}\label{eq:wsquare}
+\begin{matrix}
+ \mathcal D(l)&\xrightarrow{\ G_l\ }&\Db(\mathcal A_l)\\
+ \downarrow&&\downarrow\\
+ \Dsg(\mathcal Z_l)^\natural&\xrightarrow{\,v\ne0\,}&
+                     \Dsg(\mathcal A_l)^\natural .
+\end{matrix}
+\end{equation}
+生成元 $E,E'$ で示せばよい。左下での射は
+\[
+          \mathop{\mathrm{colim}}_{a\ge0}\ L(-al)[2a]
+\]
+となる。補題\ref{lem:period}と同様に
+$E'\to E'(-l)[2]$ の錐は完全であり、完全複体から
+$E'(-al)[2a]$ への射は固定次数では十分大きい $a$ に対して消える。
+実際、有限個のアフィン開集合とその交叉で計算し、
+対角化可能群と有限群の不変部分を取れるため、捻りによらない
+コホモロジー次元の上界がある。
+従ってこれらの冪は商の分母として余終である。
+
+式\eqref{eq:periodw}から、項 $a-1$ から $a$ への遷移の余錐は
+$H(s-r-al)[2a]$ である。$a\ge1$ なら $s-r-al<0$ なので、
+式\eqref{eq:hweight}によりこの余錐から $v\ne0$ への制限は同型である。
+自己交叉三角は開制限に自然であり、右側では
+余法束 $\mathcal N^{-l}$ を伴う $\mathcal A_l$ の周期作用素となる。
+実際、$b'\ne0$ の上での指標 $(1)$ は $\mathcal N$ に降りる。
+従って有限段階での四角形は全て引き戻しであり、余極限で主張が従う。
+
+$G_l p^*$ は恒等で、$p^*\Perf(\mathcal A_l)$ は左下に移すと零である。
+この引き戻しから $p^*$ は完全複体上で充満忠実で両向きの混合射も保たれる。
+そこで補題\ref{lem:pullback}の Drinfeld 商の余端を使うと、
+式\eqref{eq:windowsg}の関手は充満忠実となる。
+実際、上段でそれぞれ該当する完全複体を経由する射の複体は同一であり、
+右側でそれは右の縦射のファイバーを与える。
+四角形の引き戻しにより左の縦射のファイバーも同じである。
+
+\proofstep{生成}
+全指標を許した $D_{i,r}(A)$ が $\Db(\mathcal Z_l)$ を厚く生成することを示す。
+$z$ 進ろ過で $z=0$ に帰着する。まず $\widehat B$ 上で
+$z$ の全零因子を取り、各爆発による生成元の変化を調べる。
+一段を $b_0\colon\widehat M\to M$、中心を $C$、例外因子を
+$e\colon B_C\to\widehat M$、その射影を $q$ とする。
+$D_M=(z=0)$、$\widehat D_M=b_0^{-1}(D_M)$ とし、
+$\widehat D_M\to D_M$ を $b_D$ と書く。
+この正方形は Cartier 方程式の引き戻しが非零因子なので Tor 独立で、
+$b_D$ は有限 Tor 次元を持つ。
+
+$\Db(\widehat D_M)$ は $Lb_D^*\Db(D_M)$ と
+$e_*q^*\Perf(C)$ で厚く生成される。ここで $e$ は零因子への射と読み替える。
+実際、随伴余単位 $Lb_D^* Rb_{D*}A\to A$ の錐は例外因子に台を持つから、
+イデアルの冪を用いて $B_C$ 上の層の押し出しに帰着する。
+射影直線束の公式でさらに $q^*$ と $q^*(-)\otimes\OO_{B_C}(-1)$ に帰着する。
+後者は中心上の束 $P_C$ を $D_M$ に押し出し、$Lb_D^*$ を施すと得られる。
+詳しくは、そのコホモロジー層は零次で $e_*q^*P_C$、負一次で
+\[
+           e_*\big(q^*(P_C\otimes\det N_{C/M}^{\vee})
+                         \otimes\OO_{B_C}(-1)\big)
+\]
+だけである。これは周囲の $\widehat M$ に押し出してから、
+中心の二つの方程式の Koszul 複体を引き戻せば分かる。
+余分な一本は $q^*N_{C/M}^{\vee}\to\OO_{B_C}(1)$ の核である。
+従って切断三角で第二の組も得られる。
+全ての操作は同変である。中心では $\GG_m$ の全指標を取ればよい。
+
+帰納して最後に $j\mathcal T$ を除く。
+開制限によって有界連接圏は生成される。
+実際、同変な準連接延長から連接部分層を取ればよく、
+ここでは有限群とトーラスが線形化した豊富な束を持つので、
+その負の冪と有限次元表現からの像で延長を取れる。
+各例外ブロックは全変換の $D_{i,r}(A)$ になる。
+最初の零切断に由来する項も、左随伴の証明で使った
+$\sum_i\widehat E_i$ のろ過でこれらの中に入る。
+
+最後に特異点圏では $(l)\simeq[2]$ であるから、
+$1-l,\ldots,0$ の指標だけで全てを生成する。
+これで本質的全射性も従う。
+\end{proof}
+
+\begin{proof}[定理\ref{th:fill}の証明]
+命題\ref{prop:window}の第一の場合を使う。
+補題\ref{lem:ramified}での円板の旗は $\mathcal D(h)$ であり、
+挿入は末尾評価の左随伴だから $p^*i_h^*$ となる。
+従って商は式\eqref{eq:windowsg}の左辺である。
+式\eqref{eq:wsquare}の上段は命題\ref{prop:cartier}の比較関手そのものである。
+実際、混合射の比較を $p^*P$ からの射に適用すると、
+$\Perf(hF_d)$ 上の右加群が $G_h$ の値で表現される。
+よって下段は $\bar G$ となり、補題\ref{lem:ramified}で
+Rabinowitz 圏への標準関手と一致する。
+\end{proof}

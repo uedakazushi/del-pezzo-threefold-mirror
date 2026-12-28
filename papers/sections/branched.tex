@@ -1,0 +1,94 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{一枚を戻す操作とミラーの座標関数}\label{sec:branched}
+
+\subsection{分岐を許した定式化}
+
+$X_1=Z\setminus T$ の関数 $t=s_S/s_T$ に対し、$h\ge1$ として
+\[
+       X_{1,h}=\{(z,s)\in X_1\times\AAf^1_s\mid t(z)=s^h\}
+\]
+を取る。$S\setminus E$ で分岐する滑らかなアフィン三様体である。
+$\Omega_1$ を $2T$ に極を持つ前節の体積形式とする。
+上の次数構造は、射影 $p_h$ による
+$s^{1-h}p_h^*\Omega_1$ から定める。分岐点の局所座標で
+$s^{1-h}\mathrm dt=h\,\mathrm ds$ となるのでこれは非消滅である。
+以下の特異点圏は、商スタック上で有界連接圏を完全複体で割り、
+さらに直和因子を加えたものである。
+
+\begin{theorem}\label{th:fill}
+定理\ref{th:uniform}の $\widetilde W_d$ で $x',y'$ を $x,y$ と書き、
+$\GG_m$ を $(x,y)\mapsto(cx,c^{-1}y)$ で作用させる。
+各爆発の中心は不変なのでこれは解消上の作用を定める。
+全九型で同時に
+\begin{equation}\label{eq:fill}
+\begin{aligned}
+ \Perf\cW(X_{1,h})&\simeq
+          \Dsg\big([\{x^h=0\}_{\widetilde W_d}/\GG_m]\big)^\natural,\\
+ \Perf\mathcal{RW}(X_{1,h})&\simeq\Dsg(hF_d)^\natural
+\end{aligned}
+\end{equation}
+と取れる。第一行から第二行への標準関手は $y\ne0$ への制限である。
+ここで $hF_d$ は $Y_d$ 上の $f_d^h=0$ である。
+\end{theorem}
+
+特に $h=1$ では、二超平面補集合のミラーの一座標を
+Landau--Ginzburg ポテンシャルにすればよい。
+開集合 $y\ne0$ では $x=f_d/y$ なので、幾何学的商を取って第二行の零因子を得る。
+$x^h$ の指標 $h$ が二次のシフトとなる。
+$\GG_m$ を忘れて無条件に二周期化すると第一行の整数次数は得られない。
+
+\subsection{分岐被覆上の停止解除}
+
+\begin{lemma}\label{lem:ramified}
+式\eqref{eq:Dres}で中心の列を $h$ 回繰り返し、
+$F$ を $hF_d$ に取り替える。得られる円板と商の圏を $\cD_h,\cQ_h$ と書く。
+このとき式\eqref{eq:single}と同じく
+\[
+ \Perf\cW(X_{1,h})\simeq\cQ_h,\qquad
+ \Perf\mathcal{RW}(X_{1,h})\simeq
+       (\cQ_h/(\cQ_h)_{\mathrm{prop}})^\natural\simeq\Dsg(hF_d)^\natural
+\]
+である。
+\end{lemma}
+\begin{proof}
+\proofstep{分岐を含む円板}
+$\widehat Z$ を $t=s^h$ で基底変換する。分岐は正則値二つの上なので
+全空間は滑らかであり、$D$ の逆像も基底上滑らかである。
+この逆像と無限遠のファイバーを除くと $X_{1,h}$ である。
+補題\ref{lem:cut}の記号で、引き戻した $\phi$ に
+\[
+          \log(1+|s|^{2h})+K\log(1+|s|^2)
+\]
+を加える。初めの二項の和が $X_1$ のポテンシャルの引き戻しで、
+$K>0$ のとき最後の項が分岐の法方向に正である。
+これはアフィン多様体の標準の Stein 変形型を与える。
+実際、$K$ を正整数にすれば、$X_1\times\AAf^1$ のコンパクト化
+$Z\times\PP^1$ 上の豊富な束 $\OO(H)\boxtimes\OO(K)$ の
+境界切断によるポテンシャルの制限そのものである。
+基底変換後の滑らかなコンパクト化で境界の支持は上記の横断する二因子であり、
+対数の係数はともに正である。
+従って変形と切断で端に臨界点が生じない。
+元の二元を動かすときもこの議論で次数込みの Liouville 変形となる。
+正則ファイバーの端を積にするときは、補題\ref{lem:cut}のように
+基底の大きい項に指数関数を用いればよい。
+
+原点の近くから全臨界値を含む円板へ帯を取り、それぞれ $h$ 枚を持ち上げる。
+原点を除いた円板の中では $s$ は対数を持つので、次数は元の円板と一致させられる。
+正則な原点の上を含む小円板でこれらの帯をつなぐ。
+定理\ref{th:diskall}の木の議論で、正則ファイバー上の対象の列を
+ちょうど $h$ 回連結した列を得る。
+正則な原点を避ける位置に根を取ってよく、
+一様なシフトは各枝の中で吸収できる。
+
+\proofstep{円板の圏と局所化}
+補題\ref{lem:hmove}と式\eqref{eq:Dres}によりこの列は
+指定した $\cD_h$ と $j^*$ を与える。
+そこでの Cartier 因子は全変換を加えた和の制限であり $hF_d$ となる。
+前節と同じく外部停止を解除すれば $\cQ_h$ を得る。
+補題\ref{lem:neg}と命題\ref{prop:Glocal}の議論は
+主因子 $hF_d$ にそのまま適用できる。各中心からの二項は依然として
+その成分上の連接層の圏を生成し、成分のイデアルの積を
+重複度だけ取ると零になる。
+Weinstein 性と体積形式も確認したので、\cite{GGV} による
+定理\ref{th:single}の最後の比較が同じく成り立つ。
+\end{proof}

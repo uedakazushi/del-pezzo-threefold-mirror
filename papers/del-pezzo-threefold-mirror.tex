@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.10}
+\newcommand{\PaperVersion}{0.11}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -19,7 +19,8 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 節点での射の周期性で貼り合わせの一意性を示す。
 低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
 また、鎖上の例外列の変異によって、全型で停止付き円板と挿入を同定する。
-この記述から、一枚の超平面だけを除いたときの Rabinowitz 深谷圏を求める。
+一方の超平面を戻す操作をミラーの一座標の関数で実現し、
+その超平面に沿う巡回分岐被覆と Rabinowitz 深谷圏に拡張する。
 二枚の補集合については連結有限被覆の圏も分類する。
 解消上の微分形式の独立な計算により、中心の原点に台を持つ寄与が
 選ばれたファイバーの各成分の重複度から生じることを示す。
@@ -161,7 +162,16 @@ Katzarkov--Pandit--Spaide \cite[定理1.18、1.19]{SC} もある。
 第\ref{sec:single}節で一つの超平面を戻すと、
 $Z\setminus T$ の Rabinowitz 深谷圏が $F_d$ の特異点圏になる。
 この比較には \cite{GGV} の標準関手と、十分低い次数での射の一致を使う。
-次数一から三では Brieskorn--Pham の他の表示 \cite{LUR} とも比較する。
+さらに第\ref{sec:branched}節では、戻す超平面に沿う $h$ 重巡回分岐被覆を取り、
+ミラー上の $x'^h$ の零因子の同変特異点圏で wrapped 圏を実現する。
+$h=1$ が元の一超平面補集合である。Rabinowitz 圏への関手は
+$y'\ne0$ への開制限となる。証明には爆発の例外部分の射を
+$\GG_m$ の重みごとに計算し、完全複体による商と比較する。
+第\ref{sec:pham}節では次数一から三に現れる三系列で
+Brieskorn--Pham の表示 \cite{LUR} を、同稿の HMS 定理に依存せずに得る。
+ここでは第四の指数を任意に変えることができ、指数二も含める。
+同変な壁越え \cite{BFK} と Knörrer 周期性 \cite{Hirano} で
+二つの表示の間の局所化も比較する。
 
 第\ref{sec:covers}、\ref{sec:torelli}節では全ての連結有限被覆に移る。
 単元の $h$ 乗根を取れば、$x'y'=f_d^h$ の解消がミラーで、
@@ -233,6 +243,9 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 \input{sections/uniform}
 \input{sections/hurwitz}
 \input{sections/single}
+\input{sections/branched}
+\input{sections/weights}
+\input{sections/pham}
 \input{sections/covers}
 \input{sections/torelli}
 \input{sections/hodge}

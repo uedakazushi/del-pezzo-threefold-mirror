@@ -1,0 +1,174 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{Brieskorn--Pham の二つの表示}\label{sec:pham}
+
+\subsection{第四の指数と Rabinowitz 圏}
+
+次数一から三で $P$ を表\ref{tab:low}の三変数多項式とし、
+任意の $l\ge2$ に対して
+\[
+      M_l=\{P(a)+s^l=1\}\subset\AAf^4,\qquad
+      P_l(a,z)=P(a)+z^l
+\]
+とおく。$l=mh$ なら第\ref{sec:milnor}節で $U=1$ とし $V=s^h$ を代入し、
+変数を定数倍すれば $X_{1,h}$ となる。
+$\mathcal T,\mathcal A_l,\mathcal Z_l$ は第\ref{sec:weights}節の第二の場合である。
+$M_l$ は標準の Milnor ファイバーの完全構造と留数による整数次数を持つ。
+
+\begin{theorem}\label{th:pham}
+$x=(a_1,a_2,a_3,z)$ と書き $p_4=l$ とする。群
+\[
+ K=\big\{(\alpha_0,\ldots,\alpha_4)\in(\kk^*)^5\mid
+        \alpha_i^{p_i}=\textstyle\prod_{j=0}^4\alpha_j\
+                                      (1\le i\le4)\big\},\qquad
+ K_1=K\cap(\alpha_0=1)
+\]
+を取ると、次の同値が成り立つ。
+\begin{equation}\label{eq:LU}
+\begin{aligned}
+ \Perf\cW(M_l)&\simeq\Dsg(\mathcal Z_l)^\natural
+     \simeq\Dsg\big([\{P_l(x)=x_0x_1x_2x_3x_4\}/K]\big)^\natural,\\
+ \Perf\mathcal{RW}(M_l)&\simeq\Dsg(\mathcal A_l)^\natural
+     \simeq\Dsg\big([\{P_l(x)=x_1x_2x_3x_4\}/K_1]\big)^\natural .
+\end{aligned}
+\end{equation}
+上段から下段への標準関手は中央で $v\ne0$、右辺で $x_0\ne0$ への制限となる。
+従って $l=mh$ なら式\eqref{eq:fill}の右辺と、それぞれ標準関手込みで同値である。
+\end{theorem}
+
+第一行の両端の同値は Lekili--Ueda \cite[予想3.2、定理4.1]{LUR}
+の主張の特殊例である。ここで参照した版では命題4.3の直前に
+$p_i>2$ の指定があり、他方で第5.17節では指数二を含む場合にも適用されている。
+以下では同定理を用いず、この三系列では $p_i=2$ や $l=2$ を含めて
+同値を与える。二行をつなぐ局所化については
+\cite[式(3.16)--(3.19)、第5.1節]{LUR} も参照されたい。
+
+\begin{proof}[定理\ref{th:pham}の左側の同値]
+まず一つの円板における消滅球面の列を決め、次に停止を外す。
+\proofstep{円板と次数}
+第\ref{sec:milnor}節と同じ小さい $h_i$ を取り、
+$P_h(a)+s^l=1$ の $s$ への射影を用いる。
+ここで $P_h$ の添字は摂動の組を表す。
+この束に対する大きな円板での切断を確認する。
+全空間には次数 $ml$、重み $(lb_1,lb_2,lb_3,m)$ を使い、
+重み付き半径を
+\[
+  R=\big(\textstyle\sum_i|a_i|^{2p_i}+|s|^{2l}\big)^{1/(2ml)}
+\]
+とする。実 Euler 場を全空間に接するように直すとき、補正前の
+微分の誤差は $O(1+R^{l b_{\max}})$ である。
+重み $e$ の座標の絶対値が $cR^e$ 以上のところでその座標だけを直すと、
+補正量は $O(R^{l b_{\max}+e-ml})=O(1)$ である。
+最後の不等式は各指数が二以上であることによる。
+補題\ref{lem:milnor}と同様に貼り合わせると、大きい所で
+各座標の絶対値の二乗を減らさず、和を狭義に増加させる場が得られる。
+従って摂動前後で標準の変形型は変わらず、
+$K\exp(c'|s|^2)$ をポテンシャルに加える変形もできる。
+重み付き縮小による局所 Milnor ファイバーとの比較も同じである。
+
+全臨界値を含む大円板上では、垂直方向を補題\ref{lem:milnor}で一様に切れる。
+その切断を固定して $c'$ を大きくし、次に $K$ を大きくすれば
+補題\ref{lem:cut}と同じく両境界で外向きである。
+外側には、先の Euler 場を使える領域を除けば、正則な射影のもとで
+$|s|$ が正の下界を持つコンパクト部分しか残らない。
+そこでは $K$ の項が臨界点を除く。
+従って円板の停止解除で $\Perf\cW(M_l)$ を得る。
+次数は留数で、$H^1(M_l;\ZZ)=0$ により一意である。
+
+$\sigma=s^l$ の下の一群の消滅球面は第\ref{sec:milnor}節のものと同じである。
+正則な $\sigma=0$ から伸ばした帯の持ち上げにより、
+定理\ref{th:diskall}の証明と同じく一枚の列を $l$ 回繰り返す。
+命題\ref{prop:order}と補題\ref{lem:flag}による一枚の右随伴は
+$i_*\colon\Perf(\mathcal A)\to\Perf(\mathcal T)$ である。
+従って命題\ref{prop:window}により一停止円板が $\mathcal D(l)$、
+停止解除が式\eqref{eq:windowsg}となる。
+
+\proofstep{右の開集合}
+式\eqref{eq:wsquare}で $\mathcal D(l)$ は固有である。
+右の縦射は十分高い次数で同型となる。
+実際、$\mathcal A_l$ の余法束は有限位数なので、
+式\eqref{eq:periodw}に対応する三角で周囲の滑らかな曲面上の射は
+捻りによらず十分高い次数で消える。
+従って左下の射は上に有界であり、下の横射は十分低い次数で同型である。
+右下では余法束の位数の二倍が周期である。
+$\mathcal A_l$ の連接層を $u$ の冪でろ過すれば、
+$G_l$ の像が $\Db(\mathcal A_l)$ を厚く生成することも分かる。
+よって補題\ref{lem:neg}の分母に周期同型の冪を使う証明と
+定理\ref{th:single}の \cite{GGV} との比較がそのまま使える。
+これで左側の二行と関手を得た。
+\end{proof}
+
+\subsection{二つの商の比較}
+
+\begin{proof}[定理\ref{th:pham}の右側の同値]
+一つの関数を二つの開集合上で異なる方法で簡約する。
+\proofstep{補助変数一つの壁越え}
+$H_P=\{\alpha\in(\kk^*)^3\mid\alpha_i^{p_i}=\eta\ \text{は $i$ によらない}\}$
+とし、$H_P$ の指標
+$\chi=\eta/(\alpha_1\alpha_2\alpha_3)$ を取る。
+この指標は $\alpha_i=\lambda^{b_i}$ の部分群で自明であり、
+その商 $Q$ 上の第\ref{sec:tubular}節の指標である。
+実際、$\eta$ の $m$ 乗根を選んでこの部分群を用いれば
+$\eta=1$ とでき、残る不定性は $\mu_m$ である。
+
+$H_P\times\GG_m$ の元 $(\alpha,g)$ と六座標 $(a_1,a_2,a_3,z,v,\xi)$ を取り、
+次の指標とポテンシャルを使う。
+\[
+ \begin{array}{c|ccccc}
+       & a_i&z&v&\xi& \mathcal H=z^l+\xi(P(a)+zvD(a))\\\hline
+  (\alpha,g)&\alpha_i&g&\chi g^{-1}&g^l\eta^{-1}&g^l\\
+  (\lambda^b,1)\text{ の重み}& b_i&0&0&-m&0
+ \end{array}
+\]
+第二行の一径数部分群とその逆について、固定部分は
+$a=0,\ \xi=0$ のアフィン平面、二つの吸引集合は
+$a=0$ と $\xi=0$ である。群は対角化可能で放物部分群は全体、
+吸引集合の写像は座標部分空間の包含なので
+\cite[定義3.5.1、定理3.5.2(b)]{BFK} の初等壁越えである。
+法方向の重みから同定理の両側の数は $-\sum b_i=-m$ と $-m$ で等しい。
+ポテンシャルの指標の重みは零で、吸引集合は不変アフィン開被覆を持つ。
+従って $a\ne0$ と $\xi\ne0$ の同変導来因子化圏は、
+共通の重み区間からの制限を通して同値である。
+
+\proofstep{各側の意味}
+$a\ne0$ の側で $\xi$ を除いた五次元の開集合上、
+$P(a)+zvD(a)$ は指標 $\eta$ の正則切断である。
+その零点は滑らかである。実際、$zv\ne0$ で $D(a)\ne0$ なら
+$v$ 微分があり、$zv=0$ または $D(a)=0$ なら非零な $a_i$ での
+偏微分が消えない。この零点上で $z^l$ は平坦である。
+$z=0$ は余次元一で、$z\ne0$ 上は $v$ を $zv$ に替えられるので
+全成分が支配的であり、滑らかな曲線への平坦性が従う。
+従って \cite[定理4.2]{Hirano} で $\xi$ とこの切断を消去できる。
+同定理のベクトル束は指標 $\eta^{-1}$ の線束、
+ポテンシャルの指標は $g^l$ である。
+一径数部分群で先に割ると $\PP(b)$ 上の $\mathcal V_d$ が残る。
+非零の二座標の重みが互いに素なのでここでは安定化群を追加しない。
+その後の $Q\times\GG_m$ の商は式\eqref{eq:zerochart}の $\mathcal B$ である。
+ゆえに \cite[定理3.6]{Hirano} で $\Dsg(\mathcal Z_l)$ となる。
+周囲は滑らかなので相対特異点圏と通常の特異点圏は一致する。
+
+他方 $\xi\ne0$ では $\xi=1$ に固定して $\eta=g^l$ とする。
+$\alpha_4=g,\ \alpha_0=\chi g^{-1},\ x_0=-v$ と書くと残る群が $K$、
+方程式は $P_l=x_0zD$ である。従って同じ定理3.6で右上の圏が得られる。
+これらの同値は増強付きである。
+実際、壁越えは共通の充満部分圏からの二つの開制限、
+周期性はベクトル束の引き戻しと閉埋め込みの押し出し、
+特異点圏からの比較は零因子上の有界複体の押し出しと全複体化である。
+これらは微分次数付きの商に誘導され、全シフトでの充満忠実性から
+射複体上の擬同型を与える。
+
+\proofstep{開制限}
+以上を $v\ne0$ でも行う。壁の一径数部分群に関し $v$ の重みは零で、
+同じ重み区間への所属はこの開制限で保たれる。
+他の二つの比較関手も開制限と可換である。
+右辺では $x_0\ne0$ であり、$\alpha_i=\lambda^{lb_i}$、$g=\lambda^m$
+とすれば $\alpha_0=\lambda^{-m}$ だから $x_0=1$ に固定できる。
+残る群が $K_1$ である。
+これで二つの行の同値が一つの局所化を与えることも従う。
+\end{proof}
+
+\begin{remark}
+$f_d$ の $h$ 乗による非被約因子と、$\mathcal T$ 上の
+$u^{mh}$ による非被約因子の特異点圏の比較を得た。
+ここでは曲面の McKay 同値を非平坦な閉ファイバーに制限できると仮定せず、
+式\eqref{eq:wsquare}で零因子上の射と局所化を同時に扱った。
+\end{remark}
