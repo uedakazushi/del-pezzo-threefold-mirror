@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-28 / v0.6　研究中
+2026-12-28 / v0.7　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -17,6 +17,7 @@
 | 零ファイバー | $\mathrm{II}^*$ | $\mathrm{III}^*$ | $\mathrm{IV}^*$ | $I_1^*$ | $I_5$ | $I_3$ | $I_2$ | $I_2$ | $I_2$ |
 
 - **圏同値の証明案**　$\operatorname{Perf}\mathcal W(X)\simeq\operatorname{Perf}(\widetilde W_d)$ を目標に、[次数 5〜8](papers/sections/high.tex) で節点の剛性、[次数 4](papers/sections/degree-four.tex) で二つの対合、[次数 1〜3](papers/sections/order.tex) で重み付き超曲面の有限群商を使う。圏の貼り合わせ、完全シンプレクティック構造と標識の独立検証、新規性確認を残す。
+- **停止付きの同定**　[鎖の変異](papers/sections/hurwitz.tex) を用いると、各成分の重複度が例外対の個数として現れる。全臨界値を含む円板と挿入を逐次爆発によって同定する第二の証明案である。[一超平面補集合](papers/sections/single.tex) の Rabinowitz 深谷圏は零ファイバーの特異点圏に対応する。
 - **圏同値を前提にしない計算**　[A 側](papers/sections/hochschild.tex) で次数環から全 9 型を区別する証明を記した。[B 側](papers/sections/hodge.tex) では解消上の微分形式から同じ階数と捩れを検査する。零ファイバーの成分数を $n$、重複度の和を $b$ とすると、原点上の有限長部分の次元は $2(b-n)=b_3(Z)$ である。
 - **通常のコホモロジー**　[mirror $P=W$ の四変数等式](papers/sections/perverse.tex) と、[Gysin 写像とモノドロミーの比較](papers/sections/relative.tex) を全型で示した。閉三様体の HMS は含まない。
 - **閉三様体との比較**　[二座標の和と量子周期](papers/sections/potential.tex) では同じミラーを既存の Laurent 多項式と比較する。[K3 ファイバー](papers/sections/lattice.tex) では楕円曲面の二重被覆により、Picard 格子とモノドロミーの固定格子の違いを求めた。
@@ -33,6 +34,7 @@ python3 checks/order.py
 python3 checks/fibres.py
 python3 checks/periods.py
 python3 checks/lattices.py
+python3 checks/hurwitz.py
 ```
 
-PDF と SyncTeX の出力先は `build/`。数値表の検査は Python 3.8 以降の標準ライブラリのみを使う。二つ目の検査は SymPy（1.14.0 で確認）を用い、楕円曲面の判別式と Kodaira–Spencer 写像の分子を計算する。三つ目は標準ライブラリで三組の指数について球面捻りの反射行列を検査する。四つ目は SymPy で成分の交点行列、重複度と解消上の制限写像の階数を検査し、最初の計算と照合する。さらに四変数の mirror $P=W$ 等式と相対 Hodge 数を各型で係数ごとに検査する。五つ目は正則化量子周期の 20 次までを三様体の公式と Laurent 多項式の定数項から独立に計算する。六つ目は K3 の格子の階数、判別式と判別形式の比較を検査する。後二つも SymPy を用いる。圏同値の形式検証は行っていない。
+PDF と SyncTeX の出力先は `build/`。数値表の検査は Python 3.8 以降の標準ライブラリのみを使う。二つ目の検査は SymPy（1.14.0 で確認）を用い、楕円曲面の判別式と Kodaira–Spencer 写像の分子を計算する。三つ目は標準ライブラリで三組の指数について球面捻りの反射行列を検査する。四つ目は SymPy で成分の交点行列、重複度と解消上の制限写像の階数を検査し、最初の計算と照合する。さらに四変数の mirror $P=W$ 等式と相対 Hodge 数を各型で係数ごとに検査する。五つ目は正則化量子周期の 20 次までを三様体の公式と Laurent 多項式の定数項から独立に計算する。六つ目は K3 の格子の階数、判別式と判別形式の比較を検査する。五、六本目も SymPy を用いる。七つ目は SymPy による交点行列を使い、次数 1〜4 の例外列と鎖の変異で、局所操作、線束の次数、重複度と数値的な作用を検査する。圏同値の形式検証は行っていない。

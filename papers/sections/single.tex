@@ -1,0 +1,267 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{一超平面補集合と零ファイバーの特異点圏}\label{sec:single}
+
+二つの切断のうち一つを戻し、$X_1=Z\setminus T$ とする。
+ここでは極因子 $2T$ の体積形式による整数次数を使う。
+$\cQ,\cS$ は式\eqref{eq:pull}の記号で、$F=F_d$ は
+重複度込みのファイバーとする。
+$\cQ_{\mathrm{prop}}$ は、任意の他の対象からの射が
+全次数を合わせて有限次元となる対象の部分圏である。
+
+\begin{theorem}\label{th:single}
+九つの型で、次の同値を同時に取れる。
+\begin{equation}\label{eq:single}
+\begin{aligned}
+ \Perf\cW(X_1)&\simeq\cQ
+   =(\cD_{\mathrm{res}}/h\Perf(F))^\natural,\\
+ \Perf\mathcal{RW}(X_1)&\simeq
+      (\cQ/\cQ_{\mathrm{prop}})^\natural
+      \simeq\Dsg(F)^\natural .
+\end{aligned}
+\end{equation}
+$\mathcal{RW}$ は Ganatra--Gao--Venkatesh \cite{GGV} の
+Rabinowitz 深谷圏であり、第一行から第二行への標準関手は $\bar G$ に対応する。
+また $G\colon\cD_{\mathrm{res}}\to\Db(F)$ は直和因子完備化を含めた局所化であり、
+$\ker G\simeq\cQ_{\mathrm{prop}}$ である。
+特に次数五以上では、第一行は $\Perf(\kk[\beta])$ の $n$ 個の積、
+第二行は $\Perf(\kk[\beta,\beta^{-1}])$ の $n$ 個の積となる。
+ここで $|\beta|=-2$ である。
+\end{theorem}
+
+\subsection{停止を外す}
+
+$T$ の一枚だけの対の変形には第\ref{sec:geom}節と同じ議論が使える。
+従って定理\ref{th:diskall}の代表を用いてよい。
+$\widehat Z$ で $D$ と無限遠のファイバーを除いた全空間は $X_1$ と同型である。
+$T$ の切断の負の対数は補題\ref{lem:cut}の計量では
+$\phi+\log(1+|t|^2)$ である。従ってそこでの $\psi$ を
+$\log(1+|t|^2)$ に替えると、今度は原点も含む大きな閉円板上で同じ切断ができる。
+基底で外向きを確認する必要があるのは外周だけである。
+全臨界値を含む先の一停止円板からは、正則な襟を付ければこの大きな円板となる。
+実際、二境界間の閉円環に臨界値はなく、円周の同位に沿い切断を動かせる。
+接続を完全化した後のこの操作は、同じ角を持つ領域の Liouville 変形である。
+基底については各中間円板の外周で正となる原始形式を滑らかに選び、
+一様に大きな倍数を取る。ファイバー端については全変形で積を使える。
+二つの体積形式はもとの一停止円板では単元 $t$ の倍だけ異なり、
+この円板で $t$ は対数を持つから、次数も一致させられる。
+
+従って \cite[定理1.20]{GPS} の停止解除を一度行えば $\Perf\cW(X_1)$ を得る。
+核は $J\cP$ の厚い包で、命題\ref{prop:cartier}から $h\Perf(F)$ である。
+これで式\eqref{eq:single}の第一行が従う。ここでの $F$ は
+式\eqref{eq:Dres}で $j^*L'$ として現れるので、重複度が保たれている。
+
+\subsection{負次数を使う局所化}
+
+\begin{lemma}\label{lem:neg}
+任意の $A,B\in\cQ$ について $\Hom^l_{\cQ}(A,B)$ は各次元が有限で、
+$l\gg0$ では零、$l\ll0$ では自然な写像
+\[
+             \Hom^l_{\cQ}(A,B)\longrightarrow
+                        \Hom^l_{\cS}(\bar GA,\bar GB)
+\]
+が同型である。さらに $\bar G$ の核は $\cQ_{\mathrm{prop}}$ であり、
+これを割った商から $\cS$ への写像は充満忠実である。
+\end{lemma}
+\begin{proof}
+まず $A,B$ を $\cD_{\mathrm{res}}$ の対象 $D,D'$ の像とする。
+引き戻し\eqref{eq:pull}の射の三角は
+\[
+ \RHom_{\cD_{\mathrm{res}}}(D,D')\longrightarrow
+       \RHom_F(GD,GD')\oplus\RHom_{\cQ}(A,B)
+       \longrightarrow\RHom_{\cS}(\bar GA,\bar GB)
+\]
+である。補題\ref{lem:period}は節点を仮定せず、主 Cartier 因子で成り立つ。
+$Y_d$ が滑らかで台が固有なので同補題の $H$ は有界であり、
+$F$ の射から $\cS$ への比較は十分高い次数で同型である。
+一方、$\Db(F)$ の射は下に有界である。
+$\cD_{\mathrm{res}}$ の固有性により、所要の両端の記述を得る。
+各次数の有限性は $F$ の固有性と同じ三角から従う。
+これらは直和因子に移る。
+
+$\bar GB=0$ なら、従って $B$ をどちらの変数に置いても全次元は有限である。
+$\bar GB\ne0$ なら、$u$ が与える二周期性により $\bar GB$ の自己射は
+全ての負の偶数次で非零である。十分低い次数でこれらは $B$ の自己射になる。
+従って $\ker\bar G=\cQ_{\mathrm{prop}}$ を得る。
+
+任意の $A$ に対し、十分大きな $k$ で周期同型
+$\bar GA[2k]\to\bar GA$ を射 $s\colon A[2k]\to A$ に持ち上げられる。
+その錐は核に入る。$\bar GA\to\bar GB$ を与えると、
+$s$ の像を前に合成した射も $k$ が十分大きければ持ち上がる。
+これで商での充満性を得る。忠実性については、零に移る屋根
+$A\leftarrow A'\to B$ を取る。右の射は $\bar G$ により零となる。
+十分大きな $k$ に対して $A'[2k]\to A'$ をさらに前置すると
+負次数での単射性で合成そのものが零となる。従って元の屋根も商で零である。
+全シフトで同じなので、増強付きの商関手が充満忠実である。
+\end{proof}
+
+\begin{proposition}\label{prop:Glocal}
+$\bar G$ と $G$ は直和因子完備化を含めて局所化であり、
+$\ker G\to\ker\bar G$ は同値である。
+\end{proposition}
+\begin{proof}
+$G$ の像は $\Db(F)$ を厚く生成する。実際、各中心から来る対象は
+$i_*G=R_{\mathrm{res}}$ の下で $\OO_C(e)$ になるから、
+$F$ 上でもその曲線の同じ層である。ここでは閉埋め込みの押し出しが
+コホモロジー層を検出することを使った。
+各曲線では二つの連続した次数の線束が生成する。
+$F=\sum C_i$ に対して各成分のイデアルを順に掛けて連接層をろ過すると、
+全積は零で各逐次商はその成分上の層である。
+従って $\bar G$ の像も $\cS$ を厚く生成し、補題\ref{lem:neg}で
+$\bar G$ が局所化となる。
+
+引き戻し\eqref{eq:pull}で $\ker G$ の対象は $(0,A)$、$\bar GA=0$ と書け、
+この対象を一変数とする射は $\cQ$ で計算できる。
+従って二つの核は同値である。
+さらに Drinfeld 商において核を通る導来余端が両側で同じである。
+補題\ref{lem:neg}の証明の三角で $\cQ$ の射から $\cS$ の射への写像の
+ファイバーは、$\cD_{\mathrm{res}}$ の射から $\Db(F)$ の射への
+写像のファイバーと同じである。ゆえに核を割ると後者も同型になる。
+既に示した生成で結論を得る。
+\end{proof}
+
+\subsection{Rabinowitz 深谷圏への移行}
+
+\begin{proof}[定理\ref{th:single}の証明の完結]
+$X_1$ は滑らかなアフィン多様体の Stein 構造で Weinstein 変形型である。
+背景類は零、標準束は自明で、次数付きスピンの対象を取る。
+従って \cite[定理1.1、命題6.4の前半]{GGV} が適用できる。
+実際、Weinstein 性から同文献の非退化性が従う。
+$\Perf\cW(X_1)$ から $\Perf\mathcal{RW}(X_1)$ への標準関手は
+$\cQ_{\mathrm{prop}}$ を零に送る。
+直和因子を取った後にも、この主張は同文献の Calkin 圏への米田関手で、
+点ごとに完全な加群が零になることから従う。
+従って命題\ref{prop:Glocal}から $\cS$ を経由する。
+
+もとの二つの幾何的対象 $A,B$ を取る。
+\cite[式(4.14)、(4.20)、(4.40)]{GGV} によると、標準関手は射複体上
+\[
+   \RHom_{\cQ}(B,A)^\vee[-3]\longrightarrow
+   \RHom_{\cQ}(A,B)\longrightarrow
+   \RHom_{\mathcal{RW}}(A,B)
+\]
+という三角の第二射である。左項は補題\ref{lem:neg}により下に有界である。
+従って第二射は十分低い次数で同型である。
+同じ補題から $\cS$ の射への比較も十分低い次数で同型である。
+よって $\cS$ から $\Perf\mathcal{RW}(X_1)$ への関手はこの二対象の間で
+十分低い次数で同型を誘導する。
+$\cS$ の周期同型を両側に使うと、任意の次数で同型となる。
+この引き戻しに、Rabinowitz 圏側で幾何学的な周期作用を先に選ぶ必要はない。
+これらの対象は両側を厚く生成するので同値が従う。
+最後の特別な記述は定理\ref{th:rigid}による。
+\end{proof}
+
+\begin{remark}
+\cite[系1.4]{GGV} では Koszul 双対性のもとで
+コンパクトな Lagrange 部分多様体の圏による商が使われる。
+ここでは負次数の安定性を用い、全ての型に対して
+$\cQ_{\mathrm{prop}}$ による商を同定した。
+これだけからコンパクトな Lagrange 部分多様体による
+$\cQ_{\mathrm{prop}}$ の生成を結論していない。
+\end{remark}
+
+\subsection{局所化の核の幾何学}
+
+\begin{proposition}\label{prop:null}
+$r\colon\widetilde W_d\to W_d$ を定理\ref{th:uniform}の解消とする。
+二超平面のミラー上の次の部分圏が一超平面の圏の固有対象に同値である。
+\[
+ \cQ_{\mathrm{prop}}\simeq
+ \ker\big(Rr_*\colon\Perf(\widetilde W_d)\longrightarrow\Db(W_d)\big).
+\]
+特にこの部分圏には $[3]$ による Serre 双対性がある。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:bl}の一括の爆発を $p_0\colon B_0\to B$ とし、
+その例外因子を $e\colon E'\to B_0$、射影を $q\colon E'\to F$、
+零切断の狭義変換を $j_0\colon Y_d\to B_0$ とする。
+逐次爆発は $r_0\colon\widehat B_d\to B_0$ を通り、
+$r_0^*(j_0Y_d)=jY_d,\ r_0^*E'=L'$ である。
+第一の等式は $x'/f_d$ のチャートがそのまま残ること、
+第二は $x'$ の零因子から従う。
+この射はファイバー次元一以下の解消である。
+実際、各爆発の中心は $B$ 上閉埋め込みなので、$B$ の一点上では
+毎段高々一点の逆像が射影直線に置き換わる。
+この状況での全導来圏の商定理は \cite[定理2.14]{BKS} を参照されたい。
+ここでは核の位置を直接調べる。
+
+$D'\in\cD_{\mathrm{res}}$ に対して $A'=Rr_{0*}D'$ とおくと、
+式\eqref{eq:p}から $Rp_{0*}(A'(-j_0Y_d))=0$ である。
+この消滅は $A'$ が $e_*q^*\Db(F)$ に属することと同値である。
+実際、$e_*q^*$ は有界連接圏でも充満忠実である。
+右随伴は $Rq_*e^!$ であり、Cartier 自己交叉で加わる項は
+相対 $\OO(-1)$ を含むため消える。
+この随伴の余単位の錐を $A''$ とする。
+$E'$ 上で $\OO(-j_0Y_d)$ は相対 $\OO(-1)$ だから、
+$A''(-j_0Y_d)$ は $p_0^*\Perf(B)$ と
+$e_*(q^*\Perf(F)\otimes\OO_{E'}(-1))$ の両側からの射が零である。
+この二組は \cite[定理C]{Khan} により $\Perf(B_0)$ を生成する。
+完全複体は準連接複体の消滅を検出するから $A''=0$ である。
+
+$P\in\Perf(F)$ に対して $r_0^*e_*q^*P$ は $hP$ を与える。
+実際、$P=i^*P'$ なら引き戻しは $\pi^*P'\otimes\OO_{L'}$ である。
+$E'$ の方程式が引き戻しても非零因子であることを使った。
+従ってこの族が生成する部分圏は $h\Perf(F)$ である。
+以上から $A'=0$ と $D'$ が $h\Perf(F)$ の右直交に属することが同値、
+すなわち $\ker G$ がこの制限の核である。
+
+逆に $Rr_{0*}D'=0$ を満たす任意の $D'\in\Perf(\widehat B_d)$ について
+$Rp_*(D'(-jY_d))=0$ である。式\eqref{eq:Dres}で
+$\cD_{\mathrm{res}}$ はこの消滅条件そのものである。
+実際、式\eqref{eq:p}で一方向は従い、残る $p^*B_1$ には
+$Rp_*\OO(-jY_d)=\OO_B$ で恒等関手を得る。
+従って $\ker Rr_{0*}=\ker G$ である。
+$r_0$ は $j_0Y_d$ の近くで同型なのでこの核の台は
+$W_d$ の特異集合の逆像内にある。これは固有で $jY_d$ と交わらない。
+従って開制限と台付きの延長で $\ker Rr_*$ と同値である。
+最後の双対性は滑らかな三様体 $\widetilde W_d$ の標準束が自明であることによる。
+\end{proof}
+
+\subsection{Brieskorn--Pham の場合との比較}
+
+次数一から三で $X_1$ を
+\[
+              P_4(a,t)=P(a)+t^m=1
+\]
+とできる。実際、第\ref{sec:milnor}節で $U=0$ だけを除き、
+変数を定数倍すればよい。この同定での Liouville 構造の比較は
+補題\ref{lem:milnor}の切り口の証明に重み一の変数一個を加えたものとなる。
+実 Euler 場に関する補正前の誤差が今は定数 $m$ であるため同じ評価で十分である。
+体積形式は留数であり、$H^1(X_1)=0$ なので次数構造も一致する。
+$P_4$ の重み和は $m+1$ であり、Calabi--Yau 型でない。
+
+この場合の他のミラーは Lekili--Ueda \cite[定理4.1、式(3.19)]{LUR}
+による。変数を $x=(a_1,a_2,a_3,t)$、指数を $p_1,p_2,p_3,p_4=m$ として
+\[
+ K=\big\{(\alpha_0,\ldots,\alpha_4)\in(\kk^*)^5\mid
+                \alpha_i^{p_i}=\textstyle\prod_{j=0}^4\alpha_j\
+                                      (1\le i\le4)\big\},\qquad
+ K_1=K\cap(\alpha_0=1)
+\]
+とおく。同定理の wrapped 圏に関する主張を用いれば次の二式を得る。
+\begin{equation}\label{eq:LU}
+\begin{aligned}
+ \cQ&\simeq\Dsg\big([\{P_4(x)=x_0x_1x_2x_3x_4\}/K]\big)^\natural,\\
+ \Dsg(F_d)^\natural&\simeq
+        \Dsg\big([\{P_4(x)=x_1x_2x_3x_4\}/K_1]\big)^\natural .
+\end{aligned}
+\end{equation}
+実際、第一式は式\eqref{eq:single}との合成である。
+右辺を $x_0\ne0$ へ制限すると $x_0=1$ とできる。
+この制限の核は固有対象に一致する。詳しくは、
+\cite[式(3.5)、(5.2)--(5.4)]{LUR} の行列因子化表示において、
+$x_0^m$ は次数 $-2$ の作用であり、これを可逆化するのが当該制限である。
+従って制限後に非零なら全自己射は無限次元である。
+逆に制限後に消える対象との射については、同変性を忘れた二周期の
+行列因子化間の射のコホモロジーは原点に台を持つ有限生成加群である。
+実際、特異点は $x_0$ 軸上にしかなく、軸上の原点以外では
+局所的に対象が零となる。従って全次元は有限である。
+同変射の各次数はその二つのコホモロジーから方程式の指標の各冪の
+成分を取って得られる。$K$ は対角化可能でこの指標は無限位数だから
+全次数を合わせても有限次元となる。これと式\eqref{eq:single}から第二式が従う。
+
+ここで参照した版の \cite[定理4.1]{LUR} の主張は Brieskorn--Pham 全般であるが、
+同稿の命題4.3の直前には $p_i>2$ の指定がある。
+次数一、二は指数二を一つ含むため、
+この二型での式\eqref{eq:LU}は同定理の記載通りの範囲に依存する比較としておく。
+本稿の定理\ref{th:uniform}、\ref{th:diskall}、\ref{th:single}の証明は
+同定理を用いていない。
