@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-28 / v0.8　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-28 / v0.9　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -10,13 +10,15 @@
 
 [全型の解消](papers/sections/uniform.tex) は有理楕円曲面の特定のファイバーを $xy$ で引き戻す。さらに [解消上の微分形式](papers/sections/hodge.tex) から、HMS と独立に中心上の加群を計算した。また、[mirror $P=W$](papers/sections/perverse.tex) と [相対コホモロジー](papers/sections/relative.tex) では全型の Hodge 数、Gysin 写像とモノドロミーを比較した。[ポテンシャル](papers/sections/potential.tex) を閉三様体の量子周期と照合し、[K3 の格子](papers/sections/lattice.tex) を楕円曲面の基底変換から求めた。これらは圏同値の証明案に依存しない。独立検証と新規性確認を残す。
 
+[別稿 v0.1](papers/reducible.tex) では、全境界が被約単純正規交叉で少なくとも一方が可約な場合も扱う。16 通りの成分の組を分類し、8 通りを積に帰着した。さらに 7 通りで正則ファイバーのミラーの負定値曲線に沿う爆発による証明案を記した。旗多様体で両方が可約な場合は四項式の円錐曲線束に帰着し、圏の同定を残す。
+
 ## 優先課題
 
 1. [超平面束の切断](papers/sections/pencil.tex) の円環の次数は停止解除後の非周期性でも確認した。切断の端と降下の関手の自然性を検証する。
 2. 低次数では補助束での弧の向き、次数構造と停止解除、二重被覆の作用の同変性を重点的に検証する。
 3. [節点](papers/sections/nodes.tex) での商の復元、[増強付きの局所化](papers/sections/linear.tex) の普遍性を点検する。別々の方法で出た不変量の一致と圏同値の証明を区別する。
 4. 一超平面補集合について、負次数での比較と Rabinowitz 圏への関手、次数 1, 2 での指数 2 を含む他の表示を検証する。
-5. 滑らかさを緩めて全境界が単純正規交叉である範囲の型分けと、既存の円錐曲線束の結果との対応を調べる。
+5. [可約境界の別稿](papers/reducible.tex) では [拡大極限](papers/sections/scaling.tex) の同時比較、[二対の整合性](papers/sections/compact.tex) を点検する。四項式を $x/y$ で射影し、正則な円環のモノドロミーと二つの消滅球面の貼り合わせを計算する。
 
 ## 共通原則と保存
 

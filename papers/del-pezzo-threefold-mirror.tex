@@ -1,81 +1,6 @@
-\RequirePackage{fix-cm}
-\documentclass[a4paper,11pt]{ltjsarticle}
-
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=25mm]{geometry}
-\usepackage{graphicx,booktabs}
-\usepackage{tikz}
-\usepackage[unicode,pdfusetitle,colorlinks=true,
-  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-
-\numberwithin{equation}{section}
-\theoremstyle{plain}
-\newtheorem{theorem}{定理}[section]
-\newtheorem{proposition}[theorem]{命題}
-\newtheorem{lemma}[theorem]{補題}
-\newtheorem{corollary}[theorem]{系}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{定義}
-\newtheorem{assumption}[theorem]{仮定}
-\newtheorem{example}[theorem]{例}
-\newtheorem{conjecture}[theorem]{予想}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{注意}
-\renewcommand{\proofname}{証明}
-
-\newcommand{\proofstep}[1]{%
-  \par\addvspace{0.5\baselineskip}%
-  \noindent\textbf{#1}\enspace\ignorespaces
-}
-
-
-\newcommand{\kk}{\mathbb C}
-\newcommand{\ZZ}{\mathbb Z}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\AAf}{\mathbb A}
-\newcommand{\GG}{\mathbb G}
-\newcommand{\OO}{\mathcal O}
-\newcommand{\Cat}{\mathcal C}
-\newcommand{\cD}{\mathcal D}
-\newcommand{\cP}{\mathcal P}
-\newcommand{\cQ}{\mathcal Q}
-\newcommand{\cS}{\mathcal S}
-\newcommand{\cW}{\mathcal W}
-\newcommand{\fm}{\mathfrak m}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\HH}{\mathrm{HH}}
-\newcommand{\SH}{\mathrm{SH}}
-\newcommand{\Db}{D^b_{\mathrm{coh}}}
-\newcommand{\Dsg}{D_{\mathrm{sg}}}
-\newcommand{\dual}{^{\vee}}
-\DeclareMathOperator{\Ind}{Ind}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\Gr}{\operatorname{Gr}}
-\newcommand{\Cone}{\operatorname{Cone}}
-\newcommand{\fib}{\operatorname{fib}}
-\newcommand{\Perf}{\operatorname{Perf}}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\RHom}{RHom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator{\Res}{Res}
-\DeclareMathOperator{\im}{im}
-\DeclareMathOperator{\coker}{coker}
-\DeclareMathOperator{\supp}{Supp}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\tors}{tors}
-\DeclareMathOperator{\Bl}{Bl}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\ch}{ch}
-\DeclareMathOperator{\Tr}{Tr}
-\DeclareMathOperator{\thick}{thick}
-\DeclareMathOperator{\pr}{pr}
-\DeclareMathOperator{\Sym}{Sym}
-\DeclareMathOperator{\Specan}{Specan}
+\input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.8}
+\newcommand{\PaperVersion}{0.9}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -117,6 +42,8 @@ $E$ は連結な楕円曲線である。$S+T$ は単純正規交叉反標準因�
 $X$ はアフィンである。ここでは「超平面」を $|H|$ の元の意味に用いる。
 $H$ が非常に豊富でない次数 $1,2$ も扱う。指数をちょうど $2$ に限る場合は
 $(\PP^3,2\OO(1))$ を除く。特異な三様体や非横断的な境界は仮定に含めない。
+和が単純正規交叉でも一元が可約なときは例\ref{ex:toric}のように結論が変わる。
+その場合は別稿『del Pezzo 三様体の可約超平面切断と wrapped 深谷圏』で扱う。
 
 $X$ の Liouville 構造は $S+T$ を定める切断の正曲率計量による二乗ノルムの
 負の対数から作り、十分大きな正則レベルで切って完備化する。
