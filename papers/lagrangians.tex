@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -22,6 +22,11 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 初めの二例には向き付けや Maslov 類の仮定なしに閉完全ラグランジュ
 部分多様体が存在しないことを導く。次数五と旗多様体では、既約局所系の個数と
 正標数の量子積を用い、閉完全次数付きのものの位相型を三次元球面に絞る。
+また、二つの非存在例を除く七型で、斉次な方程式の族のモノドロミーから
+全固有対象を生成する閉完全ラグランジュを構成する。
+この生成は一枚を戻す際の任意の次数の巡回分岐被覆にも成り立つ。
+部分領域への制限を用いて、その生成系を二枚の補集合へ持ち上げ、
+ミラーの解消からの押し出しの核を幾何的に実現する。
 \end{abstract}
 \tableofcontents
 
@@ -63,6 +68,15 @@ $9,8,7,6,5,3$ である \cite[定理22.1、$h=1$]{DPX}。
 \textbf{有理数体上のミラー同値は仮定しない。}
 複素係数の停止付き同値で、複素数体の自己同型による作用を追跡する。
 
+二枚を除いた多様体には別の帰結がある。
+定理\ref{th:actual}では七つの型について消滅球面の組を構成する。
+これを基底の一つのハンドルを経由して持ち上げると、二枚の補集合の
+ミラーで解消からの押し出しの核を生成する（定理\ref{th:exceptional}）。
+$h=1$ のとき、球面の代わりに有理ホモロジー球面を許せば、
+この七型とそのような部分多様体を持つ型は一致する。
+他の二型では全ての閉完全ラグランジュが切断の比に対して
+非零の巻数を持つ（系\ref{cor:winding}）。
+
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
 $A$ 型 Milnor ファイバーの有限商である有理ホモロジー球体のうち
@@ -90,6 +104,9 @@ $A$ 型 Milnor ファイバーのラグランジュ有理ホモロジー球面�
 \input{sections/augmentation}
 \input{sections/galois}
 \input{sections/closedlag}
+\input{sections/compgen}
+\input{sections/spheres}
+\input{sections/handle}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

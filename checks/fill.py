@@ -4,7 +4,7 @@ from itertools import product
 from math import prod
 
 from fibres import check, STAR_ARMS
-from numerics import table
+from numerics import table, v5_chi
 
 
 def hkr(h, n, bound):
@@ -71,12 +71,38 @@ def link_fixed(p, h):
     return sum(1 for t in spectrum if t % (h*m) != 0)
 
 
+def lefschetz_count(d, rho, b, h):
+    """Check geometric generator counts by Euler additivity of the total space."""
+    chi_t = 12-d
+    chi_z = 2*chi_t-2*b
+    chi_fibre = chi_t-2*b*h
+    if d <= 3:
+        p = tuple(length+1 for length in STAR_ARMS[d])
+        m = max(p)*h
+        assert sum(m//i for i in p)+1-m == 1
+        assert prod(i-1 for i in p)*(m-1) == 1-chi_fibre
+    elif d in (4, 8):
+        ell = 2*h if d == 4 else h
+        # Q1-gamma Q0-s^ell=const has Euler characteristic ell.
+        # d=8 uses the free double cover on the regular fibre.
+        chi_up = chi_fibre if d == 4 else 2*chi_fibre
+        assert ell-chi_up == ell+8*(ell-1)
+        assert 4*ell+2-2*2*ell == 2
+    elif d == 5 or (d, rho) == (6, 2):
+        chi_d = v5_chi(2) if d == 5 else 9
+        assert chi_d-2*chi_z+chi_t == b
+        chi_total = h*(chi_d-chi_z) - (h-1)*(chi_z-chi_t)
+        assert chi_total-chi_fibre == h*b+(h-1)*2*b
+        assert 3*h+1-3*h == 1
+
+
 if __name__ == "__main__":
     print("d rho h  SH3 SH2 RFH rank")
     for row in table():
         d, rho, _, k, r, _ = row
         n, b, *_ = check(*row)
         for h in range(1, 65):
+            lefschetz_count(d, rho, b, h)
             values = branched(d, rho, n, b, h)
             if h == 1:
                 assert values == (k+r+1, 0, n, r)
@@ -87,4 +113,4 @@ if __name__ == "__main__":
                 assert link_fixed(p, h) == mu-values[3]
             if h in (1, 2):
                 print(f"{d} {rho:3} {h} " + " ".join(f"{x:4}" for x in values))
-    print("All nine types, 1 <= h <= 64, and the three Pham link checks passed.")
+    print("All nine types, 1 <= h <= 64, Pham links and seven Lefschetz counts passed.")

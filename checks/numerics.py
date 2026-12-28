@@ -16,21 +16,23 @@ def complete_intersection_chi(weights, equations):
     return d, d * c[3]
 
 
-def v5_chi():
-    """Schur integral on Gr(2,5). Factor out (u-v)(u+v)^3, keep degree 3."""
+def v5_chi(codim=3):
+    """Schur integral on Gr(2,5) for the threefold or fourfold section."""
+    assert codim in (2, 3)
+    dim = 6 - codim
+    # c(T)=(1+u)^5 (1+v)^5 / ((1-(u-v)^2)(1+u+v)^codim).
     value = 0
-    for i in range(4):
-        for j in range(4 - i):
-            for b in range(2):
-                c = 3 - i - j - 2 * b
-                if c < 0:
-                    continue
-                coeff = comb(5, i) * comb(5, j) * (-1)**c * comb(2 + c, 2)
-                # [u^4 v^3] u^i v^j (u-v)^(1+2b) (u+v)^(3+c)
-                for e in range(2 + 2 * b):
-                    if 0 <= 3 - j - e <= 3 + c:
-                        value += (coeff * (-1)**e * comb(1 + 2*b, e)
-                                  * comb(3 + c, 3 - j - e))
+    for i in range(dim+1):
+        for j in range(dim+1-i):
+            for b in range((dim-i-j)//2+1):
+                c = dim - i - j - 2*b
+                coeff = (comb(5, i)*comb(5, j)*(-1)**c
+                         * comb(codim-1+c, codim-1))
+                # [u^4 v^3] u^i v^j (u-v)^(1+2b) (u+v)^(codim+c)
+                for e in range(2 + 2*b):
+                    if 0 <= 3-j-e <= codim+c:
+                        value += (coeff * (-1)**e * comb(1+2*b, e)
+                                  * comb(codim+c, 3-j-e))
     return value
 
 
