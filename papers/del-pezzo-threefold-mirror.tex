@@ -1,0 +1,130 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces
+}
+
+
+\newcommand{\kk}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\Db}{D^b_{\mathrm{coh}}}
+\newcommand{\Dsg}{D_{\mathrm{sg}}}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\supp}{Supp}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\tors}{tors}
+\DeclareMathOperator{\Bl}{Bl}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Specan}{Specan}
+\newcommand{\PaperDate}{2026年12月28日}
+\newcommand{\PaperVersion}{0.1}
+\title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+反標準類の半分を表す二つの因子を除いた del Pezzo 三様体を考える。
+その wrapped 深谷圏の Hochschild コホモロジーを中心上の加群として調べ、
+中心の座標を指定せずに偏極三様体の九つの変形型を区別する。
+Picard 数が一より大きいとき、二つの境界から来る部分を結ぶ行列が現れる。
+この行列を先に決定しなくても、捩れ加群の局所構造から次数と Picard 数を復元できる。
+\end{abstract}
+\tableofcontents
+
+\section{序論}\label{sec:intro}
+滑らかな複素射影三様体 $Z$ と豊富な Cartier 因子 $H$ で $-K_Z\sim 2H$
+となるものを考える。相異なる滑らかな $S,T\in|H|$ が横断的に交わるとし、
+\[
+ E=S\cap T,\qquad X=Z\setminus(S\cup T),\qquad
+ \Cat(X)=\Perf\cW(X;\kk)
+\]
+とおく。随伴公式と豊富性により $S,T$ は同次数の del Pezzo 曲面であり、
+$E$ は連結な楕円曲線である。$S+T$ は単純正規交叉反標準因子で、
+$X$ はアフィンである。ここでは「超平面」を $|H|$ の元の意味に用いる。
+$H$ が非常に豊富でない次数 $1,2$ も扱う。指数をちょうど $2$ に限る場合は
+$(\PP^3,2\OO(1))$ を除く。特異な三様体や非横断的な境界は仮定に含めない。
+
+$X$ の Liouville 構造は $S+T$ を定める切断の正曲率計量による二乗ノルムの
+負の対数から作り、十分大きな正則レベルで切って完備化する。
+対数体積形式による整数次数、背景類零、係数 $\kk$ を用いる。$\Perf$ は
+シフト、有限錐、直和因子を加える操作を含む。圏と関手は増強付きで考え、
+同値は $\kk$ 線形で整数次数を保つものとする。
+
+本研究の出発点は『楕円境界を持つアフィン三次元多様体のホモロジー的ミラー対称性』
+\cite{EL} である。同稿の三次型と二次式による例を、$Z$ 上の超平面束という
+共通の視点で捉える。$S\setminus E$ の曲面ミラーは
+Hacking--Keating \cite[定理4.9、第6.3節]{HK} によって与えられる。
+三次元の問題にはさらに、束の特異値でどの圏を貼り合わせるかという情報が要る。
+その制約として、まずミラー同値を使わずに全次数の不変量を求める。
+\begin{theorem}\label{th:distinguish}
+次数環 $\HH^*(\Cat(X))$ から $H^3,\rho(Z),b_3(Z)$ が決まる。
+従って表\ref{tab:types}の異なる行から来る圏は森田同値でない。
+\end{theorem}
+これは \cite[「二つの境界成分と三次 Hochschild コホモロジーの捩れ」]{EL}
+の Picard 数一での計算を拡張する。証明は第\ref{sec:sh}節に与える。
+同じ行のすべての対は滑らかな対として変形同値であり、同じ圏を与える。
+
+\input{sections/geometry}
+\input{sections/hochschild}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
