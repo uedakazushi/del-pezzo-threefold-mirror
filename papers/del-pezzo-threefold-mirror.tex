@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.15}
+\newcommand{\PaperVersion}{0.16}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -34,6 +34,9 @@ Landau--Ginzburg 模型となる。完全トーラスの局所系の族と最高
 対数 PSS の二つの生成元をこの符号で規格化した座標に対応させる。
 完全かつ次数付きのラグランジュ三トーラスの円板ポテンシャルはこの模型と
 代数的変異で結ばれ、係数が非零な項の指数は一次ホモロジー全体を生成する。
+逆に、標準の多項式の順序付き因数分解の全てに対し、
+二次元トーラスが作用する特殊な対を用いて完全トーラスを構成する。
+反標準因子を比例する二つの豊富因子に分解した場合も調べる。
 K3 ファイバーの固定格子を楕円束の二重被覆から決定する。
 \end{abstract}
 \tableofcontents
@@ -255,6 +258,17 @@ Lutz \cite[付録、定理8.4]{HK} の曲面上の分解と、楕円曲面上の
 ここで対象とするのは二切断の補集合で完全かつ次数付きのトーラスであり、
 $Z$ のすべての単調トーラスについての主張ではない。
 
+第\ref{sec:proportional}節では $S,T$ を数値的に比例する豊富因子として、
+追加の二例とその有限被覆も含めて分類する。$\PP^3$ の二つの二次曲面と、
+\cite{EL} の三次曲面と平面では、同じ単調トーラスを完全かつ次数付きに
+できるかどうかが異なる。
+第\ref{sec:realization}節では全十一型で標準の二変数多項式の分解を
+ラグランジュ・トーラスにより実現する。二次元トーラスの軌道を円周上に並べ、
+円板がどの成分を通るかを零極で指定する。
+分岐被覆でポテンシャルの冪を作る \cite[定理3.11]{EA} と比較して、
+中間の分解も特異値の選択により直接得られる。
+各円板の正則性と平滑化、計数の符号の議論は圏同値によらない。
+
 第\ref{sec:lattice}節の定理\ref{th:lattice}では、\cite[定理1.4]{Mod} による
 標準模型の固定格子の双対性を、楕円曲面の特異ファイバーを使って計算する。
 二重被覆の反不変部分には middle convolution が現れる。
@@ -293,6 +307,8 @@ $Z$ のすべての単調トーラスについての主張ではない。
 \input{sections/potential}
 \input{sections/normalization}
 \input{sections/toruscharts}
+\input{sections/proportional}
+\input{sections/realization}
 \input{sections/lattice}
 \bibliographystyle{alpha}
 \bibliography{references}
