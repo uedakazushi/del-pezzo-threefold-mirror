@@ -121,3 +121,66 @@ for outer, inner, p in product(range(1, 10), range(9), range(3)):
                     assert eval_in + 1 < 10*(eval_in - 1 + (2-p))
     assert outer + p + inner + 1 + (2-p) == budget
 print("thin and long annulus budget samples OK (no analytic gluing test)")
+
+# Levelled words: test ALL cuts, including empty sides and p=0.
+from itertools import combinations
+P, Qright = 6, 8
+T = P + Qright
+cuts = 0
+for length in range(1, 10):
+    for seq in combinations(range(-4, 5), length):
+        weights = [j-i for i, j in zip(seq, seq[1:])]
+        x, y = P+seq[0], Qright-seq[-1]
+        assert x > 0 and y > 0 and x+y+sum(weights) == T
+        for h in range(length):
+            for j in range(h, length):
+                left, right = sum(weights[:h]), sum(weights[j:])
+                assert (x+left, y+right) == (P+seq[h], Qright-seq[j])
+                top = T+seq[h]-seq[j]
+                assert top+sum(weights[h:j]) == T
+                for q in (0, 1):
+                    for w in range(1, x+y+1-q):
+                        for consumed in range(q+1):
+                            assert w+left+right+consumed+(q-consumed) <= top
+                cuts += 1
+print("fixed-weight splits and truncations OK:", cuts, "cuts")
+
+# Direct determinant for the root bubble, at smoothing parameter 1.
+# Columns: outward normal, residual positions, old moduli, free bubble points.
+# Rows: insertion positions in boundary order, then old moduli.
+def root_sign(a, c, d, n):
+    r = a+c
+    xs = [Q(-a+i, a) for i in range(a)] + [Q(i+1) for i in range(c)]
+    rows = list(range(a))+list(range(a+d, r+d))
+    mat = zeros(r+d+n)
+    for t, (row_index, x) in enumerate(zip(rows, xs)):
+        mat[row_index, 0] = 1/x  # z=-epsilon/x
+        if t:
+            mat[row_index, n+d+t] = 1/(x*x)
+    for i in range(d):
+        mat[a+i, 1+i] = 1
+    for i in range(n):
+        mat[r+d+i, 1+d+i] = 1
+    return (-1 if mat.det() < 0 else 1) * (-1)**max(0, a-1)
+
+
+def triangular(x):
+    return x*(x+1)//2
+
+
+for a, c, d, n in product(range(5), range(5), range(4), (1, 2)):
+    r, k = a+c, a+c+d
+    if not r:
+        continue
+    domain = c*d+a+(r-1)*(n+d)
+    assert root_sign(a, c, d, n) == (-1)**domain
+    for m in (0, 1):
+        inputs = a*d+r*(n+d)+a*m
+        twist = triangular(k)+triangular(d)+triangular(r)+c+(a+1)*m
+        assert (domain+inputs+twist-n-k-m) % 2 == 0
+for a, c, j in product(range(8), range(8), range(2, 10)):
+    r, k = a+c, a+c+j
+    domain = a+(j-2)*(a+1)
+    twist = triangular(k)+triangular(j)+triangular(r+1)+a+1
+    assert (domain+c*(j-2)+twist-k) % 2 == 0
+print("root Jacobians and sign parities OK (no determinant-line or gluing test)")
