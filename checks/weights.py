@@ -52,7 +52,7 @@ def stabilizer(exponents, ell):
 
 
 def cubic_stop():
-    """Cubic-stop, Lemma 2.2 and the last chart of Theorem 1.1."""
+    """Cubic-stop, the coarse quotient, Lemma 2.2 and the blow-up chart."""
     # Nonempty faces of the join. Boundary matrices are computed over Q.
     from fractions import Fraction
     from itertools import combinations
@@ -80,6 +80,14 @@ def cubic_stop():
 
     # Additive exponents on a, b, z, v (the exponent on c is zero).
     group = [h for h in product(range(3), repeat=4) if sum(h) % 3 == 0]
+    # On c=1, the invariant monomials have four congruent exponents.
+    residues = {e for e in product(range(3), repeat=4)
+                if all(sum(i*j for i, j in zip(e, h)) % 3 == 0 for h in group)}
+    assert residues == {(i,)*4 for i in range(3)}
+    # On abz != 0 eliminate v. On zv != 0 only the free order-three kernel remains.
+    assert {h[:3] for h in group} == set(product(range(3), repeat=3))
+    assert {h for h in group if h[2:] == (0, 0)} == {
+        (j, -j % 3, 0, 0) for j in range(3)}
     quotient = {(a, b, z, v): ((-a-b) % 3, z) for a, b, z, v in group}
     assert len(group) == 27 and len(set(quotient.values())) == 9
     kernel = {h for h, w in quotient.items() if w == (0, 0)}
