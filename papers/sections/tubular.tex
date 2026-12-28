@@ -1,0 +1,204 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{次数一から三の有理楕円曲面と軌道体曲線}\label{sec:tubular}
+
+\subsection{三つの指数}
+ここから次数 $1,2,3$ の場合を扱う。表\ref{tab:low}の指数を用い、
+$m=\max p_i,\ b_i=m/p_i,\ \mu=\prod_i(p_i-1)$ とする。この三組では
+\[
+       \sum_i 1/p_i=1,\qquad \sum_i b_i=m,\qquad
+       \mu=\sum_i p_i-1,\qquad m\mu=N.
+\]
+$\mu$ は以下の孤立特異点の Milnor 数でもある。
+
+\begin{table}[htbp]\centering
+\caption{三つの指数と有限特異ファイバー。$c=\prod_i p_i^{b_i}$。}
+\label{tab:low}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$d$ & $(p_1,p_2,p_3)$ & $(b_1,b_2,b_3)$ & $m$ & $\mu$ & $w=0$ & $w=c$ & $c$\\
+\midrule
+1 & $(6,3,2)$ & $(1,2,3)$ & 6 & 10 & $\mathrm{II}^*$ & $I_1$ & 432\\
+2 & $(4,4,2)$ & $(1,1,2)$ & 4 & 9 & $\mathrm{III}^*$ & $I_1$ & 64\\
+3 & $(3,3,3)$ & $(1,1,1)$ & 3 & 8 & $\mathrm{IV}^*$ & $I_1$ & 27\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+重み $b_i$ の変数 $a_i$ を使い $P(a)=\sum_i a_i^{p_i},\ D(a)=a_1a_2a_3$ とする。
+以下の有限群と指標を取る。
+\[
+ Q=\Big(\prod_i\mu_{p_i}\Big)/\{(\zeta^{b_i})_{i=1}^3\mid\zeta\in\mu_m\},
+ \qquad \chi(\alpha)=\big(\alpha_1\alpha_2\alpha_3\big)^{-1}.
+\]
+$\sum b_i=m$ なので指標は商を通る。
+\[
+ \begin{aligned}
+ T_*&=\{P(a)+uD(a)=0\}\subset\PP(b_1,b_2,b_3)\times\AAf^1_u,\\
+ \alpha(a_i,u)&=(\alpha_i a_i,\chi(\alpha)u),\qquad
+ \mathcal T=[T_*/Q],\qquad
+ i\colon\mathcal A=\{u=0\}\lhook\joinrel\longrightarrow\mathcal T.
+ \end{aligned}
+\]
+ここで $u=0$ とは、半不変な座標で切る Cartier 因子を表す。
+$w=(-u)^m$ が粗空間上の正則関数である。
+
+\begin{proposition}\label{prop:lowY}
+$\mathcal T$ は標準束が自明な滑らかな曲面スタックで、
+$\mathcal A$ は粗空間 $\PP^1$、三つの軌道点の位数 $p_1,p_2,p_3$ の曲線である。
+$\mathcal T$ の粗空間 $Y'_d=T_*/Q$ は
+\begin{equation}\label{eq:normal}
+     (A_1+A_2+A_3)^m=w\prod_i A_i^{b_i}
+     \quad\text{in }\PP^2_{[A_1:A_2:A_3]}\times\AAf^1_w
+\end{equation}
+の正規化である。その最小解消 $Y_d$ は無限遠の $I_d$ を除いた有理楕円曲面で、
+有限特異ファイバーは表\ref{tab:low}の通りである。
+\end{proposition}
+\begin{proof}
+曲面上では少なくとも二座標が非零で、その二重みは互いに素である。
+従って重み付き射影空間の特異点を避ける。$D\ne0$ では $u$ 微分、
+$D=0$ では非零な $a_i$ に関する微分により滑らかである。
+重み付き Euler 場を体積形式に縮約してから方程式の留数を取ると、
+重み和の等式と $\chi$ の定義から不変で非消滅な二形式を得る。
+全座標が非零のとき作用は自由である。$a_i=0$ で他の二座標を固定するよう
+代表を選べば、残る作用は $\mu_{p_i}$ のみである。
+点の局所座標 $x=a_i,y=u$ に関して $(x,y)\mapsto(\zeta x,\zeta^{-1}y)$ と書ける。
+ここでは重み付き座標を局所的に自明化した。従って非自明な固定群があるのは
+$a_i=u=0$ の三軌道である。
+
+$A_i=a_i^{p_i}$ とおく写像は有限である。実際、射影平面への冪写像と
+底の冪写像はともに有限である。$D\ne0$ で $A_i$ の根を取れば
+$u=-P/D$ と決まり、選択の違いは $Q$ の作用である。
+式\eqref{eq:normal}は $w$ について原始的な一次式なので既約で、
+粗空間からの有限双有理射が正規化となる。同様に $\mathcal A$ の粗空間は直線
+$\tau=A_1+A_2+A_3=0$ である。
+
+平面の座標三角形の各辺 $A_i=0$ で、$\tau=0$ との交点から始め、
+辺の狭義変換に沿い $p_i$ 回ずつ点を吹く。得られる曲面を $B'$、
+三角形の狭義変換を $D'$、直線の狭義変換を $J$ とする。
+直線類の引き戻しを $H'$、第 $i$ 辺での第 $j$ 例外因子の全変換を
+$\Gamma_{ij}$ とおく。各基点の近くで $r=A_i$ と $\tau$ を局所座標とすると
+\[
+                 w=\text{単元}\cdot(\tau^{p_i}/r)^{b_i}.
+\]
+正規化は局所的に $q=\tau^{p_i}/r$ を付加した $rq=\tau^{p_i}$ である。
+これは整で、正規であり、元と同じ関数体を持つ。$b_i>1$ では正規化を省けない。
+第 $j$ 回の爆発で $r=\tau^j r_j$ のチャートを使うと、
+$j=p_i$ で基点が解消し、$j<p_i$ で現れる
+$E_{ij}=\Gamma_{ij}-\Gamma_{i,j+1}$ は自己交点 $-2$ の鎖となる。
+以上から $Y_d=B'\setminus D'$ であり、
+\begin{equation}\label{eq:star}
+       F_d=(w=0)=mJ+\sum_i\sum_{j=1}^{p_i-1} b_i(p_i-j) E_{ij},
+       \qquad J\sim H'-\sum_i\Gamma_{i1}.
+\end{equation}
+$J^2=-2$ で、各鎖の $E_{i1}$ と一点で交わる。これが表の星形のファイバーである。
+重複度の和は $m+\sum_i m(p_i-1)/2=m\mu/2$ である。
+
+無限遠の因子は三辺の狭義変換に重複度 $b_i$ をつけたもので、自己交点は
+それぞれ $1-p_i$ である。次数二では $(-1)$ 辺を縮めると二点で交わる
+二本の $(-2)$ 曲線になる。次数一ではさらに $(-1)$ 曲線を縮めると
+一つの節点を持つ有理曲線になる。次数三では初めから $I_3$ である。
+$D'$ は反標準で、これらの収縮後に無限遠は被約反標準因子 $I_d$ となる。
+最後の例外曲線のうち $b_i=1$ のものが切断を与え、
+Stein 分解から一般ファイバーは連結、随伴公式から種数一である。
+
+最後に $w\ne0$ の臨界点は $D\ne0$ にある。対数微分により
+$A_i/\tau=b_i/m=1/p_i$ であり、ただ一つ、値は $c$ である。
+$\tau=1$ 上で対数の Hessian は正定値対角行列
+$\mathrm{diag}(b_i p_i^2)$ の $\sum \mathrm dA_i=0$ への制限なので非退化である。
+従って有限の残りは $I_1$ である。例えば種数一の相対極小性は
+ファイバーが反標準に線形同値であることから従い、節点が一個のとき
+有理尾はない。
+\end{proof}
+
+\subsection{標識を含む McKay 対応}
+
+$\pi_c\colon\mathcal A\to\PP^1$ を粗空間への射とし、
+$L_e=\pi_c^*\OO(e)$ とおく。第 $i$ 軌道点で接指標を $\xi$ とし、
+その $l$ 乗の単純層を $S_{i,l}$ とする。第二添字は $p_i$ を法とする。
+
+\begin{lemma}\label{lem:mc}
+以下は $\Perf(\mathcal A)$ の充満強例外列である。
+\begin{equation}\label{eq:strong}
+    \mathcal E=\Big(L_{-1},L_0,
+       \big(S_{i,1-j}[j-1]\big)_{1\le i\le3,\ 1\le j<p_i}\Big).
+\end{equation}
+一つの共変同値 $\Psi\colon\Perf(Y_d)\to\Perf(\mathcal T)$ で
+\[
+  \OO_J(e)\longmapsto i_*L_e,\qquad
+  \OO_{E_{ij}}(-1)[j]\longmapsto i_*S_{i,1-j}[j-1]
+\]
+とできる。例外列の相異なる二項間で $i_*$ は順向きの射を全次数で保つ。
+\end{lemma}
+\begin{proof}
+\proofstep{単純層と法束}
+局所自由解消の写像は
+$\OO\otimes\xi^{l-1}\xrightarrow{x}\OO\otimes\xi^l$ である。
+従って同一点で $\Ext^1(S_l,S_{l'})$ は $l'=l-1$ のときだけ一次元で、
+$\Ext^1(S_l,L_e)$ は $l=1$ のときだけ一次元である。
+$L_e$ からは $S_0$ にだけ零次の射がある。
+粗空間への直像は完全であり $\pi_{c*}\OO=\OO$ なので、
+列内で異なる項の間の射は全て零次にあり、次のもので尽くされる。
+\[
+  L_{-1}\xrightarrow{\ \kk^2\ }L_0,\qquad
+  L_e\longrightarrow S_{i,0}\ (e=-1,0),\qquad
+  S_{i,1-j}[j-1]\longrightarrow S_{i,-j}[j]\ (j<p_i-1).
+\]
+指定しない矢は一次元である。自己射は単位のみである。
+最初の二項は粗空間からの引き戻しを全て生成する。
+粗点の構造層を引き戻した $\OO/(x^{p_i})$ の $x$ 進ろ過で
+$S_0,S_{-1},\ldots,S_1$ が順に現れるから、欠けた $S_1$ も生成される。
+任意の連接層 $B$ について $\pi_c^*\pi_{c*}B\to B$ の核と余核は
+この三点に台を持つ。これで充満性を得る。
+法束は $\omega_{\mathcal A}$ である。Cartier 因子の自己交叉三角により
+押し出したときに加わる項は逆向きの射の双対の $[-2]$ シフトであり、
+順向きには消える。
+
+\proofstep{クラスター}
+Bridgeland--King--Reid \cite[定理1.2]{BKR} を滑らかな準射影曲面
+$T_*$ と二形式を保つ有限群 $Q$ に適用する。$Q$-Hilbert スキームは
+クレパント解消、従って最小解消 $Y_d$ である。
+普遍族の両射影を $p,q$ とすると $\Phi=Rq_*p^*$ は
+$\Perf(Y_d)$ から $\Perf(\mathcal T)$ への同値である。
+一軌道の完備近傍は各点の完備近傍の非交和であり、クラスターは
+一点で安定化群のクラスターを計算して残りへ移せばよい。
+実際、$p_0=p_i$ と略記すると各点の局所代数には $\mu_{p_0}$ の指標が
+一度ずつ現れる。これは自由軌道からの平坦な極限で各点に分けて見ればよい。
+軌道内の点の小近傍を分離すれば、各成分は自由な安定化群軌道の極限である。
+$x,y$ の指標は互いに逆であり、$xy$ は不変だから、各指標空間に必要な単項式は
+$x$ か $y$ の冪で足りる。
+普遍代数の基底と関係式は $0\le k\le p_0-1$ について
+\[
+ \begin{gathered}
+ (1,x,\ldots,x^{p_0-1-k},y,\ldots,y^k),\\
+ x^{p_0-k}=\alpha y^k,\qquad
+ y^{k+1}=\beta x^{p_0-1-k},\qquad xy=\alpha\beta .
+ \end{gathered}
+\]
+実際、基底を選ぶには非零な $x$ の冪を優先し不足分を $y$ の冪で補える。
+最初の二式は指標の一致による。第三式は結合律から従う。
+逆にこれらの関係式で基底の張る自由加群への $x,y$ の作用を定めると
+両者は可換で、$1$ が生成する。従ってこの二変数がチャートの座標である。
+
+$k=0$ で $J$ は $\beta=0$ であり、普遍族はその上で $y=0,\ x^{p_0}=\alpha$
+となる。自由軌道上と合わせて、制限した普遍族から $\{u=0\}\subset T_*$
+への射は同型である。従って $\Phi(\OO_J(e))=i_*L_e$ である。
+$E_{ij}$ は $k=j-1$ の $\alpha=0$ と $k=j$ の $\beta=0$ を
+$\alpha_{\mathrm{new}}=\beta_{\mathrm{old}}^{-1}$ で貼った曲線である。
+基底変換で変わるのは $x^{p_0-j}$ と $y^j=\beta_{\mathrm{old}}x^{p_0-j}$ だけで、
+この項は次数一の直線束となる。関数 $x$ の指標は $\xi^{-1}$ なので
+この項の指標は $\xi^j$ である。他は自明束であり、$\OO(-1)$ を掛けて
+コホモロジーを取るとこの一項の定数だけが残る。
+従って $\Phi(\OO_{E_{ij}}(-1))=i_*S_{i,j}$ となる。
+
+\proofstep{共変同値の選択}
+構造層への導来双対を $\mathbb D$、冪写像を $g\colon\mathcal T\to\PP^2$ として
+\[
+    \Psi=\big(\OO_{\mathcal T}(-\mathcal A)\otimes g^*\OO(-2)\big)
+               \otimes\mathbb D_{\mathcal T}\Phi\mathbb D_{Y_d}
+\]
+とする。$J,E_{ij}$ での双対は $\OO(e)$ を $\OO(-2-e)[-1]$ に移し、
+$\mathcal T$ 上では
+$\mathbb D i_*L_e=i_*(L_{-e}\otimes\omega_{\mathcal A})[-1]$、
+$\mathbb D i_*S_{i,j}=i_*S_{i,-j}[-2]$ である。
+最後のテンソル因子の指標は $\xi$ だから所要の式を得る。
+\end{proof}

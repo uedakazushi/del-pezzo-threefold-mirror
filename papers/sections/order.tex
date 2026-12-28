@@ -1,0 +1,181 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{モノドロミーが強制する順序と低次数の商表示}\label{sec:order}
+
+\subsection{捻りの周期}
+
+\begin{lemma}\label{lem:lowperiod}
+$P_h+1$ の円板で式\eqref{eq:arcs}の球面を与える区別路を選ぶ。
+その時計回りの順を $V_1,\ldots,V_\mu$ とし、$T_V$ を正の球面捻りとする。
+積は右から作用させる。このとき
+\[
+                 F_*=T_{V_1}\cdots T_{V_\mu},\qquad F_*^m\simeq\id .
+\]
+\end{lemma}
+\begin{proof}
+命題\ref{prop:match}、補題\ref{lem:mc}により、各球面に対して
+他の球面から全次元一の射を持つ組がある。従って補題\ref{lem:onemeet}により、
+各捻りは全 wrapped 圏で次数のシフトを除き正の幾何学的 Dehn 捻りである。
+正の周回を各路に沿った小周回に分けると、時計回りの列の末尾から順に
+正の小周回をたどる。この規約で \cite[命題1.15]{SePL} により $F_*$ が
+円板全体の一周に対応する。
+
+完備化したファイバー上でこの周回の $m$ 乗は次数を忘れれば恒等に完全同位である。
+実際、式\eqref{eq:mors}を囲む一を中心とする小円を固定し、$h$ を零まで戻す。
+小円の上では正則なままであり、補題\ref{lem:milnor}の比較により
+正対角二次形式で切ることができる。$h=0$ では小円の角 $\theta$ に沿って
+$a_i\mapsto e^{\sqrt{-1}b_i\theta/m}a_i$ が完全自明化を与える。
+$m$ 周で戻る。実際の移送とこの自明化の差は完全同位である。
+ここでも端を点ごとに固定する同位は使わない。
+従って $F_*^m$ は一様シフトである。
+一方、式\eqref{eq:objects}により $F_*$ は $F_d$ の外の点の構造層を固定する。
+この層は非零シフトと同型でないからシフトは零である。
+\end{proof}
+
+\subsection{三角形の向き}
+
+以下「標識がある」とは、全 wrapped 圏と $\Perf(\mathcal T)$ の一つの同値と
+$\Perf(\mathcal A)$ のある充満例外列により、順序付き球面が
+その例外列の $i_*$ に個々のシフトを除いて移ることをいう。
+
+\begin{proposition}\label{prop:order}
+補題\ref{lem:lowperiod}の順に標識がある。
+\end{proposition}
+\begin{proof}
+\proofstep{順序の簡約}
+命題\ref{prop:match}と補題\ref{lem:mc}を合成し、式\eqref{eq:strong}の
+シフトに取る。異なる項間の非零な射は、次の辺の順向きで次数零、
+逆向きで次数二にある。
+\[
+  A\longrightarrow B,\qquad A,B\longrightarrow C_{i1},\qquad
+  C_{ij}\longrightarrow C_{i,j+1}.
+\]
+最初の辺のみ次元二、他は一次元である。捻りは球面のシフトに依存しない。
+直交項の交換と巡回移動は、捻りの積の共役類と標識の存在を保つ。
+前者は直ちに従う。後者について、標識のある列の先頭 $S_1$ を末尾へ
+左変異で移すと、順向きの比較により
+$(T_{S_1}S_2,\ldots,T_{S_1}S_\mu,S_1)$ に標識がある。
+ここで標識に使う任意の例外列で同じ比較が成り立つことは
+補題\ref{lem:mc}の法束の証明から従う。
+全項に共通に $T_{S_1}^{-1}$ を適用し、$T_{S_1}^{-1}S_1=S_1[1]$ を使えばよい。
+繰り返せば逆の巡回移動も得る。
+
+巡回列で、末端の頂点は唯一の隣接頂点以外のどの項とも交換できる。
+従ってその頂点を一旦消して得られる巡回列の任意の直交交換を、
+消した頂点を邪魔にならない場所へ移して実現できる。
+これを長い腕に末端から帰納的に適用すると、$j\ge2$ の尾は最後にまとめ、
+各腕で $j$ の増える順に挿入し直せる。
+よって調べるべき積は $C_i=C_{i1}$ と書いて
+\begin{equation}\label{eq:word}
+ F_\delta=T_A\Big(\prod_{\delta_i=1}T_{C_i}\Big) T_B
+         \Big(\prod_{\delta_i=0}T_{C_i}\Big)
+         \prod_i\big(T_{C_{i2}}\cdots T_{C_{i,p_i-1}}\big),
+        \qquad \delta_i\in\{0,1\}
+\end{equation}
+である。$\delta=000$ は式\eqref{eq:strong}の順と直交交換で同じである。
+
+\proofstep{Euler 形式}
+$Q'_{st}=\chi(S_s,S_t)$ を上の頂点の対の行列とする。
+対角は二、非対角は上の辺の次元を対称に置いたものである。
+$h(Y)=(\chi(S_s,Y))_s$ に対して $T_{S_t}$ は
+$h\mapsto h-h_t Q'_{\bullet t}$ で作用する。
+初期値 $h(B)=Q'_{\bullet B}$ から式\eqref{eq:word}を $m$ 回作用させると、
+$B$ 成分は次表になる。これは整数行列の積で再現できる。
+\[
+ \begin{array}{c|rrrrrrrr}
+ (p_1,p_2,p_3)\backslash\delta &000&001&010&011&100&101&110&111\\\hline
+ (6,3,2)&2&-1&-1&0&0&-1&-1&2\\
+ (4,4,2)&2&-2&0&0&0&0&-2&2\\
+ (3,3,3)&2&0&0&0&0&0&0&2
+ \end{array}
+\]
+補題\ref{lem:lowperiod}からこの成分は二であり、両端だけが残る。
+
+\proofstep{全てが逆向きの場合}
+$F=F_{111}$、$Y_l=F^l B[2]$、
+$b_l=\dim\Hom^l(B,Y_l)$ とおく。
+$m_P(Y)$ を $\Hom^*(P,Y)$ の最高次数、消えるときは $-\infty$ とする。
+次を示す。
+\[
+ m_A(Y_l),m_B(Y_l)\le l,\quad
+ m_{C_{ij}}(Y_l)\le l+j,\qquad b_l\ge6^l.
+\]
+初期値では $m_A=-2,\ m_B=0,\ m_{C_i}=0$ で深い項は $-\infty$、
+$b_0=1$ である。
+互いに直交する組 $I$ の捻りは直和の評価三角
+\[
+       \bigoplus_{S\in I}\RHom(S,Y)\otimes S\longrightarrow Y
+           \longrightarrow T_I Y
+\]
+で計算できる。各 $S\in I$ で $m_S$ は一増す。
+$P\notin I$ から左辺への射の最高次数が $e$ なら、
+$m_P(T_IY)\le\max(m_P(Y),e-1)$ である。
+さらに $e>m_P(Y)$ なら新しい次数 $e-1$ から左辺の次数 $e$ への全射がある。
+
+まず式\eqref{eq:word}の尾を末端から作用させる。深さ $j$ の捻りの直前には
+その頂点の上界は $l+j$ のままである。実際、深さ $j+1$ へは射が次数零で、
+その評価による上界は $l+j+1-1$ である。
+捻り後の上界は $l+j+1$ で、次に深さ $j-1$ から来る寄与も
+$l+j-1+2-1$ 以下である。よって深さ一には $l+1$ の上界が残り、
+$A,B$ からの射は変わらない。
+
+次に $T_B$ を作用させる。$m_B$ は $l+1$、$m_A$ は $l$ 以下である。
+$C_i$ から評価項への次数 $l+2$ に $b_l$ 次元があり、
+作用後の各 $C_i$ の次数 $l+1$ は少なくとも $b_l$ 次元で最高次数は $l+1$ である。
+続く三つの $T_{C_i}$ で、$A$ から評価項への次数 $l+1$ に少なくとも
+$3b_l$ 次元が現れる。従って新しい $A$ の次数 $l$ は少なくとも $3b_l$ 次元で、
+$m_A\le l$、$m_B\le l+1$、$m_{C_i}\le l+2$ である。
+深さ二の上界も先の通りである。
+最後の $T_A$ の評価項には $B$ から次数二の二本があるので、
+次数 $l+2$ への全射から $b_{l+1}\ge6b_l$ を得る。
+この段で $m_A,m_B\le l+1$、$m_{C_i}\le l+2$ が保たれる。
+以上で帰納が閉じる。
+$F^m\simeq\id$ なら $b_m=0$ だから矛盾である。
+ゆえに $\delta=000$ しか起こらず、主張を得る。
+\end{proof}
+
+\subsection{三つの商スタック}
+
+\begin{theorem}[次数一、二、三の商表示]\label{th:low}
+$G_d=Q\times\mu_m$ とし、
+\[
+ \begin{aligned}
+  \mathcal V_d&=\{P(a)+zvD(a)=0\}
+       \subset\PP(b_1,b_2,b_3)\times\AAf^2_{z,v},\\
+  (\alpha,\lambda)(a_i,z,v)&=
+       (\alpha_i a_i,\lambda z,\chi(\alpha)\lambda^{-1}v)
+ \end{aligned}
+\]
+とおく。このとき
+\begin{equation}\label{eq:low}
+                  \Cat(X)\simeq\Perf([\mathcal V_d/G_d]).
+\end{equation}
+\end{theorem}
+\begin{proof}
+$s$ 平面で一群の臨界値を含む停止付き円板を考える。
+命題\ref{prop:order}で得た標識を使う。
+補題\ref{lem:onemeet}により各枝の右随伴の値は標識した球面である。
+補題\ref{lem:mc}の最後の主張と補題\ref{lem:flag}から、
+この円板と挿入の右随伴は
+\[
+           i_*\colon\Perf(\mathcal A)\longrightarrow\Perf(\mathcal T)
+\]
+である。従って挿入は $i^*$ となる。
+この同定は旗から得たもので、対象間の次数付き射だけで高次積を指定したのではない。
+
+$s=t^m$ を戻すと第\ref{sec:milnor}節で確認した内端の標識により
+式\eqref{eq:gerbe}となる。いま $\mathcal Y=\mathcal T$、
+$\cD'=\Perf(\mathcal A)$、$J'=i^*$ である。
+$T_*\times\AAf^1_z$ で $(u,z)$ を中心に $G_d$ 同変に吹く。
+$\mu_m$ は $z$ にのみ標準指標で作用し、$Q$ は $z$ を固定する。
+正則列の爆発と零切断の狭義変換を除く補題\ref{lem:bl}の証明は
+商スタックでも成り立つ。具体的には二つのブロックを同変化し、
+両側加群を同変随伴で計算する。構造射のファイバーは
+狭義変換からの押し出しに可逆層を掛けたものであり、全指標を含めて動かせば
+同じ局所化となる。狭義変換を除くと $z$ のチャート $u=zv$ が残り、
+$v$ の指標は $\chi(\alpha)\lambda^{-1}$ である。
+これで式\eqref{eq:low}を得る。
+\end{proof}
+
+$d=3$ では \cite{EL} の三次型のうち底の一周に余分な回転のない場合を
+回収する。ここで必要な新しい点は、重み付き二型での粗空間の正規化と、
+異なる長さの腕に対しても成立する標識と順序の比較である。

@@ -74,7 +74,7 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Specan}{Specan}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.2}
+\newcommand{\PaperVersion}{0.3}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -87,10 +87,11 @@
 中心の座標を指定せずに偏極三様体の九つの変形型を区別する。
 Picard 数が一より大きいとき、二つの境界から来る部分を結ぶ行列が現れる。
 この行列を先に決定しなくても、捩れ加群の局所構造から次数と Picard 数を復元できる。
-さらに次数五以上では、有理楕円曲面の特定のファイバーを二変数の積で
-引き戻して得られる三様体の小解消を用い、圏同値の証明案を与える。
+九つの型に対して圏同値の証明案を与える。次数五以上では、有理楕円曲面の
+特定のファイバーを二変数の積で引き戻して得られる三様体の小解消を用いる。
 球面関手から Cartier 因子を取り出し、中心上有限性で基底の一次性を、
 節点での射の周期性で貼り合わせの一意性を示す。
+低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
 \end{abstract}
 \tableofcontents
 
@@ -128,8 +129,8 @@ Hacking--Keating \cite[定理4.9、第6.3節]{HK} によって与えられる。
 同じ行のすべての対は滑らかな対として変形同値であり、同じ圏を与える。
 
 \subsection{圏同値の証明の構成}
-本稿の高次数での主張は定理\ref{th:high}である。
-式\eqref{eq:high}は三次元の wrapped 圏全体を扱う。同値を導く議論は研究段階の
+本稿の圏同値の主張は定理\ref{th:high}、\ref{th:four}、\ref{th:low}である。
+いずれも三次元の wrapped 圏全体を扱う。同値を導く議論は研究段階の
 証明案であり、独立の検証と先行研究に対する新規性の確定を要する。
 特に、降下に用いる完備化と、節点での圏の復元は個別に検証できるよう分けて示す。
 計算機による有限個の方程式の確認はこれらの証明の代替にはならない。
@@ -147,6 +148,19 @@ Gammage--Le \cite{GL} の滑らかな中心での爆発と貼り合わせを
 第\ref{sec:high}節で曲面の HMS と \cite{PR} の特異ファイバー表を用いて
 三様体ごとの方程式を決める。
 
+次数四では二次式の平方根の被覆を二段に分ける。
+第\ref{sec:transport}、\ref{sec:four}節では、
+正則ファイバーの二重被覆に対応する対合を同定し、
+二節点の自由軌道からこの対合を円板の圏に延長する。
+次数一から三では、Keating \cite[命題2.2]{Ke} の
+三点穿孔トーラスをファイバーとする補助束を使う。
+\cite{Ke} は曲面とその有向圏のミラーを与える。
+三次元の降下にはさらに、元の Milnor ファイバーの区別基底を
+一つの同値で同時に同定し、時計回りの順を扱う必要がある。
+第\ref{sec:tubular}--\ref{sec:order}節では
+\cite{EL} の三次型の標識を三種の指数へ拡張する。
+逆順の除外には Euler 形式と次数付き射の増大を併用する。
+
 \input{sections/geometry}
 \input{sections/hochschild}
 \input{sections/cartier}
@@ -156,6 +170,12 @@ Gammage--Le \cite{GL} の滑らかな中心での爆発と貼り合わせを
 \input{sections/resolution}
 \input{sections/pencil}
 \input{sections/high}
+\input{sections/transport}
+\input{sections/degree-four}
+\input{sections/tubular}
+\input{sections/milnor}
+\input{sections/matching}
+\input{sections/order}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
