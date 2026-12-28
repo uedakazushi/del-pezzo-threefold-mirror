@@ -1,0 +1,186 @@
+% !TeX root = ../reducible.tex
+\section{円環で一つの因子を動かす}\label{sec:rotate}
+
+\subsection{自己同値を伴う円環}
+ここでは正則ファイバーの圏を $\cP$、正周回の次数付き移送を $M$ と書く。
+底の次数は $\mathrm ds/s$ による。$\Ind\cP$ の矢や旗については、
+射の複体だけでなく図式のホモトピーも含めて考える。
+
+\begin{lemma}\label{lem:annmono}
+補題\ref{lem:sfib}の正則円環の外周に一つの停止を置く。
+その圏の $\Ind$ 化と、停止からの挿入の右随伴は
+\[
+            (A,\ a\colon MA\longrightarrow A),\qquad
+                R_{\mathrm{out}}(A,a)=\operatorname{cofib}(a)
+\]
+で与えられる。一様シフトは停止の標識に吸収する。
+\end{lemma}
+
+\begin{proof}
+\proofstep{矢の向き}
+\cite[命題8.3の証明]{DPM} の二つの三角形を使い、遷移を明示する。
+底を動径と偏角の順で向き付けた長方形で表し、
+左下から反時計回りに $P,Q,R,S$ とする。
+外辺は $QR$、内辺は $SP$、$\overline{PQ}$ と $\overline{SR}$ が同一視される。
+二つの三角形の辺に反時計回りに付けた番号を次の表で示す。
+\[
+ \begin{array}{c|ccc}
+       &0&1&2\\\hline
+   \text{外側}&RP&PQ&QR\\
+   \text{内側}&PR&RS&SP
+ \end{array}
+\]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.91]
+\begin{scope}
+\draw[gray,->] (-1.9,0)--(1.9,0) node[below] {$\operatorname{Re}d$};
+\draw[gray,->] (0,-2.9)--(0,.45) node[above] {$\operatorname{Im}d$};
+\draw[gray,densely dotted] (-1.9,-2.4)--(1.9,-2.4);
+\draw[very thick,blue!70!black] (1,0)--(1,-2.4) arc (0:180:1);
+\draw[red!75!black,dashed,thick] (1,0)--(0,-1.2)--(-1,-2.4);
+\fill (1,0) circle(1.6pt) node[above] {$a$};
+\fill (-1,-2.4) circle(1.6pt) node[below] {$-a-\pi i$};
+\node[above left] at (0,0) {$0$};
+\node[below right] at (0,-2.4) {$-\pi i$};
+\fill[white] (0,0) circle(2pt);
+\fill[white] (0,-2.4) circle(2pt);
+\draw (0,0) circle(2pt) (0,-2.4) circle(2pt);
+\fill[red!75!black] (0,-1.2) circle(1.6pt);
+\end{scope}
+\begin{scope}[shift={(4.1,-2.4)}]
+\draw (0,0) rectangle (4,2.4);
+\draw (0,0) node[below left] {$P$} -- (4,2.4) node[above right] {$R$};
+\node[above left] at (0,2.4) {$S$};
+\node[below right] at (4,0) {$Q$};
+\node[above] at (2,2.4) {$A$};
+\node[below] at (2,0) {$MA$};
+\node[left] at (0,1.2) {内周};
+\node[right] at (4,1.2) {外周};
+\node[above,sloped,rotate=31] at (2,1.2) {$A$};
+\draw[->,thick,blue!70!black] (1.6,2.22)--(1.6,1.2);
+\draw[->,thick,red!75!black] (2.4,.18)--(2.4,1.2);
+\end{scope}
+\end{tikzpicture}
+\caption{左は補題\ref{lem:braid}の $d$ の道。白丸が衝突点で、実線と破線は
+これらを避けて移り合う。右は円環を切った図。上からの矢が可逆で、
+下からの矢に $M$ が入る。}
+\end{figure}
+三角形の圏は、辺 $1$ の値から辺 $0$ の値への矢と、
+辺 $2$ での余錐で表される。各辺の値は挿入の右随伴で測る。
+これは \cite[命題3.6]{Sy} の三角と \cite[定理1.28]{GPS} の降下である。
+内周の停止を解除して内側の矢を可逆とすると、
+上辺の値が対角線の値 $A$ と同定される。
+ファイバーを偏角が増す向きの移送で自明化しているから、
+上辺の $A$ は底辺の標識で $MA$ となる。
+よって外側に残る矢は $MA\to A$ である。
+外辺の停止への道に沿って標識を運べば、$M$ はこの同じ停止を基点とした
+正周回になる。
+
+\proofstep{シフト}
+辺の次数の差で残り得る一様シフトは、同じ長方形で遷移を恒等とした
+積の計算と共通である。実際、三角形の積の標識を取り、上辺から底辺への
+同一視だけに次数付きファイバー移送を入れる。
+帯での安定化は余接ファイバーとの積であり、移送の作用はその
+ファイバー側だけに入る。標識を定める全体の形式は
+$\mathrm ds/s$ と相対二形式の積で、基底の枠は両辺で同じである。
+よってシフトを決めるには積を計算すればよい。
+仮に積で $A[e]\to A$ が残るとすると、外側の停止も解除した圏で
+この矢は可逆になり、二重合成で全対象は $[2e]$ と同型になる。
+偶シフトを用いたので矢との可換性の符号は付かない。
+積には球面と $S^1$ の積という次数付き完全コンパクト対象があり、
+自己射は有界かつ非零だから $e=0$ である。
+\end{proof}
+
+\begin{lemma}\label{lem:cyclic}
+正則円環の外に一枚の円板を貼り、円板の二つの臨界点に対する
+挿入の右随伴の値が同一の $V$ のシフトであるとする。
+円板を時計回りの順で $(V,MV)$ が並ぶものに置き換えても、
+全体の圏は同値である。ここで後者の円板は逆順の旗による
+圏論的なデータでもよい。
+\end{lemma}
+\begin{proof}
+右随伴で取った引き戻しは $MA\to A$ の余錐と、
+二つの逐次商が $V$ の係数付きの和である旗の末尾との同一視を指定する。
+すなわちデータは二本の矢
+\begin{equation}\label{eq:factor}
+   MA\xrightarrow{p} B\xrightarrow{q} A,\qquad
+   \operatorname{cofib}p\simeq V\otimes K,\quad
+   \operatorname{cofib}q\simeq V\otimes H
+\end{equation}
+である。$K,H$ は任意の係数複体で、同定を含む。
+実際、$B$ は $A\to\operatorname{cofib}(qp)$ に沿って
+旗の第一段を引き戻しても得られ、逆は余錐の旗を取ればよい。
+
+ここで
+\[
+          MB\xrightarrow{M q} MA\xrightarrow{p} B
+\]
+に移す。新しい二つの余錐は順に $MV\otimes H$、$V\otimes K$ である。
+これは $M^{-1}$ を用い最初の矢を末尾へ戻す操作と互いに逆である。
+旗の逐次商の順は時計回りの例外列の逆順なので、列は $(V,MV)$ となる。
+図式の圏の間の両側逆を与えており、コンパクト対象に制限できる。
+\end{proof}
+
+\subsection{線束上の爆発}
+\begin{proof}[定理\ref{th:square}の証明]
+補題\ref{lem:sfib}、\ref{lem:cupV}のトーラスを使う議論と
+命題\ref{prop:mono}により
+\[
+       \cP=\Perf(Y),\qquad M=L\otimes (-),\qquad V=C(0)
+\]
+としてよい。
+補題\ref{lem:cyclic}で得られる列は $C(0),C(1)$ である。
+これは $i\colon C\to Y$ に対する
+$i_*\colon\Perf(C)\to\Perf(Y)$ で実現できる。
+射影直線上の $\OO,\OO(1)$ は充満例外対で、
+順方向の法束項は $H^*(C,\OO_C(-1))=0$ だからである。
+従って \cite[補題10.2]{DPM} により新しい円板の右随伴は $i_*$ である。
+
+$B=\Tot_Y L^{-1}$、$b$ を零切断、$\pi$ を射影とする。
+補題\ref{lem:annmono}の矢は $Y$ 上の $\Sym L$ 加群、すなわち $B$ 上の
+準連接複体である。ここで階数一なのでテンソル代数と対称代数が一致する。
+余錐は $Lb^*$ という導来制限である。
+一方、$b_*$ の右随伴は $b^!=L^{-1}\otimes Lb^*(-)[-1]$ である。
+従って $B$ 側に $\pi^*L$ とのテンソルと $[1]$ を施せば、
+右随伴での貼り合わせは $b^!$ と $i_*$ によるものに同定される。
+結局
+\[
+            \Cat(X_\epsilon)\simeq
+      \Perf(B)\amalg^h_{\Perf(Y)}\Perf(C)
+       \qquad\text{脚は }b_*,\ i^* .
+\]
+
+$B$ の零切断内で $C$ を吹き、零切断の狭義変換を除く。
+これがこの押し出しのミラーである。
+実際、\cite[補題5.1]{DPM} の混合射の余米田表示は
+$\RHom_C(i^*b^*(-),-)$ だけを使い、線束が自明でなくてもよい。
+二つの像を結ぶ射のファイバーは、零切断の全変換から例外因子への
+制限の核により、狭義変換からの $P(-C)$ の押し出しとなる。
+従って狭義変換に台を持つ部分を局所化で消せばよい。
+
+その開集合は $zv=r$ と書ける。
+$z$ は $L^{-1}$、$r$ は $\OO_Y(C)=L^{-2}$ の標準切断、
+$v$ は $\OO_Y(C)\otimes L=L^{-1}$ に値を取る。
+$r$ を消去すれば $\alpha\beta zv\ne1$ だけが残るので、
+所要の $B_\square$ になる。
+関数 $(b,c,r',w)=(\alpha z,\beta v,\alpha v,\beta z)$ は
+通常二重点 $bc=r'w$ の二行二列行列を与える。
+その列の方向 $[\alpha:\beta]$ を付けると小解消であり、
+$r'w-1$ で局所化した正規な基底の関数環が中心となる。
+\end{proof}
+
+\begin{corollary}\label{cor:sections}
+$X_\epsilon$ の圏には互いに同型でない二つのホモロジー的切断があって、
+互いの両方向の射は次数零に集中し、二つで全圏を分裂生成する。
+\end{corollary}
+\begin{proof}
+$B_\square$ で $\OO,\OO(1)$ を取る。
+射影直線への射影はアフィンで、その直像の計算には
+$\Sym^j(\OO(1)^{\oplus2})$ を使い最後に $\alpha\beta zv-1$ を可逆化する。
+従って命題\ref{prop:mono}の生成元と同じ計算が適用できる。
+零切断での制限から二つは同型でない。
+各々について中心から自己射への写像は同型なので、
+閉開同型 \cite[定理5.5]{P} でホモロジー的切断を得る。
+\end{proof}
+この帰結は対象の幾何学的な Lagrange 切断による代表を要求していない。

@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-28 / v0.9　研究中
+2026-12-28 / v0.10　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -25,7 +25,7 @@
 
 ## 可約切断を許すとき
 
-[別稿 v0.1](papers/reducible.tex) は $S+T$ が被約単純正規交叉かつ少なくとも一元が可約の場合を扱う。[成分の組](papers/sections/split.tex) は次数 6〜8 の 16 通りで、8 通りはトーラスまたはトーラスと曲面の積である。さらに 7 通りに対し、[直線に沿う一次式](papers/sections/affine.tex) の近くで [消滅球面の交点と次数](papers/sections/scaling.tex) を計算し、[球面対象の同時標識](papers/sections/compact.tex) と [爆発公式](papers/sections/attach.tex) による証明案を記した。残る旗多様体の両方が可約な組は円錐曲線束の表示までである。
+[別稿 v0.2](papers/reducible.tex) は $S+T$ が被約単純正規交叉かつ少なくとも一元が可約の場合を扱う。[成分の組](papers/sections/split.tex) は次数 6〜8 の 16 通りで、8 通りはトーラスまたはトーラスと曲面の積である。さらに 7 通りに対し、[直線に沿う一次式](papers/sections/affine.tex) の近くで [消滅球面の交点と次数](papers/sections/scaling.tex) を計算し、[球面対象の同時標識](papers/sections/compact.tex) と [爆発公式](papers/sections/attach.tex) による証明案を記した。旗多様体で両方が可約な最後の組は正方形の四項式になる。[内周の組紐](papers/sections/square.tex) を線束とのテンソルに同定し、[円環での操作](papers/sections/rotate.tex) から通常二重点の小解消の開部分をミラーとする証明案を記した。全 16 通りから得る同値類は [中心の因子類群を含めて比較](papers/sections/centres.tex) すると 10 個になる。滑らかな二元の 9 個と合わせて 19 個である。これとは独立に [可約な場合の mirror $P=W$](papers/sections/splitpw.tex) も全ての組で計算した。
 
 ## 再現
 
@@ -45,4 +45,4 @@ python3 checks/covers.py
 python3 checks/reducible.py
 ```
 
-PDF と SyncTeX の出力先は `build/`。数値表の検査は Python 3.8 以降の標準ライブラリのみを使う。二つ目の検査は SymPy（1.14.0 で確認）を用い、楕円曲面の判別式と Kodaira–Spencer 写像の分子を計算する。三つ目は標準ライブラリで三組の指数について球面捻りの反射行列を検査する。四つ目は SymPy で成分の交点行列、重複度と解消上の制限写像の階数を検査し、最初の計算と照合する。さらに四変数の mirror $P=W$ 等式と相対 Hodge 数を各型で係数ごとに検査する。五つ目は正則化量子周期の 20 次までを三様体の公式と Laurent 多項式の定数項から独立に計算する。六つ目は K3 の格子の階数、判別式と判別形式の比較を検査する。五、六本目も SymPy を用いる。七つ目は SymPy による交点行列を使い、次数 1〜4 の例外列と鎖の変異で、局所操作、線束の次数、重複度と数値的な作用を検査する。八つ目は SymPy を用いて被覆の指標格子と付値の表を $1\le h\le64$ で検査し、次数 5〜8 の楕円曲線の極と拡大縮小の位数を検算する。九つ目は SymPy で可約境界の対数 Chern 数、単元の階数、三重被覆の分岐と根の条件を検算する。圏同値の形式検証は行っていない。
+PDF と SyncTeX の出力先は `build/`。数値表の検査は Python 3.8 以降の標準ライブラリのみを使う。二つ目の検査は SymPy（1.14.0 で確認）を用い、楕円曲面の判別式と Kodaira–Spencer 写像の分子を計算する。三つ目は標準ライブラリで三組の指数について球面捻りの反射行列を検査する。四つ目は SymPy で成分の交点行列、重複度と解消上の制限写像の階数を検査し、最初の計算と照合する。さらに四変数の mirror $P=W$ 等式と相対 Hodge 数を各型で係数ごとに検査する。五つ目は正則化量子周期の 20 次までを三様体の公式と Laurent 多項式の定数項から独立に計算する。六つ目は K3 の格子の階数、判別式と判別形式の比較を検査する。五、六本目も SymPy を用いる。七つ目は SymPy による交点行列を使い、次数 1〜4 の例外列と鎖の変異で、局所操作、線束の次数、重複度と数値的な作用を検査する。八つ目は SymPy を用いて被覆の指標格子と付値の表を $1\le h\le64$ で検査し、次数 5〜8 の楕円曲線の極と拡大縮小の位数を検算する。九つ目は SymPy で可約境界の対数 Chern 数、単元の階数、三重被覆の分岐、根の条件、正方形での数値作用と判別式、中心の類群と mirror $P=W$ を検算する。圏同値の形式検証は行っていない。

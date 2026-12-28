@@ -69,3 +69,62 @@ assert disc.degree() == 4 and disc.is_sqf and disc.eval(0) != 0
 assert [(a, b) for a, b in itertools.product(range(2), repeat=2)
         if a*a - a*b + b*b == 1 and -2*a+b == 1] == [(0, 1)]
 print("16 component pairs, simple branching, A2 root check passed.")
+
+
+# Action on (class of O_C, class of a point), in that order.
+twist = sp.diag(-1, 1)
+rotate = sp.Matrix([[-1, 0], [1, 1]])
+tensor = sp.Matrix([[1, 0], [1, 1]])
+assert rotate**2 == sp.eye(2)
+assert twist*tensor == rotate
+assert tensor * sp.Matrix([1, -1]) == sp.Matrix([1, 0])
+
+# Square conic discriminant and the affine equation of the small resolution.
+alpha, beta, u, v, e = sp.symbols("alpha beta u v e")
+disc = sp.discriminant((1-s*y)*(1-y)+e, y)
+assert sp.expand(disc - ((s-1)**2 - 4*e*s)) == 0
+assert sp.factor(sp.discriminant(disc, s)) == 16*e*(e+1)
+b, c, r, w = alpha*u, beta*v, alpha*v, beta*u
+assert sp.expand(b*c-r*w) == 0
+
+# Transverse singularities and the z=0 divisor in the deformation ring.
+for m in (2, 3):
+    assert sp.expand(((z*x)*(z*u)-(z*y)**m)/z**2 - (x*u-z**(m-2)*y**m)) == 0
+    f = x*u-z**(m-2)*y**m
+    jac = sp.groebner([f] + [sp.diff(f, q) for q in (x, u, y, z)], x, u, y, z)
+    assert [jac.reduce(q)[1] for q in (x, u, y**m)] == [0]*3
+    assert jac.reduce(z)[1] == z
+    assert (sp.Poly(f.subs(z, 0), x, u, y).is_irreducible == (m == 2))
+for rows, order in [(((2, 0), (0, 1)), 2), (((-2, -4), (1, 0)), 4)]:
+    indices = smith_normal_form(sp.Matrix(rows), domain=sp.ZZ).diagonal()
+    assert [abs(q) for q in indices] == [1, order]
+
+
+def pw_table(dimension, terms):
+    """Keys are powers of u,t,w,p for a semismall affinization."""
+    return {(i, s, 2*i-s, dimension-s): v for (s, i), v in terms.items() if v}
+
+
+def compare(dimension, left, right):
+    lhs = pw_table(dimension, left)
+    rhs = pw_table(dimension, right)
+    assert rhs == {(dimension-i, dimension+s-2*i, h, j): value
+                   for (i, s, j, h), value in lhs.items()}
+
+
+def three(b11, b21, b22, b32):
+    return {(0, 0): 1, (3, 3): 1, (1, 1): b11, (2, 1): b21,
+            (2, 2): b22, (3, 2): b32}
+
+
+compare(1, {(0, 0): 1, (1, 1): 1}, {(0, 0): 1, (1, 1): 1})
+for m, n, rank in ((1, 0, 1), (2, 0, 1), (1, 1, 2)):
+    surface = {(0, 0): 1, (2, 2): 1, (1, 1): 2-rank, (2, 1): m+n-rank}
+    compare(2, surface, surface)
+for m, n, rank, b11, b21, b32 in (
+        (2, 0, 1, 1, 0, 0), (2, 1, 2, 0, 0, 0), (2, 2, 2, 0, 1, 0),
+        (2, 1, 2, 0, 0, 0), (3, 1, 2, 0, 0, 1)):
+    H, ell = 2-rank, m+n-rank
+    compare(3, three(1+b11, b21, H, ell+b32), three(H, ell+m-2, 1+H, ell-m+1))
+compare(3, three(2, 0, 1, 1), three(1, 1, 2, 0))
+print("Square, divisor classes and four-variable P=W coefficients checked.")
