@@ -1,5 +1,6 @@
 """Finite checks for the cubic family. No Floer or equivalence claims."""
 from collections import Counter
+from fractions import Fraction as Q
 from itertools import product
 from sympy import eye, zeros, symbols, expand
 
@@ -44,3 +45,28 @@ for j, t, T in [(3, z, Z), (4, v, V)]:
     homotopy = -T*(t + T)*e
     assert (obstruction + T**3*eye(32) - d*homotopy - homotopy*d).applyfunc(expand) == zeros(32)
 print("81 labels, 6561 ordered eigenpairs, Koszul square and both first variations OK")
+
+# Ordered double points downstairs have the 30 nonconstant indicator vectors.
+# Values refer to differences of primitives before the <1/100 error.
+actions = {}
+for subset in product(range(2), repeat=5):
+    if len(set(subset)) < 2:
+        continue
+    displacement = tuple((d - subset[2]) % 3 for d in subset)
+    assert displacement not in actions
+    m, n = sum(subset[:3]), sum(subset[3:])
+    actions[displacement] = Q(n, 10) - Q(m, 15)
+assert len(actions) == 30
+assert all(actions[tuple(-i % 3 for i in w)] == -v for w, v in actions.items())
+noise, loss = Q(1, 100), Q(1, 200)
+special = [(0, 0, 0, 1, 0), (0, 0, 0, 0, 1)]
+per_input = min(actions[w] for w in special) - noise - loss
+assert per_input == Q(17, 200)
+assert max(actions.values()) + noise < 3*per_input
+assert [w for w, v in actions.items() if v + noise >= 2*per_input] == [(0, 0, 0, 1, 1)]
+assert per_input - loss == Q(2, 25)
+# Independent check of the arity budgets on gluing along ordinary and functor inputs.
+for d, e in product(range(1, 51), range(2, 51)):
+    assert (2*d - 1) + e - 1 <= 2*(d+e-1) - 1
+    assert e - 1 + e*(2*d - 1) == 2*(e*d) - 1
+print("30 action differences on 81 sheets, strict bounds and arity samples OK")
