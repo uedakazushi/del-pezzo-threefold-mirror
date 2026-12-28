@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月28日}
-\newcommand{\PaperVersion}{0.11}
+\newcommand{\PaperVersion}{0.12}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -21,6 +21,8 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 また、鎖上の例外列の変異によって、全型で停止付き円板と挿入を同定する。
 一方の超平面を戻す操作をミラーの一座標の関数で実現し、
 その超平面に沿う巡回分岐被覆と Rabinowitz 深谷圏に拡張する。
+一枚を戻すと、固定した分岐次数で九型のうち三型が同じ圏を与え、
+七同値類となる。
 二枚の補集合については連結有限被覆の圏も分類する。
 解消上の微分形式の独立な計算により、中心の原点に台を持つ寄与が
 選ばれたファイバーの各成分の重複度から生じることを示す。
@@ -167,6 +169,11 @@ $Z\setminus T$ の Rabinowitz 深谷圏が $F_d$ の特異点圏になる。
 $h=1$ が元の一超平面補集合である。Rabinowitz 圏への関手は
 $y'\ne0$ への開制限となる。証明には爆発の例外部分の射を
 $\GG_m$ の重みごとに計算し、完全複体による商と比較する。
+第\ref{sec:shfill}節では、重複ファイバーの導来微分形式と局所化により
+分岐被覆上のシンプレクティックコホモロジーに対する次数 $-2$ の元の作用を求め、
+Rabinowitz Floer 群の次元を境界での Reeb 流も用いて計算する。
+$h$ を固定したとき、一枚を戻すと $n=2$ の三行の第二 Betti 数は異なるが、
+wrapped 圏は同値となる（系\ref{cor:fillclass}）。
 第\ref{sec:pham}節では次数一から三に現れる三系列で
 Brieskorn--Pham の表示 \cite{LUR} を、同稿の HMS 定理に依存せずに得る。
 ここでは第四の指数を任意に変えることができ、指数二も含める。
@@ -245,6 +252,8 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 \input{sections/single}
 \input{sections/branched}
 \input{sections/weights}
+\input{sections/shfill}
+\input{sections/reeb}
 \input{sections/pham}
 \input{sections/covers}
 \input{sections/torelli}

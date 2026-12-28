@@ -1,0 +1,90 @@
+"""Check the lci HKR, localisation and Reeb counts of the branched fillings."""
+from collections import Counter
+from itertools import product
+from math import prod
+
+from fibres import check, STAR_ARMS
+from numerics import table
+
+
+def hkr(h, n, bound):
+    """Sum the two rows of wedge^p L_D, retaining internal degrees."""
+    total = Counter()
+    for p in range((bound+3)//2 + 2):
+        for q in range(2):
+            dims = [h, h+n-1, h][:p+1]
+            ranks = [1-q, q][:len(dims)-1]
+            for j, dim in enumerate(dims):
+                left = ranks[j-1] if j else 0
+                right = ranks[j] if j < len(ranks) else 0
+                total[2*p-j-q] += dim-left-right
+    return {i: total[i] for i in range(-4, bound+1)}
+
+
+def reeb(h, degree):
+    """Multiplicity of top Morse generators for positive action."""
+    candidates = []
+    for numerator in range(1, 8*h+1):
+        turns, residue = divmod(numerator, h)
+        dimension = 3 if residue else 5
+        twice_index = 4*turns+1+2*bool(residue)
+        twice_grade = 2*dimension+6-dimension-twice_index
+        assert twice_grade % 2 == 0
+        if twice_grade//2 == degree:
+            candidates.append(numerator)
+        assert twice_grade <= 6
+    return candidates
+
+
+def branched(d, rho, n, b, h):
+    hh = hkr(h, n, 42)
+    permanent = 3*h+n-3
+    assert all(hh[i] == permanent for i in range(1, 43))
+
+    def sh(j):
+        disk = 2*b*h if j == 3 else 0
+        restriction = n+1 if j in (2, 3) else 0
+        return disk + hh.get(2-j, 0) - restriction
+
+    c, e = n+h-1, 2*h-2
+    torsion = 2*b*h-2*n
+    for j in range(-38, 9):
+        free = sum(v for k, v in enumerate((c, e, e, c))
+                   if j <= k and (k-j) % 2 == 0)
+        assert sh(j) == free + torsion*(j == 3)
+    b3 = 2*b*h - ((11-d) - (rho-1))
+    assert sh(3)-b3 == h
+    assert reeb(h, 3) == list(range(1, h+1))
+    rank = b3 - ((9-d)-(rho-1))
+    assert rank == torsion
+    for j in range(-32, 37):
+        assert sh(j)+sh(5-j)-rank*(j in (2, 3)) == permanent
+    return sh(3), sh(2), sh(1), rank
+
+
+def link_fixed(p, h):
+    """Middle Betti number of the link from monodromy eigenvalue 1."""
+    m = max(p)
+    weights = [h*(m//i) for i in p]
+    spectrum = [sum(a*w for a, w in zip(point, weights))
+                for point in product(*(range(1, i) for i in p))]
+    return sum(1 for t in spectrum if t % (h*m) != 0)
+
+
+if __name__ == "__main__":
+    print("d rho h  SH3 SH2 RFH rank")
+    for row in table():
+        d, rho, _, k, r, _ = row
+        n, b, *_ = check(*row)
+        for h in range(1, 65):
+            values = branched(d, rho, n, b, h)
+            if h == 1:
+                assert values == (k+r+1, 0, n, r)
+            if d in STAR_ARMS:
+                p = tuple(length+1 for length in STAR_ARMS[d])
+                mu = prod(a-1 for a in p)*(max(p)*h-1)
+                assert mu+h == values[0]
+                assert link_fixed(p, h) == mu-values[3]
+            if h in (1, 2):
+                print(f"{d} {rho:3} {h} " + " ".join(f"{x:4}" for x in values))
+    print("All nine types, 1 <= h <= 64, and the three Pham link checks passed.")

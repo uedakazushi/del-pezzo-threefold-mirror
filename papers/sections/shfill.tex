@@ -1,0 +1,214 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{重複ファイバーとシンプレクティックコホモロジー}\label{sec:shfill}
+
+$X_{1,h}$ の二種類の Floer 不変量を計算する。
+ここでは $h\ge1$ は分岐の次数、$n,b$ は表\ref{tab:mirror}の
+相異なる成分数と重複度の和である。
+$\HH_i$ をホモロジー次数で書き、鎖複体のコホモロジー次数 $-i$ とする。
+$\Lambda=\kk[\beta]$、$|\beta|=-2$ とし、
+$\Lambda\langle j\rangle$ を次数 $j$ に一生成元を持つ自由加群とする。
+$\kk\langle j\rangle$ はその $\beta$ による商を表す。
+
+\begin{theorem}\label{th:shfill}
+$\SH^{-2}(X_{1,h})$ に、式\eqref{eq:fill}のミラーの $y^h$ に対応する
+元 $\beta$ がある。$c=h+n-1,\ e=2h-2,\ r_h=2(bh-n)$ とすると、
+この元の作用について次の次数付き加群の同型がある。
+\begin{equation}\label{eq:shfill}
+ \SH^*(X_{1,h})\simeq
+  (\Lambda\langle0\rangle\oplus\Lambda\langle3\rangle)^c
+ \oplus(\Lambda\langle1\rangle\oplus\Lambda\langle2\rangle)^e
+ \oplus\kk\langle3\rangle^{r_h}.
+\end{equation}
+また全ての整数 $j$ で
+\begin{equation}\label{eq:rfhdim}
+      \dim\mathrm{RFH}^j(X_{1,h})=
+      \dim\HH_{3-j}\big(\Dsg(hF_d)^\natural\big)=c+e=3h+n-3 .
+\end{equation}
+\end{theorem}
+$\mathrm{RFH}$ は閉弦の Rabinowitz Floer 群を表す。
+式\eqref{eq:rfhdim}の二辺を別々に求める。
+特に \cite[定理1.6、補題6.6]{GGV} で準備中の結果を使う箇所を必要としない。
+積を含む比較は主張していない。
+Brieskorn 多様体の Reeb 軌道を用いた既存の計算には
+Fauck \cite[第7.1、7.2節]{Fauck} がある。
+ここでは全九型を一つの円束の計算で扱い、
+三次での生成元数の上界と局所化による下界を合わせる。
+
+\subsection{非被約曲線の Hochschild ホモロジー}
+
+$Y=Y_d,\ t=f_d,\ D=hF_d,\ K=3h+n-3$ と略記する。
+\begin{lemma}\label{lem:hhthick}
+$\Perf(D)$ の Hochschild ホモロジーの次元は次の通りである。
+\[
+ \begin{array}{c|cccc}
+ i&i<-1&-1&0&i\ge1\\\hline
+ \dim\HH_i(\Perf D)&0&h&2h+n-1&K
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+\proofstep{切断した二形式}
+$D$ は局所完全交叉で、余接複体は
+$L_D=[\OO_D\xrightarrow{\mathrm d(t^h)}\Omega_Y^1|_D]$
+（次数 $-1,0$）である。標数零での導来 HKR 同型
+\cite[定理1.6、5.4]{FPS} と \cite[定理5.2]{Kel} より
+\[
+       \HH_i(\Perf D)=\bigoplus_{p\ge0}
+                     \mathbb H^{p-i}(D,\textstyle\bigwedge^p L_D)
+\]
+である。ここで外冪は導来外冪であり、$p\ge2$ では
+\[
+          \OO_D\longrightarrow\Omega^1_Y|_D
+                     \longrightarrow\Omega^2_Y|_D
+\]
+を次数 $-p,1-p,2-p$ に置く。写像は $\mathrm d(t^h)$ との外積である。
+$p=0,1$ では最初の $p+1$ 項だけを使う。
+
+補題\ref{lem:surfaceH}の $V_j^q$ に $t^h$ を掛けた完全列では
+$V_j^q/t^h$ のほかに $V_j^{q+1}[t^h]$ の寄与がある。従って
+各列の $H^q$ の次元と横の写像の階数は
+\[
+ \begin{array}{c|ccccc}
+ q &\OO_D &\to&\Omega^1_Y|_D&\to&\Omega^2_Y|_D\\\hline
+ 0 & h & 1 & h+n-1 &0 & h\\
+ 1 & h & 0 & h+n-1 &1 & h
+ \end{array}
+\]
+である。零次の第一射には $t^{h-1}\mathrm dt$、
+一次の第二射には $t^{h-1}\mathrm dt\wedge e_Y$ を使う。
+$e_Y$ は楕円束の切断の類である。
+一次の第一射は零である。実際、$Y$ で $\mathrm dt$ を掛けた像は
+$\mathrm dt$ との外積で消えるので式\eqref{eq:V}の捩れに入り、
+各成分への制限が零だから零点上の捩れへの射影も零である。
+$H^1(D,\OO_D)$ は $Y$ 上の群から全射で得られるので主張が従う。
+
+\proofstep{二段階の微分}
+零次の第二射と、あり得る唯一の二段階の微分は、
+どちらも $H^0(D,\Omega^2_Y|_D)$ に入る。
+この空間は超コホモロジーに単射で移ることを示す。
+$F_d$ の $\mathrm dt=0$ となる点を取り、その点を通って
+$t$ が有限位数 $a\ge2$ で消える滑らかな形式弧を取る。
+例えば局所方程式の初項が消えない接方向の直線を使う。
+弧のパラメータを $q'$ とし、$q'^{\,a(h-1)+1}$ で割った部分に制限する。
+ここでは $t^h=0$ かつ $\mathrm d(t^h)$ は周囲の余接束の切断としても零である。
+実際、$t^{h-1}$ の位数が $a(h-1)$ で $\mathrm dt$ の全係数が原点で消える。
+従って引き戻した三項複体は微分零である。
+一方、$Y$ の体積形式の $1,t,\ldots,t^{h-1}$ 倍は弧上でも
+相異なる消滅位数を持ち一次独立である。
+よって上の単射が得られ、両微分は零となる。
+
+$p\ge2$ の一つの外冪は次数 $2p,2p-1,2p-2,2p-3$ に順に
+$h-1,2h+n-2,2h+n-2,h-1$ を与える。
+$p=1$ からは次数 $2,1,0$ に $h-1,2h+n-2,h+n-1$、
+$p=0$ からは次数 $0,-1$ にそれぞれ $h$ が加わる。
+これらを足すと表を得る。
+\end{proof}
+
+\subsection{円板への写像と局所化}
+
+\begin{lemma}\label{lem:shdim}
+$Q=\cQ_h$ とする。次の等式が成り立つ。
+\begin{equation}\label{eq:shdim}
+ \dim\SH^j(X_{1,h})=\dim\HH_{3-j}(Q)=
+   \begin{cases}
+       0 & j>3,\\
+       2bh+h-n-1 & j=3,\\
+       2h-2 & j=2,\\
+       3h+n-3 & j\le1 .
+   \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{成分ごとの階数と次数}
+$D=hF_d$ に対し補題\ref{lem:ramified}の商を与える
+$\Perf(D)\to\cD_h$ を調べる。
+$\HH_*(\cD_h)$ は $2bh$ 個の例外対象の寄与の直和なので
+零次にしかない。そこへの $\HH_0(\Perf D)$ の像の次元は $n+1$ である。
+
+実際、式\eqref{eq:Dres}の $L'$ はここでは $bh$ 個の例外因子の全変換の和で、
+$\Pi\colon\widehat B_d\to Y$ の制限は $L'$ から $D$ を経由する。
+$\Perf(D)$ を $L'$ に引いて押し出す関手を使える。
+この関手は $Y$ 上の完全複体の制限について $J_{\mathrm{res}}$ に一致する。
+また最終狭義変換への制限は $D\hookrightarrow Y$ の押し出しとなる。
+これは $jY$ と $L'$ が Tor 独立であり交叉が $D$ であることによる。
+したがって始域を $Y$ からの制限にした射の比較は随伴により同型であり、
+生成で充満忠実となる。像も $J_{\mathrm{res}}$ の厚い包である。
+
+命題\ref{prop:window}の左随伴の証明と同じろ過を $L'$ 全体で使うと、
+各逐次商は $D$ から該当成分へ引き戻し、線束を掛けて
+例外ブロックへ入れる関手となる。
+従って Hochschild ホモロジーの加法性 \cite[定理5.2]{Kel} により、
+成分への同時制限の階数を求めればよい。
+同じ成分の繰り返しは階数を増やさない。
+各射影直線の零次 Hochschild ホモロジーは階数と次数の二次元である。
+全成分の階数は等しい。実際、各点への制限は
+$H^0(D,\OO_D)$ の値を取る射であり、被約台は連結である。
+一方、各成分の因子と楕円束の切断の $Y$ 上の線束を使うと、
+交点行列の階数 $n-1$ と全ファイバーに対する切断の次数一から、
+全ての多重次数を張れる。これらの Chern 指標と構造層で階数 $n+1$ を得る。
+
+\proofstep{商のホモロジー}
+\cite[定理5.2]{Kel} の完全列を
+$\Perf(D)\to\cD_h\to Q$ に適用する。
+$i\ge2$ では $\HH_i(Q)\simeq\HH_{i-1}(\Perf D)$ である。
+一次は上記の制限の核、零次は余核と $\HH_{-1}(\Perf D)$ の拡大である。
+従って補題\ref{lem:hhthick}で次元を得る。
+$X_{1,h}$ は Weinstein 変形型なので \cite[定理1.1]{ganwrap} の
+開閉同型が適用でき、式\eqref{eq:shdim}が従う。
+\end{proof}
+
+\subsection{負二次の元}
+
+\begin{proof}[定理\ref{th:shfill}の加群の主張と特異点圏の次元]
+式\eqref{eq:fill}の $x^h=0$ 上で $y^h$ は指標 $-h$ を持つ。
+式\eqref{eq:periodw}の周期同型で $(-h)\simeq[-2]$ となるから、
+$y^h$ は $\beta\in\HH^{-2}(Q)$ を定める。
+実際、自己交叉の核の切断から来る自然変換と切断の乗法は
+両側加群の射である。商で中項が消えるので周期同型も増強付きである。
+従って $\beta$ は単なる三角圏の中心にとどまらない。
+\cite[定理1.1、1.3]{ganwrap} で $\SH$ の元と読み替える。
+
+$S=\Dsg(D)^\natural$ とし、商 $q\colon Q\to S$ を取る。
+$Q$ の両側加群として次の三角がある。
+\begin{equation}\label{eq:diagonal}
+           Q^\vee[-3]\longrightarrow Q\longrightarrow q^* S .
+\end{equation}
+ここで $Q,S$ は対角両側加群も表す。
+詳しくは \cite[命題2.11、式(2.54)--(2.57)]{GGV} の
+形式的穿孔近傍への米田関手を使う。
+左右を入れ替えれば同命題の第一項は $Q^!\otimes_Q Q^\vee$ である。
+$3$-Calabi--Yau 双対性より $Q^!\simeq Q[-3]$ となる。
+この米田関手は固有対象を零にするから、補題\ref{lem:ramified}で
+$S$ を経由する。しかも三角の第一項は各対で下に有界だから、
+十分低い次数で米田関手は射の上で同型である。
+$q$ にも補題\ref{lem:neg}で同じことが成り立つ。
+ゆえに $S$ からの比較はその周期性で全次数で同型となる。
+これでこの形式的穿孔近傍を使う三角が式\eqref{eq:diagonal}となる。
+
+商では $S\otimes_Q S\simeq S$ である。
+例えば Drinfeld 商での射の三角を $S$ とテンソルすると、
+核を経由する項が消える。従って巡回テンソル積の順を変えれば
+$\HH_i(Q,q^*S)\simeq\HH_i(S)$ となる。
+また双対性により
+\[
+ \HH_i(Q,Q^\vee[-3])\simeq\HH^{3-i}(Q,Q^\vee[-3])
+                 \simeq\HH_{-i}(Q)^\vee .
+\]
+最後は線形双対とテンソルの随伴である。
+よって式\eqref{eq:diagonal}から
+\[
+ \cdots\to\HH_{-i}(Q)^\vee\longrightarrow\HH_i(Q)
+   \xrightarrow{q_*}\HH_i(S)\longrightarrow\HH_{1-i}(Q)^\vee\to\cdots .
+\]
+補題\ref{lem:shdim}により $q_*$ は $i\ge2$ で同型、$i=1$ で単射である。
+$y\ne0$ では $\beta$ が可逆なので $\HH_i(S)$ は二周期で、
+全次数の次元が $K=3h+n-3$ となる。
+$i=0$ での $q_*$ の階数は
+$K-\dim\HH_1(Q)=h+n-1$ であり、核の次元は $2(bh-n)$ となる。
+
+最後に $\beta$ の作用は $q_*$ と可換で、ホモロジー次数を二増やす。
+従って $i\ge0$ で $\HH_i(Q)\to\HH_{i+2}(Q)$ の階数は
+$q_*$ の階数そのものである。
+$i=0,1$ の基底と $i=2,3$ での像を補う基底を選び、
+開閉同型の加群構造との両立を使えば式\eqref{eq:shfill}を得る。
+\end{proof}
