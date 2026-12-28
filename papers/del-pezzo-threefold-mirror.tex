@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.14}
+\newcommand{\PaperVersion}{0.15}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -12,7 +12,8 @@
 その wrapped 深谷圏の Hochschild コホモロジーを中心上の加群として調べ、
 中心の座標を指定せずに偏極三様体の九つの変形型を区別する。
 Picard 数が一より大きいとき、二つの境界から来る部分を結ぶ行列が現れる。
-この行列を先に決定しなくても、捩れ加群の局所構造から次数と Picard 数を復元できる。
+捩れ加群の局所構造から次数と Picard 数を復元できる。
+さらに、この行列を閉三様体の直線の二点不変量から求める。
 九つの型について、有理楕円曲面を二変数の積で引き戻して得られる
 三様体のクレパント解消を用いた圏同値の証明案を与える。
 球面関手から Cartier 因子を取り出し、中心上有限性で基底の一次性を、
@@ -31,6 +32,8 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 二座標の符号を選んで和を取ると、閉三様体の量子周期を持つ
 Landau--Ginzburg 模型となる。完全トーラスの局所系の族と最高重みを用いて、
 対数 PSS の二つの生成元をこの符号で規格化した座標に対応させる。
+完全かつ次数付きのラグランジュ三トーラスの円板ポテンシャルはこの模型と
+代数的変異で結ばれ、係数が非零な項の指数は一次ホモロジー全体を生成する。
 K3 ファイバーの固定格子を楕円束の二重被覆から決定する。
 \end{abstract}
 \tableofcontents
@@ -78,6 +81,13 @@ del Pezzo 曲面と無限遠 $I_d$ の有理楕円曲面との関係には、
 これは \cite[「二つの境界成分と三次 Hochschild コホモロジーの捩れ」]{EL}
 の Picard 数一での計算を拡張する。証明は第\ref{sec:sh}節に与える。
 同じ行のすべての対は滑らかな対として変形同値であり、同じ圏を与える。
+
+第\ref{sec:lines}節では、両方の面に非自明に制限される二次の類に
+二つの対数 PSS 元の積がどう作用するかを調べる。
+\cite[補題5.16]{GP} の因子数の仮定が満たされないので、
+片方の入力を交線から離し、正の端の巻数を評価する。
+作用は量子積の直線の項から決まり、旗多様体、三重積、一点の爆発で
+それぞれ $-1,1,-10/7$ 倍となる。後にミラー側で同じ値を別に導く。
 
 \subsection{圏同値の証明の構成}
 $Y_d$ を無限遠に $I_d$ を持つ有理楕円曲面からその無限遠を除いたものとし、
@@ -238,6 +248,13 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 円板ポテンシャルの定数項を保つ双有理変換を得る。これを
 \cite[定理1.1]{Tdesc} と比較すると二つの変数の積の規格化が決まる。
 
+さらに第\ref{sec:toruscharts}節では、局所系の族からトーラスの開埋め込みを得る。
+Lutz \cite[付録、定理8.4]{HK} の曲面上の分解と、楕円曲面上の捩れ切断の
+高さの上界を使い、代数的変異による円板ポテンシャルの同一視と、
+その指数の生成する格子が全格子であることを導く。
+ここで対象とするのは二切断の補集合で完全かつ次数付きのトーラスであり、
+$Z$ のすべての単調トーラスについての主張ではない。
+
 第\ref{sec:lattice}節の定理\ref{th:lattice}では、\cite[定理1.4]{Mod} による
 標準模型の固定格子の双対性を、楕円曲面の特異ファイバーを使って計算する。
 二重被覆の反不変部分には middle convolution が現れる。
@@ -247,6 +264,7 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 
 \input{sections/geometry}
 \input{sections/hochschild}
+\input{sections/lines}
 \input{sections/cartier}
 \input{sections/linear}
 \input{sections/nodes}
@@ -274,6 +292,7 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 \input{sections/relative}
 \input{sections/potential}
 \input{sections/normalization}
+\input{sections/toruscharts}
 \input{sections/lattice}
 \bibliographystyle{alpha}
 \bibliography{references}

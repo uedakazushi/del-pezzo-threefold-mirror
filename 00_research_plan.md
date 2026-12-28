@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.14　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.15　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -12,7 +12,7 @@
 
 [全型の解消](papers/sections/uniform.tex) は有理楕円曲面の特定のファイバーを $xy$ で引き戻す。さらに [解消上の微分形式](papers/sections/hodge.tex) から、HMS と独立に中心上の加群を計算した。また、[mirror $P=W$](papers/sections/perverse.tex) と [相対コホモロジー](papers/sections/relative.tex) では全型の Hodge 数、Gysin 写像とモノドロミーを比較した。[ポテンシャル](papers/sections/potential.tex) を閉三様体の量子周期と照合し、[K3 の格子](papers/sections/lattice.tex) を楕円曲面の基底変換から求めた。これらは圏同値の証明案に依存しない。
 
-さらに圏同値を用い、[対数 PSS の二つの元](papers/sections/normalization.tex) を $x,\varepsilon_d y$ と同定する証明案を得た。完全トーラスの局所系から楕円曲線上の点の族を復元して、最高重みで円板ポテンシャルの定数項を比較する。二つの面を結ぶ $B$ は旗で $-1$、積で $1$、次数 7 で $-10/7$ のスカラー作用となる。全ての結果について独立検証と新規性確認を残す。
+さらに圏同値を用い、[対数 PSS の二つの元](papers/sections/normalization.tex) を $x,\varepsilon_d y$ と同定する証明案を得た。完全トーラスの局所系から楕円曲線上の点の族を復元して、最高重みで円板ポテンシャルの定数項を比較する。独立に [直線の二点不変量](papers/sections/lines.tex) を使う証明案でも、二つの面を結ぶ $B$ は旗で $-1$、積で $1$、次数 7 で $-10/7$ のスカラー作用となる。さらに [トーラスチャート](papers/sections/toruscharts.tex) の記述により、任意の完全かつ次数付きラグランジュ三トーラスの円板ポテンシャルを既定の模型に代数的変異で移す。ミラーのチャートは広義のものも含めて同変であり、順序を選んだ解消に開埋め込みを持つ。この代数幾何の部分は圏同値によらない。独立検証と新規性確認を残す。
 
 [別稿 v0.2](papers/reducible.tex) では、全境界が被約単純正規交叉で少なくとも一方が可約な場合も扱う。16 通りの成分の組を分類し、8 通りを積に帰着した。さらに 7 通りで正則ファイバーのミラーの負定値曲線に沿う爆発による証明案を記した。旗多様体で両方が可約な場合には、[二根の組紐](papers/sections/square.tex) と [円環の挿入](papers/sections/rotate.tex) により通常二重点の小解消の開部分をミラーとする証明案を得た。全 16 組を [中心](papers/sections/centres.tex) によって 10 同値類に分けた。HMS と独立な [四変数等式](papers/sections/splitpw.tex) も得た。
 
@@ -27,7 +27,7 @@
 3. [節点](papers/sections/nodes.tex) での商の復元、[増強付きの局所化](papers/sections/linear.tex) の普遍性を点検する。別々の方法で出た不変量の一致と圏同値の証明を区別する。
 4. [重み付きの局所化](papers/sections/weights.tex) と [負二次の作用](papers/sections/shfill.tex) の自然性を検証する。閉弦と圏で次数ごとの次元を別々に計算した。三系列については [他の表示](papers/sections/pham.tex) の指標と照合する。
 5. [可約境界の別稿](papers/reducible.tex) では [拡大極限](papers/sections/scaling.tex) の同時比較、[二対の整合性](papers/sections/compact.tex) を点検する。四項式では半回転の中心への作用、円環上の次数と組紐の符号を別の方法でも確認する。
-6. [円板と対数 PSS](papers/sections/normalization.tex) の比較では法線の巻数、向きと引き伸ばしの自然性を再検査する。直線の二点不変量と $B$ の関係を圏同値を経ずに導けるか調べる。
+6. [円板と対数 PSS](papers/sections/normalization.tex) の比較では法線の巻数、向きと引き伸ばしの自然性を再検査する。[二つの入力の衝突](papers/sections/lines.tex) での非定数境界軌道を含む面積評価を検証する。チャートから完全トーラスを作る逆向きの構成は未解決である。二枚の二次曲面の補集合には現れない特殊化を、平面と三次曲面の組と比較する。
 
 ## 共通原則と保存
 
