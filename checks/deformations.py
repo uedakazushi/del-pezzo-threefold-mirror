@@ -193,3 +193,15 @@ for order in range(2, 40):
     assert sp.rem(res*(10-7*t)**2 - 2*(t+15), t**(order-1), t) == 0
     assert (sp.degree(res, t) == 0) == (order == 2)
 print("Incidence coordinates and degree-seven residues at cover orders 2 through 39 checked.")
+
+# Group-invariant Lefschetz pencils in Section 11 of cyclic.tex.
+cubic = z**3+z+1+t*(z**3+z**2+1)
+matrix = sp.diag(-1, 0, 1) + t*sp.Matrix([[1, 1, 1], [1, 0, 2], [1, 2, -1]])
+for f, degree in ((cubic, 4), (matrix.charpoly(z).as_expr(), 6)):
+    disc = sp.Poly(sp.discriminant(f, z), t)
+    assert disc.degree() == degree and disc.eval(0) and disc.is_sqf
+a1, a2, a3, c, diff = sp.symbols("a1 a2 a3 c diff")
+coords = [a1, a2, a3]
+assert sp.hessian(a1*a2+a2*a3+a3*a1, coords).det() == 2
+assert sp.hessian(-c*a1**2+diff*a2*a3, coords).det() == 2*c*diff**2
+print("Invariant pencils: squarefree quartic and sextic, both local Hessians checked.")

@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.4}
+\newcommand{\PaperVersion}{0.5}
 \newcommand{\HHm}{\mathrm{HC}^-}
 \newcommand{\HP}{\mathrm{HP}}
 \newcommand{\BB}{\mathsf B}
@@ -40,9 +40,11 @@ Hochschild ホモロジーからのスペクトル系列の全ての微分を計
 Connes 作用素の像を消すことである。
 また、負の周期作用の錐から固有対象と全体の Hochschild コホモロジーを比較し、
 非自明な被覆で一枚を戻す部分領域への閉弦の移送を求める。
-最後に二形式による重みを用いて、三形式の Getzler 接続と定数軌道を比較する。
+二形式による重みを用いて、三形式の Getzler 接続と定数軌道を比較する。
 この比較と形式変形のミラー同値を使うと、
 次数七の二重被覆でのみ semi-dilation の次数が真に小さくなる。
+さらに、定数軌道が与える周期巡回ホモロジーの格子を計算し、
+三次の定数軌道を余芯の負巡回 Chern 指標と比較する。
 \end{abstract}
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -221,6 +223,42 @@ $u$ の負冪の項を加えてよいとした最小次数である。
 内部入力を持つ領域の分解を用いる。
 同文献の Maurer--Cartan 変形を二形式の変形と仮定で同定することはしない。
 
+\subsection{定数軌道と負巡回 Chern 指標}
+負巡回ホモロジーを $\HHm_*$、その $u$ を逆にした周期巡回ホモロジーを
+$\HP_*$ と書く。$\mathcal E_M$ を wrapped 深谷圏の完全包とする。
+定数軌道を含めた後、円周同変開閉同型で戻すと
+\[
+         c^-_M:H^{3-*}(M;\kk)[[u]]\longrightarrow\HHm_*(\mathcal E_M)
+\]
+を得る。Zhao \cite[定理6.1]{ZhaoPS} の定数軌道による局所化と
+Pomerleano \cite[補題5.28]{P} により、二枚の補集合では
+$u$ を逆にすれば同型になる。
+本稿ではその前の二つの格子の差を計算する。
+また Lazarev \cite[定理1.8]{LazG} が示した三次の定数軌道と
+Dennis トレースの比較を、この場合に負巡回 Chern 指標まで持ち上げる。
+
+\begin{theorem}\label{th:cyctraceintro}
+定理\ref{th:dilation}および \cite[定理1.2]{DPK}、
+\cite[定理13.1、14.1]{DPMthick} の対応を用いる。
+\begin{enumerate}
+ \item $M=X^{(h)}$ では $c^-_M$ の像を周期巡回ホモロジーに送ると、
+  $\HHm_*$ の像の中で、次数七を除いて全体になる。
+  次数七での余核はホモロジー次数二と三に各一次元である。
+ \item $M=X_{1,h}$ では周期化した射の核は零次と二次の
+  コホモロジーが生成し、余核は零次での $K_{-1}(hF)_\kk$ が生成する。
+  $F$ はミラーの楕円曲面で選んだ零ファイバーである。
+ \item どちらでも、$H^3(M;\kk)$ からの $c^-_M$ は
+  余芯の写像の後に負巡回 Chern 指標を施したものに等しい。
+\end{enumerate}
+\end{theorem}
+証明は第\ref{sec:cyclattice}、\ref{sec:cyctrace}節で与える。
+第三項での二枚側の比較では、$u^2$ を法とする開閉写像で十分になる。
+一つの余芯の単位だけを繰り返し入れる円板の作用を、
+入力の共形的な重みを含めて評価する。
+また命題\ref{prop:cycHC2}では、次数六で対称な鉛筆を選ぶことにより
+一枚側の $H^2$ からの写像が零であることを示す。
+系\ref{cor:cycpositive}は定数軌道を除いた複体のホモトピー固定点を与える。
+
 \input{sections/cycmodel}
 \input{sections/cycformal}
 \input{sections/cycquot}
@@ -230,6 +268,8 @@ $u$ の負冪の項を加えてよいとした最小次数である。
 \input{sections/cyctransfer}
 \input{sections/cycconnection}
 \input{sections/cycincidence}
+\input{sections/cyclattice}
+\input{sections/cyctrace}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

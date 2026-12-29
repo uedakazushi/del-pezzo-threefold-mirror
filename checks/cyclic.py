@@ -138,6 +138,32 @@ def curve_pages(n, delta, h):
     return hh, maps
 
 
+def ordinary(i, free, torsion):
+    """Reduction modulo u, including the connecting summand."""
+    return free[i] + sum(torsion[i, k]+torsion[i+2*k-1, k] for k in (1, 2))
+
+
+def positive_disk(n, delta, h, a, sigma):
+    # Fixed points of the positive quotient, through ordinary degree 23.
+    D = 1 if h == 1 and delta else 2
+    e = int(sigma and h >= 3)
+    free = Counter({0: delta+e, 2: a-e})
+    free[4-2*D] += 1
+    assert sum(free.values()) == 1+a+delta
+    torsion = Counter()
+    for j in range(2, 27):
+        torsion[j, 1] = n-1+delta if j % 2 else 2*h-2
+        torsion[j, 2] = h-delta if j % 2 else 0
+    torsion[3, D] -= 1
+    torsion[3, 2] -= e
+    torsion[3, 1] += e
+    assert min(torsion.values()) >= 0
+    for j in range(-1, 24):
+        # Ordinary cone removes H^3 and 1 and adds the shifted kernel H^2.
+        expected = [0, h, 2*h-2, 3*h+n-3+a, 3*h+n-4, 3*h+n-3][min(j+1, 5)]
+        assert ordinary(j, free, torsion) == expected
+
+
 def disk(n, b, delta, h):
     hh, maps = curve_pages(n, delta, h)
     # Remove n+1 trivial factors, shift, then add the exceptional cokernel.
@@ -178,6 +204,21 @@ def open_model(n, b, a, sigma, h):
         free = {i: HH[i]-D1[i]-D1[i-1]-D2[i]-D2[i-3] for i in HH}
         assert list(free.values()) == [0, 2*m+a-sigma, a-sigma, 1+sigma, 1+sigma]
         assert (free[0]+free[2], free[1]+free[3]) == (2*m+a+1, a+1)
+        betti = {0: 2*m+a, 1: a, 2: 1, 3: 1}
+        # Multiplicities of u in the elementary divisors of the lattice.
+        val = {par: sum(i*(free[i]-betti[i]) for i in (par, par+2))//2
+               for par in (0, 1)}
+        assert list(val.values()) == [sigma, sigma]
+        torsion = Counter()
+        for j in HH:
+            torsion[j, 1] = D1[j-1]
+            torsion[j, 2] = D2[j-3]
+        for par in (0, 1):
+            torsion[par, 1] -= val[par]
+            torsion[par+2, 2] += val[par]
+        assert min(torsion.values()) >= 0
+        for j in HH:
+            assert ordinary(j, Counter(), torsion) == HH[j]-betti.get(j, 0)
 
 
 if __name__ == "__main__":
@@ -193,6 +234,7 @@ if __name__ == "__main__":
         assert (max(mult) == 1) == bool(delta)
         for h in range(1, 25):
             disk(n, b, delta, h)
+            positive_disk(n, delta, h, a, sigma)
             open_model(n, b, a, sigma, h)
             for mi in mult:
                 if h*mi > 1:
@@ -202,4 +244,4 @@ if __name__ == "__main__":
                         assert mi*(h-delta-1) < h*mi-1
             # The chosen component detects all h-delta residues.
             assert max((h*mi-2)//mi + 1 for mi in mult) == h-delta
-    print("cyclic: 10 jet, 48 residue and 9 x 24 exact-couple, disk, open and local checks")
+    print("cyclic: 10 jet, 48 residue and 9 x 24 exact-couple, disk, open, lattice, positive and local checks")

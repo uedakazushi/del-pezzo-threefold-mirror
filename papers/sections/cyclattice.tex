@@ -1,0 +1,382 @@
+% !TeX root = ../cyclic.tex
+\section{周期化と定数軌道の格子}\label{sec:cyclattice}
+
+$\HHm$ から $u$ を逆にしたものを $\HP$ とし、
+この中での $\HHm$ の像を格子と呼ぶ。完備化と次数については
+第\ref{sec:models}節の規約を用いる。
+$M$ が $X^{(h)}$ または $X_{1,h}$ のとき $\mathcal E_M$ をそれぞれの完全包とする。
+Ganatra \cite[補題7、系6、定理1]{GanSOne} の定数軌道の包含と
+円周同変開閉同型の逆の合成を
+\begin{equation}\label{eq:cycCM}
+  c^-_M:H^{3-*}(M;\kk)[[u]]\longrightarrow \HHm_*(\mathcal E_M)
+\end{equation}
+とする。$H^j$ をホモロジー次数 $3-j$ に置いた。
+第一の射だけを指すときは $c^-_{\mathrm{cl}}$ と書く。
+$u=0$ での合成を $\bar c_M$、周期化を $c^{\mathrm{per}}_M$ とする。
+ここで周期化は鎖複体を $u$ で局所化しても同じである。
+この節では第\ref{sec:cycinc}節の接続の比較を必要としない。
+
+\subsection{周期化の順序}
+
+\begin{lemma}[Pomerleano]\label{lem:cycper}
+$M=X^{(h)}$ では $c^{\mathrm{per}}_M$ は同型である。
+\end{lemma}
+\begin{proof}
+\cite[補題5.28とその証明]{P} を用いる。
+序論のコンパクト化で $X^{(h)}$ はアフィン対数 Calabi--Yau である。
+実際、最初の爆発を $\pi$、例外因子を $E$ と書くと、
+$\pi^*H$ の十分大きい倍から $E$ を一回引いたものは豊富で、
+$\pi^*H$ は一つのファイバーと $E$ の和である。
+従って零と無限遠のファイバーおよび $E$ の全てに正の係数を持つ
+豊富な因子を取れる。その有限引き戻しも豊富である。
+対数体積形式の極の位数は全成分で一で、次数も同文献のものになる。
+用いている標数は零である。
+
+ここで同文献の比較における有界性を具体的にしておく。
+Zhao \cite[注意4.1、定理6.1]{ZhaoPS} の同型は、
+各有限傾きで周期化した後に直極限を取るものへの定数軌道の射である。
+この順序が問題になるのは $u$ を逆にする操作でなく、
+その前に $u$ の正の冪について積を取る箇所である。
+Ganatra--Pomerleano \cite[式(2.45)、(2.96)、補題2.15、定理4.30]{GP}
+の共終な段階では、各段の通常の Floer コホモロジーが
+\[
+                              HF^j=0\quad(j<0)
+\]
+を満たす。実際、有限な重みのろ過の各随伴商でのコホモロジーは
+対数コホモロジーの対応する重みである。極が単純なので
+接触指数による次数のずれはなく、負次数はない。
+この議論は系列の退化を使わない。
+
+いま閉弦の次数で $j$ を固定する。$u^N$ で切った複体から
+$u^{N-1}$ で切ったものへの射の核のコホモロジーは
+$u^{N-1}HF^*$ である。従って $2N>j+1$ なら $u^N$ で切った段に
+その後の全ての段から次数 $j$ で同型が来る。
+$j-1$ でも安定するので逆極限の補正はない。
+同じ下界は直極限でも成立する。
+有限段階では随伴商での通常の継続写像の比較で十分である
+（\cite[補題2.16、2.18]{GP}、\cite[命題5、注意41]{GanSOne}）。
+このようにして次数ごとに一様な有限段に帰着して
+\cite[補題5.28]{P} の比較を使える。
+最後に開閉写像の向きを戻すと主張を得る。
+\end{proof}
+
+\subsection{二枚の補集合}
+
+\begin{theorem}\label{th:cyclattice}
+定理\ref{th:dilation}での二枚側のミラー同値を用いる。
+$M=X^{(h)}$、$T_U=\HHm_*(U)/\tors_{\ResX}$ とすると、
+次の次数付き完全列がある。
+\begin{equation}\label{eq:cyclattice}
+ 0\longrightarrow H^{3-*}(M;\kk)[[u]]
+  \xrightarrow{\ c^-_M\bmod \tors\ }T_U
+  \longrightarrow
+      \big(\ResX_1\langle2\rangle\oplus\ResX_1\langle3\rangle\big)^\sigma
+       \longrightarrow0 .
+\end{equation}
+余核の基底は指定していない。
+\cite[定理1.2]{DPDefcyc}、\cite[定理1.2]{DPK} の入力も用いると、
+$\bar c_M$ は全次数で単射である。
+一方、定数係数から $T_U/uT_U$ への射の核は、次数七でのみ非零であり
+\begin{equation}\label{eq:cyctwolines}
+            \kk L\oplus\kk(\vartheta\smile L),\qquad
+ \vartheta=s^*\left[\frac{\dd z}{2\pi\sqrt{-1}\,z}\right]\in H^1(M;\kk)
+\end{equation}
+である。$z$ は $\GG_m$ の座標であり、$L$ は $\PP^3$ からの超平面類である。
+\end{theorem}
+\begin{proof}
+\proofstep{格子の比較}
+\cite[定理5.2、式(5.4)]{DPK} および式\eqref{eq:nonzero}、\eqref{eq:zero}により、
+$\ResX$ 上の自由生成元の数は
+\[
+\begin{array}{c|rrrr}
+             &3&2&1&0\\\hline
+ H^{3-*}(M)[[u]]&1&1&a&2m+a\\
+ T_U            &1+\sigma&1+\sigma&a-\sigma&2m+a-\sigma
+\end{array}
+\]
+となる。補題\ref{lem:cycper}より格子への射は単射である。
+偶奇ごとに高い方の次数を先に取ると、行列は
+\[
+                        \begin{pmatrix} A&u B\\ 0&C\end{pmatrix}
+\]
+で $A,B,C$ は体上の行列となる。周期化で可逆だから
+$A$ は単射、$C$ は全射で $B$ が $\ker C$ から $\coker A$ への
+同型を誘導する。両者の次元は $\sigma$ である。
+従って余核は高い方の次数にあり $u$ で消える。
+
+\proofstep{通常のホモロジーでの単射性}
+零、一次のコホモロジーについては $A$ の単射性でよい。
+二次では \cite[定理1.1、1.2]{DPDefcyc} の閉開写像による同定を使う。
+三次では Lazarev \cite[定理1.8]{LazG} によれば、
+$\bar c_M$ は余芯による射と通常の Chern 指標の合成である。
+両者は \cite[定理1.2]{DPK}、\cite[定理30.9、30.10]{DPXcyc} により
+複素化するとそれぞれ同型、単射である。
+特に三次の像は $\HH_0(U)$ のうち重み零で負巡回に持ち上がる部分である。
+
+\proofstep{二本の直線}
+次数七なら $\dim H^2(M)=1$ なので第一の直線は既に分かる。
+積 $\vartheta\smile L$ は非零である。実際、
+$X_{1,h}$ での $s=0$ への留数は $S\setminus(S\cap T)$ 上の $L$ である。
+$H^2(Z)\to H^2(S)$ は弱 Lefschetz により単射で、
+$H^2(S)$ からこの開曲面への制限の核は $\kk H|_S$ である。
+また $L$ は $H$ に比例しない。
+
+閉開像で $L$ は $t-10/7$ で消えるので、その積も同じ元で消える。
+開閉の加群性と巻数の比較 \cite[命題24.3]{DPXcyc} により
+$\bar c_M(\vartheta\smile L)$ は重み零で同じ台を持つ。
+$\HH_0(U)_0$ におけるこの部分はちょうど $T'$ の引き戻しである。
+実際 $t$ を逆にすれば $Y[t^{-1}]\times\GG_m$ となり、
+式\eqref{eq:openV}で該当する捩れはこれだけである。
+$t$ を逆にしても $t-10/7$ の核は変わらない。
+式\eqref{eq:openD}によりこの直線は $\BB$ の像に入る。
+従って負巡回に持ち上げてから $T_U/uT_U$ に送ると零となる。
+実際 $\BB z$ は $u$ で消える負巡回類の先頭項であり、
+どの二つの持ち上げの差も $u$ 倍である。
+$\dim\ker C=1$ よりこれで尽きる。
+\end{proof}
+
+従って式\eqref{eq:cyctwolines}の二つの類は、
+$u$ を逆にしても消えず、格子に入れると $u$ で一度だけ割れる。
+他方、負巡回ホモロジーそのものでは一度も割れない。
+ここで定数軌道の負巡回像も重み零にある。
+弦と周期軌道の巻数は開閉円板に角度や形式単位を入れても保たれ、
+\cite[命題24.3とその証明]{DPXcyc} の指標の作用と
+ミラーでの拡大縮小は関手として同定されるからである。
+
+\subsection{一枚を戻した場合}
+
+\begin{theorem}\label{th:cycperiodQ}
+$M=X_{1,h}$ について定理\ref{th:dilation}および
+\cite[定理13.1、14.1]{DPMthick} の対応を用いる。
+$c_M^{\mathrm{per}}$ の核は $H^0(M)\oplus H^2(M)$ が生成する。
+さらに $r=2m-n-1$ とおくと
+\[
+      \HHm_0(Q)\xrightarrow{\ \sim\ }\HP_0(Q),\qquad
+ 0\longrightarrow H^3(M;\kk)\xrightarrow{\ c^-_M\ }
+  \HHm_0(Q)\longrightarrow K_{-1}(C)_\kk\longrightarrow0
+\]
+という同型と完全列がある。完全列の三項の次元は順に $r,r+\delta,\delta$ となる。
+ここで余核の同定には $K_0(Q)_\kk$ の負巡回 Chern 指標を用いる。
+\end{theorem}
+\begin{proof}
+通常の Betti 数は $1,0,a,r$ である
+（\cite[第22節]{DPXcyc}、\cite[定理14.1の証明]{DPMthick}）。
+式\eqref{eq:Qminus}より $\HP_1(Q)=0$、
+$\HHm_0(Q)\to\HP_0(Q)$ は同型で $\HHm_0(Q)\to\HH_0(Q)$ は単射である。
+実際、次数二以上の偶数次の項はどれも $u$ 倍すると零になる。
+従って Lazarev の定理を通常のホモロジーで適用するだけで
+\[
+ c^-_M|_{H^3}=\ch^-\circ\mathcal L_M
+\]
+を得る。$\mathcal L_M$ は余芯による射を $K_0(Q)_\kk$ に移したものである。
+$\ch^-$ は対象の定める関手による体の単位の負巡回像とする。
+\cite[定理13.1の証明、定理14.1]{DPMthick} によれば、
+$\mathcal L_M$ は直和因子を加える前の群への同型を経由し、
+その像は $K_0(\cD)_\kk$ の像である。
+また \cite[定理30.11]{DPXcyc} の完全列から、
+$\ch^-$ は $K_0(Q)_\kk$ を $\HHm_0(Q)$ に同型に写し、
+この部分空間に対する商は $K_{-1}(C)_\kk$ となる。
+周期化では他の偶数次へ $u$ の冪で移ればよい。
+\end{proof}
+
+\begin{remark}
+$u$ を逆にする前は $c^-_M(1)$ の消滅指数が $D(M)$ で、
+$u c^-_M(H^2(M))=0$ である。実際、指数の判定は
+$u^k c^-_M(1)$ が $u^{k+1}$ を法として消える条件であり、
+$k\ge1$ では $u^{k+1}\HHm_5(Q)=0$ により完全な消滅と同値である。
+二次については式\eqref{eq:Qminus}の $\HHm_1(Q)=u\HHm_3(Q)$ を用いる。
+このように定数軌道の周期化は、一枚では局所化版から通常版に移ると
+核を持ち、$\delta=1$ では全射性も失う。
+\end{remark}
+
+\subsection{二次の定数軌道の全ての関係}
+
+\begin{proposition}\label{prop:cycHC2}
+$M=X_{1,h}$ とする。定理\ref{th:cycperiodQ}に加え、
+次数六、七で $h>1$ のとき定理\ref{th:cyctransfer}と
+\cite[定理1.1、1.2]{DPDefcyc} を用い、さらに次数七で $h>1$ のとき
+定理\ref{th:cycsemiintro}と同じ入力を用いる。
+このとき定数軌道からの像は、次数付き $\ResX$ 加群として
+\begin{equation}\label{eq:cycconstantsQ}
+ \im c^-_M\simeq
+     \ResX\langle0\rangle^r\oplus
+     \ResX_{D(M)}\langle3\rangle\oplus
+     \begin{cases}
+       \ResX_1\langle1\rangle & d=7,\ h\ge3,\\
+       0 &\text{それ以外}
+     \end{cases}
+\end{equation}
+となる。第一項は $H^3$、第二項は単位で生成される。
+$H^2$ の像は次数六の場合または $h=1$ の場合に零、
+$(d,h)=(7,2)$ では第二項の $u$ 倍、次数七で $h\ge3$ では第三項である。
+\end{proposition}
+
+\begin{proof}
+\proofstep{閉弦の商}
+式\eqref{eq:Qminus}より $u z\mapsto[\bar z]$、$\bar z=z\bmod u$ で
+\begin{equation}\label{eq:cycmodH}
+     \HHm_1(Q)=u\HHm_3(Q)\xrightarrow{\ \sim\ }
+              \ker(\BB|_{\HH_3(Q)})/\BB\HH_2(Q)
+\end{equation}
+となる。実際、$u$ の核は接続射の像で、その還元は $\BB$ の像である。
+逆に $\bar z$ が $\BB$ の像なら、接続射を引いた $z$ は
+$u\HHm_5(Q)$ に入り $u^2\HHm_5(Q)=0$ から $u z=0$ となる。
+両辺の次元は $h-\delta$ である。
+開閉写像で移した式\eqref{eq:cycmodH}は閉弦側だけで定義され、
+$H^2$ の像を注意\ref{rem:seven}と同じ $\kappa$ に符号を除いて移す。
+実際、$u^2$ を法として $\delta_0 b=c_0(\alpha)$ となる $b$ の微分を引けばよい。
+$h=1$ で $H^2\ne0$ なら $\delta=1$ なので主張は明らかである。
+次数七の $h>1$ では定理\ref{th:cyckappa}および
+第\ref{sec:cycgm}、\ref{sec:cycinc}節の計算により、
+式\eqref{eq:cycjetV}の座標で $\kappa(L)$ は
+$2(t+15)/(10-7t)^2\bmod t^{h-1}$ の非零定数倍である。
+特に $h\ge3$ では $[1]$ と独立である。
+
+\proofstep{次数六で対称性を持つ Lefschetz 束}
+$h>1$ とする。命題\ref{prop:semi}で使った群を $G$ と書く。
+ここでは二切断を同時に固定する例が必要である。
+三重積では因子の置換で不変な多重一次形式を使う。
+これは二元三次形式の偏極であり、基点はない。
+超平面が $(u,v,w)$ で接する条件は、偏極した三重線形形式の
+二入力にこの三点のどの二つを入れても零になることである。
+二点が異なればそれらは一次独立だから、残る一点を入れた双線形形式が零になる。
+従って元は一つの一次形式の三乗である。
+これを避けた一般の鉛筆では三点が等しく、二元三次形式の二重根になる。
+判別式の一般点は相異なる二根の一方だけが二重である場合で、
+二重根の位置での値を変えると判別式は一次で動く。
+その点の三つの局所座標を $q_i$ とすれば超平面の二次項は
+$\sum_{i<j}q_i q_j$ の非零倍で非退化である。
+従って一般の鉛筆は単純な臨界点を各臨界値に一つずつ持つ。
+
+旗多様体は三次元空間の非退化な対称形式 $(\, ,\, )$ を用い
+$(x,y)=0$ と書く。対称な行列 $A$ をスカラー行列で割った空間から
+$(Ax,y)$ を取れば、やはり基点はない。
+特異点は同じ固有値に属する二本の直交する固有直線であり、
+二本が同じなら等方的である。
+固有値が重複する場合と等方的な固有直線が存在する場合は同値である。
+実際、単純な固有値の固有直線は非退化であり、次元二以上の固有空間には
+等方的な直線がある。長さ二以上の Jordan 鎖の先頭も等方的である。
+
+等方直線を固定すると固有直線となる条件は二つの独立な線形条件である。
+従って判別集合は等方直線の二次曲線上の $\PP^2$ 束の像で、既約である。
+一般点では二重固有値に長さ二の鎖が一つあり、残りの固有値は別である。
+実際、これは開条件で、等方対 $u,v$、それに直交する単位ベクトル $w$ で
+\[
+     (u,v)=1,\qquad Au=\lambda u,\quad Av=\lambda v+c u,\quad
+         Aw=\mu w,\qquad c(\mu-\lambda)\ne0
+\]
+と置けば実現する。この点の固有等方直線は一つであるから、
+判別集合は次元三の超曲面である。
+特異点は $(u,u)$ に限られ、
+局所座標を
+$x=u+qv+rw$、$y=u+q'v+r'w$ と取ると
+$q'=-q-rr'$ で、切断の二次項は
+$-cq^2+(\mu-\lambda)rr'$ である。これは非退化である。
+点での切断の値を動かせるので、一般の鉛筆ではここでも各臨界値が単純である。
+両方の場合で、基点のない線形系の一般の二切断は滑らかで横断的である。
+
+\proofstep{移送の座標を固定すること}
+上の鉛筆では $G$ が基底上で恒等に作用する。
+従って \cite[命題10.1]{DPLaxis} の円板、帯とハンドルを
+同じ基底上で使い、全空間と部分領域の対を $G$ 不変に取れる。
+実際、\cite[補題9.1の証明]{DPXcyc} で最初の正の計量は不変に取れ、
+水平境界の管状近傍には不変な計量と接続を用いる。
+積にするための移送は不変な原始形式で行い、
+完全微分を引く際の原始関数は平均できる。
+基底の面積項、切り替え関数と角の丸めも不変に選べる。
+臨界点は積にする部分の外にある。
+対数体積形式は定数倍されるだけなので次数が保たれる。
+階段型のデータを押し移せば Viterbo 移送はこの作用と可換である。
+正則性を得るためのデータ自体に不変性は課さない。
+
+二枚側の $\SH^0$ は巻数付き環
+$\kk[x,y,t]/(xy-t^h)$ である。
+$G$ は $s$ を固定するのでその作用は巻数を保つ。
+重み零の多項式環上で重み $\pm1$ はそれぞれ $x,y$ が生成する自由加群であり、
+従って各元は $x,y$ をそれぞれ非零定数倍し、関係式から $t$ も非零定数倍する。
+他方、$\SH^2$ の中心上の捩れの重み零部分は
+\cite[定理1.1、1.2、表1]{DPDefcyc} の $T'$ で、
+その台は $\sixf$ で $t=1$、$\sixp$ で $t=-1$ である。
+この台も保つので、$t$ は固定される。
+従って系\ref{cor:cycjetsV}により $\kappa$ の標的は自明表現である。
+$\kappa$ は定数軌道と円周作用の自然性から $G$ 同変で、
+式\eqref{eq:H2}の始域は不変部分を持たないから零である。
+この結論は命題\ref{prop:semi}の変形によって元の二切断にも戻る。
+以上と定理\ref{th:cycperiodQ}およびその後の注意を合わせて
+式\eqref{eq:cycconstantsQ}を得る。
+\end{proof}
+
+\subsection{正部分のホモトピー固定点}
+
+通常の Morse 部分を除いた閉弦複体を $SC_+^*(M)$ とし、
+\[
+   P_i(M)=H^{3-i}\big(SC_+^*(M)[[u]],\ \sum_{j\ge0}u^j\delta_j\big)
+\]
+とおく。これはホモトピー固定点であり、式\eqref{eq:truncation}の
+直極限で定めるホモトピー軌道とは区別する。
+
+\begin{corollary}\label{cor:cycpositive}
+定理\ref{th:cyclattice}と命題\ref{prop:cycHC2}で用いた入力のもとで、
+$P_*$ は次の次数付き完備加群である。
+\begin{enumerate}
+\item $X^{(h)}$ では式\eqref{eq:nonzero}、\eqref{eq:zero}の
+捩れ部分を取り、次数七に限り重み零で
+\[
+       \ResX_1\langle0\rangle\oplus\ResX_1\langle1\rangle
+       \quad\text{を}\quad
+       \ResX_2\langle2\rangle\oplus\ResX_2\langle3\rangle
+\]
+で置き換える。取り除くのは式\eqref{eq:zero}の $\kk^\sigma$ に由来する二項である。
+\item $M=X_{1,h}$ では $D=D(M)$ とし、
+$d=7,\ h\ge3$ なら $e=1$、それ以外では $e=0$ とおく。
+自由部分は
+\begin{equation}\label{eq:cycpositive}
+ \ResX\langle0\rangle^{\delta+e}
+   \oplus\ResX\langle4-2D\rangle
+   \oplus\ResX\langle2\rangle^{a-e}
+\end{equation}
+である。捩れ部分は式\eqref{eq:Qminus}の捩れ部分から
+$\ResX_D\langle3\rangle$ を一つ除き、
+さらに $e=1$ なら別の $\ResX_2\langle3\rangle$ を
+$\ResX_1\langle3\rangle$ に替えたものである。
+\end{enumerate}
+特に周期化後、二枚側では零であり、一枚側では偶数次だけに階数 $1+a+\delta$ が残る。
+\end{corollary}
+\begin{proof}
+定数軌道の完全列から
+\[
+       0\longrightarrow\coker c^-_M\longrightarrow P_*(M)
+             \longrightarrow(\ker c^-_M)_{*-1}\longrightarrow0
+\]
+を得る。右端は有限階数の自由加群なので分裂する。
+
+二枚側では核は零である。定理\ref{th:cyclattice}の
+格子の射のうち単元である成分は、捩れ成分を足したものを
+自由生成元に取り直して消去する。次数七で残る二つの関係を考える。
+式\eqref{eq:cyctwolines}の通常の像はともに $\BB$ の像である。
+積については既に示した。
+$L$ については式\eqref{eq:openrestr}の $\lambda\wedge T'$ であるから
+式\eqref{eq:openD}を使えばよい。実際、$t$ を逆にした後で
+$\lambda\wedge\eta$ の多項式倍の微分を取り、
+係数にさらに $t$ の冪を含めても $t=10/7$ での像は変わらない。
+大域では命題\ref{prop:cycambiguity}の $z_g$ を使える。
+
+よって負巡回での像は $z+u b$ と書ける。
+$z$ は接続射の像で $uz=0$、かつ $z\bmod u\ne0$ であるから
+長さ一の直和因子の生成元に取れる。
+$b$ は格子での残る自由生成元の持ち上げに取れる。
+実際、定理\ref{th:cyclattice}の行列の $B:\ker C\to\coker A$ が同型なので、
+関係で現れる $b$ 自体をその生成元にしてよい。
+$z+u b$ を零と置くと、$b$ が一つ残り $u^2 b=0$ となる。
+
+一枚側では次数零の余核は自由階数 $\delta$ を与える。
+単位は通常の還元が非零で、消滅指数 $D$ だから、
+式\eqref{eq:Qminus}の次数三で長さ $D$ の一つの生成元に取れる。
+$e=1$ のときは $H^2$ の像が $u$ 倍の部分で単位の $u$ 倍と独立であり、
+二本目の長さ二の生成元の $u$ 倍に取れる。これで捩れ部分が従う。
+核には $u^D$ 倍した単位があり、次数は $3-2D$ である。
+さらに $H^2$ の $a-e$ 個の生成元は、必要なら単位の $u$ 倍で
+補正して核に入る。$e=1$ のときは残りの一つの $u$ 倍も核に入る。
+命題\ref{prop:cycHC2}によりこれらが核の基底である。
+次数を一増やせば式\eqref{eq:cycpositive}を得る。
+\end{proof}
