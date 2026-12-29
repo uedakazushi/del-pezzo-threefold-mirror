@@ -1,0 +1,166 @@
+% !TeX root = ../boundary.tex
+\section{有限位数の回転を伴う境界}\label{sec:bdfinite}
+\subsection{片側の被覆変換}
+\begin{proposition}\label{prop:bdasym}
+定義\ref{def:bdlist}の第二系列では
+\begin{equation}
+       H_1(B)=\ZZ,\qquad H_2(B)\simeq\ZZ^8\oplus(\ZZ/h)^2,
+       \qquad \sigma(B)=\begin{cases}4&p=2,\\6&p=3.\end{cases}
+\end{equation}
+さらに $H_2(V)=0$ であるから、$\coker i_V=H_2(B)$ となる。
+\end{proposition}
+
+\begin{proof}
+\proofstep{一周とその冪}
+$A,C$ は次数 $d'$ のものである。$H_1(D_{d'})=0$ なので
+$H_1(B)=\ZZ$、$H_2(B)$ は $R_*^h-1$ の余核となる。
+補題\ref{lem:bdotherfib}により、第一の $M_0$ に対応する $A$ では
+$R_*$ は恒等であり、商 $C$ での作用 $g$ は $\gamma$ による。
+従ってある $r\colon C\to A$ について
+\begin{equation}\label{eq:bdroot}
+       R_*=\begin{pmatrix}1&r\\0&g\end{pmatrix},
+       \qquad g^p=1,\qquad r(1+g+\cdots+g^{p-1})=N_0 .
+\end{equation}
+ここで $\im N_0=U$ は原始的なので $r(C^g)=U$ である。
+一方の包含は $p r(c)=N_0 c$（$c\in C^g$）から、
+逆の包含は式\eqref{eq:bdroot}の最後の式から従う。
+
+$p\nmid h$ なら $g^h$ と $g$ は同じ群を生成し、$R_*^h$ の右上成分は
+$C^g$ 上で $hr$ である。よって $B_h=B(X_p^\natural(h))$ として
+\[
+ 0\longrightarrow A/hU\longrightarrow H_2(B_h)
+                 \longrightarrow C/(g-1)C\longrightarrow0 .
+\]
+$R_*^h-1$ の像は $R_*-1$ の像に含まれる。
+$h=1$ の列との比較で右項が不変であることから
+\begin{equation}\label{eq:bdodd}
+       0\longrightarrow U/hU\longrightarrow H_2(B_h)
+                   \longrightarrow H_2(B_1)\longrightarrow0
+\end{equation}
+となる。途中の $C/(g-1)C$ に捩れがないとは仮定していない。
+
+\proofstep{一周の場合の整数格子}
+$P_1=Z\setminus T$ は $p=3$ なら $\kk^3$、
+$p=2$ なら滑らかなアフィン三次元二次曲面である。
+後者は $S^3$ のホモトピー型を持つ。
+$M=S\setminus E$ は単連結で、
+$H_2(P_1)=0$ であるから、$P_1$ での $M$ の Gysin 列により
+$H_2(X_p^\natural(1))=0$ である。
+三次の交点形式は $P_1$ で計算できるので零である。
+実際、$P_1$ の三次は階数零または一で、形式は交代的である。
+$X_p^\natural(1)$ はアフィン三様体であり、
+その第一 Betti 数は一、Euler 標数は $-8$ だから、
+$H^3(X_p^\natural(1))=\ZZ^8$ となる。
+従って式\eqref{eq:bdpair}から $H_2(B_1)=\ZZ^8$ である。
+式\eqref{eq:bdodd}は分裂するので求める $H_2(B_h)$ を得た。
+
+一般の $h$ でも $H_2(X_p^\natural(h))=0$ である。
+実際、$\pi_1=\ZZ$ で $\pi_2=0$ を示せばよい。
+共通の $ph$ 重被覆は式\eqref{eq:bdcoinc}により
+$X_{d'}^{(h)}$ であり、\cite[定理5.2]{DPK} によれば
+円周と三次元球面の一点和のホモトピー型を持つ。
+これで二次ホモトピー群の消滅が従い、普遍被覆からの
+ホモロジーの完全列で二次ホモロジーも零になる。
+
+\proofstep{符号数}
+第二の曲面 $T'$ の商は $T$ である。
+$\gamma$ は境界で法円の回転なので $U$ 上では恒等である。
+従って第二の $A$ での有理不変部分を $U$ で割ると、
+$T$ 上での $[E]$ の直交補を得る。
+実際、式\eqref{eq:bdrim}で不変部分を取ればよい。
+有限群の商の有理コホモロジーは不変部分であり、
+引き戻しは交点形式を正の数 $p$ 倍する。
+分岐因子の引き戻しは被約逆像の $p$ 倍である。
+この直交補の次元は $p=2$ なら一、$p=3$ なら零である。
+
+第一の $A$ と第二の $A$ の不変部分は $U$ を共有し、
+和は次元八となる。実際、それぞれ $7+1$ または $8+0$ である。
+従って $D_{d'}$ でのモノドロミー不変部分全体を得た。
+商の負定値部分と正定値部分の次元は、向きの選び方を一つ取れば
+$(5,1)$ または $(6,0)$ である。式\eqref{eq:bdsign}から結論を得る。
+\end{proof}
+
+\begin{example}
+アフィン三空間から滑らかな三次式の一般のレベルを除く場合と、
+滑らかなアフィン三次元二次曲面から一般の二次式のレベルを除く場合を比べる。
+$h=1$ で両方とも $S^1\vee\bigvee^8 S^3$ の型を持つ。
+実際、上で使った $\pi_2=0$ に加え、$p=3$ では三次の一般の
+アフィン Lefschetz 束の一枚の thimble が正則ファイバーの二次の
+基底に付く。詳細は \cite[第13節]{DPLaxis} の八つの Morse 点の記述と
+\cite[定理5.2の証明]{DPK} の円周への付着による。
+具体的に、原点を除いた束では、正則ファイバーと円周の積の
+一点の上で、三胞体八個を付けてそのファイバーを可縮にする。
+従ってその積を一つのファイバーで割った型になる。
+$p=2$ では \cite[定理5.2]{DPK} が直接使える。
+三次交点形式は共に零で、境界の整数ホモロジーも一致する。
+一方、境界は有理コホモロジー環で既に異なる。
+\end{example}
+
+\subsection{両側での対合}
+\begin{proposition}\label{prop:bdtwist}
+定義\ref{def:bdlist}の第三系列、すなわち $h=2m,\ e=1$ では
+\[
+     H_1(B)=\ZZ,\qquad
+     H_2(B)\simeq\ZZ^4\oplus(\ZZ/2)^2\oplus(\ZZ/(2h))^2,
+                       \qquad \sigma(B)=0 .
+\]
+また $H_2(V)=0$ なので $\coker i_V=H_2(B)$ である。
+\end{proposition}
+\begin{proof}
+両方の $M_0$ は次数四のものである。$\Lambda=\ZZ[\eta]/(\eta^2-1)$、
+$\ZZ_-$ を階数一の符号表現とする。
+補題\ref{lem:bdotherfib}の同変な同定により、折り返しでの
+$A\oplus C$ の分裂では $\eta$ は対角に作用する。
+
+\proofstep{格子と原始部分}
+\begin{equation}\label{eq:bdeta}
+     A=\Lambda^3\oplus\ZZ_-,\qquad C=A^\vee,\qquad
+     U=\ZZ(1+\eta)e_1\oplus\ZZ(1+\eta)e_2
+\end{equation}
+と取れる。最初の分解のため、二次曲面 $T$ を除いた $\PP^3$ の
+二重被覆 $\{Q_\infty=1\}$ を用いる。
+その中の正則ファイバーが $M_0$ の型を持ち、四組の自由な軌道の
+三胞体を付けると全空間になる。
+反対点作用を持つ三球面に収縮するので、相対列は
+\[
+             0\longrightarrow\ZZ\longrightarrow
+                            \Lambda^4\longrightarrow A\longrightarrow0
+\]
+である \cite[定理5.2の証明]{DPK}。
+左端の像の係数は全て $1+\eta$ の倍数で、$A$ は整数上自由だから
+整数の基底変換により最後の一つだけを $1+\eta$ にできる。
+これで $A$ の表示を得た。
+$U$ は $A$ に原始的で、法円の回転により $A^\eta$ に含まれる。
+$\Lambda^3$ の三つの基底の整数基本変形で
+$(1+\eta)e_1,(1+\eta)e_2$ を指定できる。これで式\eqref{eq:bdeta}となる。
+
+\proofstep{二捩れと回転の係数}
+$D_4$ は単連結であるから $H_1(B)=\ZZ$ で、
+$H_2(B)$ は次の行列の余核である。
+\[
+                \begin{pmatrix}\eta-1&mN_0\\0&\eta-1\end{pmatrix}.
+\]
+式\eqref{eq:bdvar}により $N_0$ は $C$ の符号部分を消す。
+その値は $A$ の自由な $\Lambda$ 加群の部分に限られる。
+従って二つの符号部分から $(\ZZ/2)^2$ が直和因子として出る。
+
+残る部分で右下の余核は $\ZZ^3$ なので、これを分裂させてよい。
+左上の余核も $\ZZ^3$ であり、ここにさらに
+$m N_0(C^\eta)$ の像を関係として課す。
+$C^\eta$ を $U$ 上で評価すると全ての値が二倍になり、
+ちょうど $2U^\vee$ を得る。
+他方、$U$ を左上の余核に送ると最初の二つの基底の二倍になる。
+よってこの二方向に $4m=2h$ を掛ける関係が出る。
+これで表示の群を得た。$H_2(V)=0$ は式\eqref{eq:bdcoinc}の
+次数四の型からの二重被覆を使い、直前の命題と同様に示せる。
+
+有理数上で両側の $A^\eta$ はいずれも次元三で $U$ を共有する。
+この和の次元は四で既に不変部分全体である。
+$U$ のほかに両側に一方向ずつ残り、符号が逆なので $\sigma(B)=0$ である。
+\end{proof}
+
+この二命題と系\ref{cor:bdordinaryintersection}は
+\cite[定理13.2、14.1]{DPK} の交点形式についての式を与える。
+特に第三系列で二方向に $2h$ が現れることは、
+法円束の類を不変部分で評価するときと、余不変部分へ移すときの
+二回の二倍で説明できる。

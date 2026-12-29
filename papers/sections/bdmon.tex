@@ -1,0 +1,131 @@
+% !TeX root = ../boundary.tex
+\section{二重にした曲面の格子と法円の回転}\label{sec:bdmon}
+この節と次節で用いる計算は、圏同値を仮定しない。
+係数を省くときは整数係数とする。$M_0$ の閉曲面への充填を $S$ と書く。
+次数はこの曲面の次数 $d$ とし、$d=8$ では $\PP^1\times\PP^1$ を用いる。
+
+\subsection{相対格子}
+\[
+    A=H_2(M_0),\qquad C=H_2(M_0,P),\qquad
+    U=\im\big(H_2(P)\to A\big).
+\]
+$P$ は $E$ 上の次数 $d$ の円束であり、$H_2(P)$ は
+$E$ 上の一次の元に法円束を取った類で生成される。
+この操作を $u\colon H_1(E)\to A$ とする。
+$H_3(S)=0$ と補集合の Gysin 列により
+\begin{equation}\label{eq:bdrim}
+       0\longrightarrow H_1(E)\xrightarrow{u} A
+          \longrightarrow [E]^\perp\longrightarrow0
+\end{equation}
+が得られる。ここで $[E]^\perp$ は $H_2(S)$ の中での直交補である。
+従って $A$ は階数 $11-d$ の自由群で、$U$ は原始的な階数二の部分格子である。
+交点形式は $U$ を根基とし、商は Hodge 指数定理で負定値となる。
+$C$ は Poincaré--Lefschetz 双対性で $H^2(M_0)$ に同型だから
+\[
+       A=\ZZ^{11-d},\qquad C\simeq A^\vee\oplus(\ZZ/2)^\epsilon,
+       \qquad\epsilon=\begin{cases}1&d=8,\\0&d\ne8.\end{cases}
+\]
+$C\to A^\vee$ は交点による自然な評価であり、分裂の選択を要しない。
+
+\begin{lemma}\label{lem:bdvar}
+$D_d$ の一次と二次の群は
+\[
+       H_1(D_d)=H_1(M_0),\qquad H_2(D_d)=A\oplus C
+\]
+である。$\phi$ は一次で自明、二次では次の形になる。
+\begin{equation}\label{eq:bdvar}
+       \phi_*=\begin{pmatrix}1&N_0\\0&1\end{pmatrix},\qquad
+       N_0\colon C\longrightarrow A^\vee
+         \xrightarrow{u^\vee} H_1(E)^\vee
+         \xrightarrow{\ \sim\ } H_1(E)\xrightarrow{u} A .
+\end{equation}
+中央の同型は符号を除き楕円曲線の交点形式による。
+特に $\im N_0=U$ である。
+\end{lemma}
+\begin{proof}
+第一の $M_0$ への折り返しは包含の左逆である。
+その対の相対群は第二の $M_0$ の $P$ に対する相対群になる。
+相対鎖を両側で逆符号に並べれば絶対鎖になり、分裂が得られる。
+$H_1(M_0,P)=H^3(M_0)=0$ はアフィン曲面の胞体次元から従う。
+
+$\phi$ は両側の内部に台を持つ絶対鎖を変えない。
+$x\in C$ を表す相対鎖の境界を $P$ の中の閉路 $c$ とする。
+二重にした鎖に $\phi$ を施して元を引くと、
+共通の襟で $c$ が法円を一周して掃くトーラスだけが残る。
+これを $P$ に縮めた類は $c$ の $E$ への射影の上の法円束である。
+実際、各閉路上で円束を自明化すると、$c$ の法円方向の巻数に
+よらず二トーラスの次数は一となる。
+一方、$u(c')$ を境界のすぐ内側で取ると、
+$x$ との交点は符号を除き $c$ の射影と $c'$ の交点である。
+これで式\eqref{eq:bdvar}となる。
+$u$ の原始性と $C\to A^\vee$ の全射性から像は $U$ である。
+\end{proof}
+
+\subsection{五次元境界の不変量}
+$D=D_d$ の写像トーラスを $B$ とし、モノドロミーを $g$ と書く。
+$H_1(D)$ は有限なので $H^1(B)=\ZZ$ であり、
+原始元 $\theta_B$ は円周による。
+\begin{equation}\label{eq:bdsign}
+        Q_B(z,z')=\langle\theta_B\smile z\smile z',[B]\rangle,
+             \qquad z,z'\in H^2(B;\QQ)
+\end{equation}
+を考える。境界の向きか原始元を替えると全体の符号が変わるが、
+$\sigma(B)=|\sign Q_B|$ は向きを忘れたホモトピー不変量である。
+Wang 列により $H^2(B;\QQ)\to H^2(D;\QQ)^{g^*}$ は同型となり、
+式\eqref{eq:bdsign}は $D$ の交点形式の不変部分への制限と同じである。
+実際、$\theta_B$ の双対はファイバーである。
+$H_2(D;\QQ)$ の不変部分を使ってもよい。
+
+\begin{proposition}\label{prop:bdordinary}
+$V=X^{(h)}$ のとき $B=B(V)$ に対して
+\begin{align}
+        H_1(B)&=\ZZ\oplus(\ZZ/2)^\epsilon,\nonumber\\
+        H_2(B)&\simeq\ZZ^{20-2d}\oplus(\ZZ/h)^2
+                         \oplus(\ZZ/2)^{2\epsilon}.\label{eq:bdordinaryhom}
+\end{align}
+$Q_B$ の正と負の指数は共に $9-d$、根基の階数は二である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:bdfibre}、\ref{lem:bdvar}により、
+$g_*-1$ は二次で $C$ から $A$ への $hN_0$ だけである。
+従って Wang 列は一次で表示の群を与え、二次では
+\[
+    0\longrightarrow (A/hU)\oplus C
+       \longrightarrow H_2(B)\longrightarrow H_1(D)\longrightarrow0
+\]
+となる。最後の項は第一の曲面の内側にあるループから来る。
+この部分ではモノドロミーが恒等であり、そこで円周との積を取れば
+分裂を得る。従って式\eqref{eq:bdordinaryhom}となる。
+
+有理数上で $g_*$ の二次の不変部分は、
+両側の $A$ の和を共通の $U$ で同定したものである。
+実際、両方の像は不変で、Mayer--Vietoris 列により
+この同定だけが関係である。階数の和から二を引けば
+式\eqref{eq:bdvar}の不変部分と同じ次元になる。
+二つの側のサイクルを内部に押し込むと異なる側は直交する。
+一方の $A/U$ は負定値で他方は向きが反転するから、
+二つの指数と根基の主張を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:bdordinaryintersection}
+$V=X^{(h)}$ に対し、$i_V\colon H_3(V)\simeq H_c^3(V)\to H^3(V)$ と置くと
+\[
+       \coker i_V\simeq
+       \ZZ^{20-2d-a}\oplus(\ZZ/h)^2\oplus(\ZZ/2)^\epsilon .
+\]
+\end{corollary}
+\begin{proof}
+$\overline V$ と $B$ の対の列で、$V$ がアフィン三様体であるため
+$H^4(V)=0$ であることを使えば
+\begin{equation}\label{eq:bdpair}
+       0\longrightarrow\coker i_V\longrightarrow H_2(B)
+                             \longrightarrow H_2(V)\longrightarrow0
+\end{equation}
+を得る。$H_2(V)=\ZZ^a\oplus(\ZZ/2)^\epsilon$ は
+\cite[補題5.1、定理5.2]{DPK} の位相的な計算による。
+次数八で、前の証明の最後の項から得る二捩れの像は非零である。
+実際、巻数のクラスとのキャップ積を取ると、
+第一の曲面のメリディアンの $H_1(V)$ での像になる。
+この元は $Q_\infty$ の平方根の符号で検出される。
+従って式\eqref{eq:bdpair}は分裂し、所望の式が出る。
+\end{proof}

@@ -1,0 +1,134 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\sixp}{6_{\mathrm p}}
+\newcommand{\sixf}{6_{\mathrm f}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\fr}{\mathrm{fr}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\TorSub}{Tors}
+\title{二超平面補集合の接触境界と\\有限被覆の分類}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな del Pezzo 三様体の二つの滑らかな横断的超平面を除き、
+任意の連結有限被覆を取る。二つの類が比例する一般化も含める。
+無限遠の五次元多様体は円周上の束であり、通常の巻数の被覆では、
+そのファイバーは楕円曲線を除いた曲面を境界で二重にしたものである。
+法円の回転と有限位数の被覆変換を用いて、境界の二次ホモロジーを
+捩れも含めて計算する。境界の三重カップ積に由来する符号数により、
+通常のホモトピー型と三次交点形式がともに一致する二つの型を区別できる。
+
+この範囲で境界の接触同型類はそのホモトピー型から決まり、
+これに充填の Euler 標数を加えると、整数次数付きの Liouville 変形型が決まる。
+同じ接触境界を持つ異なる充填の組は次数六の旗多様体と三重積から来る。
+これらの分類はミラー対称性に依存しない。
+先行するミラー対応の証明案を用いると、
+変形型による分類は wrapped 深谷圏の同値による分類と一致する。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+\subsection{補集合と被覆}
+$Z$ は滑らかな複素射影三様体、$S,T$ は滑らかな豊富因子で、
+\begin{equation}\label{eq:bdsetup}
+        S\pitchfork T,\qquad -K_Z\sim S+T,\qquad
+        [S],[T]\ \text{は数値的に比例する}
+\end{equation}
+とする。$E=S\cap T$ は滑らかな楕円曲線である。
+$X=Z\setminus(S\cup T)$ の連結有限被覆を $V$ とする。
+定義切断 $s_S,s_T$ のノルムの負の対数の和で定める標準の完全構造と、
+極 $S+T$ の対数体積形式で定める整数次数を被覆に引き戻す。
+各計量は正曲率とする。大きな正則値までで切った領域を $\overline V$、
+その接触境界を $(B(V),\xi_V)$ と書く。
+端は襟なので、$\overline V$ は $V$ と同じホモトピー型を持つ。
+
+$S,T\sim H$ のとき $d=H^3$ とする。
+次数一、二では超平面はこの偏極の切断を意味する。
+この場合の九つの型と通常の巻数による $h$ 重被覆を
+\begin{equation}\label{eq:bdordinary}
+    X^{(h)}=\{(z,v)\mid z\in X,\ v^h=s_S(z)/s_T(z)\},\qquad h\ge1
+\end{equation}
+と書く。次数六の旗多様体と三重積は $\sixf,\sixp$ で表す。
+次数八は $\PP^3$ の二次曲面二枚である。このとき位数二の
+被覆変換をさらに含む $2h$ 重被覆 $X_8^{(h,e)}$ がある。
+$e=0,1$ で、式\eqref{eq:bdsubgroup}を参照されたい。
+二つの類が違うのは $\PP^3$ の三次曲面と平面、
+三次元二次曲面の二次切断と超平面の二型である。
+
+\begin{theorem}\label{th:bdclass}
+式\eqref{eq:bdsetup}の全ての $V$ について次が成り立つ。
+\begin{enumerate}
+ \item 接触境界の同型類は、境界の整数ホモロジーと、
+        有理係数の三重カップ積
+ \[
+  H^1(B)\otimes H^2(B)\otimes H^2(B)\longrightarrow H^5(B)
+ \]
+ の定める符号数の絶対値で決まる。従って境界の向きを忘れた
+ ホモトピー同値でも決まる。
+ \item これらに $\chi(V)$ を加えると、$V$ の整数次数付きの
+ Liouville 変形型が決まる。特にこの族では、開多様体の固有ホモトピー同値と
+ この変形同値が同じ分類を与える。
+ \item 一つの接触境界に対し、このリストの中で二つ以上の変形型があるのは
+ $\sixf,\sixp$ の同じ $h$ の組だけである。
+ その Euler 標数は $-6h,-4h$ である。
+\end{enumerate}
+\end{theorem}
+
+ここで接触同型には余向きの保存を含める。Liouville 変形では
+コンパクト領域上で外向きの条件を保ち、完備化の同型も許す。
+固有ホモトピー同値では写像もホモトピーも固有とする。
+定理は任意の接触多様体の充填の一意性を述べるものではない。
+
+\begin{corollary}\label{cor:bdhms}
+\cite[定理29.1、36.2]{DPX} の同値と非同値の証明案の下で、
+上の範囲の二つの $V$ の固有ホモトピー同値は、
+複素係数の整数次数付き wrapped 深谷圏の完全包の増強付き同値と同値である。
+特に $\sixf,\sixp$ の同じ $h$ では接触境界が同じで圏は異なる。
+\end{corollary}
+
+\subsection{関連する結果}
+二成分が等しい場合は \cite[第2、9、11、24節]{DPX} の
+超平面束の正則ファイバーと法束を用いる。
+同論文の定理29.1、36.2は、基底の関数体上の楕円曲線と
+二つの付値を通じて、圏から被覆の型を決める。
+一方、\cite[定理5.2、13.2、14.1]{DPK} では、
+補集合の通常のホモトピー型を胞体から、
+中間交点形式の余核をミラーの固有対象から求めている。
+本稿では端の位相を使い、この交点形式を独立に計算する。
+しかも、両方の不変量が同じでも区別できる二例を扱う。
+$\PP^3$ の三次曲面と平面の場合が \cite[通常三次型]{EL} に対応する。
+
+境界を二つの写像トーラスから作るという点では、
+Arıkan \cite[定理1.1]{FoldSum} の folded sum の構成と関係する。
+同定すべきものはここでは既に与えられたアフィン多様体の接触境界である。
+二つの曲面の端では、二つの法直線束の間で、偏角だけ回転する同定が現れる。
+この同定の回数と、平方根や三乗根を取った際の位相の変化を保持する。
+
+次数六の二つの消滅球面の列は Oba \cite[定理1.1、命題4.3、4.6]{ObaMCG}
+による四次元の写像類群の関係を与える。
+同論文では長さ四と六の分解から、開本のモノドロミーを固定しつつ
+異なる Euler 標数の Weinstein 充填を作っている。
+Zhou \cite[定理1.1]{ZhouFill} は別の構成で、
+一つの接触多様体の無限個の異なる充填を与えている。
+本稿の問題では二枚を除いたため、基底の穴に沿う円周を
+埋めずに保つ。特に境界の一次コホモロジーは階数一であり、
+その生成元を用いたカップ積が分類に寄与する。
+新規性の確認と独立の査読は完了していない。
+
+\input{sections/bdmodel}
+\input{sections/bdmon}
+\input{sections/bdfinite}
+\input{sections/bdcontact}
+\input{sections/bdclass}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
