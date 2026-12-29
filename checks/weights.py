@@ -78,6 +78,21 @@ def cubic_stop():
         assert len(pivots) == (1, 8, 19)[d-1]
     assert len(faces[3])-len(pivots) == 2**3
 
+    # Lemma 3.1.  Check the sign of each linearization and the unique
+    # lift of a homogeneous bar word from a chosen sheet, including units.
+    sheets = range(3)
+    targets = {(g, d): [h for h in sheets
+                        if all(c*(-h+d+g) % 3 == 0 for c in sheets)]
+               for g, d in product(sheets, repeat=2)}
+    for length in range(8):
+        for word in product(sheets, repeat=length):
+            for g in sheets:
+                h = g
+                for d in word:
+                    (h,) = targets[h, d]
+                assert h == (g + sum(word)) % 3
+                assert targets[g, sum(word) % 3] == [h]
+
     # Additive exponents on a, b, z, v (the exponent on c is zero).
     group = [h for h in product(range(3), repeat=4) if sum(h) % 3 == 0]
     # On c=1, the invariant monomials have four congruent exponents.
