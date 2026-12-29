@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.98　研究中
+2026-12-29 / v0.99　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.50](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -85,7 +85,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 ## 鉛筆の作用と三トーラス
 
-[鉛筆の作用稿 v0.4](papers/pencil-actions.tex) の定理 1.1 は、全九型と全ての巻数の巡回被覆で、二つの自由群の直積 $\mathrm F_2\times\mathrm F_2$ を完備化のシンプレクティック写像類群と wrapped 深谷圏のシフトを除いた自己同値群に埋め込む証明案である。[二つの端の積](papers/sections/paends.tex) と [消滅球面の二組](papers/sections/pafree.tex) には三様体の HMS を使わない。[定理 4.1](papers/sections/paparity.tex) では同じ四つの小周回について、被覆次数 $h$ が奇数なら各生成元の整数ホモロジーへの作用の位数は $2h$、偶数なら有理三次ホモロジーへの表現は忠実である。コンパクト台の写像類は主張しない。
+[鉛筆の作用稿 v0.5](papers/pencil-actions.tex) の定理 1.1 は、全九型と全ての巻数の巡回被覆で、二つの自由群の直積 $\mathrm F_2\times\mathrm F_2$ を完備化のシンプレクティック写像類群と wrapped 深谷圏のシフトを除いた自己同値群に埋め込む証明案である。[二つの端の積](papers/sections/paends.tex) と [消滅球面の二組](papers/sections/pafree.tex) には三様体の HMS を使わない。[定理 4.1](papers/sections/paparity.tex) では同じ四つの小周回について、被覆次数 $h$ が奇数なら各生成元の整数ホモロジーへの作用の位数は $2h$、偶数なら有理三次ホモロジーへの表現は忠実である。コンパクト台の写像類は主張しない。
 
 [定理 5.1、5.2](papers/sections/pacharacter.tex) では、停止付き円板の Euler 行列 $A$ と被覆変換 $t$ を使い、各作用を $I-e_i(A+tA^{\mathsf T})_{i,*}$ で記述する。奇数次では上の直積の作用の核は各生成元の $2h$ 乗で正規生成される。[定理 6.3](papers/sections/pazariski.tex) では一方の端を動かす全ての小周回を取り、自明な被覆指標を除いた実 Zariski 閉包の単位成分を求める。$l$ を臨界点数とすると、$-1$ 固有部分には $\operatorname{Sp}_l(\mathbb R)$、残る逆数対ごとに $\operatorname{SU}(l/2,l/2)$ が現れ、これらの直積となる。
 
@@ -144,6 +144,8 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 [組紐と相対自己同値の別稿 v0.1](papers/braids.tex) は、任意の滑らかな準射影曲面上で零因子の被約台が連結な単純正規交叉である $xy=g$ を扱う。[横断面での復元](papers/sections/liftbraid.tex) と [貼り合わせ](papers/sections/globalbraid.tex) により、特異模型からの引き戻しとその上での台を保つ同値を、交点と成分に付けた組紐で分類する証明を記した。交点で他の色を消すと成分の組紐が残る。重複成分が $(-2)$ 曲線なら [台を仮定しない群の中心](papers/sections/centerbraid.tex) も計算できる。
 
 [9 型での応用](papers/sections/mirrorbraid.tex) は主稿と閉完全ラグランジュ稿の対応に基づく。次数 1〜4 または被覆次数 $h\ge2$ なら、正則円環からの関手を保つ群の中心は円板の回転が生成する無限巡回群である。台を保つ部分群で回転の $q$ 乗根（$q\ge2$）が存在するのは $q\mid h$ のときと、次数 1〜4 で $q=2$ のときに限る。[鉛筆の作用稿の系 13.3](papers/sections/pacable.tex) では枠付き組紐の像での存在条件が $q\mid h$ となり、これらの次数の根を幾何的に実現する。
+
+[鉛筆の作用稿の定理 17.1](papers/sections/paroot.tex) は、台の条件を外したときの幾何的な冪根を構成する。$m_d$ を次数 1, 2, 3, 4 で順に 6, 4, 3, 2、それ以外で 1 とする。$q/\gcd(q,h)\le m_d$ なら、特殊な鉛筆の有限対称性と付着側の回転から、切れ目の正則円環を固定する $q$ 乗根を得る。例えば三次三様体で $h=1$ のとき、三乗根は台を保つ群のどの共役にも入らない。[定理 18.1](papers/sections/paroottrace.tex) は全ての冪の指標を求め、$q\nmid h$ なら平方根も枠付き組紐のどの共役にも入らないことを示す。写像類としての冪の等式、ホモロジーと直和因子を加える前の $K_0$ の指標には三様体の HMS を使わない。この十分条件はあらゆる幾何的な冪根の分類ではない。
 
 ## 閉完全ラグランジュと係数体
 

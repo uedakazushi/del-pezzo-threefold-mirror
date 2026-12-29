@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.4}
+\newcommand{\PaperVersion}{0.5}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\FF}{\mathrm F}
@@ -41,6 +41,9 @@
 閉対象による生成を用い、端の条件を外したシンプレクティック
 写像類群への単射性を示す。整数ホモロジーと Grothendieck 群への
 作用の核は、全回転と純組紐群の交換子群からなる。
+さらに次数一から四では、無限遠の超平面を点ごとに固定する
+有限対称性から、枠付き組紐のどの共役にも入らない回転の冪根を得る。
+三次ホモロジーへの作用の指標を全ての冪について計算する。
 
 さらに正則な頁の任意のトーラスチャートに対して、
 片方の円板ポテンシャルが単項式となる指定された対を持つ
@@ -262,6 +265,17 @@ Donovan--Segal \cite[定理A]{DSbr} による混合組紐の忠実な作用が�
 本稿ではその中の枠付き組紐の部分を幾何的に実現し、
 被覆次数を割る次数の冪根を得る。
 
+Chiang--Ding--van Koert \cite[補題2.14、定義2.15、例2.18]{CDKfrac} は、
+前量子化円束を境界に持つ領域で、適合する被覆と
+ファイバー付き Dehn 捻りから分数捻りを構成した。
+特に Fermat 超曲面の補集合を被覆する Brieskorn 型の例がある。
+本稿第\ref{sec:georoot}節でも、内部で有限対称性を使い
+襟で回転を打ち消す。ここでは対称性が内部に固定点を持ってもよく、
+回転を指定するのは一停止円板の付着に使う接触境界の一部分である。
+この違いにより、正則円環に恒等で延びる冪根を得る。
+例えば $h=1$ の三次三様体で三乗根を得る。
+\cite[系7.2]{DPBframe} の台の制限を外す必要がある具体例でもある。
+
 \input{sections/paends}
 \input{sections/pafree}
 \input{sections/paparity}
@@ -277,6 +291,8 @@ Donovan--Segal \cite[定理A]{DSbr} による混合組紐の忠実な作用が�
 \input{sections/patotal}
 \input{sections/paproper}
 \input{sections/paframelattice}
+\input{sections/paroot}
+\input{sections/paroottrace}
 
 \bibliographystyle{alpha}
 \bibliography{references}

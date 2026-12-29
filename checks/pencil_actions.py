@@ -3,7 +3,10 @@
 Uses the Euler forms of the resolution models for matrix tests.  No assertion
 that any particular system of paths is the resolution basis is needed.
 """
-from sympy import Matrix, eye, zeros, ones, kronecker_product
+from functools import lru_cache
+from math import gcd
+
+from sympy import Matrix, eye, zeros, ones, kronecker_product, divisors, mobius
 
 from fibres import intersections
 from lattices import resolution_basis
@@ -205,9 +208,79 @@ def check_chords(h):
     assert signs == [-1, 1]+[0]*(h-2)
 
 
+@lru_cache(maxsize=None)
+def root_multiplicities(n, trace_by_order):
+    """Fourier inversion over the integers, grouping equal-order characters."""
+    ds = divisors(n)
+    result = {}
+    for order in ds:
+        j = n//order
+        total = 0
+        for c in ds:
+            # Sum of the jth powers of all primitive cth roots of unity.
+            ramanujan = sum(u*int(mobius(c//u)) for u in divisors(gcd(c, j)))
+            total += trace_by_order[c-1]*ramanujan
+        assert total >= 0 and total % n == 0
+        result[order] = total//n
+    assert sum(result[n//gcd(n, j)] for j in range(n)) == trace_by_order[0]
+    return result
+
+
+def check_roots(d, l, hmax):
+    """Use fixed coordinate axes on the affine, once-filled disk."""
+    rows = {1: (8, 9, 10, 10, 11), 2: (8, 9, 10), 3: (8, 9), 4: (8,)}
+    m = 1+len(rows[d])
+    p = {1: (6, 3, 2), 2: (4, 4, 2), 3: (3, 3, 3)}.get(d)
+    weights = tuple(m//u for u in p) if p is not None else (1,)*4
+    # j=None is the constant term on u=1. In degree four the second
+    # quadric has a nonzero constant and no nontrivial fixed axis.
+    models = [(m, None)]
+    if p is not None:
+        models.extend((m-w, j) for j, w in enumerate(weights))
+
+    for e in range(1, m+1):
+        assert l % e == 0
+        assert any(R % e == 0 for R, _ in models)
+        for R, j in models:
+            if R % e or e == 1:
+                continue
+            fixed = [i for i, w in enumerate(weights) if w % e == 0]
+            if fixed:
+                assert len(fixed) == 1 and j in (None, fixed[0])
+                chi = p[fixed[0]]
+            else:
+                chi = int(j is not None)
+            assert 12-d-chi == rows[d][e-2]
+
+    def trace(n, h):
+        def value(c):
+            b = c//gcd(c, h)
+            if c == 1:
+                return l*h
+            return 0 if b == 1 else rows[d][b-2]
+        return tuple(value(c) if n % c == 0 else 0 for c in range(1, n+1))
+
+    for h in range(1, hmax+1):
+        admissible = {n for R, _ in models for n in divisors(R*h)}
+        assert admissible == {n for n in range(1, m*h+1) if n//gcd(n, h) <= m}
+        for n in admissible:
+            e = n//gcd(n, h)
+            t = trace(n, h)
+            lifted = root_multiplicities(n, t)
+            base = root_multiplicities(e, trace(e, 1))
+            for order, mult in lifted.items():
+                assert mult == l*h//n + (base[order]-l//e if e % order == 0 else 0)
+            if n > 1:
+                assert all(t[c-1] < l for c in divisors(n) if c > 1)
+                assert (t[n-1] > 0) == (h % n != 0)
+
+
 if __name__ == "__main__":
     for d, rho, _, rank, _, size in table():
         check_euler(d, rho, rank, size)
+        if d <= 4:
+            check_roots(d, size, 96)
+    print("Finite symmetries: fixed axes, root orders and multiplicities for h=1..96.")
     print("Nine resolution models: row product, determinants, connectivity and cabling.")
     for h in range(1, 11):
         check_framed_pure(h)
