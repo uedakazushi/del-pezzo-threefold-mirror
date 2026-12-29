@@ -5,7 +5,7 @@ chart, modulo units, with the two factors ordered.  These are candidates
 for disk potentials. Their Lagrangian realizability is not assumed.
 """
 from collections import defaultdict
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from math import comb, gcd, isqrt, prod
 
 import sympy as sp
@@ -231,6 +231,98 @@ def check_orbits(d, rho, poly):
     return symmetry, size//symmetry
 
 
+def check_arm_triangles(limit=512):
+    """Check §19 of thimbles.tex from the lattice vertices, then enumerate roots."""
+    for degree, m, weights in ((1, 6, (1, 2, 3)),
+                               (2, 4, (1, 1, 2)),
+                               (3, 3, (1, 1, 1))):
+        p = tuple(m//b for b in weights)
+        a, b, c = weights
+        # Opposite vertex i is labelled by edge i, even when orientation reverses.
+        start = ((m-a, -b), (-a, m-b), (-a, -b))
+
+        def inspect(vertices):
+            n, adjacent, normals = [], [], []
+            for i, point in enumerate(vertices):
+                j, k = (i+1) % 3, (i+2) % 3
+                high, low = vertices[j], vertices[k]
+                dx, dy = high[0]-low[0], high[1]-low[1]
+                length = gcd(dx, dy)
+                area = abs(det(high, low))
+                assert gcd(*point) == 1 and length % m == area % length == 0
+                height = area//length
+                assert length == p[i]*height
+                n.append(length//m)
+                tangent = dx//length, dy//length
+                normals.append((-tangent[1], tangent[0]))
+                # Full mutation replaces one whole edge by a point. The
+                # opposite vertex stretches by q times its positive level.
+                new_length = p[i]*abs(det(tangent, point))
+                row = [None]*3
+                row[i], row[k] = low, point
+                row[j] = tuple(u+new_length*v for u, v in zip(point, tangent))
+                adjacent.append(tuple(row))
+            for i in range(3):
+                assert abs(det(normals[i-2], normals[i-1])) == n[i]
+                assert all((x-y) % m == 0 for x, y in zip(vertices[i], vertices[0]))
+            assert gcd(*n) == 1
+            assert sum(w*x*x for w, x in zip(weights, n)) == m*prod(n)
+            return tuple(n), adjacent
+
+        todo, marked, types = [start], set(), {}
+        while todo:
+            v = todo.pop()
+            n, children = inspect(v)
+            if n in marked:
+                continue
+            marked.add(n)
+            key = tuple(sorted(zip(weights, n)))
+            sym = 0
+            for perm in permutations(range(3)):
+                v0, v1, v2 = [v[t] for t in perm]
+                # Cramer's rule for the linear map sending the first two rays.
+                den = det(v[0], v[1])
+                rows = [(v0[j]*v[1][1]-v1[j]*v[0][1],
+                         v1[j]*v[0][0]-v0[j]*v[1][0]) for j in range(2)]
+                is_sym = (abs(det(v0, v1)) == abs(den)
+                          and all(x % den == 0 for row in rows for x in row)
+                          and all(dot(row, v[2]) == y*den for row, y in zip(rows, v2)))
+                assert is_sym == all((weights[t], n[t]) == (weights[i], n[i])
+                                     for i, t in enumerate(perm))
+                sym += is_sym
+            assert (2*degree) % sym == 0
+            types[key] = 2*degree//sym
+            smaller = 0
+            for i, child in enumerate(children):
+                other, neighbours = inspect(child)
+                assert neighbours[i] == v
+                expected = list(n)
+                expected[i] = p[i]*n[i-1]*n[i-2]-n[i]
+                assert tuple(expected) == other
+                smaller += sum(other) < sum(n)
+                if sum(other) <= limit:
+                    todo.append(child)
+            assert smaller == int(n != (1, 1, 1))
+
+        # Independent finite search, without using mutation or descent.
+        solutions = set()
+        for x in range(1, limit-1):
+            for y in range(1, limit-x):
+                u = m*x*y
+                discriminant = u*u-4*c*(a*x*x+b*y*y)
+                if discriminant < 0:
+                    continue
+                root = isqrt(discriminant)
+                if root*root == discriminant:
+                    for num in {u-root, u+root}:
+                        z, rem = divmod(num, 2*c)
+                        if rem == 0 and z > 0 and x+y+z <= limit:
+                            solutions.add((x, y, z))
+        assert marked == solutions
+        print('Arm triangles, degree', degree, 'sum <=', limit, 'ordered, shapes, charts:',
+              len(marked), len(types), sum(types.values()))
+
+
 def check_long_edges(d, poly, steps=12):
     """Compute the Laurent transforms, independently of the ray recurrence."""
     start = poly
@@ -442,6 +534,7 @@ def check(d, rho):
 
 if __name__ == "__main__":
     check_page_cover()
+    check_arm_triangles()
     check_missing_nodes()
     cases = [check(d, rho) for d, rho, *_ in table()]
     assert [a for a, _ in cases] == [sp.Rational(i, j) for i, j in [
