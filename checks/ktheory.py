@@ -133,6 +133,22 @@ def double_deck(h, e):
     te = to_q*Matrix.diag(-eye(h), eta)*lifts
     tt = to_q*Matrix.diag(twist, tau)*lifts
     assert te*te == eye(2*h) and tt**h == te**e and te*tt == tt*te
+    # Recover the same action independently from the universal augmentation
+    # ideal with C=Z[t,t^{-1}]-basis u=1-eta, v=t-1 and t^h=eta^e.
+    shift_u = zeros(h)
+    shift_v = zeros(h)
+    for i in range(h):
+        shift_u[(i+1) % h, i] = (-1)**e if i == h-1 else 1
+        shift_v[(i+1) % h, i] = 1
+    regular_e = Matrix.diag(-eye(h), eye(h))
+    regular_e[:h, h:] = eye(h)-shift_u
+    regular_t = Matrix.diag(shift_u, shift_v)
+    if e:
+        regular_t[:h, 2*h-1] = (eye(h)-shift_u)[:, 0]
+    assert te == regular_e and tt == regular_t
+    # Also impose eta=1 and t^h=1: one regular module and one Z/2.
+    rel_cyclic = (te-eye(2*h)).row_join(tt**h-eye(2*h))
+    assert smith(rel_cyclic) == [1]*(h-1)+[2]
     for s in (1, -1):
         assert smith(eye(2*h)+s*te) == [1]*(h-1)+[2]
     # Compare rational characters and test the short exact sequence
@@ -150,6 +166,24 @@ def double_deck(h, e):
     assert smith(aug_map) == [1]*(2*h-1)
     (v,) = aug_map.nullspace()
     assert tt*v == te*v == v
+    # The extension cocycle from a lift of g-1 counts crossings of the cut.
+    # It suffices to check the two generators in the first argument,
+    # then the cocycle identity determines all longer products.
+    lift = zeros(2*h)
+    for a in range(2):
+        for i in range(h):
+            lift[i, a*h+i] = -a
+            for j in range(i):
+                lift[h+j, a*h+i] = 1
+    assert aug_map*lift == eye(2*h)-eye(2*h)[:, 0]*Matrix.ones(1, 2*h)
+    kernel = Matrix([e]+[0]*(h-1)+[1]*h)
+    assert aug_map*kernel == zeros(2*h, 1) and tt*kernel == te*kernel == kernel
+    for action_base, action_lift in ((tau, tt), (eta, te)):
+        label = list(action_base[:, 0]).index(1)
+        step = label % h  # For h=1 the winding representative is 0 even for tau.
+        defect = lift[:, label]*Matrix.ones(1, 2*h)
+        defect += action_lift*lift-lift*action_base
+        assert defect == kernel*Matrix([[(i % h+step)//h for i in range(2*h)]])
     # Every subgroup projects onto a cyclic subgroup of G/Gamma.
     # It either contains Gamma or is the graph of one of the lifts below.
     one = eye(2*h)

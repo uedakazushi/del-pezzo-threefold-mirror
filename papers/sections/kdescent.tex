@@ -1,29 +1,154 @@
 % !TeX root = ../k-theory.tex
-\section{有限被覆の降下と移送}\label{sec:kdescent}
-$k$ を標数零の体とする。任意の連結有限被覆 $X'\to X$ の被覆変換群を $G$ とし、
-$\Delta\subset G$ に対し $p\colon X'\to X''=X'/\Delta$ を考える。
-$\mathcal E(X')=K(\Cat_k(X'))$ と書く。
+\section{被覆の降下と移送}\label{sec:kdescent}
+第\ref{sec:kdeck}節の $\Pi,\widehat\Cat$ を用い、
+$\mathcal E_\infty=K(\widehat\Cat(X))$、
+$\mathcal E_L=K(\widehat\Cat(X)_{hL})$ と書く。
+有限指数なら $\mathcal E_L=K(\Cat_k(X_L))$ である。
+
+\subsection{普遍被覆の有限台コチェイン}
+$X$ の有限三次元胞体模型を $B$、その普遍被覆を $\widetilde B$ とする。
+ここでの有限台は持ち上げた胞体の添字に関するものである。
+次の $R[\Pi]$ 加群を使う。
+\begin{equation}\label{eq:kcompactcells}
+ \sC_{\mathrm f}(\widetilde B;R)
+    =\Map_{R[\Pi]}\big(R\wedge\Sigma^\infty\widetilde B_+,R[\Pi]\big).
+\end{equation}
+右作用は反転により左作用にする。
+有限自由胞体ごとに一つの群環の双対を取ったものである。
+特にこれは有限個の自由 $R[\Pi]$ 加群から作れ、胞体模型の選択によらない。
+有限指数の任意の $L$ で
+\begin{equation}\label{eq:kcellsfinite}
+       \sC_{\mathrm f}(\widetilde B;R)_{hL}\simeq\sC(X_L;R)
+\end{equation}
+となる。実際、$L$ 軌道は $R[\Pi/L]$ への係数変換であり、
+有限自由胞体の双対と可換である。最後に $\Pi/L$ が有限だから、
+群環の恒等成分への射影で通常のコチェインとなる。
+各有限な段の間の軌道への写像は、同じ胞体の上の値を加える移送である。
+
+\begin{proposition}\label{prop:kinfinite}
+$\Pi$ 作用を含めて
+\begin{equation}\label{eq:kinfinite}
+           \mathcal E_\infty\simeq\Sigma^3\sC_{\mathrm f}(\widetilde B;R)
+\end{equation}
+が成り立つ。特に $I_\Pi$ を $\ZZ[\Pi]$ の増大イデアルとすれば
+\begin{equation}\label{eq:kinfzero}
+  K_0(\widehat\Cat(X))\simeq
+  \begin{cases}
+     \ZZ[\Pi]^N\oplus\ZZ^a & d\le7,\\
+     \ZZ[\Pi]^3\oplus I_\Pi & d=8 .
+  \end{cases}
+\end{equation}
+第一行の $\ZZ^a$ は自明な作用を持つ。
+\end{proposition}
+\begin{proof}
+位相側では補題\ref{lem:kattach}の円周を直線に持ち上げる。
+式\eqref{eq:kcompactcells}では、各辺と頂点で有限なファイバー方向の
+コチェインを取り、そのコピーを $\ZZ$ に沿って直和にする。
+両端での評価は $1-\tau$ のままである。$\tau$ は一つ先への平行移動である。
+
+次数七以下では、命題\ref{prop:kcoch}の表示で $G=\ZZ$ とすればよい。
+ミラー側では補題\ref{lem:kduality}の $G=\Pi$ の場合と
+命題\ref{prop:kequation}を使う。射影と分裂包含の比較を一度行って
+全ての添字で繰り返せば、式\eqref{eq:kinfinite}を得る。
+零次では単位成分を消去すると、自由な $N$ 項と
+$\ZZ[\ZZ]^a$ 上の $1-\tau$ の余核が残る。
+
+次数八では、頂点と辺で正則ファイバーの二重被覆を使う。
+命題\ref{prop:kextra}の証明で $G=\Pi$ とし、
+$A$ からの誘導を $\ZZ$ に沿う直和とする。
+具体的には、位相側では頂点への付着が命題\ref{prop:kantiA}、
+ミラー側では $\GG_m$ の各指標での制限が
+命題\ref{prop:kantimap}となる。
+同変な局所化は命題\ref{prop:kequation}の証明の通りであり、
+押し出しにおける符号指標の処理も命題\ref{prop:kextra}と同じである。
+従って共に、$P=A^3\oplus L_2$、$\beta=1\oplus p_3$ に対し
+\[
+ \cof\left(P[\ZZ]\xrightarrow{\ \binom{1-\tau}{\beta[\ZZ]}\ }
+                         P[\ZZ]\oplus R[\Pi]^4\right)
+\]
+である。以上は無限群での誘導と余誘導を同一視する議論を含まない。
+
+零次を取って自由な三項を消去した残りを調べる。
+$B'=\ZZ[\Pi]$、$D=(1-\eta)B'$ とすると、式\eqref{eq:k8Q}と同様に
+\begin{equation}\label{eq:kidentideal}
+ \frac{D\oplus B'}{\{((1-\tau)b,b)\mid b\in D\}}
+   \xrightarrow{\ (d',l)\mapsto d'+(\tau-1)l\ } I_\Pi
+\end{equation}
+が得られる。増大イデアルは $1-\eta,\tau-1$ で生成されるので全射である。
+今度は $\tau-1$ が $B'/D=\ZZ[\tau^{\pm1}]$ 上で単射であるから、
+核の元では $l\in D$ となり、関係式そのものである。
+\end{proof}
+
+\begin{corollary}\label{cor:kfib}
+$\Pi$ 作用を含めると、有限台での比較は
+\begin{equation}\label{eq:kfib}
+ \mathcal E_\infty\simeq
+ \begin{cases}
+ R[\Pi]^N\oplus R^a\oplus\Sigma^2R & d\le7,\\
+ R[\Pi]^3\oplus\fib(R[\Pi]\to L_3) & d=8
+ \end{cases}
+\end{equation}
+となる。群環の項以外で巻数の作用は自明とし、
+最後の射は $\pi_0 L_3=\ZZ$ の生成元に対応する。
+次数八の下の行を $R\to H\ZZ$ で係数変換すると、
+ホモトピー群は次数零の式\eqref{eq:kinfzero}と次数二の自明表現 $\ZZ$
+だけであり、その間の Postnikov 不変量は
+\[
+     \Ext^3_{\ZZ[\Pi]}(I_\Pi,\ZZ)
+              \simeq H^4(\Pi;\ZZ)=\ZZ/2
+\]
+の非零元である。
+\end{corollary}
+\begin{proof}
+定理\ref{th:kspace}を $h=1$ で使う。
+一点和で付けた三次元球面一つは自由な群環を一つ与える。
+円周を持ち上げた直線の有限台コチェインは、
+群環上の $1-\tau$ のファイバーだから、自明な作用の $\Sigma^{-1}R$ である。
+よって次数七以下での積の寄与は $R^a\oplus\Sigma^2R$ である。
+
+次数八では $S^1\times\mathbb{RP}^3$ の全体とその三次元骨格の間で、
+四胞体を一つ除く。全体の普遍被覆での有限台コチェインの四重懸垂は
+直線の寄与を用いると $L_3$ となる。
+相対の四胞体からの射 $R[\Pi]\to L_3$ は自由な一項からの写像であり、
+零次で生成元を与える。実際、直線の一辺と球面の一つの半球の積の
+向き付けた双対胞体が、有限台の最上次の生成元である。
+従って骨格からの寄与は表示したファイバーとなる。
+式\eqref{eq:kidentideal}はこの射の零次での核でもある。
+
+$H\ZZ$ への係数変換後の群はこのファイバーの完全列から得られる。
+増大列から表示の $\Ext$ と群コホモロジーが一致し、
+$B\Pi=S^1\times\mathbb{RP}^\infty$ の胞体からその値が分かる。
+もし Postnikov 不変量が零なら、$\Sigma^2H\ZZ$ が
+$H\ZZ[\Pi]$ 加群の直和因子になる。
+他方、全体は有限自由胞体の双対であり、
+$\ZZ[\Gamma_*]$ 上に制限しても有界な射影複体である。
+ここで射影加群の階数は無限でよい。
+そのような複体から $\ZZ$ への高い次数の $\Ext$ は消えるが、
+$H^{2j}(\Gamma_*;\ZZ)=\ZZ/2$（$j\ge1$）であるから矛盾する。
+\end{proof}
 
 \subsection{ホモトピー軌道とホモトピー固定点}
-$p^*$ は全逆像の関手とし、$p_!$ はその左随伴とする。
-余芯とその持ち上げを使うと後者も完全な対象の上で定義できる。
-具体的には $H'=D_k(G)$、$H''=D_k(G/\Delta)$ とする。
-共通に支配する補題\ref{lem:kduality}の被覆を一つ選び、
-命題\ref{prop:kmiddle}を両方に適用すると、$p^*$ は
-$H''$ から $H'$ への誘導で、$p_!$ は制限である。
-特に $p_!$ は持ち上げた余芯を直下の一つの余芯へ送る。
+$L\subseteq L'\subseteq\Pi$ とし、$G=\Pi/L$、$\Delta=L'/L$、
+$p\colon X'=X_L\to X''=X_{L'}$ とする。
+$p_!$ は圏の軌道への射であり、$\Delta$ が有限なら $p^*$ はその右随伴とする。
+有限被覆の間では命題\ref{prop:ksheets}の全逆像とその左随伴である。
 
 \begin{theorem}\label{th:kdescent}
-$\mathcal E(X')$ は完全な $R[G]$ 加群である。さらに $G/\Delta$ 作用と両立する同値
-\begin{equation}\label{eq:kdescent}
-        \mathcal E(X')_{h\Delta}
-             \xrightarrow[\sim]{\,p_!\,}\mathcal E(X'')
-             \xrightarrow[\sim]{\,p^*\,}\mathcal E(X')^{h\Delta}
+$\mathcal E_L$ は完全な $R[G]$ 加群である。
+$G/\Delta$ 作用と両立する同値
+\begin{equation}\label{eq:kassembly}
+                  (\mathcal E_L)_{h\Delta}
+                   \xrightarrow[\sim]{\,p_!\,}\mathcal E_{L'}
 \end{equation}
-があり、合成はノルムである。
-従って有限個の連結有限被覆について
-定理\ref{th:kmain}、\ref{th:kall}の同値を、
-相互の被覆写像による引き戻しと移送を保つように同時に取れる。
+がある。さらに $\Delta$ が有限なら
+\begin{equation}\label{eq:kdescent}
+          \mathcal E_{L'}\xrightarrow[\sim]{\,p^*\,}
+                                     (\mathcal E_L)^{h\Delta}
+\end{equation}
+が同値で、合成はノルムである。
+従って定理\ref{th:kmain}、\ref{th:kall}の同値を、
+全ての連結有限被覆について相互の引き戻しと移送を保つように
+同時に取れる。
 \end{theorem}
 
 一般の代数的 $K$ 理論における降下は局所化によって初めて
@@ -33,35 +158,11 @@ $\mathcal E(X')$ は完全な $R[G]$ 加群である。さらに $G/\Delta$ 作�
 台を持つ局所化があるため、これらの周期的な局所化を要しない。
 
 \begin{proof}
-\proofstep{有限性とノルム}
-定理\ref{th:kmain}、\ref{th:kall}の右辺で
-$X'$ の胞体は有限個の自由な $G$ 軌道に取れる。
-そのコチェインも有限個の自由 $R[G]$ 加群とシフトから作れる。
-特に $\Delta$ への制限でも同様で、ノルムは同値である
-\cite[例I.1.11、I.1.12、補題I.3.8]{NSnorm}。
-ここで $R$ 上のノルムに対しては、忘却後にスペクトルのノルムを使える。
-
-制限は $\Delta$ の指標捻りを忘れ、誘導にはその捻りとの自然な同型がある。
-これにより式\eqref{eq:kdescent}の二射が定まる。
-$H''$ で自明になる $H'$ の指標の集合が $\Delta$ であるから、
-\[
-       \Ind_{H''}^{H'}\Res_{H''}^{H'}P
-          \simeq P\otimes k[H'/H'']
-          \simeq \bigoplus_{g\in\Delta}P\otimes g .
-\]
-この式は両側の $\Delta$ 作用を含めた式である。
-実際、関数の指標基底を単位元で一とすれば、捻りは指標の積による
-添字の移動となり、左右の移動は可換である。
-従って加法性から得る軌道から固定点への写像はノルムである。
-これは有限 groupoid の対角のファイバー、すなわち二対象間の
-全ての同型について和を取る構成
-\cite[構成I.1.7、定義I.1.10]{NSnorm} と一致する。
-以下、第一の射が同値であることを示す。
-
 \proofstep{同変構造の制限}
-共通に支配する被覆で選んだミラーとの比較を $H'$ と $H''$ に制限する。
-よってミラーの一枚分の解消 $U_1$ に対し、
-$A'$ を $H'$ の作用を持つスキームとして
+第\ref{sec:kdeck}節によれば、全ての $L$ を同一の
+$\mathcal H_\infty$ 作用の制限により扱える。
+$H'=\mathcal H_L$、$H''=\mathcal H_{L'}$ とする。
+$H'$ の作用を持つスキーム $A'$ に関して
 \begin{equation}\label{eq:kforget}
                     K_{H'}(A')_{h\Delta}\longrightarrow K_{H''}(A')
 \end{equation}
@@ -87,25 +188,70 @@ $Y_d$ で加えた各鎖は第\ref{sec:ktor}節と同様に末尾から除く。
 二本の指標の直和の射影化であるか自明な作用を持つ
 各 $C_i$ と、爆発後の $\widehat B$ に移る。
 最後の $j_0Y_d$ の補集合を取れば $U_1$ である。
-よって第一の射は同値で、ノルムとの比較で第二の射も同値となる。
+よって式\eqref{eq:kassembly}が得られる。
+特に $L=0$ からの軌道を取れば、命題\ref{prop:kinfinite}の
+完全な $R[\Pi]$ 加群の係数変換で各段を得るので、完全性も従う。
 
-\proofstep{被覆の有限な族}
-基点を選んで対応する部分群の共通部分を取れば、
-与えられた有限個の被覆を支配する連結有限被覆がある。
-基本群は可換であるから、全て正規被覆である。
-最上段で作用込みの同値を選び、式\eqref{eq:kdescent}により
-各中間段でホモトピー固定点を取る。
-コチェインでは、自由な作用のホモトピー商が通常の商と同値なので、
-固定点は商のコチェインになる。
-引き戻しは固定点からの制限、移送は軌道を経たノルムである。
-後者は各胞体の持ち上げについて和を取る通常の移送である。
-これらは中間段の合成にも整合する。
-実際、カテゴリー側の比較では指標部分の制限と誘導を合成するだけで、
-中間段ごとの和は全体の和に同定される。
+\proofstep{有限群でのノルム}
+$\Delta$ が有限なら $R[G]$ の $\Delta$ への制限は自由加群である。
+ノルムはこの上で同値である。
+実際、剰余類の代表の集合を $S$ とすれば、
+$R[G]=R[S][\Delta]$ は $\Delta$ に関して誘導と余誘導の両方である。
+よって完全な $R[G]$ 加群上でも同値である
+\cite[例I.1.11、I.1.12、補題I.3.8]{NSnorm}。
+ここで $R$ 上のノルムに対しては、忘却後にスペクトルのノルムを使える。
+
+制限は $\Delta$ の指標捻りを忘れ、誘導にはその捻りとの自然な同型がある。
+これにより式\eqref{eq:kassembly}、\eqref{eq:kdescent}の二射が定まる。
+$H''$ で自明になる $H'$ の指標の集合が $\Delta$ であるから、
+\[
+       \Ind_{H''}^{H'}\Res_{H''}^{H'}P
+          \simeq P\otimes k[H'/H'']
+          \simeq \bigoplus_{g\in\Delta}P\otimes g .
+\]
+この式は両側の $\Delta$ 作用を含めた式である。
+実際、関数の指標基底を単位元で一とすれば、捻りは指標の積による
+添字の移動となり、左右の移動は可換である。
+従って加法性から得る軌道から固定点への写像はノルムである。
+これは有限 groupoid の対角のファイバー、すなわち二対象間の
+全ての同型について和を取る構成
+\cite[構成I.1.7、定義I.1.10]{NSnorm} と一致する。
+従って式\eqref{eq:kdescent}も同値である。
+
+\proofstep{全ての有限被覆}
+式\eqref{eq:kinfinite}で一度だけ比較を選び、
+式\eqref{eq:kassembly}と式\eqref{eq:kcellsfinite}で全ての有限な段に移す。
+圏の軌道から来る写像は部分群の包含の合成と両立し、移送に対応する。
+有限な段での引き戻しは、式\eqref{eq:kdescent}を通して
+ホモトピー固定点からの制限である。
+これはノルムの記述により、各胞体の持ち上げに同じ値を置く通常の引き戻しとなる。
+合成の整合性は、軌道を反復する余極限の比較と、指標の和を
+剰余類に沿ってまとめる比較による。
 基点の選択を替える寄与は被覆変換の作用に含まれる。
 \end{proof}
 
+\subsection{増大イデアルの降下}
+次数八の二つの型の整数表現の違いを
+式\eqref{eq:kinfzero}からも確認できる。
+$C=\ZZ[\tau^{\pm1}]$ とすると、$I_\Pi$ は $C$ 上の自由加群であり
+\[
+   u=1-\eta,\quad v=\tau-1,\qquad
+   \eta u=-u,\quad \eta v=v+(1-\tau)u
+\]
+となる。実際、$\eta=1$ で割ってから $(\tau-1)C$ の係数を読み、
+残りを $(1-\eta)C$ で読めばよい。
+式\eqref{eq:kassembly}を零次で取ると通常の余不変部分になる。
+$\eta$ を自明にすれば $2u=(1-\tau)u=0$ であり、
+さらに $\tau^h=1$ で割ると、自由な巡回群環一つと
+自明な二捩れ一つとなる。他方、$\tau^h=\eta^e$ だけを課すと
+式\eqref{eq:kidentideal}の左辺がそのまま式\eqref{eq:k8Q}になる。
+実際、$D=(1-\eta)\ZZ[\Pi]$ 上では $\tau^h=(-1)^e$ という
+関係で割るので、その像は $(1-\eta)\ZZ[G]$ に同型である。
+これで命題\ref{prop:kaugext}の拡大も同じ増大イデアルから生じる。
+
 \subsection{整数上の不変部分}
+以下、$X',X''$ は $X$ の有限被覆とし、
+$\mathcal E(X')=\mathcal E_L$、$\mathcal E(X'')=\mathcal E_{L'}$ と書く。
 ホモトピー固定点を取ることと零次の不変部分を取ることには差がある。
 $r=|\Delta|$、$K'_0=\pi_0\mathcal E(X')$、$K''_0=\pi_0\mathcal E(X'')$ とする。
 \begin{corollary}\label{cor:ktate}

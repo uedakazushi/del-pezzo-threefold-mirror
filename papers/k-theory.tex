@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.3}
+\newcommand{\PaperVersion}{0.4}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\cV}{\mathcal V}
 \newcommand{\sM}{\mathsf M}
@@ -33,8 +33,11 @@
 wrapped 深谷圏の代数的 $K$ 理論は、係数体の $K$ 理論に値を取る
 通常のコチェインスペクトルを三つ懸垂したものと同値になる。
 標数零の体上の対角化可能群を使うと、任意の連結有限被覆を扱える。
-被覆変換の作用を比較し、
+普遍被覆に持ち上げた余芯の圏から出発し、被覆変換の作用を比較する。
+これにより、
 群の位数を可逆にせずに代数的 $K$ 理論での降下を示す。
+また、補集合と有限被覆のホモトピー型を決定し、
+次数八の捩れを基本群の増大イデアルから説明する。
 零次では余芯により定まる中間コホモロジーからの写像が
 整数上の同型になり、この同型を実現するようスペクトルの比較を選べる。
 また、二枚を除いた場合の圏同値から
@@ -93,9 +96,20 @@ $G=\ZZ/h$ の作用と両立させられる。
 
 次数七以下では以上で全ての連結有限被覆を扱ったことになる。
 次数八には別の系列がある。その系列にも同じ係数で両定理が成り立つ
-（定理\ref{th:kall}）。定理\ref{th:kdescent}により有限個の被覆について
+（定理\ref{th:kall}）。定理\ref{th:kdescent}により全ての連結有限被覆で同時に
 引き戻し、移送と整合する同値を取れる。定理\ref{th:knormal}により
 その零次を余芯の写像の逆に指定できる。
+これは有限個を支配する被覆ごとに選び直す必要のない一つの同値から得られる。
+すなわち $\Pi=\pi_1(X)$ とすると、普遍被覆に持ち上げた余芯を使う圏
+$\widehat\Cat(X)$ に対し、補題\ref{lem:kduality}と命題\ref{prop:kinfinite}で
+\[
+  \widehat\Cat(X)\simeq\Perf[U_1/D_k(\Pi)],\qquad
+  K(\widehat\Cat(X))\simeq\Sigma^3\sC_{\mathrm f}(\widetilde B;R)
+\]
+を得る。$D_k(\Pi)=\Spec k[\Pi]$、
+$\widetilde B$ は有限胞体模型の普遍被覆であり、右辺は持ち上げた
+胞体について有限台を取る。一方の作用は指標のテンソル、他方は被覆変換である。
+補集合そのもののホモトピー型は定理\ref{th:kspace}で決める。
 次数八の別系列の被覆変換群の整数表現は、
 正則表現とは異なる階数 $2h$ の部分を持つ。
 
@@ -182,6 +196,20 @@ Ganatra--Pardon--Shende \cite[定理1.10、1.13]{GPS} の
 Hacking--Keating \cite[定理4.9]{HK} の曲面での thimble の同定と、
 \cite[第8、9、19、24節]{DPX} の円環と円板からの二つの関手を利用する。
 
+被覆に関する先例として、Futaki--Ueda \cite[予想1.1、定理1.2]{FUeq} は
+射影空間のトーラス同変層を、鏡の Laurent 多項式を普遍被覆に
+引き戻して得る有向深谷圏と比較した。
+Abouzaid ら \cite[定理1.3]{AAEO} は三点を除いた射影直線の
+巡回被覆と同変特異点圏を扱う。
+Lekili--Polishchuk \cite[式(5.6)、定理5.3.3]{LPpants} は
+高次元の pair of pants の有限アーベル被覆で、
+弦の持ち上げによる次数と双対群スキームを使い、
+停止付きの同値と停止解除後の同値を得た。
+本稿では有理楕円曲面上の解消に対して、余芯の持ち上げの圏に
+基本群の作用を残した一つの同値を作る。
+これには、補助束の全消滅球面を座標付きで同定する代わりに、
+円環の二本の帯と停止付き円板からの二つの構造関手を使う。
+
 Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対する
 位相的深谷圏の局所化 $\AAf^1$ 不変量を相対ホモロジーで記述した。
 本稿では実六次元の具体的な完全シンプレクティック多様体に対し、
@@ -195,7 +223,8 @@ Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対す�
 第\ref{sec:kdeck}節で対角化可能群による商の表示と巡回作用を求め、第\ref{sec:kgeo}節で
 整数の写像を調べる。第\ref{sec:kanti}、\ref{sec:kextra}節では
 次数八の基本群の捩れを検出する被覆を調べる。
-第\ref{sec:kdescent}節で有限被覆の降下と整数上の不変部分との差を求める。
+第\ref{sec:kdescent}節で普遍被覆に持ち上げた余芯の圏からの降下と
+整数上の不変部分との差を求める。
 第\ref{sec:kmark}節では、三枚以上の切れ目の位置と一頂点の関係式を用いて、
 余芯の写像と整合するよう比較を選ぶ。
 スペクトルの同値にはなお選択が入り、
@@ -207,6 +236,7 @@ Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対す�
 \input{sections/kmulti}
 \input{sections/kblow}
 \input{sections/kcoch}
+\input{sections/ksheets}
 \input{sections/kdeck}
 \input{sections/kgeo}
 \input{sections/kanti}

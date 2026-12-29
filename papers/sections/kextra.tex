@@ -141,6 +141,32 @@ $\Gamma$ に制限すると左項は符号表現 $h$ 個で右項は自明表現
 核は $l$ の $L/D$ での像を取ると、$\tau$ 不変な部分の全体に同型である。
 \end{proof}
 
+\begin{proposition}\label{prop:kaugext}
+上の完全列の拡大類は
+\[
+   \Ext^1_{\ZZ[G]}(I_G,\ZZ)
+         \simeq H^2(G;\ZZ)\simeq\Hom(G,\QQ/\ZZ)
+\]
+で $\tau\mapsto 1/h,\ \eta\mapsto0$ となる。
+特にその位数は $h$ である。
+\end{proposition}
+\begin{proof}
+増大列と $0\to\ZZ\to\QQ\to\QQ/\ZZ\to0$ から二つの同型を得る。
+後者では有限群の正次数の有理コホモロジーが消える。
+$g=\tau^i\eta^a$、$0\le i<h$、$a=0,1$ と書き、
+$g-1$ の持ち上げを
+\[
+          r(g)=\left((\eta^a-1)\tau^i,\
+                             \sum_{0\le j<i}\tau^j\right)
+\]
+とする。核を $L/D$ で読むときは
+$\sum_{0\le j<h}\tau^j$ に対応する元を正の生成元とする。
+$g'=\tau^{i'}\eta^{a'}$ として、
+$r(g)+gr(g')-r(gg')$ は核に入り、$L/D$ での表示から
+その係数は $\lfloor(i+i')/h\rfloor$ である。
+これは上の指標を有理数 $i/h$ に持ち上げた余境界に等しい。
+\end{proof}
+
 \subsection{余芯を一段下へ移す}
 \begin{proof}[定理\ref{th:kall}の証明]
 スペクトルの比較は命題\ref{prop:kextra}で得た。
