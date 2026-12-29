@@ -1,0 +1,168 @@
+% !TeX root = ../k-theory.tex
+\section{包含写像と整数交点形式}\label{sec:kpair}
+連結有限被覆 $V$ に対して次の二つの写像を考える。
+\begin{align*}
+  i_V&\colon H_3(V;\ZZ)\xrightarrow{\ \sim\ } H_c^3(V;\ZZ)
+                      \longrightarrow H^3(V;\ZZ),\\
+  u_V&\colon K_0(\mathcal P_k(V))\longrightarrow K_0(\Cat_k(V))
+                      \xrightarrow{\lambda_V^{-1}}H^3(V;\ZZ).
+\end{align*}
+第一の写像では、向きによる双対性の後に台を忘れる。
+第二の写像の最初の矢は包含による。
+$u_V^{\mathrm g}$ で、定義域を $K_0(\mathcal P_k^{\mathrm g}(V))$ に変えたものを表す。
+
+\begin{theorem}\label{th:kincl}
+全ての連結有限被覆 $V$ について、標数零の任意の体上で
+\[
+                              u_V=i_V c_V
+\]
+となる。これは $H^3$ の捩れも含めた等式である。
+\end{theorem}
+
+\begin{proof}
+\proofstep{閉部分多様体での評価}
+固有対象間の Euler 形式は交代的である。
+実際、ミラーは滑らかな三次元で、クレパント解消上で
+$Y$ の体積形式と $dx/x$ の外積が消えない。
+次数八の商でも、開トーラスで
+$d\log s_8\wedge d\log t_8\wedge d\log x$ が不変である。
+従って固有台の Serre 双対性が使える。
+有限群の商では同変な完全対の不変部分を取ればよい。
+
+$B$ を固有対象、$L$ を閉完全次数付きスピンラグランジュ部分多様体とする。
+自明な係数を使えば、補題\ref{lem:kcycle}と命題\ref{prop:kclass}により
+\[
+\begin{aligned}
+ \langle u_V(B),[L]\rangle
+    &=\epsilon_3\chi(B,L)=-\epsilon_3\chi(L,B)\\
+    &=-\langle i_V[L],c_V(B)\rangle
+      =\langle i_V c_V(B),[L]\rangle .
+\end{aligned}
+\]
+最後は三次交点形式の交代性による。
+$V=X_8^{(h,e)}$ では三球面の類が $H_3(V)$ を生成する
+\cite[定理13.1]{DPLaxis}。定理\ref{th:kspace}により $H_2(V)=0$ だから
+これで結論を得る。
+
+\proofstep{円板からの部分}
+$V=X^{(h)}$ とする。$i_V=(j_h)^*i_{A_h}(j_h)_*$ である。
+これはコンパクト台コホモロジーの零延長と制限による。
+一方、$u_V$ も $(j_h)^*H^3(A_h;\ZZ)$ に値を取ることを示す。
+
+ミラー $U_h$ で固有対象を $x\ne0$ に制限する。
+この開部分は $Y\times\GG_{m,x}$ であり、
+制限した対象の類は零である。
+実際、代数閉包では台の $x$ 座標は有限個の定数 $a$ に限られ、
+$a\ne0$ での各層はろ過して $x=a$ からの押し出しにできる。
+これは $Y$ からの引き戻しに $x-a$ を掛けた写像の錐である。
+式\eqref{eq:Kspl}の第一項から開部分への射は $x=1$ による左逆を持ち、
+第二項の $K_0$ は円板の $D_h$ から来るので開部分で零になる。
+従って固有対象の類は第二項に入る。
+系\ref{cor:k0blow}でこの結論は $k$ 上にも戻る。
+
+補題\ref{lem:kactual}の $T_i$ で $D_h$ の $K_0$ を生成する。
+これらは切れ目を避けて取った $h$ 枚の円板から来る。
+補題\ref{lem:kbaseint}の最初と同じく相対 thimble の双対類は
+$A_h$ から制限したものである。ここでも命題\ref{prop:kclass}を使った。
+従って $u_V$ についても所望の包含を得た。
+
+\proofstep{整数での等式}
+$H_2(A_h)=\ZZ^a$ だから $H^3(A_h)$ は $H_3(A_h)$ の整数双対である。
+定理\ref{th:kgeom}の証明で、$(j_h)_*T_h^+$ は
+$H_3(A_h)$ で指数一または二を持つことを見た。
+二つの写像の差は $A_h$ からの類であって、この有限指数部分群を消すので零である。
+\end{proof}
+
+\subsection{巻数の被覆での余核}
+以下、全ての群はアーベル群として記す。
+\[
+      R_h^{\partial}=\ZZ^{\,2n+a}\oplus(\ZZ/h)^2\oplus(\ZZ/2)^\epsilon
+\]
+と置く。下付きの $h$ は巻数の被覆の次数である。
+
+\begin{theorem}\label{th:kcoker}
+$V=X^{(h)}$ とする。$i_V$ の余核は $R_h^{\partial}$ である。
+$u_V$ の余核と $u_V^{\mathrm g}$ の余核は次の通りである。
+\[
+\begin{array}{c|c|c}
+ &\coker u_V & \coker u_V^{\mathrm g}\\ \hline
+ \sixp,7,\ h\ \text{偶数、二節点が共役}
+        &R_h^{\partial}\oplus\ZZ/2 & R_h^{\partial}\oplus\ZZ/2\\
+ \sixp,7,\ h\ \text{偶数、二節点が分離}
+        &R_h^{\partial} & R_h^{\partial}\oplus\ZZ/2\\
+ \text{その他} &R_h^{\partial} & R_h^{\partial}
+\end{array}
+\]
+特に、系\ref{cor:kobstruct}の偶奇の障害は、$h$ が偶数のとき、
+全体の圏の $K_0$ に移した後にも残る。
+奇数のときには二つの像が一致する。
+\end{theorem}
+
+\begin{proof}
+\proofstep{原点を戻す}
+Gysin 列で $H^1(M)=0$ と $H^4(A_h)=0$ を使えば
+\[
+   0\longrightarrow H^3(A_h)\xrightarrow{j_h^*}
+          H^3(V)\longrightarrow H^2(M)\longrightarrow0
+\]
+が完全である。これは分裂する。実際、右辺は自由群と
+$(\ZZ/2)^\epsilon$ の直和であり、中央の捩れはまさに
+$(\ZZ/2)^\epsilon$、左辺は自由である。
+右辺の自由階数は $n+1+a$ である。
+$H_h=H_3(A_h)$、$I_h\colon H_h\to H_h^\vee$ を交点形式の射とする。
+$(j_h)_*$ は全射だから
+\[
+       \coker i_V\simeq H^2(M)\oplus\coker I_h.
+\]
+後者の余核は $\ZZ^{n-1}\oplus(\ZZ/h)^2$ である
+\cite[定理28.3]{DPX}。これで $i_V$ の主張を得る。
+定理\ref{th:kincl}と定理\ref{th:kgeom}により、
+残るのは $\sixp,7$ で $H_h$ の代わりに
+\[
+           H_h^+=\{w\in H_h\mid (r_h)_* w\in2H_1\}
+\]
+の像を取った場合である。次数七での $b_h$ の条件は、
+$(j_h)_*$ の核で $b_h$ が全射なので影響しない。
+ここで $H_1$ は $H_3(A_1)$ を表す。
+
+\proofstep{一枚ごとの行列}
+$\mathcal L=\ZZ^4$ を一枚の相対 thimble の格子とし、
+$\mathcal L^h\to\mathcal L$ を総和 $s$ とする。
+原点で分岐した円板上に一枚の区別路の組を繰り返す。
+原点から細い帯を通って各円板へ行けば、$H_h$ は
+$\partial s$ の核で、$(r_h)_*$ は $s$ の制限になる。
+同じ路を境界の共通の根まで延ばすときは、
+臨界値を避けた帯の中だけで根をずらす。
+式の各符号は $h$ 枚で同じにする。
+
+$A$ を一枚の旗の Euler 行列とし、$B=A+A^t$ とする。
+\cite[定理11.7、28.3の証明]{DPX} により $h$ 枚での行列 $A_h'$ は
+対角ブロック $A$、上側の全てのブロック $B$ の上三角行列である。
+$H_h$ での制限は符号を除き交点形式になる。
+$\mathcal L$ の原始部分格子
+\[
+       J=\{x\mid x^t A H_1=0\}
+\]
+を取る。$J$ の階数は三で、$H_1\subset J$ である。
+後者は階数一の $H_1$ の交点形式が零であることによる。
+また $BJ=0$ である。実際、同じ定理28.3の証明により $J$ は
+$J_1K_0(Y)$ の像であり、$\partial$ は旗からの $G_0(F)$ への写像である。
+$J_1$ にそれを合成すると $F$ への制限となり、
+その像は $[\OO_F],[\OO_{\mathrm{pt}}]$ の張る根基に含まれる
+\cite[定理11.11]{DPX}。$B$ は $\partial$ での交点形式の引き戻しの負である。
+
+従って $x\in J$ を対角に並べたベクトル $\Delta x$ に対し
+$(\Delta x)^t A_h'w=x^t A s(w)$ となる。
+$\Delta J$ は原始的で、$H_h$ を消す格子と階数が等しいから、
+$w\mapsto w^tA_h'$ による同定の下でその格子そのものである。
+$A_h'$ はユニモジュラーで $H_h$ は原始的なので
+\[
+       H_h^\vee/I_h(H_h^+)
+       =\mathcal L^h/(H_h^++\Delta J)
+       \simeq\mathcal L/(2H_1+hJ).
+\]
+最後の同型は $H_h^+=s^{-1}(2H_1)$ による。
+$H_1\subset J\subset\mathcal L$ に適合する基底を取ると、これは
+$\ZZ\oplus(\ZZ/h)^2\oplus\ZZ/\gcd(h,2)$ である。
+この最後の因子が消えるのがちょうど $h$ の奇数の場合である。
+\end{proof}

@@ -213,6 +213,62 @@ def double_deck(h, e):
             assert [c for c in rel_diag if c != 1] == expected
 
 
+    if h <= 8:
+        extra_pairing(h, e, tau, eta, twist, delta)
+
+
+def extra_pairing(h, e, tau, eta, twist, delta):
+    """Impose both axes and the node relation before simplifying any summand."""
+    # V is the equal-rank sublattice of W=L^4 in coordinates
+    # (O_1, O_2, p_1, p_2).  Tau and eta act by characters.
+    one = eye(2*h)
+    jmap = zeros(8*h, 7*h)
+    jmap[:2*h, :2*h] = jmap[2*h:4*h, :2*h] = one
+    jmap[4*h:8*h, 2*h:6*h] = eye(4*h)
+    jmap[:2*h, 6*h:] = delta
+    tv = Matrix.diag(tau, tau, tau, twist)
+    assert jmap*tv == kronecker_product(eye(4), tau)*jmap
+    # Normalization has one free orbit of nodes.
+    node = zeros(4*h, h).col_join(eye(h)).col_join(eye(h))
+    node = node.col_join(-eye(h)).col_join(-eye(h))
+    psi = eta*tau.T
+    yrel = kronecker_product(eye(4), one-psi).row_join(node)
+    pres = (eye(7*h)-tv.T).col_join(jmap)
+    pres = pres.row_join(zeros(7*h, 9*h).col_join(yrel))
+    diag = smith(pres)
+    free, torsion = (8, [h, h]) if h % 2 else (
+        (4, [2, 2, 2*h, 2*h]) if e else (12, [h//2, h//2]))
+    assert 15*h-len(diag) == free
+    assert [i for i in diag if i > 1] == [i for i in torsion if i > 1]
+
+
+def cyclic_pairing():
+    """Two I_2 components with the two line bundle coordinates on each."""
+    boundary = Matrix([[1, 1, 0, 0], [0, 0, 1, 1], [0, 1, 0, 1]])
+    gram = boundary.T*Matrix([[2, -2, 0], [-2, 2, 0], [0, 0, 0]])*boundary
+    a = Matrix(4, 4, lambda i, j: gram[i, j] if i < j else int(i == j))
+    (kernel,) = boundary.nullspace()
+    assert smith(boundary) == [1, 1, 1] and smith(kernel) == [1]
+    for h in range(1, 17):
+        upper = Matrix(h, h, lambda i, j: 1 if i < j else 0)
+        form = kronecker_product(eye(h), a)+kronecker_product(upper, gram)
+        # Kernel basis: a relation in the first sheet and (h-1) differences.
+        basis = kernel.col_join(zeros(4*h-4, 1))
+        differences = (-Matrix.hstack(*([eye(4)]*(h-1)))).col_join(
+            eye(4*h-4)) if h > 1 else zeros(4, 0)
+        basis = basis.row_join(differences)
+        assert smith(basis) == [1]*(4*h-3)
+        skew = basis.T*form*basis
+        assert skew == -skew.T
+        for index in (1, 2):
+            restricted = skew.as_mutable()
+            restricted[:, 0] = index*skew[:, 0]
+            diag = smith(restricted)
+            assert len(diag) == 4*h-4
+            assert [i for i in diag if i != 1] == [
+                i for i in (gcd(index, h), h, h) if i > 1]
+
+
 def check_sign_and_edge():
     """Determinant of induction, parity in K2 and shift of a marked edge."""
     # On k[z,z^{-1}] with basis 1,w and w^2=z, multiplication by -w.
@@ -239,6 +295,8 @@ def check_sign_and_edge():
 
 if __name__ == "__main__":
     check_sign_and_edge()
+    cyclic_pairing()
+    print("Intersection cokernels for I_2 and index-two sublattices verified for h<=16.")
     print("d rho c Smith(V) n det free_rank_K0(U_1)")
     for row in table():
         compute(*row)
@@ -246,4 +304,5 @@ if __name__ == "__main__":
     assert smith(lattice) == [1, 1]
     for h, e in product(range(1, 25), range(2)):
         double_deck(h, e)
+    print("Both degree-eight extra series: two-axis cokernels verified for h<=8.")
     print("Degree eight: deck modules and all subgroup norms verified for 1<=h<=24.")

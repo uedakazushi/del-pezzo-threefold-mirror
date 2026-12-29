@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.4}
+\newcommand{\PaperVersion}{0.5}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\cV}{\mathcal V}
 \newcommand{\sM}{\mathsf M}
@@ -42,6 +42,11 @@ wrapped 深谷圏の代数的 $K$ 理論は、係数体の $K$ 理論に値を�
 整数上の同型になり、この同型を実現するようスペクトルの比較を選べる。
 また、二枚を除いた場合の圏同値から
 直和因子完備化を外せる。
+
+固有対象の包含による写像を、Euler 数から得る三次ホモロジー類と
+整数交点形式の合成として求める。これを用いると、次数六の三重積と次数七で、
+複素係数の固有対象を全ての閉埋め込みと局所系から生成するには、
+任意の巻数の被覆でも直和因子を取る必要があることが分かる。
 \end{abstract}
 \tableofcontents
 
@@ -118,8 +123,26 @@ $\widetilde B$ は有限胞体模型の普遍被覆であり、右辺は持ち�
 $n-1$ であるが、完全圏の $K_0$ の階数は複素係数で $n$ となる
 \cite[定理28.1、28節末]{DPX}。ここで $n$ は表\ref{tab:kintro}の数である。
 この差は特異曲線の $K_{-1}$ から来る。二枚の補集合での
-定理\ref{th:kzero}は、固有対象だけを幾何的な閉部分多様体で
-三角生成できるかという別の問題にも答えるものではない。
+定理\ref{th:kzero}と、固有対象を閉部分多様体で三角生成する問題とは区別を要する。
+前者で用いる余芯は非コンパクトである。
+
+\subsection{固有対象と交点形式}
+閉完全整数次数付きラグランジュ部分多様体の基本類が生成する格子と、
+固有対象との Euler 数が定める格子を $H_3$ の中で比較する。
+次数六の三重積と次数七において、係数体上で二節点が分離すると
+後者は前者を指数二で含む（定理\ref{th:kgeom}）。
+被覆の下で、二つの小解消曲線についての次数の偶奇を調べることが鍵となる。
+この差から、有限階数局所系も全て許したときの
+三角生成の障害を得る（系\ref{cor:kobstruct}）。
+先行する \cite[定理18.1、系26.5、27.5]{DPLaxis} の計算のうち、
+被覆前での全埋め込みと、被覆上での三球面の結果の両方を使う。
+
+さらに全ての有限被覆で、固有対象を全体の $K_0$ に送る写像は
+Euler 数で得た類に交点形式を適用する写像と一致する
+（定理\ref{th:kincl}）。
+その余核を二種類の被覆について定理\ref{th:kcoker}、\ref{th:kextraform}で求める。
+例えば、三重積と次数七の指数二の差が全体の $K_0$ に残るのは、
+巻数による被覆の次数が偶数のときに限る。
 
 \subsection{代数的な主張}
 $d=H^3$、$a=\rho(Z)-1$、$N=-\chi(X)$、$\epsilon=1$（$d=8$）、
@@ -243,6 +266,9 @@ Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対す�
 \input{sections/kextra}
 \input{sections/kdescent}
 \input{sections/kmark}
+\input{sections/keuler}
+\input{sections/kpair}
+\input{sections/kaxes}
 
 \bibliographystyle{alpha}
 \bibliography{references}
