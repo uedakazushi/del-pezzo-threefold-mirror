@@ -179,7 +179,32 @@ def double_deck(h, e):
             assert [c for c in rel_diag if c != 1] == expected
 
 
+def check_sign_and_edge():
+    """Determinant of induction, parity in K2 and shift of a marked edge."""
+    # On k[z,z^{-1}] with basis 1,w and w^2=z, multiplication by -w.
+    # The sign intertwiner on the two sheets must anticommute with this map.
+    z = x
+    wneg = Matrix([[0, -z], [-1, 0]])
+    invol = Matrix.diag(1, -1)
+    assert wneg.det() == -z and wneg**2 == z*eye(2)
+    assert invol*wneg*invol == -wneg
+    # Bilinear Milnor symbols on -1, u, w, modulo
+    # {t,t}={-1,t}, antisymmetry and the 2-torsion of {-1,t}.
+    def symbol(a, b):
+        i, j, k = a
+        p, q, r = b
+        return (i*p % 2, (i*q-p*j+j*q) % 2, (i*r-p*k+k*r) % 2, j*r-q*k)
+    assert symbol((1, 0, 1), (1, -1, 1)) == symbol((1, 1, 0), (1, 0, 1))
+    assert symbol((1, 1, 0), (1, -1, 2)) == symbol((1, 1, 0), (1, 0, 2))
+    # The two edge positions may be exchanged at m=2.
+    for m in range(2, 97):
+        orbit = [{j, (j+1) % m} for j in range(m)]
+        assert [j for j, edge in enumerate(orbit) if edge == orbit[0]] == (
+            [0, 1] if m == 2 else [0])
+
+
 if __name__ == "__main__":
+    check_sign_and_edge()
     print("d rho c Smith(V) n det free_rank_K0(U_1)")
     for row in table():
         compute(*row)

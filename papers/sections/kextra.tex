@@ -1,14 +1,14 @@
 % !TeX root = ../k-theory.tex
 \section{全ての連結有限被覆}\label{sec:kextra}
-$X$ の連結有限被覆で第\ref{sec:kdeck}節に含まれないものを
+$X$ の連結有限被覆で切断の比の根だけから得られないものを
 $X_8^{(h,e)}$ とする。これは次数八で
 $\ZZ\oplus\ZZ/2$ の部分群 $\langle(h,e)\rangle$ に対応する。
-$h\ge1$、$e=0,1$ で、被覆変換群とその指標群は
+$h\ge1$、$e=0,1$ で、被覆変換群とその双対群スキームは
 \[
 \begin{aligned}
  G&=\langle\tau,\eta\mid \eta^2=1,\ \tau\eta=\eta\tau,\
                                   \tau^h=\eta^e\rangle,\\
- H'&=\{(c,\ell)\in\kk^\times\times\ZZ/2\mid c^h=(-1)^{e\ell}\}.
+ H'&=\{(c,\ell)\in\GG_m\times\ZZ/2\mid c^h=(-1)^{e\ell}\}.
 \end{aligned}
 \]
 ここで $\tau$ は巻数、$\Gamma=\langle\eta\rangle$ は
@@ -18,14 +18,14 @@ $A$ 加群 $B$ に対し $B_G=R[G]\otimes_A B$ と書く。
 $B_G$ は $\Gamma$ から $G$ への誘導で、ここでは余誘導でもある。
 
 \begin{theorem}\label{th:kall}
-複素係数で \cite[定理24.2、24.4]{DPX} の対応の下、
+標数零の体 $k$ 上で式\eqref{eq:kmark}、\eqref{eq:kother}の対応の下、
 全ての連結有限被覆に定理\ref{th:kmain}の同変な結論と
 定理\ref{th:kzero}が成り立つ。特に、次数八の残る被覆で
 \begin{align}
- K(\Cat(X_8^{(h,e)}))&\simeq
+ K(\Cat_k(X_8^{(h,e)}))&\simeq
                  R^{8h}\oplus\Sigma^2R\oplus\Sigma^3R
                   \qquad\text{（作用を忘れたとき）},\label{eq:k8forget}\\
- K_0(\Cat(X_8^{(h,e)}))&\simeq H^3(X_8^{(h,e)};\ZZ)
+ K_0(\Cat_k(X_8^{(h,e)}))&\simeq H^3(X_8^{(h,e)};\ZZ)
                       \simeq \ZZ[G]^3\oplus Q .\label{eq:k8zero}
 \end{align}
 $L=\ZZ[G]$、$D=(1-\eta)L$ として、最後の項は
@@ -42,7 +42,7 @@ $L=\ZZ[G]$、$D=(1-\eta)L$ として、最後の項は
 \subsection{一周して対合が残る場合}
 \begin{proposition}\label{prop:kextra}
 $P=A^3\oplus L_2$、$\beta=1\oplus p_3\colon P\to A^4$ とする。
-$K(\Cat(X_8^{(h,e)}))$ と $\Sigma^3\sC(X_8^{(h,e)};R)$ は共に、
+$K(\Cat_k(X_8^{(h,e)}))$ と $\Sigma^3\sC(X_8^{(h,e)};R)$ は共に、
 $G$ 作用も含めて次の余錐に同値である。
 \begin{equation}\label{eq:kcyc8}
               \cof\left(P_G\xrightarrow{\ \binom{1-\tau}{\beta_G}\ }
@@ -71,10 +71,8 @@ $\Gamma$ の作用は各コピー内の被覆変換である。
                     \qquad(xy=f_8(P'))
 \]
 の $U_1$ への持ち上げである。
-補題\ref{lem:kduality}の議論は指標 $\chi$ を $H'$ で動かせば
-そのまま使える。作用の比較には
-\cite[命題12.2、補題12.3、定理24.4の証明]{DPX} を用いる。
-特に二つの持ち上げの交換子が自明なことが必要である。
+命題\ref{prop:kmiddle}を $X_8^{(2h,0)}$ に使えば、
+標数零の $k$ 上でこの作用の商スタックを得る。
 従ってミラー側で $K_{H'}(U_1)$ と指標のテンソルの作用を計算すればよい。
 
 $Y_8$ と各 $C_i$ には $H'$ の部分群 $\mu_h$ が自明に作用する。
@@ -153,11 +151,11 @@ $\Gamma$ に制限すると左項は符号表現 $h$ 個で右項は自明表現
 \]
 左は二次形式二つの平方根を取る代表を使う
 \cite[第12節、定理24.4]{DPX}。$H'$ は
-$H''=\mu_{2h}\times\ZZ/2$ の部分群である。
+$H''=\mu_{2h}\times\ZZ/2$ の閉部分群である。
 $H''$ 同変構造を $H'$ に制限する関手によって
 \begin{equation}\label{eq:kres2}
-                 K_0(\Cat(X_8^{(2h,0)}))
-                    \longrightarrow K_0(\Cat(X_8^{(h,e)}))
+                 K_0(\Cat_k(X_8^{(2h,0)}))
+                    \longrightarrow K_0(\Cat_k(X_8^{(h,e)}))
 \end{equation}
 が得られる。ミラー対応は $H''$ について一つ選び、
 その制限を $H'$ について使う。
@@ -175,14 +173,10 @@ $\langle\sigma\rangle$ への射影は共通である。
 下の $X_8$ で Weinstein 表示を選び、両方の被覆に引き戻す。
 式\eqref{eq:kres2}は余芯を対応する一つ下の余芯に送る。
 これには一般の埋め込みを被覆で押し出す操作は必要ない。
-実際、一つの余芯 $C$ 上で正則局所系を自明化し、
-各持ち上げにシートの元を付ける。
-補題\ref{lem:kduality}の Fourier 表示で、全逆像は誘導対象であり、
-個々のシートは $C$ と各指標局所系のテンソルを
-この自明化とシートでの指標の値で比較した同変対象である。
-指標を $H'$ に限れば、値は一つ下のシートだけで決まり、
-線形化も一つ下の対応する余芯のものになる。
-これは円板上のスピン構造と次数を引き戻した比較である。
+実際、命題\ref{prop:kmiddle}の証明で
+$\Delta$ 軌道上の一つの余芯を誘導すると、全逆像に
+標準の同変構造を付けたものとなる。
+次数とスピン構造は最初から下のものを引き戻している。
 
 左の群は定理\ref{th:kzero}と \cite[定理1.13]{GPS} により、
 この表示での余芯で生成される。よって右の群もそうである。
