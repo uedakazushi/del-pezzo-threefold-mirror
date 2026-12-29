@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.48}
+\newcommand{\PaperVersion}{0.49}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -420,6 +420,14 @@ Hacking--Keating \cite[第3.4.8、6.1節]{HK} の区別路の変換を
 円環を横切る弧が自由加群を与えることと、次数四での被覆の
 同値の補正に \cite[命題1.7]{IUAn}、\cite[命題5.2]{HKsym} を使うことが鍵である。
 
+二つの正則な端からは $x=y=0$ の上の点は得られない。
+定理\ref{th:middle}では、臨界値を二組に分け、間を通る円に沿って
+頁のトーラスを動かす場合の十分条件を与える。
+モノドロミーのある二停止円環の圏を射影直線束で表し、
+二切断を別々に吹く。零因子を重複度込みで二つに配ることにより、
+両因子の共通零点でも指標の全情報を持つ点の層の族を得る。
+ここでは各円板の例外列の標識と、頁での Hamilton 同位を仮定する。
+
 同じポテンシャルに対応するトーラスは一意ではない。
 第\ref{sec:twistedtori}節では、特異値を二つ選んでその間で円を捻る。
 \begin{theorem}\label{th:infintro}
@@ -488,6 +496,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/pagemono}
 \input{sections/polyorbits}
 \input{sections/globalpage}
+\input{sections/middle}
 \input{sections/twisting}
 \input{sections/lattice}
 \input{sections/rootdisk}
