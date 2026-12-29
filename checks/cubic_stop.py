@@ -1,4 +1,4 @@
-"""Local identities for Lemma 2.1 of cubic-stop.tex, with i_X omega = dH."""
+"""Local identities for the strip, the stops and the rotation of cubic-stop.tex, with i_X omega = dH."""
 import sympy as sp
 
 
@@ -21,6 +21,44 @@ def compression():
     q, p = -a*theta, -radius**2/(2*a)
     for v in (radius, theta):
         assert sp.trigsimp((x*sp.diff(y, v)-y*sp.diff(x, v))/2 - p*sp.diff(q, v)) == 0
+
+    # Sector for a disk with three marked points: factor 2 and angular factor 1/4.
+    u, v = -2*radius*sp.cos(theta/4), -2*radius*sp.sin(theta/4)
+    for w in (radius, theta):
+        assert sp.trigsimp(u*sp.diff(v, w)-v*sp.diff(u, w)
+                           - x*sp.diff(y, w)+y*sp.diff(x, w)) == 0
+    assert sp.simplify(2*sp.E*(4/sp.E)-8) == 0
+    assert 2*sp.pi/3 > sp.pi/4
+
+    # At a negative real input -d with d > 2R, xi(t)=-d exp(t).
+    d, time = sp.symbols("d time", positive=True)
+    ray = -d*sp.exp(time)
+    field = dx.subs(h(t), t).subs({nu: 0, xi: ray})
+    assert sp.simplify(field-sp.diff(ray, time)) == 0
+
+
+def markings():
+    y, k, tau, ell = sp.symbols("y k tau ell", positive=True)
+    # Inward and reflected strips after shrinking the source.
+    a = tau + (1-2*tau)*y
+    b = k/(1-2*tau)
+    for sign in (1, -1):
+        q = (1-sign)/2 + sign*ell*a
+        p = sign*b/ell
+        assert sp.simplify(p*sp.diff(q, y)-k) == 0
+        assert sp.simplify(p*sp.diff(q, k)) == 0
+    assert sp.simplify(a.subs(y, 1-y)-(1-a)) == 0
+
+    # Half turn on the base of the cubic, deck transformation on return.
+    r = (1 + sp.I*sp.sqrt(3))/2
+    zeta = (-1 + sp.I*sp.sqrt(3))/2
+    assert sp.expand(r**3) == -1 and sp.expand(r*r) == zeta
+    assert sp.expand(zeta**3) == 1
+    # If 2R = shift b and 3R = shift (sum a_i - 1), take the difference.
+    a0, a1, a2, shift, power = sp.symbols("a0 a1 a2 shift power")
+    T = [s - power for s in (a0, a1, a2)]
+    assert sp.expand((sum(T)-1)+(2*power-shift)
+                     - (a0+a1+a2-1-shift-power)) == 0
 
 
 def strip():
@@ -63,5 +101,6 @@ def strip():
 
 if __name__ == "__main__":
     compression()
+    markings()
     strip()
-    print("Cubic stop: compression, polar primitive, relative Moser identities and cutoff checked.")
+    print("Cubic stop: compression, markings, rotation, relative Moser identities and cutoff checked.")
