@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.101　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.102　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -17,7 +17,7 @@
 1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、式 (9.2) の四つの包含と [重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) での同変な選択を点検する。消滅球面の列に関しては [一臨界点の挿入](papers/sections/transport.tex) の Spin 構造と右随伴、[消滅弧の標識](papers/sections/matching.tex) の向きを照合する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
 2. **形式変形での HMS を調べる。** [変形稿](papers/deformations.tex) の定理 1.1 は低次数の持ち上げを課した変形を分類し、定理 1.2 はその接空間を定数軌道の像に同定する。定理 1.3 は [二形式による変形](01_research_notes.md#低次数を保つ圏の変形) に形式座標の取り替えを許した各 Artin 商での同値を与える証明案である。定理 1.4 は [トーラスの円板と局所系](papers/sections/dftori.tex) から指数関数で座標を与える。次は [標点の極限](papers/sections/dfincidence.tex) と [二出力の演算](papers/sections/dfvolume.tex) を照合し、[三形式の規格化](papers/sections/dfextension.tex) を変形方向の接続と比較する。
 3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[閉弦の移送](papers/sections/cyctransfer.tex) と [体積形式の微分](papers/sections/cycconnection.tex) を使う。定理 1.4 の semi-dilation の判定では、次数 7 に必要な [定数軌道からの写像](01_research_notes.md#商関手の留数と次数七の持ち上げ) を、[交点数の一次変分](papers/sections/cycincidence.tex) によって求めた。定理 1.5 は [周期化の前の格子と余芯の指標](01_research_notes.md#定数軌道と余芯の指標) を記述する。標点付きの領域の向きと、同じ余芯の単位を入れる円板の作用の評価を再検証する。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
-4. **制限関手と埋め込みを調べる。** [余芯と二つの制限](01_research_notes.md#余芯と二つの制限) では、三様体の HMS によらず全型とその連結有限被覆で三角包の $K_0$ を求め、巻数の被覆で二つの Viterbo 制限を計算した。[制限関手と開集合](01_research_notes.md#制限関手と開集合) では、任意のトーラスで普遍局所系の式を与え、両端の正則円環で開制限を同定した。次は一枚を戻す商に残る終域の自己同値を調べる。[固有対象の三角生成](01_research_notes.md#高次数の全ての埋め込み) では二つの節点、係数制限と [局所系の階数](papers/sections/kpoints.tex) を検証する。[両端の点](01_research_notes.md#両端の点と一つの同値) の対応を [両方が非単項式の対](01_research_notes.md#二つの円板の間のトーラス) に広げるため、部分モノドロミーによる幾何的な移送を調べる。
+4. **制限関手と埋め込みを調べる。** [余芯と二つの制限](01_research_notes.md#余芯と二つの制限) では、三様体の HMS によらず全型とその連結有限被覆で三角包の $K_0$ を求め、巻数の被覆で二つの Viterbo 制限を計算した。[制限関手と開集合](01_research_notes.md#制限関手と開集合) では、任意のトーラスで普遍局所系の式を与え、両端の正則円環で開制限を同定した。[反射性と制限米田関手](01_research_notes.md#反射性と制限米田関手) で、一枚を戻す商は解消の核への制限として復元できる。次は Viterbo 制限との比較を増強付きで検証し、周期作用のミラーに依存しない構成を調べる。[固有対象の三角生成](01_research_notes.md#高次数の全ての埋め込み) では二つの節点、係数制限と [局所系の階数](papers/sections/kpoints.tex) を検証する。[両端の点](01_research_notes.md#両端の点と一つの同値) の対応を [両方が非単項式の対](01_research_notes.md#二つの円板の間のトーラス) に広げるため、部分モノドロミーによる幾何的な移送を調べる。
 5. **鉛筆の作用を識別する。** [小周回](01_research_notes.md#小周回の球面関手) は軸上の球面関手の捻りであり、[枠付き組紐](01_research_notes.md#枠付き組紐と全回転) では写像類群への単射とホモロジーへの作用の核を求めた。[有限対称性と回転の冪根](01_research_notes.md#有限対称性と回転の冪根) から、低次数の方程式の根の交換へ進む。
 6. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
 
@@ -32,6 +32,7 @@
 | [三次の族 v0.13](papers/cubic-koszul.tex) | 族による Koszul 双対性、最小次元と三次の独立な HMS |
 | [三次の停止解除 v0.12](papers/cubic-stop.tex) | 二停止の回転、三つの挿入と三次の独立な HMS |
 | [可約切断 v0.3](papers/reducible.tex) | 被約単純正規交叉で一方が可約な場合 |
+| [反射性 v0.1](papers/reflexivity.tex) | 負次数の中心と固有対象からの復元、生成の段数、二枚の補集合の任意の有限被覆での障害 |
 | [閉完全ラグランジュ v0.11](papers/lagrangians.tex) | 係数体、局所系、埋め込みの位相と生成 |
 | [素分解 v0.1](papers/essential.tex) | 群環係数と基本群への制約 |
 | [鉛筆の作用 v0.5](papers/pencil-actions.tex) | 二端の自由群、小周回の球面関手、枠付き組紐と回転の冪根、同じポテンシャルの三トーラス |

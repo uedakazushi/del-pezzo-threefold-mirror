@@ -1,0 +1,136 @@
+% !TeX root = ../reflexivity.tex
+\section{閉対象による試験と制限関手}\label{sec:rfgeom}
+
+\subsection{幾何的な試験対象}
+
+以下は $k=\kk$ とし、第\ref{sec:rfpairs}節の計算を用いる。
+$A=X_{1,h}$、$V=X^{(h)}$ と略記する。埋め込み閉完全整数次数付き
+スピンラグランジュとその有限階数局所系が生成する完全圏を
+$\mathcal F_{\mathrm{cl}}(A)$ と書く。
+
+\begin{corollary}\label{cor:rfclosed}
+$h\ge2$、または $h=1$ かつ $d=1,2,3,4,5,\sixf,8$ とする。
+\cite[定理6.1、7.1]{DPLaxis} の幾何的生成のもとで、
+\[
+ \Cat(A)\simeq\Ps(\mathcal F_{\mathrm{cl}}(A)),\qquad
+ \Perf\mathcal{RW}(A)\simeq
+              \Dsg(\mathcal F_{\mathrm{cl}}(A))^\natural .
+\]
+$h\ge2$ なら、$\mathcal F_{\mathrm{cl}}(A)$ を
+隣り合うシートを結ぶ次の個数の三球面の充満部分圏で置き換えられる。
+\[
+     (h-1)N,\qquad
+ \begin{array}{c|rrrrrrrrr}
+     d&1&2&3&4&5&\sixf&\sixp&7&8\\ \hline
+     N&60&36&24&16&10&6&4&4&4.
+ \end{array}
+\]
+この $h\ge2$ の結論は標数零の任意の $k$ でも成り立つ。
+$h=1$、$d=\sixp,7$ での幾何的な置き換えは成立しない。
+\end{corollary}
+\begin{proof}
+閉対象は固有であり、引用した二定理により該当範囲で固有部分圏を厚く生成する。
+有限の生成系で十分であり、$h=1$ の次数八では
+$\mathbb R\PP^3$ に自明と符号の局所系を付ける。
+生成元への制限と完全包への延長は加群圏で互いに逆である。
+値が体上完全という条件は有限の構成と直和因子で保存されるから、
+擬完全加群でも同じ結論が従う。
+最後の二型では \cite[定理1.1]{DPLaxis} によって
+$\mathcal F_{\mathrm{cl}}(A)=0$ である一方、前節末の計算で $\cQ\ne0$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:rfisotopy}
+系\ref{cor:rfclosed}で幾何的な置き換えが成立する場合、$A$ の完備化で
+無限遠で円錐的な完全同型がシンプレクティック同型として恒等に同位なら、
+適切に次数を持ち上げると、$\Cat(A)$ に誘導する増強付き自己同値は
+恒等に同型である。従ってシフトを法とした圏への作用は、
+端の条件を忘れたシンプレクティック写像類群における像を経由する。
+\end{corollary}
+\begin{proof}
+前の系の有限生成系を取り、\cite[補題15.2]{DPPactRF} を適用する。
+同補題では同位から流束を除き、有限個の閉対象を含む領域で
+Hamilton 同位と一致させて、全ての演算をその中で計算する。
+従って生成系の各対象の同型だけでなく、その充満部分圏への
+制限の自然同型が得られる。
+$\cP$ への延長で恒等となり、系\ref{cor:rfaut}で結論を得る。
+\end{proof}
+
+\subsection{全ての閉対象を使ったときの段数}
+
+\begin{corollary}\label{cor:rfbranelength}
+全九型、全 $h$ で $\cP$ の Rouquier 次元は無限大である。
+系\ref{cor:rfclosed}で幾何的な生成が成り立つ場合を取り、
+$\mathcal L$ を全ての埋め込み閉完全次数付きラグランジュに有限階数局所系を
+付けた対象の集合、$L_0$ を同系の有限生成系の直和とする。
+複素係数で、ある定数 $c$ が存在し、任意の $B\in\cP$ について
+\begin{equation}\label{eq:rfbranes}
+       \nu(B)\le\ell_{\mathcal L}(B)\le\ell_{L_0}(B)\le c\,\nu(B),
+       \qquad
+       \nu(B)=\min\{n\ge1:\beta^n(B)=0\}\quad (B\ne0)
+\end{equation}
+である。とくに $\mathcal L$ の各対象は $L_0$ から一様に有界な段数で
+作れるが、$\cP$ の全対象を $\mathcal L$ から作る段数には上界がない。
+\end{corollary}
+\begin{proof}
+全ての場合で零ファイバーは特異点を持ち、$\Dsg(F)^\natural\ne0$ である。
+例えば二成分の交点の剰余体は正則でない局所環上で完全でない。
+従って $\cQ$ は固有でなく、定理\ref{th:rflength}で前半を得る。
+複素係数では $\xi_1=\beta$ を使う。
+$L\in\mathcal L$ では自己射が局所係数での通常のコホモロジーなので
+負次数がない。従って $\beta(L)=0$ である。
+この消滅はシフト、直和と直和因子に移るから、同定理の証明の下界が使える。
+一方 $H=T_1 G$ は $L_0$ から有限の段数で作れる。
+$r=1$ で同定理の上界を適用し $c=m\ell_{L_0}(H)$ とすればよい。
+\end{proof}
+
+$d\ge5$、$h=1$、$d\ne\sixp,7$ ではこの下界は最良である。
+実際、$L_0$ の各因子は \cite[定理6.1、10.2とその証明]{DPLaxis} により
+各節点での $k[\beta]/(\beta)$ をシフトを除いて一度ずつ与える。
+$B=k[\beta]/(\beta^a)$ を一つの因子に置くと $\nu(B)=a$ である。
+実際、この因子で $\HH^{-2}$ は $\beta$ の乗法で張られる。
+多項式環の対角を変数の差で二項分解すると、
+導分による項は次数 $3$ の生成元から始まり奇数次にしかない。
+周期作用は商で可逆だから $\beta$ の非零定数倍に対応する。
+$\beta$ によるろ過からちょうど $a$ 段で足りる。
+
+\subsection{終域の標識}
+
+$V$ の一つの Liouville 模型で、正則な帯を除いた円板に対応する
+部分領域 $A_0$ を取る。完備化は $A$ である。
+\cite[命題10.1]{DPLaxis} では、
+\cite[式(11.5)]{GPS} の Viterbo 関手 $\mathcal V:\cC\to\cQ$ と
+切断による $\mathfrak f_h:\cC\to\cQ$ が同じ核の局所化になる。
+共通の核を $\cN$ とすると式\eqref{eq:rforth}より
+$\cK=\cN^\perp={}^\perp\cN$ である。
+
+\begin{proposition}\label{prop:rftest}
+同じ核 $\cN$ を持つ局所化 $F_1,F_2:\cC\to\cQ$ に対し、
+$u_i=F_i|_\cK:\cK\to\cP$ は同値で、次が成り立つ。
+\begin{enumerate}
+\item $u_i$ を用いて $\cQ$ を $\Ps(\cK)$ と標識すれば、
+$F_i$ はともに制限米田関手である。
+\item 終域の標識を固定すると、$F_2\simeq H F_1$ となる自己同値 $H$ は
+$\Aut(\cQ)\simeq\Aut(\cP)$ のもとで $u_2u_1^{-1}$ に対応する。
+従って $F_1\simeq F_2$ の必要十分条件は、$\cK$ を厚く生成する
+一つの充満部分圏上で $u_1,u_2$ が増強付き関手として同型になることである。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+局所化の普遍性で各 $F_i$ は $\mathfrak f_h$ の後に
+$\cQ$ の自己同値を合成したものであり、その自己同値は固有性を保つ。
+従って $u_i$ は同値で、任意の $E\in\cC$ に対し
+\[
+           \RHom_\cC(-,E)|_\cK
+                  \xrightarrow{\ \sim\ }\RHom_\cQ(u_i(-),F_iE)
+\]
+となる。定理\ref{th:rfmain}により右辺は指定した標識での $F_iE$ である。
+第二項は系\ref{cor:rfaut}と、完全包を取ることの普遍性から従う。
+\end{proof}
+
+特に系\ref{cor:rfclosed}での有限生成系を
+\cite[命題10.1、定理10.2]{DPLaxis} で $V$ に持ち上げれば、
+$F_1=\mathfrak f_h$、$F_2=\mathcal V$ の比較に使える。
+$h\ge2$ では上表の三球面の全ての高次合成を含めた一つの圏で十分である。
+個々の閉対象についての \cite[命題2.21]{Sy} から、別々に取った同型が
+この充満部分圏上で自然になることは直ちには従わない。
+この命題だけでは、あらかじめ指定した終域で二つの制限が一致するとは言えない。

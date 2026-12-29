@@ -1,0 +1,168 @@
+% !TeX root = ../reflexivity.tex
+\section{一枚の補集合と解消の核}\label{sec:rfpairs}
+
+\subsection{負の周期が現れる場所}
+
+複素数上の $Z,S,T$ から作った多様体の Floer 理論を、標数零の $k$ 上で考える。
+ミラー側の $Y=Y_{d,k}$ は \cite[定理26.1]{DPXpage} の有理数上の
+楕円曲面の開部分を $k$ に係数拡大したものとする。
+$f=f_d:Y\to\AAf^1$ は固有で、$F_d=(f=0)$ は重複度を含む。
+$F=hF_d$、$W=(xy=f^h)\subset Y\times\AAf^2$ と書く。
+$r:U\to W$ は $F$ の成分を重複度の回数だけ用いた順序付き解消である。
+以下で使う特異点圏は、スキームに対しては有界連接圏を完全複体で割った商、
+固有な小さい圏 $\cK$ に対しては $\Dsg(\cK)=\Ps(\cK)/\Perf(\cK)$ とする。
+
+\begin{proof}[定理\ref{th:rfpair}の第二項の証明]
+$X_{1,h}$ は滑らかなアフィン三様体である。分岐を許す点でも
+$t$ は正則なパラメータであり、$s^{1-h}\mathrm dt=h\,\mathrm ds$
+なので整数次数が延長する。Weinstein 型に対する \cite[系1.19]{GPS}
+から $\cQ$ は滑らかである。
+
+用いる円板の計算を明記する。
+\cite[補題20.2、21.2、系27.6]{DPXpage} によれば、標準関手
+\[
+                   q:\cQ\longrightarrow\Dsg(F)^\natural
+\]
+は各対で十分低い次数の射を同型に写す。
+$\cQ$ の射は各次数で有限次元、十分高い次数で零である。
+この情報の出所は、停止を付けた固有な円板の圏 $\cD$ とその二つの射影
+$G:\cD\to\Db(F)$、$p:\cD\to\cQ$ に対する三角
+\[
+ \begin{split}
+ \RHom_{\cD}(D,D')\longrightarrow&
+       \RHom_F(GD,GD')\oplus\RHom_\cQ(pD,pD')\\
+       &\longrightarrow\RHom_{\Dsg(F)}(qpD,qpD')
+ \end{split}
+\]
+である。連接圏の射は下で消え、上では特異点圏の射と一致する。
+したがって $\cQ$ の射については逆の有界性と一致が得られる。
+さらに $F$ は滑らかな曲面上の主 Cartier 因子だから、
+自己交叉の三角は特異点圏で増強付きの二周期同型を与える。
+被約性や節点の分裂を仮定していない。
+系\ref{cor:rfperiod}が適用できるので定理\ref{th:rfmain}の結論を得る。
+複素係数では \cite[定理22.1の証明]{DPXpage} の $y^h$ の作用を使うと
+$\xi$ 自体を次数 $-2$ に取れる。
+
+$\cP$ の対象の制限米田加群は $\cP$ の表現可能加群であるから、
+$\cP\hookrightarrow\cQ$ は $\Perf(\cP)\hookrightarrow\Ps(\cP)$ に移る。
+商の比較は \cite[系27.6]{DPXpage} の
+$(\cQ/\cP)^\natural\simeq\Perf\mathcal{RW}(X_{1,h};k)$ と合わせればよい。
+\end{proof}
+
+\begin{remark}
+係数体の変更を無限次元の二重双対に通す操作は使っていない。
+また、二周期的なのは $\Dsg(F)$ である。$\cQ$ 自体が
+二周期的かつ上に有界ならば零圏になってしまう。
+\end{remark}
+
+\subsection{切断の商と二つの直交}
+
+\begin{proof}[定理\ref{th:rfquot}の証明]
+$\cK=\ker Rr_*$、$\cC=\Perf(U)$ と置く。
+\cite[定理25.1、系25.3、定理26.1]{DPXpage} の入力は次の正方形である。
+\begin{equation}\label{eq:rfsquare}
+\begin{array}{ccc}
+  \cC & \xrightarrow{\;\mathfrak f_h\;} & \cQ\\
+  {\scriptstyle Rr_*}\downarrow&&\downarrow{\scriptstyle q}\\
+  \Db(W)&\xrightarrow{\;\ell\;}&\Dsg(W)^\natural.
+\end{array}
+\end{equation}
+右辺では $x=0$ を用いた Kn\"orrer 同値
+$\Dsg(F)^\natural\simeq\Dsg(W)^\natural$ を合成しておく。
+正方形は引き戻しで $\mathfrak f_h$ の核は $r^*\Perf(W)$、
+$\mathfrak f_h|_\cK:\cK\to\cP$ は同値である。
+標数零の体でこの引き戻しを使うには、\cite[定理26.1、系27.6]{DPXpage}
+の商と、同稿の定理25.1の証明のうち解消側の議論を $k$ 上で使えばよい。
+すなわち $Rr_*\OO_U=\OO_W$、ファイバー次元一以下による
+$Rr_*$ の局所化 \cite[定理2.14]{BKS}、両側の標準束の自明化からの
+$r^!=r^*$ の完全複体上での同型を用いる。
+$Rr_*\OO_U$ の主張は有理数上で複素数に忠実平坦拡大して検査でき、
+ファイバーの次元は幾何学的点で検査できる。
+これにより $r^*\Perf(W)$ との両方向の射が $Rr_*$ で保たれる。
+無限次元の係数拡大が任意の引き戻しと可換であるとは仮定していない。
+
+$P\in\cK$ と $E\in\cC$ の間の射の引き戻しを取ると、
+左下と右下で $P$ の像が零であるから
+\[
+ \RHom_\cC(P,E)\xrightarrow{\sim}
+      \RHom_\cQ(\mathfrak f_h P,\mathfrak f_h E),\qquad
+ \RHom_\cC(E,P)\xrightarrow{\sim}
+      \RHom_\cQ(\mathfrak f_h E,\mathfrak f_h P).
+\]
+いずれも $\mathfrak f_h$ 自身による比較であり、二変数の加群の同型である。
+定理\ref{th:rfmain}の左右の同値で、第一の式は
+$\mathfrak f_h$ の所要の表示を、両式は
+\begin{equation}\label{eq:rforth}
+             {}^\perp\cK=\cK^\perp=r^*\Perf(W)
+\end{equation}
+を与える。逆に $r^*\Perf(W)$ の両直交はいずれも $\cK$ である。
+これは二つの随伴と、完全複体が $\Db(W)$ の零対象を検出することから従う。
+
+最後に、$\cK\simeq\cP$ と定理\ref{th:rfpair}により
+$\delta:\Dsg(\cK)^\natural\xrightarrow{\sim}\Dsg(W)^\natural$ を取る。
+式\eqref{eq:rfsquare}の右上を置き換えると
+\begin{equation}\label{eq:rfreconstruct}
+        \cC\simeq
+        \Db(W)\mathop{\times}\limits^h_{\Dsg(W)^\natural}\Ps(\cK).
+\end{equation}
+右の脚は商に $\delta$ を合成したものとなる。
+従って必要な貼り合わせは特異点圏上の標識 $\delta$ である。
+\end{proof}
+
+式\eqref{eq:rfreconstruct}での対象は、
+$W$ 上の有界連接複体 $D$、$\cK$ 上の擬完全加群 $M$、
+$\ell D\simeq\delta\bar M$ の三つ組である。
+$\bar M$ は $M$ の商での像を表す。
+射複体は両側の射複体の直和から共通の商での射複体への差のファイバーで、
+差を取る際に二つの同型を使う。この記述には
+$\cK$ の抽象的な圏だけから $\delta$ を決められるという主張は含まれない。
+
+\begin{corollary}\label{cor:rfgroups}
+複素係数とし、\cite[定理19.4]{DPLaxis} のもとで
+正則な帯の関手 $I_\gamma$ を保つ $\cC$ の自己同値の群は、
+$\cK$ への制限により
+\[
+    \{A:AI_\gamma\simeq I_\gamma\}
+       \xrightarrow{\sim}
+         \ker\big(\Aut(\cK)\longrightarrow
+                         \Aut(\Dsg(\cK)^\natural)\big)
+\]
+に同型である。群は全て増強付きの同型類で取り、
+保つための自然同型はデータに加えない。
+\end{corollary}
+\begin{proof}
+引用した結果により左辺は $\Aut(\cQ)\to\Aut(\Dsg(W)^\natural)$ の核である。
+系\ref{cor:rfaut}で $\Aut(\cQ)$ を $\Aut(\cK)$ に移すと、
+商での作用は $\delta$ による共役を除いて同じになる。
+$\mathfrak f_h$ による同定と制限が可換であるから、得られる写像は
+$\cK$ への制限そのものである。
+\end{proof}
+
+\subsection{通常二重点での例}
+
+$d\ge5$、$h=1$ とする。$\Sigma$ を $F_d$ の節点の有限エタールスキーム、
+$K=\Gamma(\Sigma,\OO)$ と置く。
+\cite[命題27.1、式(27.1)]{DPXpage} によると、$\cQ$ の模型は
+$\Perf(K[\beta])$、$|\beta|=-2$ である。
+次数五、旗多様体、三重積、次数七、次数八の順に、
+$\mathbb Q$ 上の $K$ は
+\[
+       \mathbb Q^5,\quad \mathbb Q^3,\quad \mathbb Q(\sqrt{-3}),\quad
+                   \mathbb Q(\sqrt5),\quad\mathbb Q^2
+\]
+である。ここで $\mathbb Q$ は有理数体である。
+
+各因子で $\beta$ を逆にして消える完全加群は $K$ で厚く生成される。
+実際、全コホモロジーは有限次元となるので、非正次数の dg 代数上の
+標準切断で $K$ 上の加群に帰着する。
+$\beta$ の二項分解から $K$ の自己射のコホモロジーは
+$K\oplus K[-3]$ である。各体因子上で厳密単位的最小模型を取ると、
+正次数の入力だけを使う高次積は次数から零であり、形式的である。
+従って
+\[
+     \cK\simeq\Perf(K\oplus K[-3]),\qquad
+     \Ps(\cK)\simeq\Perf(K[\beta]).
+\]
+幾何学的な節点に分裂させてから計算を降ろす必要はない。
+とくに三重積と次数七で閉完全ラグランジュが存在しなくても、
+この固有部分圏は零にならない。

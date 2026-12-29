@@ -1,0 +1,193 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Ps}{\operatorname{PsPerf}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sixp}{6_{\mathrm p}}
+\newcommand{\sixf}{6_{\mathrm f}}
+\newcommand{\ot}{\otimes^{\mathbf L}}
+\newcommand{\hlim}{\operatorname*{holim}}
+\newcommand{\hcolim}{\operatorname*{hocolim}}
+\title{負次数の中心と深谷圏の反射性\\del Pezzo 三様体の一枚と二枚の超平面}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+滑らかな dg 圏の射の全コホモロジーが、有限個の負の偶数次の
+Hochschild 類の上で有限生成とする。固有対象への制限米田関手が、
+全ての擬完全加群の圏への同値となることを示す。
+証明には中心作用の冪のファイバーから成る塔と、事前に鎖上の
+多項式環作用を指定せずに使える完全性の判定を用いる。
+一枚の超平面を除いた del Pezzo 三様体とその巡回分岐被覆では、
+一つの負の周期作用を用いる。停止付き円板のミラー対応の証明案のもとで
+全九型に反射性を適用し、解消からの押し出しの核上の擬完全加群として
+円板への商関手を記述する。全ての埋め込み閉対象を一度に使っても、
+固有部分圏を生成するのに必要な拡大の段数は一様に抑えられない。
+二枚を除いた場合には、全ての連結有限被覆で
+半反射性さえ成立しない。後者の証明ではミラー対称性を使わない。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+\subsection{固有対象からの復元}
+
+$k$ を体とする。本稿の圏は整数次数付きで、シフト、有限余極限と
+直和因子について閉じた小さい $k$ 線形 dg 圏またはその同等な増強を取る。
+関手、商、極限、テンソル積は導来の意味で用いる。
+$\Mod(\cA)$ を右加群の導来圏とし、$\Ps(\cA)$ を各対象での値が
+$k$ 上完全な加群の充満部分圏とする。本稿ではこれを擬完全加群と呼ぶ。
+$\cA$ の対象 $P$ が固有であるとは $\RHom_\cA(-,P)$ が擬完全であることをいう。
+滑らかさとは対角両側加群の完全性である。
+滑らかならば $\Ps(\cA)$ は $\cA$ の固有対象の部分圏
+$\cA_{\mathrm{prop}}$ に一致する。
+実際、対角の有限の構成において片方の因子で擬完全加群を評価すればよい。
+
+\begin{theorem}\label{th:rfmain}
+$\cA$ は滑らかとする。有限個の元
+\[
+      \xi_i\in\HH^{-d_i}(\cA),\qquad
+        d_i\in 2\ZZ_{>0}\quad(1\le i\le r)
+\]
+があり、全ての $A,B\in\cA$ について $\Hom^*(A,B)$ が
+$R=k[t_1,\ldots,t_r]$ 上有限生成であるとする。
+ここで $|t_i|=-d_i$、作用は $\xi_i$ の評価である。
+$\cP=\cA_{\mathrm{prop}}$ とすれば、
+\begin{equation}\label{eq:rfev}
+  \cA\xrightarrow{\ \sim\ }\Ps(\cP),\qquad
+  B\longmapsto\RHom_\cA(-,B)|_{\cP}
+\end{equation}
+である。左加群についても同様で、$\cA$ は反射的である。
+さらに、包含 $\cP\subset\cA$ は
+\cite[定義2.12]{GGV} の意味で Koszul 双対性を与える。
+\end{theorem}
+
+反射性の標準的な評価は
+$\cA^{\op}\to\Ps(\Ps(\cA)^{\op})$、
+$A\mapsto(M\mapsto M(A))$ である。評価が充満忠実であることを
+半反射性、同値であることを反射性と呼ぶ。
+上で左加群も併記したのはこの向きを明らかにするためである。
+射に真に負の次数を許す一方、生成元の自己射の正の次数を
+全て零にすることは要求しない。仮定はコホモロジー上の有限生成性であり、
+$\cA$ の $R$ 線形な増強を入力としない。
+
+\subsection{超平面を一枚戻す操作}
+
+$Z$ を複素数上の滑らかな射影三様体、$H$ を
+$-K_Z\sim2H$ を満たす豊富な Cartier 因子とする。
+$S,T\in|H|$ は滑らかで横断的とし、定義切断の比を $t=s_S/s_T$ と置く。
+$d=H^3$ と書き、次数六では旗多様体を $\sixf$、三重積を $\sixp$ とする。
+$h\ge1$ について
+\[
+ \begin{array}{ll}
+ X=Z\setminus(S\cup T),&
+    X^{(h)}=\{(z,s)\in X\times\GG_m:t(z)=s^h\},\\
+ X_1=Z\setminus T,&
+    X_{1,h}=\{(z,s)\in X_1\times\AAf^1:t(z)=s^h\}
+ \end{array}
+\]
+を取る。$X$ の次数は $S+T$ を極因子とする体積形式、
+$X_{1,h}$ では極 $2T$ の体積形式の引き戻しに $s^{1-h}$ を掛けた形式で与える。
+$X$ の被覆では対数次数を引き戻す。完全構造は標準のアフィンのもの、
+背景類は零とし、係数体 $k$ は標数零とする。
+$\Cat(V)=\Perf\cW(V;k)$ と書く。
+
+\begin{theorem}\label{th:rfpair}
+次の二つが成り立つ。
+\begin{enumerate}
+\item $X$ の任意の連結有限被覆 $V$ に対し、$\Cat(V)$ は半反射的でない。
+任意の小さい $k$ 線形圏 $\cB$ に対し、
+$\Cat(V)$ またはその反対圏から $\Ps(\cB)$ への
+充満忠実な $k$ 線形関手は存在しない。この主張に HMS は用いない。
+\item \cite[補題20.2、21.2、定理26.1、系27.6]{DPXpage} の
+円板の計算のもとで、全九型と全ての $h$ について
+$\cQ=\Cat(X_{1,h})$ は定理\ref{th:rfmain}の仮定を満たす。
+特に、$\cP=\cQ_{\mathrm{prop}}$ のみから
+\[
+    \cQ\simeq\Ps(\cP),\qquad
+    \Perf\mathcal{RW}(X_{1,h};k)
+       \simeq\big(\Ps(\cP)/\Perf(\cP)\big)^\natural
+\]
+を標準関手ごと復元できる。$\mathcal{RW}$ は Rabinowitz 深谷圏で、
+$(-)^\natural$ は直和因子完備化である。
+\end{enumerate}
+\end{theorem}
+
+二枚から一枚への関手についても結果がある。
+$\cC=\Cat(X^{(h)})$ とし、正則な帯を一つ指定して円板に切る。
+この帯を含む正則円環の像を消す商を $\mathfrak f_h$ と書く。
+対応するミラーの解消 $r:U\to W$ において
+$\cK=\ker(Rr_*:\Perf(U)\to\Db(W))$ と置く。
+\begin{theorem}\label{th:rfquot}
+\cite[定理25.1、26.1]{DPXpage} の二つの局所化と
+定理\ref{th:rfpair}の第二項の仮定のもとで、
+$\mathfrak f_h$ は
+\[
+       \Perf(U)\longrightarrow\Ps(\cK),\qquad
+         E\longmapsto \RHom_U(-,E)|_{\cK}
+\]
+に同定される。とくに $\cK$ の左右どちらの直交も $r^*\Perf(W)$ である。
+$\cK$ の特異点圏と $\Dsg(W)^\natural$ の同定を指定すれば、
+$\Db(W)$ と $\cK$ から $\cC$ をホモトピー引き戻しで復元できる。
+\end{theorem}
+
+定理\ref{th:rfpair}の第二項で、固有対象を閉完全ラグランジュで
+置き換えられるかは別の問題である。複素係数で、$h\ge2$ なら全九型、
+$h=1$ なら七型で置き換えられる。残る二型には閉完全ラグランジュ
+部分多様体そのものがない。依存する幾何的結果と、これが切断の
+比較にもたらす条件は第\ref{sec:rfgeom}節に示す。
+
+\subsection{先行結果と本稿の位置}
+
+Lekili--Ueda \cite[命題6.5、定理6.11]{LUfiber} は Milnor ファイバーに
+対して捻りの積と次数有界性を使い、さらに強例外列と双対な
+交点条件を用いて二方向の同値を得た。Brieskorn--Pham 型については
+\cite[命題4.4とその直後]{LUR} も参照されたい。
+ここで扱う低次数の一枚の補集合にはそのような Milnor ファイバーが含まれる。
+本稿は双対な交点条件を生成系に課さず、例えば二節点の有理数上の
+捩れや、閉完全ラグランジュの存在しない場合にも同じ判定を用いる。
+
+反射性については Goodbody \cite[定理4.4]{GoodApproxRF} の
+近似可能性と生成による判定、Booth--Goodbody--Opper
+\cite[定理2.3.8、系3.4.3、例3.4.5]{BGOcubic} の導来完備性、
+正次数の消滅を仮定する場合および相対特異点圏の計算がある。
+反射性からの導来 Picard 群の比較と、半反射性からの Hochschild
+コホモロジーの比較は \cite[定理5.1、5.9]{GoodRF} の結果である。
+Ganatra--Gao--Venkatesh \cite[定義2.12、命題2.13、系1.4]{GGV} は
+Koszul 双対部分圏がある場合に形式的穿孔近傍と商を比較し、
+Gao--Gao \cite[定理A、命題4.5、第6節]{GaoGaoFam} はこの仮定と
+反射性が境界の比較に果たす役割を明らかにした。
+ここでは負次数の中心による有限性から、これらに必要な
+擬完全加群の\emph{全て}の表現可能性を導く。
+
+一変数の周期作用での充満忠実性の議論は
+\cite[補題8.1の証明]{DPCrf} にある。
+次数零の中心上有限な加群の完全性は \cite[補題2.3]{DPTriRF} による。
+以下では次数付きの完全性の判定を与え、複数の中心元の
+錐の逆極限が有限生成性を保つ理由を示す。
+二枚の場合の復元の障害については、三次三様体のミラーに対する
+形式完備化の計算 \cite[命題5.5、系5.6]{DPTriRF} と比較されたい。
+本稿では、対数 PSS スペクトル系列の巻数によって
+任意の連結有限被覆で障害を得る。
+これらの幾何への応用のうち、他稿の証明案を入力とする主張には、
+その旨を明記する。定理\ref{th:rflength}と系\ref{cor:rfbranelength}では、
+中心作用の冪零指数によって、全ての埋め込み閉対象を使っても残る
+生成の段数の障害も与える。各判定の新規性は未確定である。
+
+\input{sections/rfcentral}
+\input{sections/rflength}
+\input{sections/rffinite}
+\input{sections/rfpairs}
+\input{sections/rfgeom}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
