@@ -1,0 +1,159 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathrm F}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Symp}{\operatorname{Symp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\Liq}{\operatorname{Symp}_{\mathrm{ex}}^{\mathrm{gr}}}
+\title{del Pezzo 三様体の二超平面を動かす作用と\\同じポテンシャルを持つ完全トーラス}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+滑らかな del Pezzo 三様体から半反標準系の横断的な滑らかな二元を除く。
+二元を別々に動かすことで、補集合の完備化のシンプレクティック写像類群と、
+その wrapped 深谷圏のシフトを除く自己同値群に、
+階数二の自由群二つの直積を埋め込む。全ての巻数の有限巡回被覆にも
+同時に持ち上げられる。奇数次では、各生成元の整数ホモロジーへの作用の
+位数は被覆次数の二倍である。偶数次では三次ホモロジーへの表現が忠実である。
+正則な超平面の消滅格子を退化部分で割った後の有限反射群と、
+割る前の相対サイクルの変化とを併用する。この群の構成には
+三様体のホモロジー的ミラー対称性を用いない。
+
+さらにミラー対称性を用いると、正則な頁の任意のトーラスチャートに対して、
+片方の円板ポテンシャルが単項式となる指定された対を持つ
+閉完全三トーラスを無限個得る。これらは二枚の補集合では
+互いに Hamilton 同位でなく、一方の境界を戻すと Hamilton 同位になる。
+違いは特定の指標の像が曲線に台を持つことから分かる。
+\end{abstract}
+{\small\tableofcontents}
+
+\section{二つの独立な移送}
+
+複素数体上の滑らかな射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、
+$-K_Z\sim 2H$ とする。$S,T\in |H|$ は滑らかで横断的とし、
+\[
+   E=S\cap T,\qquad X=Z\setminus(S\cup T),\qquad
+   \tau=s_S/s_T,\qquad X^{(h)}=\{(z,v)\in X\times\GG_m\mid v^h=\tau(z)\}
+\]
+とおく。$s_S,s_T$ は二つの定義切断であり、$h$ は正整数である。
+$E$ は楕円曲線である。$H$ の正の計量を使い、
+$-\log\|s_Ss_T\|^2$ の $d^c$ による Liouville 構造を入れる。
+係数は $[\omega]=c_1(Z)$、二つの対数留数は一と規格化する。
+その大きな正則レベルで切った領域の完備化を $\widehat X$ と書く。
+被覆にも全てを引き戻す。次数は $S+T$ に一位の極を持つ体積形式、
+係数は $\kk$、対象はスピンとする。
+$\Cat(W)=\Perf\cW(W)$ は wrapped 深谷圏の三角包の直和因子完備化である。
+
+$\Liq(W)$ は、無限遠で Liouville 流と可換な完全シンプレクティック同型のうち、
+次数の持ち上げを許すものの群とする。持ち上げ自体は指定しない。
+その同位は各コンパクトなパラメータ範囲で共通の端を持つものとする。
+$\pi_0\Symp(W)$ は端の条件を課さないシンプレクティック同位による群とする。
+$\Aut(\Cat(W))/\langle[1]\rangle$ は増強付き自己同値を自然同型と
+一様なシフトで割った群である。階数二の自由群を $\FF_2$ と書く。
+
+\begin{theorem}\label{th:free}
+同じ変形型の超平面の Lefschetz 束を選び、正則値二点を動かす
+四つのループから、
+全ての $h\ge1$ に対し準同型
+\begin{equation}\label{eq:free}
+ \FF_2\times\FF_2\longrightarrow \pi_0\Liq(\widehat X^{(h)})
+ \longrightarrow
+ \begin{cases}
+    \pi_0\Symp(\widehat X^{(h)}),\\
+    \Aut(\Cat(\widehat X^{(h)}))/\langle[1]\rangle
+ \end{cases}
+\end{equation}
+を取ることができ、二つの合成はともに単射である。
+第一の自由群では $S$ だけを動かし、第二の自由群では $T$ だけを動かす。
+\end{theorem}
+
+この主張の写像は完備化に関するものである。
+コンパクト台の写像類群への持ち上げは主張しない。
+各ループでは、動く境界に近い正則な円環の上で
+二つの消滅球面による Dehn 捻りを検出する。
+特に二つの合成の単射性には閉対象の比較だけで足りる。
+定理\ref{th:parity}でホモロジーへの作用も調べる。
+奇数次では四つの生成元の適当な冪を取ると、両合成の単射性を保って
+整数ホモロジーへの作用を自明にできる。偶数次では同じ部分群の
+任意の非自明な元を有理ホモロジーが検出する。
+
+第二の結果には \cite{DPXpage} のミラー対称性の証明案を用いる。
+同稿の表 1、定理 1.2 と第 18 節の開有理楕円曲面を
+$f\colon Y\to\AAf^1$ と書く。
+$F=(f=0)$ は滑らかな有理曲線の和であり、各成分の重複を許す。
+$\varepsilon_d$ は $d=H^3\le4$ で $1$、他で $-1$ とする。
+$j\colon\GG_m^2\hookrightarrow Y$ はトーラスの開埋め込みとし、
+パラメータは同稿第37.4小節の標準の式と基本変換によるものを取る。
+$P_S,P_T$ は $Z$ で境界付きの Maslov 指数二の円板の寄与を
+$S,T$ のどちらに当たるかで分けたものである。
+
+\begin{theorem}\label{th:fixed}
+\cite[定理1.2、19.4、34.1、35.11、37.4、37.9、37.11、補題34.4、37.12、37.13]{DPXpage}
+のもとで、全ての $j$ に対し、$X$ の閉完全整数次数付き
+ラグランジュ三トーラスの列 $L_n$（$n\ge0$）を次のように取れる。
+\begin{enumerate}
+\item スピンとホロノミーの基底を選んで一斉に
+\begin{equation}\label{eq:potential}
+           P_S=z,\qquad P_T=z^{-1}j^*(\varepsilon_d f)
+\end{equation}
+となる。$S,T$ を交換してもよい。
+\item $n>m$ なら $L_n$ のある階数一局所系は、
+$L_m$ のどの階数一局所系とも $\Cat(\widehat X)$ で
+シフトを除いても同型でない。特に $X$ で互いに Hamilton 同位でない。
+\item 式\eqref{eq:potential}の順序では $Z\setminus T$ 内で全て
+コンパクト台の Hamilton 同位で結べる。
+\end{enumerate}
+同じ $j$ に対する列は、完備化の中で一つの写像類の反復で得られる。
+\end{theorem}
+
+\subsection{関連する結果と証明の構成}
+
+Keating \cite[定理1.1、1.2]{KFree} は、二つのラグランジュ球面間の
+Floer コホモロジーの全次元と非同型性から、二つの Dehn 捻りが
+自由群を生成する条件を与えた。同文献では標数二かつ次数を付けない計算を用いる。
+ここでは標数零の次数付き圏に対し、
+Volkov \cite[定理2.7 (4)]{Volkov} の長さ一の球面列の結果を使う。
+これらは一組の球面が与えられたときの結果である。
+本稿では一つの鉛筆の区別路のうちに、必要な球面の対を二組同時に選び、
+その二組を異なる端に割り当てる。
+そのために Lewis--Reiner \cite[系1.4]{LewR} で
+有限反射群の恒等元の分解を等しい反射の対に直す。
+相対サイクルの一周の変化を同時に残しておくと、
+少なくとも二組では実際の球面が異なることが分かる。
+
+Keating--Smith \cite[定理1.1]{ConS} は二つの方程式で定義した
+三次元の conifold の平滑化の開部分について、
+コンパクト台のシンプレクティック写像類群に可算無限階数の自由群が
+左逆準同型を持つ単射で入ることを示した。
+本稿の埋め込みでは境界を動かせる群を使い、二つの自由群の可換性と、
+端の全ての条件を外した後の単射性を扱う。
+群の直積を検出するための積の圏は、Ganatra--Pardon--Shende
+\cite[定理1.5]{GPS} の Künneth 埋め込みと、Abouzaid--Seidel
+\cite[補題7.2]{ASlin} のエネルギー評価から得る。
+この部分で使う \cite{DPXpage} の入力は、幾何的な切断と
+一つの消滅球面の計算に限る。三様体の HMS や個々の球面のミラーは要らない。
+
+\cite[定理38.1]{DPXpage} には、特別な退化の各特異値の内外を保ったまま
+底の円を捻り、二つのポテンシャルが変わらない列を作る幾何的な方法がある。
+定理\ref{th:fixed}では、片方が単項式である任意のチャートを出発点にし、
+頁の消滅球面を用いる。ポテンシャルが同じであることは
+一般の指標で既に対象が同型であることから従う。
+特殊な指標で点の層から曲線に台が広がることが同位を妨げる。
+一方の境界を戻した後の結論は、二枚の補集合の中だけで
+Hamilton 同位が得られることを意味しない。
+
+\input{sections/paends}
+\input{sections/pafree}
+\input{sections/paparity}
+\input{sections/patori}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

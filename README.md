@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.94　研究中
+2026-12-29 / v0.95　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.50](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -49,6 +49,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 低次数のもう一つの計算と一般の指数列 | [Brieskorn–Pham 稿](papers/brieskorn.tex) |
 | 直和因子、余芯、被覆の移送、三角生成の整数障害 | [代数的 K 理論稿](papers/k-theory.tex) |
 | ラグランジュ部分多様体の存在、基本類、位相 | [閉完全ラグランジュ稿](papers/lagrangians.tex)、[素分解稿](papers/essential.tex) |
+| 二つの超平面を動かす写像類と同じポテンシャルを持つ三トーラス | [鉛筆の作用稿](papers/pencil-actions.tex) |
 | 切れ目の回転と自己同値 | [組紐稿](papers/braids.tex) |
 | 接触境界、捻りの長さと充填 | [境界稿](papers/boundary.tex)、[境界捻り稿](papers/factorizations.tex) |
 | 三次に固有の二経路 | [Koszul 双対性稿](papers/cubic-koszul.tex)、[停止解除稿](papers/cubic-stop.tex) |
@@ -81,6 +82,12 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 - **因子の重複度と移送の障害**　[主稿定理 37.20](papers/sections/partial.tex) では、ポテンシャルを求めるには、点の層の族を表す頁のトーラスが Hamilton 同位まで戻れば十分である。二つの円板で対の列への変異を要求せず、例外列の Euler 行列と各曲線の一般点の交代長を使う。系 37.25 は、次数 1〜4 で $\ell$ 枚分の回転がチャート内の全ての点の層を保つ条件を、チャートが会う各腕での $p_i\mid\ell$ と決める。幾何的に戻るための必要条件である。
 - **同じポテンシャルを持つ無限列**　[基底の円の捻り](papers/sections/twisting.tex) で、九型と三次元二次曲面のそれぞれに、二つのポテンシャルがともに同じ完全トーラスの列を構成した。補集合内ではラグランジュ同位、一成分を戻すと Hamilton 同位である。補集合の圏で局所系の族を比較し、弧の上の対象との Floer 階数 $4(2n+1)$ から補集合内の Hamilton 同位類を区別する証明案を与えた。HMS の証明案を使わない。
 - **元の三次型との関係**　[比例する二成分](papers/sections/proportional.tex) まで広げると $\mathbb P^3$ の三次曲面と平面、三次元二次曲面の二次切断と超平面が加わる。連結有限被覆も含めて分類し、ミラーのチャートを二つの付値で記述した。二次曲面二枚では完全かつ次数付きにならない Pascaleff–Tonkonog のトーラスは三次曲面と平面では実現できる。
+
+## 鉛筆の作用と三トーラス
+
+[鉛筆の作用稿 v0.1](papers/pencil-actions.tex) の定理 1.1 は、全九型と全ての巻数の巡回被覆で、二つの自由群の直積 $\mathrm F_2\times\mathrm F_2$ を完備化のシンプレクティック写像類群と wrapped 深谷圏のシフトを除いた自己同値群に埋め込む証明案である。[二つの端の積](papers/sections/paends.tex) と [消滅球面の二組](papers/sections/pafree.tex) には三様体の HMS を使わない。[定理 4.1](papers/sections/paparity.tex) では同じ四つの小周回について、被覆次数 $h$ が奇数なら各生成元の整数ホモロジーへの作用の位数は $2h$、偶数なら有理三次ホモロジーへの表現は忠実である。コンパクト台の写像類は主張しない。
+
+[定理 1.2](papers/sections/patori.tex) は主稿の HMS とチャートの同定を使う。一方が単項式である任意の対を固定して、二枚の補集合で Hamilton 同位でなく、一枚を戻すと Hamilton 同位となる閉完全三トーラスを無限個得る。一般の指標での対象は同型でも、ある指標で球面捻りにより点の層の台が曲線に広がる。
 
 ## 一枚を戻す操作と係数体
 
@@ -174,7 +181,7 @@ $h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](pape
 
 ## 再現
 
-リポジトリ直下で実行する。LuaTeX-ja、和文フォント、TikZ、BibTeX と latexmk を含む TeX Live を用いる。LuaHBTeX 1.18.0 と latexmk 4.86 で、全 14 稿を補助ファイルのない状態から組版して確認した。主原稿は次のコマンドで組版できる。
+リポジトリ直下で実行する。LuaTeX-ja、和文フォント、TikZ、BibTeX と latexmk を含む TeX Live を用いる。LuaHBTeX 1.18.0 と latexmk 4.86 で、全 15 稿を補助ファイルのない状態から組版して確認した。主原稿は次のコマンドで組版できる。
 
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/del-pezzo-threefold-mirror.tex"
