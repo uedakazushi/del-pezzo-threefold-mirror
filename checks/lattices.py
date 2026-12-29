@@ -210,6 +210,13 @@ def check_disk(d, rho, h, N):
     e = -eye(n+1)[:, j]
     test = Matrix.hstack(r, e)
     z = -V.T*test
+    # Trace on V_i of the classes from O, the components and a section.
+    # The line bundle of a component has degree its intersection row.
+    trace = Matrix.hstack(
+        r, *(r-Q[:, i].col_join(Matrix([0])) for i in range(n)), r+e)
+    evaluations = V.T*trace
+    assert evaluations.rank() == n+1
+    assert evaluations.rows - evaluations.rank() == 2*h*len(order) - n - 1
     J = -inv.T*z
     variation = inv*z
     tubes = Matrix.hstack(delta.col_join(Matrix([0])), r)
@@ -224,6 +231,10 @@ def check_disk(d, rho, h, N):
     assert abs(U.det()) == 1
     K = eye(V.cols)[:, free]-eye(V.cols)[:, piv]*U.inv()*V[:, free]
     assert (V*K).is_zero_matrix
+    assert (K.T*evaluations).is_zero_matrix
+    if h == 1:
+        # Kernel of restriction to x != 0 in weight zero, by Hodge degree.
+        assert K.cols == (n-1) + 2*(len(order)-n)
     C = K.T*A*K
     assert C == -C.T
     factors = plane_factors(C)

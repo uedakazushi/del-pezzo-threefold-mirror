@@ -310,3 +310,110 @@ $R\otimes_{A_0} T'$ となる。
 系\ref{cor:Bvalues}の直接計算と合わせると、$a>0$ の三型では
 既に対数生成元の積の像が $-t$ と分かる。
 \end{proof}
+
+\subsection{一枚を戻した三次コホモロジーとトレース}\label{sub:tracerank}
+次数ごとの計算を、系\ref{cor:annweight}の別の表示と比較する。
+ここでは巻数の $h$ 重被覆も含め、解消前の式を $xy=t^h$、
+$t=f_d$ とする。零重みは $x,y$ のどちらの重みを正に取っても同じである。
+$\cD_h$ の例外列は、一停止円板の列を $h$ 回連結したものを使う。
+その長さは $Nh=2bh$ であり、右随伴による像の列を $\mathbf V_h$ と書く。
+開部分 $x\ne0$ は $Y\times\GG_m$ である。
+
+\begin{proposition}\label{prop:tracerank}
+全九型と $h\ge1$ で、$\sigma_{\mathbf V_h}$ の階数は $n+1$ である。
+さらに、区別路と各球面の次数を選ぶと
+\begin{equation}\label{eq:tracerank}
+ \begin{aligned}
+  \ker\big(\HH^3(\Cat(X^{(h)}))_0\longrightarrow
+                   \HH^3(\Perf(Y\times\GG_m))_0\big)
+      &\simeq\coker H^2(\sigma_{\mathbf V_h})\\
+      &\simeq H^3(X_{1,h};\kk)
+ \end{aligned}
+\end{equation}
+となる。添字零は重み零である。
+他の Hochschild 次数では重み零の制限の核は零である。
+ここでの $H^3$ は通常のコホモロジーである。
+\end{proposition}
+
+\begin{proof}
+定理\ref{th:root}の一枚の円板を使う表示を取る。
+補題\ref{lem:ramified}と定理\ref{th:diskall}より、
+連結した列は $hF_d$ の爆発から来る円板と関手を与える。
+仮定\ref{ass:disk}について、第一条件は
+定理\ref{th:small}の証明での全変換と最後の狭義変換の計算であり、
+成分の反復を許す。第二条件は同一シートでは元の比較、
+異なるシートでは旗の順向きの射の定義である。
+系\ref{cor:annweight}の証明での $K$ の零重みは
+$x\ne0$ への制限で変化しない。この重みは解消の座標から来る重みと符号を除いて一致する。
+実際、定理\ref{th:root}の有限群での線形化と同様、
+$\GG_m$ に対しても各例外対は中心上の自明な指標から取れ、
+順向きの射は狭義変換上への制限で重み零となる。
+上三角和の構造射も因子への制限であり同変である。
+従って同じ三角から第一の同型と他の次数の主張が従う。
+
+\proofstep{上界}
+一枚の列において各 $V_i$ は $F_d$ からの押し出しであるから、
+$t$ は各項で零として作用する。従って $h$ 枚の列でも
+$\sigma_{\mathbf V_h}$ は $t\HH^2(\Perf Y)$ を消す。
+一方、補題\ref{lem:surfaceH}と二形式による縮約で
+\[
+            \HH^2(\Perf Y)=A_0^2\oplus T_0\oplus T'
+\]
+である。$t$ で割った次元は $2+(n-1)=n+1$ であり、上界を得る。
+
+\proofstep{線束を用いた二次の元}
+$\bar Y$ 上の任意の線束 $P$ に対して、
+$\alpha_P\in\HH^2(\Perf Y)$ で
+\begin{equation}\label{eq:tracechern}
+                 \Tr_V((\alpha_P)_V)=\chi_Y(P|_Y,V)
+\end{equation}
+となるものがある。$V$ は $Y$ 上の固有台の完全複体である。
+これを核と双対性で確認する。
+$\bar Y$ の対角を $\Delta$、第二射影を $p_2$ として、次の射を取る。
+\[
+  \OO_\Delta\longrightarrow
+        P^\vee\boxtimes(P\otimes\omega_{\bar Y})[2]
+             \longrightarrow \Delta_*\omega_{\bar Y}[2].
+\]
+第一射は $\Delta^!$ の随伴で $P$ の恒等に対応し、第二射は対角上の評価である。
+$Y\times Y$ 上に制限し、トレースと同じ体積形式を用いる。
+
+実際、$V$ を固有台から $\bar Y$ に延長し、
+$L=\RHom_{\bar Y}(P,V)$ と置くと、この射の作用は
+\[
+          V\longrightarrow L\otimes P\otimes\omega_{\bar Y}[2]
+                   \longrightarrow V\otimes\omega_{\bar Y}[2]
+\]
+である。第一射は $L$ を取る関手の右随伴に対する単位となる。
+線束を外して確かめると、対角から $p_2^*\omega_{\bar Y}[2]$ への第一射は
+第一射影の相対双対化複体への射である。
+第一射影に沿うトレースを続けると恒等であることは、
+第一射影と対角の合成が恒等であることと随伴の合成から従う
+\cite{StacksDual}。これが単位の条件である。
+ゆえに第二射の評価を続けて Serre トレースを取ると、
+$L$ の恒等の超トレースとなる。各次数 $j$ での寄与は
+$(-1)^j\dim H^j(L)$ であり、式\eqref{eq:tracechern}を得た。
+
+\proofstep{下界と余核}
+$G_0(F_d)$ は一般点での長さと Euler 標数の格子である。
+線束 $P$ による評価は Euler 標数から、
+各成分での長さと $P$ の次数との積の和を引く写像である。
+従って自明束、一つの切断と各成分の線束を用いれば、
+その線形結合で $\kk$ 上の双対全体が得られる。
+実際、成分の交点行列は重複度ベクトルだけを核に持ち、
+切断はそのベクトルと一で組む。
+
+定理\ref{th:integralvan}の列を $h$ 回連結すると、
+$H_3(X_{1,h};\ZZ)$ は $\ZZ^{Nh}\to G_0(F_d)$ の核であり、
+各標準基底は対応する一枚の $[GD_i]$ に写る。
+この写像は全射なので、双対の像の次元は $n+1$ である。
+式\eqref{eq:tracechern}でこの像が $H^2(\sigma_{\mathbf V_h})$ の像に入り、
+上界から等しくなる。従って余核は $H_3(X_{1,h};\kk)$ の双対である。
+\end{proof}
+
+例えば $h=1$ なら式\eqref{eq:tracerank}の次元は $2b-n-1$ である。
+式\eqref{eq:hodge}で、重み零で $x$ を逆にすると消える三次の寄与は、
+$H^1(U,\Omega_U^1)$ に $n-1$ 個と $b-n$ 個、
+$H^2(U,\Omega_U^2)$ に $b-n$ 個ある。
+合計は同じであり、上の議論は消える部分に通常のコホモロジーによる
+解釈を与えている。

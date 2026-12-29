@@ -1,0 +1,401 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\subsection{円板のトレース}\label{sub:disctrace}
+圏 $\mathcal A$ の Hochschild コチェインを $\mathsf H(\mathcal A)$ と書き、
+スキームに対しては完全圏を用いる。
+関手 $P$ の導来自己射複体を $\mathsf E(P)$ とする。
+従って $\mathsf H(\mathcal A)=\mathsf E(\id_{\mathcal A})$ である。
+これらは増強に関する複体である。個々の対象の自己射の集まりだけでは
+自然変換の全ての情報は得られない。
+
+\begin{lemma}\label{lem:disctrace}
+$\mathsf T=\RHom(\id_{\cP},R_JJ)$ とおくと、同型
+\[
+ \mathsf T\simeq\mathsf E(R_J)\simeq\mathsf E(i_*)
+       \simeq\RHom_{Y\times Y}(\OO_{\Delta_Y},\Delta_{Y*}\OO_F)
+\]
+があり、ここで $i_*$ の始域は $\Perf(F)$ である。
+$\mathsf H(\cD)\to\mathsf H(F)$ を $h$ による制限とすると、
+自然な射の合成
+\[
+ \mathsf H(\cD)\longrightarrow\mathsf H(F)
+            \longrightarrow\mathsf E(i_*)\simeq\mathsf T
+\]
+と第二射について、それぞれ次の完全三角がある。
+\begin{align}
+ \mathsf H(\cD)&\longrightarrow\mathsf T
+      \xrightarrow{\ \mathrm{tr}\ }\kk^N[-2]
+                    \longrightarrow\mathsf H(\cD)[1],\label{eq:disctrace}\\
+ \mathsf H(F)[-2]&\longrightarrow\mathsf H(F)
+         \longrightarrow\mathsf T\longrightarrow\mathsf H(F)[-1].
+                  \label{eq:curvetrace}
+\end{align}
+第一式の第 $i$ 成分は、$\mathsf E(R_J)$ で $D_i$ において評価して
+$V_i$ の二次元 Serre トレースを取る射である。
+\end{lemma}
+\begin{proof}
+\proofstep{随伴}
+$R_J$ の自然自己射は、$J\dashv R_J$ の単位
+$\id\to R_JJ$ の後にその自己射を合成することで
+$\mathsf T$ と同定される。逆に $\alpha\colon\id\to R_JJ$ に対しては
+\[
+      R_J\xrightarrow{\alpha R_J}R_JJR_J
+                          \xrightarrow{R_J\,\mathrm{counit}}R_J
+\]
+とする。全次数で成り立つ随伴である。
+$i^*\dashv i_*$ でも同じことができ、$R_Jh=i_*$、$hi^*=J$ で
+単位が一致するため、$\mathsf E(R_J)\to\mathsf E(i_*)$ は同型である。
+最後の核表示は命題\ref{prop:cartier}による。
+
+\proofstep{有向な射の双対}
+$\cD$ の対角両側加群を $\Delta$ とする。次の両側加群の列を使う。
+\[
+        \Delta(A,B)\longrightarrow\RHom_Y(R_J A,R_J B)
+                     \longrightarrow \Delta(B,A)^\vee[-2].
+\]
+第一射は $R_J$、第二射は逆向きの第一射の双対と
+固有台上の Serre 双対性による。合成は両側加群の射として零にホモトピックである。
+実際、$\cD^e=\cD^{\mathrm{op}}\otimes\cD$ と書くと
+\[
+ \RHom_{\cD^e}(\Delta,\Delta^\vee[-2])
+      \simeq(\Delta\otimes^{\mathbf L}_{\cD^e}\Delta)^\vee[-2]
+      \simeq\kk^N[-2].
+\]
+充満例外列に制限し、単位を除いた正規化 Hochschild 鎖を使った。
+狭義に増える添字の巡回列はないので、各単位だけが残る。
+厳密な有向模型には例外列上の狭義単位的な極小模型を取ればよい。
+
+この零ホモトピーによる第一射の余錐から第三項への射は同型である。
+実際、$A=D_i,B=D_j$ では仮定\ref{ass:disk}により、異なる二項なら
+順向きの同型かその双対であり、同じ項では単位の像と二次のトレースである。
+従って完全三角であり、$\RHom_{\cD^e}(\Delta,-)$ を施せば
+式\eqref{eq:disctrace}を得る。最後の各成分は、Hochschild 鎖の単位との
+評価であるから主張したトレースになる。
+
+\proofstep{自己交叉}
+$F\times Y$ における $i_*$ の核は $i$ のグラフであり、
+$j=\id_F\times i$ による $\OO_{\Delta_F}$ の押し出しである。
+主 Cartier 因子 $j$ の自己交叉の三角
+\[
+ \OO_{\Delta_F}[1]\longrightarrow Lj^* j_*\OO_{\Delta_F}
+      \longrightarrow \OO_{\Delta_F}\longrightarrow \OO_{\Delta_F}[2]
+\]
+に $\RHom(-,\OO_{\Delta_F})$ と随伴を使えば式\eqref{eq:curvetrace}を得る。
+$F$ が特異でも、三角の構成は自己交叉の核の標準切断を使うので成立する。
+\end{proof}
+
+\begin{corollary}\label{cor:discH}
+$\HH^a(\cD)\to\HH^a(F)$ は $a\le1$ で同型、$a=2$ で単射である。
+特に円板の中心は $H^0(F,\OO_F)$ に同型である。
+\end{corollary}
+\begin{proof}
+$\mathsf H(F)$ は対角層の自己射なので負次数がない。
+従って第二射 $\HH^a(F)\to H^a(\mathsf T)$ は $a\le1$ で単射である。
+合成は第一の三角から $a\le1$ で同型、$a=2$ で単射である。
+\end{proof}
+
+\subsection{貼り合わせた後の円板の射}\label{sub:annmorphism}
+
+$g\colon F\times\AAf^1_v\hookrightarrow W_f$ を $z=0$ の埋め込み、
+$p\colon F\times\AAf^1_v\to F$ を射影とし、$I=g_*p^*$ とする。
+$g$ は特異な空間への写像だが、主 Cartier 因子の包含である。
+補題\ref{lem:bl}の例外因子のチャートで読めば
+\begin{equation}\label{eq:secondpush}
+    \Cat_J\simeq\Perf(W_f)\amalg^h_{\Perf(F)}\cD,\qquad
+             \Perf(W_f)\xleftarrow{\ I\ }\Perf(F)\xrightarrow{h}\cD
+\end{equation}
+となる。$\Perf(W_f)$ からの関手を $l$ と書く。
+$W_f$ の関数に $\mathrm{wt}(v)=1,\ \mathrm{wt}(z)=-1$ と重みを付ける。
+$\cD,\Perf(F)$ には自明な作用を取る。
+式\eqref{eq:secondpush}はこの作用と両立し、$\iota_{\cD}$ と $lI$ には
+自然な線形化がある。
+
+\begin{lemma}\label{lem:annmorphism}
+$A,B'\in\cD$ の間に、両側加群としての自然な同型
+\begin{equation}\label{eq:annmorphism}
+\begin{split}
+ \RHom_{\Cat_J}(\iota_{\cD}A,\iota_{\cD}B')
+      \simeq{}&\RHom_{\cD}(A,B')\\
+       &{}\oplus\big(\RHom_Y(R_JA,R_JB')\otimes v\kk[v]\big)
+\end{split}
+\end{equation}
+がある。零重みは $\iota_{\cD}$ で得られる。
+$v\ne0$ への制限では、零重みの射に $R_J$ を施し、正の重みは
+そのまま Laurent 多項式の係数に送る。とくにこの式は合成も決定する。
+\end{lemma}
+\begin{proof}
+\proofstep{右随伴の極限}
+$\Ind$ 延長を用い、$I^R=p_*g^!$ とする。
+式\eqref{eq:secondpush}による $\Ind\Cat_J$ の対象は
+\[
+        (M,D',\ I^R M\simeq h^R D')
+\]
+である。ここで $M\in\Ind\Perf(W_f)$、$D'\in\Ind\cD$ であり、
+$h^R|_{\cD}=G$ とする。$B'\in\cD$ に対し $E=G B'$ とおき、
+\[
+            M=I E,\qquad D'=B'\amalg^h_{h E}h I^R I E
+\]
+と取る。二射は余単位と単位である。$h^Rh=\id$ により
+$h^RD'=I^R I E$ である。この組が $\iota_{\cD} B'$ を与える。
+実際、任意の組 $(M',D'',\alpha)$ への射では、
+$IE\to M'$ と $hI^RIE\to D''$ が
+$I^RIE\to I^RM'\simeq h^R D''$ で一致する。
+後者の射の選択は従って消去できる。残る $IE\to M'$ の選択も
+$E\to I^RM'$ の選択と同じで、これは $B'\to D''$ により指定される。
+以上は全て射複体のホモトピー引き戻しの計算である。
+よって求める左辺は $\RHom_{\Ind\cD}(A,D')$ に等しい。
+
+\proofstep{零重みと正の重み}
+$E\in\Db(F)$ について $I^R I E$ を計算する。
+$g$ の自己交叉で $g^!g_*$ は恒等と法束の $[-1]$ シフトを
+両端に持つ三角に入る。余法束の生成元 $z$ の重みは $-1$ であるから、
+$p_*$ の後の三角は
+\[
+ E\otimes\kk[v]\longrightarrow I^R I E
+       \longrightarrow E[-1]\otimes v\kk[v]
+       \longrightarrow E[1]\otimes\kk[v] .
+\]
+従って負の重みはなく、零重みへの単位は同型である。
+また正の各重みは $v\ne0$ への制限で変わらない。
+実際、両端でその主張が明らかである。
+$v\ne0$ では $W_f=Y\times\GG_m$、$g=i\times\id$ になる。
+よって自然に
+\begin{equation}\label{eq:IRIsplit}
+       I^R I E\simeq E\oplus(i^!i_*E\otimes v\kk[v]).
+\end{equation}
+これは重みごとの同定であり、右辺で通常の多項式の積を用いて
+零重みからの $v$ の作用も対角的になるとは言っていない。
+
+\proofstep{正の重みでの完全性}
+$E$ 自身は完全でなくてもよい。しかし $i_*E$ は滑らかな $Y$ 上で完全であり、
+$i^! i_* E=i^*i_*E[-1]$ は $F$ 上完全である。
+従って正の各重みで、命題\ref{prop:cartier}の終域が完全な場合の比較が使え、
+\[
+  \RHom_{\cD}(A,h i^!i_*E)
+      \simeq\RHom_F(GA,i^!i_*E)
+      \simeq\RHom_Y(R_J A,R_J B')
+\]
+となる。$A$ はコンパクトなので重みの直和を取れる。
+この議論では $E$ が残る零重みには混合射の比較を適用せず、
+$D'$ の定義の押し出しで $hE$ を消している。
+
+最後に、$l$ の右随伴は第一成分 $M$ を取る。
+この成分で $v$ を逆にすれば、$\iota_{\cD}$ は
+$B'\mapsto R_J B'\otimes\kk[v,v^{-1}]$ に移る。
+射の写像は第一段の随伴の計算で $h^R$ による比較そのものだから、
+上で述べた制限になる。零重みでの合成は $\cD$ で、
+いずれかが正の重みなら開制限で決まる。
+\end{proof}
+
+\subsection{Hochschild コチェインの正方形}
+
+\begin{theorem}\label{th:annHH}
+次の正方形は複体のホモトピー引き戻しである。
+\begin{equation}\label{eq:HHPB}
+ \begin{array}{ccc}
+   \mathsf H(\Cat_J)&\longrightarrow&\mathsf H(W_f)\\
+          \downarrow&&\downarrow\\
+   \mathsf H(\cD)&\longrightarrow&\mathsf H(F)
+ \end{array}
+\end{equation}
+横射は充満忠実関手への制限である。
+縦射はそれぞれ $\iota_{\cD}$ と $I$ に制限して重み零を取る。
+特に
+\[
+ \HH^a(\Cat_J)\longrightarrow\HH^a(\Perf(W_f))
+\]
+は $a\le1$ で同型、$a=2$ で単射である。
+全次数で、零以外の各重みでは同型である。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:secondpush}の普遍性で恒等関手の自己射を取ると、
+上段は式\eqref{eq:HHPB}と同じで、下段が
+\[
+                \mathsf E(\iota_{\cD})\longrightarrow\mathsf E(I)
+\]
+のホモトピー引き戻しとなる。ここで $l$ が充満忠実であることを使った。
+補題\ref{lem:annmorphism}の両側加群に対角からの射を取れば
+\[
+    \mathsf E(\iota_{\cD})\simeq
+       \mathsf H(\cD)\oplus\big(\mathsf E(R_J)\otimes v\kk[v]\big)
+\]
+である。$\cD$ の滑らかさにより、対角からの射は直和と可換である。
+一方、式\eqref{eq:IRIsplit}により
+\[
+    \mathsf E(I)\simeq
+       \mathsf H(F)\oplus\big(\mathsf E(i_*)\otimes v\kk[v]\big).
+\]
+第二の式には $F$ の滑らかさを使わない。
+実際、$\mathsf E(I)=\RHom(\id,I^RI)$ において、
+正の部分の自然変換は随伴により $i_*$ から
+$i_*(-)\otimes v\kk[v]$ への自然変換となる。
+$i$ のグラフは、滑らかな射 $F\times Y\to F$ の切断なので
+構造層が完全である。従ってここで直和を外に出せる。
+
+二式の間の制限は、零重みでは $h$ への制限、
+正の各重みでは開制限による同定のもとで
+$\mathsf E(R_J)\to\mathsf E(i_*)$ である。
+後者は補題\ref{lem:disctrace}の同型だから、
+両辺の正の部分を消去して式\eqref{eq:HHPB}を得る。
+零重みへの射は負の重みがない自己射代数からの射なので積も保つ。
+最後の主張は系\ref{cor:discH}と、下段の両項には零重みしかないことによる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:linear}の証明]
+定理\ref{th:annHH}の零次を使う。特異な $W_f$ でも
+$\HH^0(\Perf(W_f))$ は対角の構造層の自己射であり、
+$H^0(W_f,\OO_{W_f})=B_f$ に等しい。
+$U=l\OO_{W_f}$ での評価はこの同型そのものである。
+\end{proof}
+
+\subsection{重みごとの全次数の記述}
+$V_i$ への作用と Serre トレースの合成を
+\[
+      \sigma_{\mathbf V}\colon\mathsf H(Y)\to\kk^N[-2],\qquad
+        \alpha\longmapsto\big(\Tr_{V_i}(\alpha_{V_i})\big)_i
+\]
+とする。値の定義には $\omega_Y$ の一つの自明化を使う。
+
+\begin{corollary}\label{cor:annweight}
+$C_j$ を $\mathsf H(\Cat_J)$ の重み $j$ とする。次の複体の同型がある。
+\begin{equation}\label{eq:annweight}
+\begin{aligned}
+ C_0&\simeq \fib(\sigma_{\mathbf V})\oplus\mathsf H(Y)[-1],\\
+ C_j&\simeq\mathsf H(Y)\oplus\mathsf H(Y)[-1]\qquad(j\ne0).
+\end{aligned}
+\end{equation}
+$j<0$ では $z\ne0$、$j>0$ では $v\ne0$ への制限が第二式を与える。
+\end{corollary}
+\begin{proof}
+\proofstep{グラフの重み}
+式\eqref{eq:centresequence}の中央の第一項を $K=\mathsf E(\pi^*)$ と書く。
+$b$ の法線座標 $z$ に対し
+\begin{equation}\label{eq:graphw}
+ K\simeq\mathsf H(Y)\otimes
+       \big(\kk[z]\oplus v\kk[v]\big)
+              \otimes\big(\kk\oplus\kk\partial_z[-1]\big)
+\end{equation}
+である。ここで $\partial_z$ は重み一で、
+$\kk[z]\oplus v\kk[v]$ は重み付き空間として書いている。
+実際、$B$ の対角核を $\id_B\times\pi$ で引くとグラフの核となる。
+射の始域でこれを用い、標的のグラフの核を押し出すと
+$\Delta_{B*}R\pi_*\OO_{W_f}$ になる。$\pi$ はアフィンである。
+$\AAf^1_z$ の対角を二項の Koszul 複体で計算すると、
+二つの $z$ の作用の差は標的で零であり、表示した最後の二項が得られる。
+$Y$ 上での係数は、$W_f\to Y$ の押し出しがもつ基底
+$1,z^a,v^a$（$a>0$）で展開する。$Y$ の対角は完全なので
+自己射を計算してもこの直和を使える。
+
+\proofstep{零重み}
+$K$ の零重みの第二項は $z\partial_z$ を含む。
+$\iota=\iota_B b_*$ への制限では $z$ が零なので、
+この項からの射は零にホモトピックである。
+第一項からは $Y$ の自己変換を $B$ 上で外積し、$b_*$ と合成する。
+従って共通部分では $J$ の前でその変換を施すことになる。
+一方、式\eqref{eq:annmorphism}で $A,B'$ を $J$ の像に限ると、
+$\mathsf E(\iota)$ の零重みは $\mathsf E(J)=\mathsf T$ である。
+$\cP$ の対角は完全なのでここでも重みの直和を取れる。
+$\mathsf E(\iota_{\cD})$ の零重みは $\mathsf H(\cD)$ で、
+共通部分への射は式\eqref{eq:disctrace}の第一射に一致する。
+実際、$J$ への制限の随伴を取れば $R_J$ への作用である。
+よって式\eqref{eq:centresequence}の零重みは
+\[
+        C_0\longrightarrow \mathsf H(Y)\oplus\mathsf H(Y)[-1]
+                     \xrightarrow{\,(\sigma_{\mathbf V},0)\,}\kk^N[-2]
+\]
+という三角となる。これは $J\alpha$ の随伴が
+$\alpha R_J$ であることから従う。
+
+\proofstep{非零の重み}
+負の重みでは式\eqref{eq:centresequence}のうち $K$ だけが残り、
+式\eqref{eq:graphw}の両項とも $z\ne0$ への制限で変わらない。
+正の重みでは定理\ref{th:annHH}から $\mathsf H(W_f)$ を計算すればよい。
+式\eqref{eq:centresequence}を $\cD=\Perf(F)$、$J=i^*$ とする
+押し出しの普遍性に適用する。ここでは式の成立だけを使う。
+得られる三項は $K$、$\mathsf E(I)$、$\mathsf E(I i^*)$ である。
+$K$ は正の重みで $v\ne0$ への制限により変わらず、
+$\mathsf E(I)$ についても同じことを定理\ref{th:annHH}の証明で見た。
+$\mathsf E(I i^*)$ については式\eqref{eq:IRIsplit}を
+$i^*$ の像で使えば同様である。特に三項全てで、
+正の重みから次の重みへの $v$ 倍は同型である。
+
+従って $\mathsf H(W_f)$ 自身も正の重みで $v$ 倍が同型であり、
+$v$ を逆にしても変わらない。対角の構造層の自己射で $v$ を逆にすることは
+両変数で $v\ne0$ に開制限することと一致する。
+対角の完全性は不要で、局所的に上に有界な有限階数自由分解を使い、
+終域が一つの層であることと有限アフィン被覆から従う。
+最後に $Y\times\GG_m$ の対角を、$\GG_m$ の因子では二項の分解で
+計算すれば第二式を得る。
+\end{proof}
+
+\subsection{局所化と零因子の多重度}
+\begin{corollary}\label{cor:centreloc}
+$\iota_B$ への制限
+\[
+       \HH^*(\Cat_J)\longrightarrow
+       \Ext^*_{B\times W_f}(\OO_{\Gamma_\pi},\OO_{\Gamma_\pi})
+\]
+の核と余核はともに $\zeta$ で消える。局所化は
+\[
+       \HH^*(\Cat_J)[\zeta^{-1}]\simeq
+                         \HH^*(\Perf(Y\times\GG_m))
+\]
+を与える。ここで $\Gamma_\pi$ は $\pi$ のグラフである。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:centresequence}により、
+制限のファイバーは
+\[
+      \fib\big(\mathsf E(\iota_{\cD})
+                    \longrightarrow\mathsf E(\iota_{\cD}J)\big)
+\]
+である。ここで両自己射への左作用は変換を後から合成するもので、
+この同定は $\mathsf H(\Cat_J)$ の左作用を保つ。
+右辺の射は $\mathsf E(\iota_{\cD})$ 加群の射であり、
+ファイバーへの中心の作用は $\mathsf E(\iota_{\cD})$ を経由する。
+$\zeta$ はこの代数で零だからファイバーのコホモロジー全体で零として作用する。
+従ってその部分商である核と余核も $\zeta$ で消える。
+
+$\Gamma_\pi$ は滑らかな射 $B\times W_f\to W_f$ の切断なので
+構造層は完全である。従ってその自己射を $z$ で局所化すると、
+$W_f$ 側で $z\ne0$ に制限した自己射となる。
+実際、内部 $\RHom$ が開制限と可換で、
+有限アフィン被覆での大域切断も局所化と可換である。
+グラフの台で $B$ 側の $z$ も非零だから両側を開制限できる。
+そこでは $\pi$ が同型で核は対角構造層である。
+これらは合成を保つ比較なので環同型を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:centredata}
+式\eqref{eq:centreiso}の $R$ について、
+$f=c\prod_{j=1}^s(w-\lambda_j)^{d_j}$ と相異なる根に分けると
+\[
+              \mathrm{Cl}(R)=\ZZ^s/\ZZ(d_1,\ldots,d_s).
+\]
+標識を忘れた $R$ から $\{d_j\}$ が重複込みで決まる。
+$\zeta$ の定数倍までを記録すれば、$f$ も変数のアフィン変換と
+全体の定数倍を除いて決まる。
+\end{corollary}
+\begin{proof}
+$z$ を逆にした環は一意分解整域なので、$z=0$ にある
+素因子 $L_j=(z,w-\lambda_j)$ で類群が生成される。
+その間の関係は局所化環の単元 $c'z^r$ の主因子に限る。
+$v$ は各 $L_j$ の一般点で可逆なので、
+$\mathrm{div}(z)=\sum d_j L_j$ となる。
+これで式を得て、階数から $s$ が戻る。
+$d_j>1$ のとき、ただ一つの点 $z=v=w-\lambda_j=0$ に
+$A_{d_j-1}$ 特異点がある。例えば完備局所環の方程式とその偏微分で
+割った長さは $d_j-1$ であり、微分加群の Fitting イデアルで測れる。
+これで重根を全て読み、残りを単根とすればよい。
+
+標識付き同型ではスカラー倍を直して両側で同じ $z$ を使う。
+次数一の場合は既に明らかなので、両多項式の次数を二以上とする。
+局所化すると $\kk[z^{\pm1}]$ 上の一変数多項式環の同型だから、
+他方の変数 $w'$ は $c'z^r w+g(z)$ に移る。
+$r\ge0$ なら $g(z)$ は Laurent 多項式であるとともに $B_f$ の元なので
+多項式である。実際、負の冪の項があれば最低次数を零へ動かして
+$z=0$ 上で矛盾する。$r>0$ なら $w'$ は $(z)$ を法として定数となるが、
+$\kk[w',v']/(f'(w'))$ では変数は定数にならない。
+ここで $f'$ は他方の多項式を表す。逆同型でも同様なので $r=0$ である。
+よって $z=0$ 上で $w'=c'w+g(0)$ となり、
+各側の変数の消去イデアルがちょうど定義多項式であることから結論を得る。
+\end{proof}
