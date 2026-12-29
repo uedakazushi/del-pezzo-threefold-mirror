@@ -294,6 +294,29 @@ def check_sign_and_edge():
             [0, 1] if m == 2 else [0])
 
 
+def check_field_lattice():
+    """Origin over a split or a quadratic node algebra for the two I_2 types."""
+    for m in (1, 2):
+        kernel_rank = 2//m
+        # Four generators on the normalization: O_1, O_2, p_1, p_2.
+        # The node has degree m on both branches. A point on the
+        # first component and O_F project to (0,1),(1,0) in rank/degree.
+        # The other direct summand is free. Vary the two lifts to it.
+        relation = [0, 0, m, -m] + [0]*kernel_rank
+        for lifts in product((-1, 0, 1), repeat=2*kernel_rank):
+            curve = [1, 1, -2, 0] + list(lifts[:kernel_rank])
+            point = [0, 0, 1, 0] + list(lifts[kernel_rank:])
+            geom = [relation, [m*i for i in curve], [m*i for i in point]]
+            pres = Matrix(geom).T
+            factors = smith(pres)
+            assert factors == [m, m, m]
+            assert pres.rows-len(factors) == (3 if m == 1 else 2)
+    # A nonsplit node on an integral genus-one curve. Normalization
+    # gives 2(p-q), with p smooth and q the node. Keeping q matters.
+    assert smith(Matrix([[2, -2]])) == [2]
+    assert smith(Matrix([[2, -2], [1, 0], [0, 1]])) == [1, 1]
+
+
 def check_two_points():
     """Eliminate r from both moving probes. This does not test Floer theory."""
     a, b, c, d, e, s, t, u, z = symbols('a b c d e s t u z')
@@ -321,6 +344,8 @@ def check_two_points():
 
 
 if __name__ == "__main__":
+    check_field_lattice()
+    print("Split and nonsplit presentation matrices at h=1 verified.")
     check_two_points()
     print("Both torus discriminants, branch polynomials and graph sign verified.")
     check_sign_and_edge()

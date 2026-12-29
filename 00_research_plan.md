@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.87　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.88　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -17,7 +17,7 @@
 1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、式 (9.2) の四つの包含と [重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) での同変な選択を点検する。消滅球面の列に関しては [一臨界点の挿入](papers/sections/transport.tex) の Spin 構造と右随伴、[消滅弧の標識](papers/sections/matching.tex) の向きを照合する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
 2. **形式変形での HMS を調べる。** [変形稿](papers/deformations.tex) の定理 1.1 は低次数の持ち上げを課した変形を分類し、定理 1.2 はその接空間を定数軌道の像に同定する。定理 1.3 は [二形式による変形](01_research_notes.md#低次数を保つ圏の変形) に形式座標の取り替えを許した各 Artin 商での同値を与える証明案である。定理 1.4 は [トーラスの円板と局所系](papers/sections/dftori.tex) から指数関数で座標を与える。次は [標点の極限](papers/sections/dfincidence.tex) と [二出力の演算](papers/sections/dfvolume.tex) を照合し、[三形式の規格化](papers/sections/dfextension.tex) を変形方向の接続と比較する。
 3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[閉弦の移送](papers/sections/cyctransfer.tex) と [体積形式の微分](papers/sections/cycconnection.tex) を使う。定理 1.4 の semi-dilation の判定では、次数 7 に必要な [定数軌道からの写像](01_research_notes.md#商関手の留数と次数七の持ち上げ) を、[交点数の一次変分](papers/sections/cycincidence.tex) によって求めた。定理 1.5 は [周期化の前の格子と余芯の指標](01_research_notes.md#定数軌道と余芯の指標) を記述する。標点付きの領域の向きと、同じ余芯の単位を入れる円板の作用の評価を再検証する。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
-4. **埋め込みによる生成を調べる。** [K 理論稿の定理 15.1](papers/sections/kprobe.tex) では、三重積と次数 7 の非自明な巻数の被覆で、全埋め込みと有限階数局所系による三角生成の障害を複素係数で $\mathbb Z$ とする証明案を得た。[二点での交代長](01_research_notes.md#高次数の全ての埋め込み) から始めて整数の重みと台を保った特殊化を再検証する。一般の標数零の係数体には原点上の判定がある。原点の外で特異な曲線の節点と閉点の係数制限を検討する。
+4. **埋め込みによる生成を調べる。** [K 理論稿の定理 16.1](papers/sections/karithmetic.tex) は標数零の体上で、九型と全ての巻数の被覆について、閉埋め込みと有限階数局所系による固有対象の三角生成の障害を計算する証明案である。[二点での交代長](01_research_notes.md#高次数の全ての埋め込み) と、既約節点曲線の節点を含むトーラスチャート、二次体からの係数制限を検証する。有理点が有限な滑らかな曲線では、必要な階数の下界が達成できるかを調べる。
 5. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
 
 ## 原稿の分担
@@ -34,7 +34,7 @@
 | [閉完全ラグランジュ v0.11](papers/lagrangians.tex) | 係数体、局所系、埋め込みの位相と生成 |
 | [素分解 v0.1](papers/essential.tex) | 群環係数と基本群への制約 |
 | [組紐 v0.1](papers/braids.tex) | 解消の相対自己同値と台、冪根 |
-| [代数的 K 理論 v0.6](papers/k-theory.tex) | 余芯と直和因子、被覆の作用と移送、三角生成の整数障害 |
+| [代数的 K 理論 v0.7](papers/k-theory.tex) | 余芯と直和因子、被覆の作用と移送、三角生成の整数障害 |
 | [境界 v0.1](papers/boundary.tex) | 無限遠の接触多様体と充填の区別 |
 | [境界捻り v0.3](papers/factorizations.tex) | 符号付き長さ、正分解からの充填 |
 | [重複ファイバー v0.4](papers/multiple.tex) | 分岐後の二つの圏、平方類と整数 Euler 形式 |
