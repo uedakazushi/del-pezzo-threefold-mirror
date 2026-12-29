@@ -7,8 +7,8 @@ and the moments with the independent Fano formulae.  This does not check
 regularity, compactness or Floer signs.
 """
 from collections import Counter
-from itertools import product
-from math import comb, factorial, gcd
+from itertools import permutations, product
+from math import comb, factorial, gcd, prod
 
 import sympy as sp
 from sympy.matrices.normalforms import hermite_normal_form
@@ -163,6 +163,39 @@ def mutation(f, v):
     return result
 
 
+def check_weighted_returns():
+    """Triangle symmetries and the three evaluations on the central P^1."""
+    # A linear map preserving the kernels at 0, 1, infinity is scalar.
+    a, b, c, d = sp.symbols('a b c d')
+    mat = sp.Matrix([[a, b], [c, d]])
+    tests = [sp.Matrix([1, 0]), sp.Matrix([0, 1]), sp.Matrix([1, 1])]
+    conditions = [sp.Matrix.hstack(u, mat*u).det() for u in tests]
+    assert sp.linsolve(conditions, (a, b, c, d)) == {(d, 0, 0, d)}
+    s = sp.symbols('s')
+    for degree, weights, ct in [(1, (1, 2, 3), 60), (2, (1, 1, 2), 12)]:
+        m = sum(weights)
+        ref = torus(degree, 1)
+        assert ref[O] == ct == factorial(m)//prod(factorial(w) for w in weights)
+        vertices = [sp.Matrix([m*x-weights[0], m*y-weights[1]]) for x, y in triangle]
+        base = sp.Matrix.hstack(*vertices[:2])
+        sym = []
+        for v, w, u in permutations(vertices):
+            change = sp.Matrix.hstack(v, w)*base.inv()
+            if change*vertices[-1] != u or abs(change.det()) != 1:
+                continue
+            assert all(x.is_Integer for x in change)
+            assert {tuple(change*sp.Matrix(k)): n for k, n in ref.items()} == ref
+            # Even on allowing arbitrary translations, the only map fixing
+            # the zero divisor pointwise is the identity.
+            factors = [sp.cancel(s**(x-i)*(-1-s)**(y-j))
+                       for (x, y), (i, j) in zip(change.T.tolist(), (S, T))]
+            assert all(z.is_number for z in factors) == (change == sp.eye(2))
+            sym.append(change)
+        assert len(sym) == degree
+        assert 2*degree//len(sym) == 2
+        print('Degree', degree, 'central triangle, constant term', ct, 'symmetries', len(sym))
+
+
 def check_lifted_mutations():
     """Check the two lattices, both factors and the pulled-back valuations."""
     for m, v, w, vertices, alpha, basis in [
@@ -232,4 +265,5 @@ if __name__ == "__main__":
     assert sum(counts[:9]) == 53 and sum(counts[9:]) == 6
     check_cones()
     check_twists()
+    check_weighted_returns()
     check_lifted_mutations()
