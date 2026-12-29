@@ -1,0 +1,321 @@
+% !TeX root = ../cyclic.tex
+\section{固有対象と閉弦の移送}\label{sec:cyctransfer}
+
+\subsection{負の周期作用を使った復元}
+
+固有対象とは、任意の対象からの射のコホモロジーが
+全次数を合わせて有限次元となる対象のことである。
+$Q$ の固有対象の部分圏を $Q_{\mathrm{prop}}$ と書く。
+
+\begin{lemma}\label{lem:cycdouble}
+全九型の $Q$ と全ての $h\ge1$ について、
+制限は Hochschild コチェインの擬同型
+\begin{equation}\label{eq:cycdouble}
+         \mathrm{CC}^*(Q)\xrightarrow{\ \sim\ }
+                   \mathrm{CC}^*(Q_{\mathrm{prop}})
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+$\beta\in\HH^{-2}(Q)$ を \cite[定理22.1とその証明]{DPXcyc} の
+負二次の周期作用とする。特異点圏への局所化で可逆になる。
+任意の $A\in Q$ に対し
+\[
+                A_j=\Cone(\beta^j:A[2j]\longrightarrow A)
+\]
+を取ると $A_j\in Q_{\mathrm{prop}}$ である。
+これは \cite[補題20.2、21.2]{DPXcyc} の核の記述による。
+また同じ補題により任意の $A,B$ に対し
+$\Hom^i(B,A)$ は $i\gg0$ で零になる。
+
+$A$ から固有対象への射を左加群
+$M_A=\RHom_Q(A,-)|_{Q_{\mathrm{prop}}}$ と見る。
+$\beta$ の反復による三角の射で $A_{j+1}\to A_j$ を取れる。
+このとき
+\[
+                 \operatorname*{hocolim}_j M_{A_j}\simeq M_A .
+\]
+実際、固有対象 $D$ において、第三項 $\RHom(A[2j],D)$ の
+各固定次数のコホモロジーは十分大きい $j$ で零である。
+従って米田の補題により
+\[
+ \RHom_{Q_{\mathrm{prop}}^{\mathrm{op}}}(M_A,M_B)
+       \simeq\operatorname*{holim}_j\RHom_Q(B,A_j)
+       \simeq\RHom_Q(B,A).
+\]
+第二の擬同型では $\Hom^{i+2j}(B,A)$ の消滅を用いた。
+各固定次数で結局一定となるので逆極限に由来する追加の項はない。
+この同型は自然な前合成による写像の逆である。
+
+従って包含のグラフ両側加群は、固有対象を $Q$ の中で見る方向と、
+$Q^{\mathrm{op}}$ を上記の左加群で見る方向の両方で充満忠実となる。
+体上で dg 模型を取り、Keller \cite[第4.6節の定理 b)、c)]{KellDF}
+を適用すると \eqref{eq:cycdouble} を得る。
+\end{proof}
+
+\subsection{コンパクトな対象の上での比較}
+
+ここで必要な Viterbo 移送は次の部分領域に対するものである。
+\cite[命題10.1]{DPLaxis} のように $X^{(h)}$ の基底の円環から
+一本の余芯の近傍を切り取ると、全臨界値を含む円板上の部分領域 $B$ を得る。
+$B$ の完備化は $X_{1,h}$ となり、円板上では $s$ が対数を持つため
+次数構造も一致する。$Z$ からの二次の類の制限は
+式\eqref{eq:H2}での同じ類である。
+実際、閉円板の上では同じ射影を使い、襟の延長はホモトピー同値である。
+$X^{(h)}$ への制限も \cite[第6節]{DPDefcyc} により
+$H^2(Z)/\kk[H]$ と同型である。
+$\mathcal V_{\mathrm{cl}}:\SH^*(X^{(h)})\to\SH^*(X_{1,h})$ を
+この部分領域への閉弦の移送とする。
+
+\begin{lemma}\label{lem:cyccompact}
+$B$ の内部にある有限個の閉完全次数付きラグランジュの
+充満部分圏を $\mathcal L$ とする。有限階数の局所系を許す。
+二つの空間で $\mathcal L$ を同定すると、次の二つの写像は一致する。
+\[
+ \SH^*(X^{(h)})\ \substack{\xrightarrow{\quad \mathrm{CO}|_{\mathcal L}\quad}\\[-2pt]
+       \xrightarrow[\ (\mathrm{CO}|_{\mathcal L})\,\mathcal V_{\mathrm{cl}}\ ]{\phantom{xxxxxxxx}}}
+                           \ \HH^*(\mathcal L).
+\]
+\end{lemma}
+\begin{proof}
+\cite[命題45の証明、命題46]{LiCYexact} の円筒を伸ばす比較を使う。
+同文献では余接束への移送に対して少数の境界入力を扱っている。
+ここでは円周作用を付けずに全ての境界入力を扱う。
+特に、内部の周期軌道のところだけを伸ばす。
+
+\proofstep{階段型 Hamilton 関数}
+接触境界を正則な傾きが取れるようにとり、部分領域の円錐座標を $R$ とする。
+外側の傾き $\lambda$ と、部分領域の襟の傾き $\eta$ をともに共終に取り、
+$\eta$ は $\lambda$ に対し十分大きく取る。
+内部で小さく、襟の中で傾き $\eta$ まで凸に増やして一度線形にし、
+その先で凹に折り返し、高い一定値を経て、外側の端で傾き $\lambda$ とする。
+外側の折れ曲がりは固定した幅で取る。
+摂動後のこの Hamilton 関数を $H_\theta$ とし、
+内側の線形部の高さ $R=R_0$ で
+$H=\eta R-L$ と書く。
+線形部の外の軌道 $x$ のうち $R_0$ より外側のものは全て
+\begin{equation}\label{eq:cycaction}
+            \int_x\lambda_{\mathrm{Liouv}}-
+                     \int_0^1 H_\theta(x(\theta))\,\dd\theta<L
+\end{equation}
+を満たす。実際、凹な折り返しで $RH'-H$ は減少し、
+傾き $\eta$ 自体は Reeb 周期を避ける。
+外側では高さが $\eta$ に比例し、外端での動径微分は
+$\lambda$ で抑えられる。従って小摂動を入れてもよい。
+内側の軌道への射影と、この関数への継続の合成が移送を与える
+\cite[式(5.59)--(5.63)]{LiCYexact}。
+
+\proofstep{閉じた一形式を使う}
+コンパクトな対象の境界入力と出力には、小さい摂動による固定した弦を使う。
+$H_\theta$ はこれらの対象の近傍で小さい。
+内部入力を持つ円板の上で円周への写像 $\theta$ を取り、
+その入力と境界出力の帯で角座標、残りの境界入力の帯と
+境界弧では零に取る。ここで帯の角座標は区間 $[0,1]$ から円への射である。
+したがって、内部の円の一周と出力の一周が打ち消し合う。
+領域が分かれたときは、内部入力から出力への道にある全ての帯で
+重み一、他では零とする。この条件で写像を整合的に取れる。
+実際、二つの選択の差は、指定した端と境界上で零となる実関数に持ち上がる。
+内部端の位相については、出力から内部標点へ向かう半径で角度を規格化し、
+その半径に沿う持ち上げを一つ固定する。境界での分裂ではこの道を
+節を通る道に延長して、持ち上げも貼り合わせる。
+この規格化のもとでは選択は凸である。
+
+領域の Hamiltonian 一形式は $B$ の襟から外で $H_\theta\,\dd\theta$ とする。
+内側で任意のコンパクトな摂動を取り、境界の弦と整合させる。
+境界だけを持つ通常の多角形では、重み一を通す二辺がある場合と
+全てが重み零の場合がある。どちらのデータも小さい内側で一致させられる。
+外側の曲率は零であるから、これらの多角形には次の評価で外側に出る解がなく、
+同じ演算を与える。出力、他の入力のどちらが持つ重みにも依存しない。
+
+\proofstep{外側でのエネルギー}
+$R_0$ の外の逆像に Stokes の公式を使う。
+接触型のレベルでの境界項から $L\,\dd\theta$ を引いたものは
+\[
+          \lambda_{\mathrm{Liouv}}\big(\dd u-X_{H_\theta}\dd\theta\big)
+\]
+であり、外側の領域の境界の向きで非正である
+\cite[補題7.2の証明]{ASlin}。
+外側では $\dd(H_\theta\,\dd\theta)$ の領域方向の項が零なので、
+この計算で得られるのは幾何エネルギーである。
+$L\,\dd\theta$ は閉じており、全ての境界で積分した和が零である。
+従って外側に入力がなければ外側のエネルギーは非正、
+外側に内部入力 $x$ があるなら式\eqref{eq:cycaction}の左辺から
+$L$ を引いた真に負の数以下となる。
+レベルは線形部内で適宜ずらして正則値に取れる。
+これで外側の入力は寄与せず、内側の入力の解は全て部分領域側で計算される。
+同じ議論は円筒に適用でき、内側への射影が鎖写像となる。
+
+\proofstep{比較の境界}
+階段型の関数への継続円筒を内部入力に挿入し、長さを変える。
+長い側は移送と内側の閉開円板になる。
+有限の長さでの境界分解では、内部入力を含む一つの成分だけが
+継続の長さを持ち、他の成分は通常の多角形である。
+従って帯の破断と合わせ、残る項は Hochschild 微分と閉弦の微分である。
+これは単に個々の対象の上で二作用が等しいという比較より強い。
+短い側は外側での閉開写像である。
+この記述には線形成長の模型を使ったが、コンパクトな対象の弦は
+巻きの増加にかかわらず固定できる。
+固定した入力を含む線形領域の外で成長を変える比較と、
+閉弦の共終系の比較を使える \cite[第18節]{RitT}。
+円板の比較でも、外側の線形領域を切る同じ Stokes の評価を使えば、
+固定した入力と全ての境界弦が内側にある計数は変わらない。
+内側でデータを取り替えるときは上と同じパラメータ付き円板を使う。
+したがって比較は通常の閉開写像について成り立つ。
+\end{proof}
+
+\subsection{商の余鎖と移送}
+
+\begin{theorem}[定理\ref{th:cycVintro}の詳しい形]\label{th:cyctransfer}
+定理\ref{th:dilation}の入力に加えて、
+\cite[定理6.1、7.1、命題10.1]{DPLaxis} の固有対象の生成と
+部分領域の構成を用いる。
+$h\ge2$、または $h=1$ で $d\notin\{\sixp,7\}$ とする。
+ミラー同値を円板と円環の貼り合わせで揃えると、
+次の図が可換である。
+\begin{equation}\label{eq:cycV}
+\begin{array}{ccc}
+ \SH^*(X^{(h)})&\xrightarrow{\ \mathcal V_{\mathrm{cl}}\ }&\SH^*(X_{1,h})\\
+ {\scriptstyle\mathrm{CO}}\downarrow\ \wr&&{\scriptstyle\mathrm{CO}}\downarrow\ \wr\\
+ \HH^*(\Perf U)&\xrightarrow{\ \mathfrak f_!\ }&\HH^*(Q).
+\end{array}
+\end{equation}
+下段は対角の自己射に係数拡大を施したものである。
+従って移送の階数は次数 $0,1,2,3$ でそれぞれ
+$h,2h-2,2h-2,2bh+h-n-1$、それ以外では零である。
+\end{theorem}
+\begin{proof}
+$Q_{\mathrm{prop}}$ の有限個の生成元を、$h\ge2$ では隣り合う二枚の間の
+matching sphere、$h=1$ では \cite[定理6.1]{DPLaxis} の閉じた対象に取る。
+負の Liouville 流を用いて全てを同時に $B$ の内部に入れる。
+\cite[命題10.1とその証明]{DPLaxis} により
+$X^{(h)}$ でも同じ対象を取れ、$\mathfrak f$ の制限は
+$\mathcal L$ 上の同一視になる。
+射についてもこの同一視を使う理由を記す。
+停止を置く前後のいずれでも、コンパクトな対象どうしの弦を
+停止より内側に取り、巻きをその外で行える。
+多角形は内側のデータだけで計数できる。継続の演算も同様である。
+従って共通の充満部分圏を円板の圏に入れてから、
+包摂または停止解除を施す二つの関手を使えば、
+$\mathcal L$ の全ての射と高次合成を揃えられる。
+この二つの合成を対応させるのが貼り合わせによる商である。
+
+補題\ref{lem:cap}で $\mathfrak f_!$ を施した対角の自己射を
+$\mathcal L$ に戻すと、もとの自己射の $\mathcal L$ への制限となる。
+実際、対角から $\mathfrak f^*\Delta_Q$ への単位の自然性を使えばよい。
+この単位は $\mathcal L$ の二変数で評価すると同型である。
+従って図の右下を $\HH^*(\mathcal L)$ に制限した等式は
+補題\ref{lem:cyccompact}にほかならない。
+補題\ref{lem:cycdouble}と分裂生成から制限は同型なので図を得る。
+階数は系\ref{cor:cyccenter}と定理\ref{th:cycf}の
+通常の Hochschild ホモロジーでの階数による。
+\end{proof}
+
+この定理は開閉写像を縦の矢にした図の可換性を述べていない。
+開閉写像による移送と鎖の商写像との間には、二つの双対性に使う生成元の
+比という可逆な中心元が入り得る。次に、その比を必要としない比較を与える。
+
+\subsection{重複成分によるジェットの検出}
+$\mathcal V_{\mathrm{cl}}(p(t))$ と書くとき、$p(t)$ は
+左下の関数を閉開同型で左上に移したものである。
+\begin{corollary}\label{cor:cycjetsV}
+定理\ref{th:cyctransfer}の範囲で次が同型である。
+\begin{equation}\label{eq:cycjetV}
+ \kk[t]/(t^{h-\delta})\xrightarrow{\ \sim\ }
+             \ker\big(\Delta:\SH^0(X_{1,h})\to\SH^{-1}(X_{1,h})\big)
+                        /\Delta\SH^1(X_{1,h}),\qquad
+               p\longmapsto[\mathcal V_{\mathrm{cl}}(p)].
+\end{equation}
+特に $1$ は単位の類に対応する。
+\end{corollary}
+\begin{proof}
+左上の $\SH^0$ は全て $\Delta$ で消える。
+実際、開閉同型により $\BB:\HH_3(U)\to\HH_4(U)=0$ に移る。
+移送は円周複体の射から来るのでこの性質は保たれる
+\cite[命題3.6、3.7]{ZhouKD}。
+主張は $h=\delta=1$ のときは両辺が零なので明らかである。
+
+それ以外では補題\ref{lem:local}の重複成分を選ぶ。
+$F$ が非被約なら $m_i>1$ の成分を使う。
+$V$ では $t=z^{m_i}$ に可逆関数を掛けたものであり、
+$\mathfrak f_*(p\Omega)$ の通常の二形式への制限は
+符号を除いて $p\omega\bmod z^{hm_i-1}$ となる。
+従って $\ord_t p<h-\delta$ なら像は非零である。
+実際 $m_i(h-\delta-1)<hm_i-1$ はこの成分の選び方による。
+逆に $t^{h-\delta}$ の倍数の通常の二形式の像は零である。
+
+この最後の検出を開閉写像の生成元で行う。
+$\HH_3(Q)$ の元 $c_Q=\mathrm{OC}^{-1}(1)$ は
+$R\,\mathfrak f_*\Omega$ と書け、$R\in\HH^0(Q)$ は可逆である。
+補題\ref{lem:cap}により特異点圏の局所化後にもこの作用は可逆である。
+しかも、二形式の成分に限らず $\HH_3(\Dsg(V)^\natural)$ への像そのものが
+$t^{h-\delta}\mid p$ なら零である。
+実際、$p\omega$ は導来 HKR の形式次数二から来て、
+$V$ がアフィンなのでその次数では通常の二形式しか残らない。
+従って $\mathrm{OC}^{-1}(\mathcal V_{\mathrm{cl}}(p))=
+R\,\mathfrak f_*(p\Omega)$ でも局所化の核は同じである。
+補題\ref{lem:local}により $\BB\HH_2(Q)$ は局所化で消える。
+以上より下の商から局所化した空間への射は
+$1,t,\ldots,t^{h-\delta-1}$ の像で既に階数 $h-\delta$ 以上である。
+商全体の次元がこれに等しいので単射であり、式\eqref{eq:cycjetV}が従う。
+\end{proof}
+
+\subsection{次数七の一つの持ち上げ}
+
+$d=7$、$h>1$ とする。$L\in H^2(Z)/\kk[H]$ を射影三空間から引いた超平面類とする。
+$\widetilde L_U\in\HHm_1(U)$ を、$X^{(h)}$ 上の定数軌道の
+$L$ のホモトピー固定点への像を円周同変開閉同型で戻したものとする。
+これは重み零である。実際、全ての円周演算と開閉写像は
+弦や軌道の巻数を保つ。特殊化での同型に $u$ 進ろ過を使ってもよい。
+また $\mathrm{OC}^{-1}(1)=a_0\Omega$ とする。
+補題\ref{lem:volume}より $a_0\in\kk^*$ である。
+
+\begin{theorem}\label{th:cyckappa}
+次の式で一意な $p_L\in\kk[t]/(t^{h-1})$ を定める。
+\begin{equation}\label{eq:cyckappa}
+             \mathfrak f_*(\widetilde L_U)
+                     =a_0 u\,\mathfrak f_*(p_L\Omega)
+                        \qquad\text{in }\HHm_1(Q).
+\end{equation}
+注意\ref{rem:seven}の $\kappa(L)$ は、
+式\eqref{eq:cycjetV}で符号を除いて $p_L$ に対応する。
+特に $\mathrm{SD}(X_{1,h})=1$ と $p_L\in\kk^*$ は同値である。
+\end{theorem}
+
+\begin{proof}
+存在と一意性は定理\ref{th:cycf}による。
+還元した $\widetilde L_U$ は
+\cite[定理1.2]{DPDefcyc} と式\eqref{eq:oc}の加群構造から、
+体積形式で移した $T'$ の元である。
+この成分は式\eqref{eq:openrestr}の $\lambda\wedge T'$ に等しい。
+実際、$U_y$ の体積形式で見ると曲面の変形はこの成分に移り、
+$T'$ 以外には $t-10/7$ で消える一次の類がない。
+命題\ref{prop:cycambiguity}の $z_g$ を使い、
+この元を $\BB(t^h z_g)$ と書ける。
+$c=10/7$ として $g$ を $t-c$ の定数倍に取れば、
+$D(t^h(t-c)\eta)=c^h D((t-c)\eta)\ne0$ だからである。
+
+負巡回複体の完全列から、従ってある $p\in\kk[t]$ について
+\begin{equation}\label{eq:cycsplitL}
+      \widetilde L_U=\partial^-(t^h z_g)+a_0 u\,p(t)\Omega .
+\end{equation}
+三次の重み零部分が $A_0\Omega$ であることを使った。
+$\mathfrak f_*(t^h z_g)=0$ であるから、第一項は商に移せば零となる。
+ここでは $\HH_0$ への中心の作用と
+$\mathfrak f_!(t^h)=0$、接続射の自然性を使う。
+負巡回ホモロジーの上で一般の関数を掛ける操作は使っていない。
+ゆえに $p\bmod t^{h-1}=p_L$ である。
+
+今度は円周同変開閉写像で式\eqref{eq:cycsplitL}を移し、
+$u^2$ を法として Viterbo 移送を施す。
+定数軌道は通常の制限に移り、接続射は自然である
+\cite[第3.1節、命題3.6]{ZhouKD}。
+第一項を作る通常の類は、移送の積との両立性と
+$\mathcal V_{\mathrm{cl}}(t^h)=0$ により消える。
+従って第一項も移送後に消える。
+第二項には既に $u$ が掛かっているので、
+通常の移送だけが残り、結果は $u\,\mathcal V_{\mathrm{cl}}(p)$ となる。
+一方、定数軌道の代表 $c_0(L)=\delta_0 b$ から
+$(\delta_0+u\delta_1)b$ を引くと $-u\delta_1 b$ となる。
+$u$ の係数の不定性はちょうど $\Delta\SH^1$ である。
+系\ref{cor:cycjetsV}と注意\ref{rem:seven}から結論を得る。
+\end{proof}

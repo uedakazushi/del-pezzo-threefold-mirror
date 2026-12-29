@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.82　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.83　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -16,7 +16,7 @@
 
 1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、帯の幅の一様な制御と包含の同位、複数の停止の自然性、頁と安定化の同値の増強、回転の次数と Spin 構造を照合する。[重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) では対角回転と消滅弧の向きを検査する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
 2. **形式変形での HMS を調べる。** [変形稿](papers/deformations.tex) の定理 1.1 は低次数の持ち上げを課した変形を分類し、定理 1.2 はその接空間を定数軌道の像に同定する。定理 1.3 は [二形式による変形](01_research_notes.md#低次数を保つ圏の変形) に形式座標の取り替えを許した各 Artin 商での同値を与える証明案である。定理 1.4 は [トーラスの円板と局所系](papers/sections/dftori.tex) から指数関数で座標を与える。次は [標点の極限](papers/sections/dfincidence.tex) と [二出力の演算](papers/sections/dfvolume.tex) を照合し、[三形式の規格化](papers/sections/dfextension.tex) を変形方向の接続と比較する。
-3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[商関手の留数と持ち上げの不定性](papers/sections/cycresidue.tex) を用いて、[定数軌道からの写像](01_research_notes.md#円周作用の全次数と単位) を次数 7 の非自明な分岐被覆で求める。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
+3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[閉弦の移送](papers/sections/cyctransfer.tex) と [体積形式の微分](papers/sections/cycconnection.tex) を使う。次数 7 の非自明な分岐被覆に残る式 (9.4) は、[定数軌道からの写像](01_research_notes.md#商関手の留数と次数七の持ち上げ) と接続を $u^2$ を法として比較する。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
 4. **埋め込みによる生成を決める。** [高次数の全ての埋め込み](01_research_notes.md#高次数の全ての埋め込み) を参照。三重積と次数 7 の非自明な巡回被覆で、複素係数の三角生成に残る巡回群の有限性を、原点上の球面空間形の因子と巻数を捩る局所系から検討する。
 5. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
 
@@ -26,7 +26,7 @@
 |---|---|
 | [主稿 v0.44](papers/del-pezzo-threefold-mirror.tex) | 九型の HMS、解消、閉弦、切除と被覆 |
 | [変形 v0.3](papers/deformations.tex) | 低次数を保つ変形の普遍族、二形式の重みを入れた余芯の圏の HMS |
-| [円周作用 v0.2](papers/cyclic.tex) | 負巡回ホモロジー、dilation と商関手の留数 |
+| [円周作用 v0.3](papers/cyclic.tex) | 負巡回ホモロジー、dilation、商関手の留数と閉弦の移送 |
 | [Brieskorn–Pham v0.1](papers/brieskorn.tex) | 行列因子分解による低次数の再計算と全周期の最小指数 |
 | [三次の族 v0.13](papers/cubic-koszul.tex) | 族による Koszul 双対性、最小次元と三次の独立な HMS |
 | [三次の停止解除 v0.12](papers/cubic-stop.tex) | 二停止の回転、三つの挿入と三次の独立な HMS |

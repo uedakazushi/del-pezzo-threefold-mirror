@@ -1,0 +1,170 @@
+% !TeX root = ../cyclic.tex
+\section{次数七での体積形式の微分}\label{sec:cycgm}
+
+\subsection{一次での接続}
+
+$d=7,\ h>1$ とする。
+$B=\kk[\eps]/\eps^2$ とし、\cite[定理1.4、系12.4]{DPDefcyc} の
+$L$ による変形を $b=\eps$ に制限する。
+そのミラーは、曲面の式を
+\begin{equation}\label{eq:cyc7family}
+            (1+s+r)(1+qsr)+tsr=0,\qquad q=1+\eps
+\end{equation}
+で変え、同時解消を取ったものである。これを $U_B$ とする。
+特殊ファイバーで記号を省略した $U,\Omega$ を用いる。
+相対負巡回類
+\[
+                 \sigma_B=a_0\Omega_B
+                        \in\HHm_3(\Perf U_B/B)
+\]
+は、二形式で重みを付けた開閉写像のもとでの単位の逆像を
+負巡回に持ち上げたものである。
+ここで $a_0$ は特殊ファイバーでの定数と同じである。
+$\HH_{>3}(\Perf U_B/B)=0$ だから、この持ち上げは一意である。
+
+Getzler の接続については Sheridan \cite[定義3.29、付録B]{FNH}
+の規約を使う。$\partial:B\to\kk$ を $\eps$ の係数を取る導分とし、
+\begin{equation}\label{eq:cycGM}
+ G_\partial=u\nabla_\partial:
+ \HHm_i(\cA_B/B)\longrightarrow\HHm_{i-2}(\cA)
+\end{equation}
+とする。これは双対数環の自己導分を取る記法ではない。
+自由な射空間の基底を選び、構造写像を $\mu$ と書くと、
+鎖上の式は
+\[
+           u\partial - b^{1|1}(\partial\mu\mid-)
+                       -u B^{1|1}(\partial\mu\mid-)
+\]
+である。微分しない項は特殊化する。
+特に、変形を自明化してから計算すれば $u\partial$ だけでよい。
+
+この式は相対的な関手と可換である。
+実際、鎖写像の恒等式には構造式とその一回の微分しか現れず、
+\cite[定理B.2、式(72)--(76)]{FNH}
+の自然性のホモトピーも一か所を微分して他を特殊化する式である。
+従って同じ証明がこの導分にも通用する。基底を変える恒等関手にも適用する。
+ここで使う dg モデルは自由な半自由分解を取ってよい。
+具体的にスキームの制限では有限アフィン被覆とその制限で
+ベクトル束の有界複体の間の射を Čech 複体で計算できる。
+各項は $B$ 上平坦、従って自由であり、特殊化は項別に取れる。
+滑らかな相対スキームでは、相対豊富束の各冪が特殊ファイバーでも厚く生成する。
+従って関手を特殊化した後に直和因子を加えることは結果を変えない。
+両側加群による Morita 同値の場合も、半自由に置き換えた右加群の圏の中で、
+表現可能加群と、その同値による像を含む充満部分圏を用いる。
+二つの包含に自然性を適用すればよい。
+この際、射の複体は次数ごとに自由なモデルに置き換え、
+導来特殊化を取る。混合複体の同値はまず $u^N$ を法として調べ、
+全射の逆系の極限を取れば負巡回でも同値になる。
+
+\subsection{二重被覆での自明化}
+
+\begin{proposition}\label{prop:cycGM}
+上の変形で
+\begin{equation}\label{eq:cycGManswer}
+ \mathfrak f_*G_\partial(\sigma_B)=a_0 u\,\mathfrak f_*(p_7\Omega),
+ \qquad
+ p_7\equiv\frac{2(t+15)}{(10-7t)^2}\pmod {t^{h-1}}
+\end{equation}
+となる。右辺では剰余を表す多項式を任意に取る。
+\end{proposition}
+
+\begin{proof}
+補題\ref{lem:cycdiag}により、$U_y$ で $\lambda$ の係数を取り出し、
+$C=hF$ に制限すれば十分である。
+実際、像は重み零であり、式\eqref{eq:cycdiag}下段の接続射は一次で単射である。
+計算のために $C$ を含む開近傍まで縮められる。
+
+\proofstep{正則なモデル}
+一旦 $q$ を一の近傍で動かす。
+式\eqref{eq:cyc7family}は $r$ の二次式で、
+\[
+ B_s=1+(q+t)s+qs^2,\qquad
+ w=2qsr+B_s,\qquad
+ w^2=F_q(s,t):=B_s^2-4qs(s+1)
+\]
+と変形できる。$w$ は $\PP^1_s$ の $\OO(2)$ のファイバー座標である。
+この二重被覆は $t$ が有限の範囲で曲面の族そのものを与える。
+実際、\cite[補題5.1]{DPDefcyc} の解消した扇は
+$(0,1),(0,-1)$ の両方の半直線を含むので、$s$ は射になる。
+トーラス外で残るのは基点の上の切断だけである。
+トーラス内で $s,t$ を決めると $r$ の最高次係数が非零なので、
+$(s,t)$ は固有かつ準有限である。
+$w$ と無限遠での $w/s^2$ はそれぞれ整であり、正規性により延びる。
+二重被覆の側では $0,\infty$ で分岐がなく、他の点で
+$F_q=\partial_t F_q=0$ なら $B_s=0,\ s=-1$ で
+$\partial_s F_q\ne0$ である。従って移り先は滑らかである。
+有限双有理射であることから同型となる。
+トーラス上で $t$ を微分すると
+\[
+                \omega=\dd\log s\wedge\dd\log r
+                        =\dd t\wedge\dd s/w
+\]
+となる。後者も正則に延びる。
+
+\proofstep{一次の座標変換}
+$D_q=2q-7t+8$ を逆にし、次のベクトル場を取る。
+\begin{align*}
+ T &= \partial_q+v\partial_t+(a+bs+cs^2)\partial_s
+                                +(m+2cs)w\partial_w,\\
+ v &=\frac{t(5q-4t+4)}{qD_q},\qquad
+ (a,b,c,m)=\frac{1}{2qD_q}
+             \big(-3,-(q-5t+8),-q,3(q-t)\big).
+\end{align*}
+展開すると $T F_q=2(m+2cs)F_q$ である。
+無限遠で $s'=1/s,\ w'=w/s^2$ とすれば
+$T s'=-a(s')^2-bs'-c$、$T w'=(m-2b-2as')w'$ となる。
+従って $T$ は正則で、$t=0$ も保つ。
+$y$ は動かさない。$q=1$ で評価した $T$ により、
+関数 $g$ を $g|_{q=1}+\eps(Tg)|_{q=1}$ に移せば変形の自明化になる。
+これは $\eps$ を法として恒等である。
+自明化で $\Omega_B$ を引き戻すと、$\Omega$ の倍率の一次係数は
+\[
+ \left.\left(\partial_t v+b-m\right)\right|_{q=1}
+   =\left.\frac{2(3q^2+3qt+12q-2t)}{qD_q^2}\right|_{q=1}
+   =\frac{2(t+15)}{(10-7t)^2}.
+\]
+実際、$\dd t\wedge\dd s$ による項 $2cs$ は分母の $w$ からの項と相殺する。
+
+\proofstep{留数}
+式\eqref{eq:cycGM}の自然性から、開近傍での値は
+この倍率に $a_0 u\Omega$ を掛けたものである。
+最高次の持ち上げの一意性はこの開近傍でも成立する。
+重み作用と $T$ は可換であり、重み零での計算である。
+$\lambda$ を外して制限する際、$\delta=1$ であるから
+定理\ref{th:cycf}の証明中の $W_1$ には $t^{h-1}$ を法とした値だけが残る。
+これで式\eqref{eq:cycGManswer}が従う。
+\end{proof}
+
+\subsection{必要な開閉写像の比較}
+\begin{corollary}\label{cor:cycGM}
+定理\ref{th:cyckappa}の設定で、ある $\xi\in\kk^*$ について
+\begin{equation}\label{eq:cycGMcondition}
+          \mathfrak f_*\widetilde L_U
+                =\xi\,\mathfrak f_* G_\partial(\sigma_B)
+\end{equation}
+を仮定する。このとき
+\[
+ \mathrm{SD}(X_{1,h})=
+ \begin{cases}
+   1 & h=2,\\
+   2 & h\ge3 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+$p_7$ の展開は $3/10+(11/25)t+O(t^2)$ である。
+従って $t^{h-1}$ を法として非零定数になるのは $h=2$ のときだけである。
+定理\ref{th:cyckappa}と $\mathrm{SD}\le D=2$ から従う。
+\end{proof}
+
+$u$ を法とする接続は変形類との積なので、
+\cite[定理1.2、1.3]{DPDefcyc} から通常の類は符号を除いて一致する。
+しかし命題\ref{prop:cycambiguity}の通り、これでは式\eqref{eq:cycGMcondition}
+は従わない。必要なのは $u^2$ を法とする比較である。
+実際、一次の負巡回類を $u^2$ を法として調べる写像の核は
+$u^2\HHm_5(U)=0$ である。
+Pomerleano--Seidel \cite[定理6.3.5]{QFL} は
+Maurer--Cartan 元による変形と円周同変開閉写像について
+接続との両立性を証明している。
+本稿で必要な二形式による重み付けで同じ結論を使うには、
+変形の比較に加え、単位に対応する三次の類の一次変分を比較する必要がある。

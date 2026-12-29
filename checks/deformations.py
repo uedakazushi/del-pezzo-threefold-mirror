@@ -145,3 +145,27 @@ for data in permutations([(sp.Integer(1), sp.Integer(1)), (e1, s), (e2, s*r)]):
     M = sp.Matrix([[sp.cancel(x * f.diff(x) / f) for x in (s, r)] for f in (u, v)])
     assert M.det() in (-1, 1)
 print("Formal parameters: both factored discriminants and 2 + 6 + 1 labelled torus charts checked.")
+
+# A lift of the q-derivative over a neighbourhood of the marked I_2 fibre.
+# Here the coordinate w belongs to O(2) over the s-line.
+A7, B7, C7 = sp.Poly(seven + t*s*r, r).all_coeffs()
+assert A7 == q*s and sp.expand(B7 - (1 + (q+t)*s + q*s**2)) == 0 and C7 == 1+s
+F7 = sp.expand(B7**2 - 4*A7*C7)
+D7 = 2*q - 7*t + 8
+v7 = t*(5*q - 4*t + 4)/(q*D7)
+a7 = -3/(2*q*D7)
+b7 = -(q - 5*t + 8)/(2*q*D7)
+c7 = -1/(2*D7)
+m7 = 3*(q-t)/(2*q*D7)
+phi7, psi7 = a7+b7*s+c7*s**2, m7+2*c7*s
+assert sp.cancel(F7.diff(q) + v7*F7.diff(t) + phi7*F7.diff(s) - 2*psi7*F7) == 0
+assert sp.cancel(v7*nt + nq) == 0
+assert sp.cancel((-phi7/s**2).subs(s,1/s) + a7*s**2 + b7*s + c7) == 0
+assert sp.cancel((psi7 - 2*phi7/s).subs(s,1/s) - (m7-2*b7-2*a7*s)) == 0
+p7 = v7.diff(t) + phi7.diff(s) - psi7
+assert sp.cancel(p7 - 2*(3*q**2 + 3*q*t + 12*q - 2*t)/(q*D7**2)) == 0
+p7 = sp.cancel(p7.subs(q, 1))
+assert sp.cancel(p7 - 2*(t+15)/(10-7*t)**2) == 0
+assert [p7.diff(t,i).subs(t,0)/sp.factorial(i) for i in range(3)] == [
+    sp.Rational(3,10), sp.Rational(11,25), sp.Rational(469,1000)]
+print("Degree seven: derivative of the volume form, checked at finite s and infinity; jets 3/10, 11/25.")

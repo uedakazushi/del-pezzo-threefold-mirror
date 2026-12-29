@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.2}
+\newcommand{\PaperVersion}{0.3}
 \newcommand{\HHm}{\mathrm{HC}^-}
 \newcommand{\HP}{\mathrm{HP}}
 \newcommand{\BB}{\mathsf B}
@@ -38,6 +38,8 @@ Hochschild ホモロジーからのスペクトル系列の全ての微分を計
 通常の dilation が存在するのは被覆が自明で三様体の次数が五以上の場合に限る。
 鍵は、重複成分の滑らかな開集合への制限が
 Connes 作用素の像を消すことである。
+また、負の周期作用の錐から固有対象と全体の Hochschild コホモロジーを比較し、
+非自明な被覆で一枚を戻す部分領域への閉弦の移送を求める。
 \end{abstract}
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -162,12 +164,46 @@ Bhatt \cite[系4.27、注意4.29]{BhattComp} を参照されたい。
 （定理\ref{th:cycf}）。ここで $\delta$ は被約ファイバーの双対グラフの第一 Betti 数である。
 この計算から、中心の像と、次数七で定数軌道の比較に必要な情報を明らかにする。
 
+\subsection{部分領域への移送}
+二枚を除いた空間と一枚を戻した空間の間の集合としての包含では
+完全構造も次数もそのままでは合わない。
+\cite[命題10.1]{DPLaxis} では逆向きに、円環の一つの一ハンドルを切り、
+$X^{(h)}$ に完備化が $X_{1,h}$ となる部分領域を取った。
+そのセクターによる制限は、終域の同値を除いて
+ミラーの商関手 $\mathfrak f$ である。
+本稿では閉弦の Viterbo 移送を決める。
+
+\begin{theorem}\label{th:cycVintro}
+定理\ref{th:dilation}の同値と \cite[定理6.1、7.1、命題10.1]{DPLaxis} を用いる。
+$h\ge2$ または $h=1,\ d\notin\{\sixp,7\}$ なら、
+この部分領域への移送
+$\SH^*(X^{(h)})\to\SH^*(X_{1,h})$ は、
+閉開同型を通して、$\mathfrak f$ による対角の自己射の係数拡大に一致する。
+零、一次では階数 $h,2h-2$、二、三次では全射で、それ以外では零である。
+\end{theorem}
+
+根拠は二つある。Keller \cite[第4.6節]{KellDF} に従い
+負二次の作用の冪の錐を用いると、固有対象の上の比較で十分となる。
+そこでは Li \cite[命題45の証明、命題46]{LiCYexact} の閉開円板の議論を
+任意個の境界入力に適用する。第\ref{sec:cyctransfer}節で証明する。
+この方法は wrapped 圏に対する各種の制限関手の一致を必要としない。
+さらに次数七の $\mathrm{SD}$ を、二枚を除いた側の一つの負巡回類の
+$t=0$ での最初の $h-1$ 係数による判定に帰着する
+（定理\ref{th:cyckappa}）。定数軌道の標識を伴うので、
+混合複体だけの計算に含まれない。
+第\ref{sec:cycgm}節では \cite[定理1.4、系12.4]{DPDefcyc} の形式変形に対して
+体積形式の Getzler 接続の値を求める。
+これを定数軌道と比較する式\eqref{eq:cycGMcondition}のもとでは、
+次数七で $h>1$ のとき $\mathrm{SD}=1$ は $h=2$ と同値になる。
+
 \input{sections/cycmodel}
 \input{sections/cycformal}
 \input{sections/cycquot}
 \input{sections/cycopen}
 \input{sections/cycdilation}
 \input{sections/cycresidue}
+\input{sections/cyctransfer}
+\input{sections/cycconnection}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

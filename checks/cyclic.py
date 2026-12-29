@@ -198,4 +198,8 @@ if __name__ == "__main__":
                 if h*mi > 1:
                     # Vanishing threshold of Omega^2 on z^(h*mi)=0.
                     assert mi*(h-delta) >= h*mi-1 > 0
+                    if mi > 1 or delta:
+                        assert mi*(h-delta-1) < h*mi-1
+            # The chosen component detects all h-delta residues.
+            assert max((h*mi-2)//mi + 1 for mi in mult) == h-delta
     print("cyclic: 10 jet, 48 residue and 9 x 24 exact-couple, disk, open and local checks")
