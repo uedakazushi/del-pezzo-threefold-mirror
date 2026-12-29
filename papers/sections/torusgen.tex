@@ -1,0 +1,209 @@
+% !TeX root = ../lagrangians.tex
+\section{一つの三トーラスからの原点上の生成}\label{sec:torusgen}
+
+この節では $h=1$ とし、$d\ge5$ の五型を扱う。
+$F=F_d$ は $n$ 成分の輪で、$N=2n$ である。
+切れ目 $\gamma$ に対する
+\[
+  \ell\colon\cQ\longrightarrow\cS
+  \quad\text{を}\quad
+        \prod_{p\in\Sigma}\Perf(\Lambda)
+       \longrightarrow\prod_{p\in\Sigma}\Perf(\Lambda^\pm),
+  \qquad \Lambda=\kk[\beta],\quad
+     \Lambda^\pm=\kk[\beta,\beta^{-1}],\quad |\beta|=-2
+\]
+と書く \cite[定理7.1、25.1]{DPX}。
+$\mathcal K_\gamma$ で第 $p$ 成分の $\kk_p=\Lambda/(\beta)$ に移る
+対象を $K_{\gamma,p}$ とする。これは三次元球面対象である。
+
+\begin{theorem}\label{th:turngen}
+$h=1$、$d\ge5$ とする。$1+N$ 個以下の切れ目を選び、
+各切れ目について命題\ref{prop:gradedturn}の回転を取る。
+この選択は、原点上の\emph{任意の}非零対象 $C$ に対して
+\begin{equation}\label{eq:turngen}
+    \mathcal C_o
+       =\thick\big\{H_{\gamma_l}\cdots H_{\gamma_1}C
+                            \ \big|\ 0\le l\le 2n-1\big\}
+\end{equation}
+が成り立つようにできる。とくに、ある一つの閉完全次数付き三トーラスに
+一つの階数一局所系を付けたものから出発できる。
+\end{theorem}
+
+\subsection{一つの節点の取り出し}
+
+\begin{lemma}\label{lem:turnextract}
+$C\in\mathcal C$ に対して $N_p=(q_\gamma C)_p$ と置くと、
+\[
+ \Hom^*(K_{\gamma,p},C)\ne0
+       \quad\Longleftrightarrow\quad N_p\ne0
+       \quad\Longrightarrow\quad
+             K_{\gamma,p}\in\thick(C,H_\gamma C).
+\]
+\end{lemma}
+\begin{proof}
+\proofstep{二つの成分を比較する}
+$T=Rr_*C$、$N=q_\gamma C$ と書く。
+補題\ref{lem:turnpush}と式\eqref{eq:gradedturn}により
+$C,H_\gamma C$ はそれぞれ
+\[
+     (T,N,\ \ell N\simeq q_W T),\qquad
+     (T,N[2],\ \ell N[2]\simeq q_W T)
+\]
+で表される。二つの貼り合わせ同型の比は
+$[2]\ell q_\gamma\simeq\ell q_\gamma$ という関手の同型である。
+$\ell q_\gamma$ は局所化なので、これは $\cS$ の上の
+$[2]\simeq\id$ の引き戻しである。実際、局所化による前合成は
+関手の圏で充満忠実であり、直和因子を加えても同じである。
+
+各成分の $\Lambda^\pm$ の上でこの同型は
+$a_p\beta$、$a_p\in\kk^*$ による乗法である。
+各対象がこの自由加群のシフトの有限直和だから、偶シフトとの整合性と
+自然性により、ホモトピー圏での各対象上の値も同じ乗法である。
+従って
+\[
+      \id_T,\qquad
+      \bigoplus_p(a_p\beta)\colon N[2]\longrightarrow N
+\]
+は $\cS$ で貼り合わせ同型と可換となる。
+引き戻し圏の射にはこの可換性を与えるホモトピーを一つ取ればよく、
+$H_\gamma C\to C$ という射を得る。
+全ての $C$ に対するホモトピーの同時選択を必要としない。
+
+\proofstep{錐}
+この射の錐は $\mathcal K_\gamma$ に属し、
+$q_\gamma$ による像は成分ごとに
+$N_p\otimes^{\mathbf L}_\Lambda\kk$ である。
+これは $\kk$ の有限複体を $\Lambda$ 加群としたものである。
+$N_p\ne0$ ならこの複体は非零である。
+実際、$\beta\colon N_p[2]\to N_p$ が同型なら、
+完全 $\Lambda$ 加群のコホモロジーが上に有界なことから $N_p=0$ となる。
+従って錐の直和因子として $K_{\gamma,p}$ のシフトが得られる。
+
+また引き戻しでの射の式により
+\begin{equation}\label{eq:detector}
+   \RHom(K_{\gamma,p},C)\simeq\RHom_\Lambda(\kk,N_p)
+      \simeq \big(\kk\otimes^{\mathbf L}_\Lambda N_p\big)[-3].
+\end{equation}
+最後は $\Lambda[2]\xrightarrow{\beta}\Lambda$ による自由分解の双対である。
+これで非消滅の同値も分かる。
+\end{proof}
+
+\subsection{異なる切れ目の間の射}
+
+定理\ref{th:origin}の証明の最後で取った
+$\gamma_0,\delta_1,\ldots,\delta_N$ を用いる。
+$K_p=K_{\gamma_0,p}$ と書き、各 $\delta_a$ で選んだ対象を
+$L_a$ と書く。従って $L_a$ はある $K_{\delta_a,p'}$ であり、
+シフトを除き $B_{\gamma_0}L_a=V_a$ である。
+$\gamma_0$ の表示に戻して、$GE_a$ の特異点圏での二つの非零成分を
+$p_a,q_a$ とする。
+
+\begin{lemma}\label{lem:turngraph}
+頂点 $p\in\Sigma$ と辺 $a=\{p_a,q_a\}$ からなる多重グラフは連結である。
+$p=p_a$ または $p=q_a$ のとき
+\[
+           \Hom^*(K_p,L_a)\ne0,\qquad \Hom^*(L_a,K_p)\ne0
+\]
+が成り立つ。
+\end{lemma}
+
+\begin{proof}
+\proofstep{二つの端}
+$\gamma_0$ の表示で、命題\ref{prop:origincrit}の証明より
+$Rr_*L_a\simeq j_*GE_a$ である。シフトは省略する。
+$x=0$ による $k\colon F\times\AAf^1_y\to W$ と射影 $\pr$ を使えば
+\[
+    j_*GE_a\simeq
+      \Cone\left(k_*\pr^*GE_a\xrightarrow{\,y\,}k_*\pr^*GE_a\right).
+\]
+$k_*\pr^*$ は \cite[定理25.1の証明]{DPX} の
+Knörrer 同値を誘導する。従ってこの矢の両端は
+$\cS$ で $p_a,q_a$ にちょうど一本ずつの自由加群のシフトを持つ。
+$y$ はそこで零である。実際、各成分で次数零の自己射はスカラーである。
+$\lambda\in\kk^*$ に対して $y-\lambda$ の錐は特異点を避けた台を持ち
+完全だから、これらのスカラーはどの非零値でもない。
+従ってこの二つの成分で $\ell q_{\gamma_0}L_a$ は非零である。
+式\eqref{eq:detector}と固有台での三次元 Serre 双対性を使えばよい。
+
+\proofstep{連結性}
+$\cS$ を $\Dsg(F)^\natural$ と同定する。
+$F$ の輪に向きを付け、各節点で後続の枝の加群を
+$K_0(\Perf(\Lambda^\pm))=\ZZ$ の正の生成元に選ぶ。
+他方の枝はそのシフトである。従って
+$G_0(F)\to K_0(\cS)=\ZZ^\Sigma$ は
+各成分上の一般階数から隣り合う二成分の差を取る写像である。
+実際、成分の構造層でこの式になり、点の層は
+滑らかな点では完全、節点では二枝の和のシフトに移る。
+これらは $G_0(F)$ を生成する。
+写像の像は全座標の和が零の格子である。
+
+他方、$[GE_a]$ は $G_0(F)$ を生成する
+\cite[定理11.11]{DPX}。これは定理\ref{th:propk}の証明で
+$K_0(\cD)\to G_0(F)$ の全射性を使っても分かる。
+各像は二座標だけが非零で、どちらも絶対値一なので、
+符号を除き $e_{p_a}-e_{q_a}$ である。
+辺の差が座標和零の格子を張ることから連結性が従う。
+\end{proof}
+
+\begin{proof}[定理\ref{th:turngen}の証明]
+定理\ref{th:origin}によって $K_p,L_a$ は $\mathcal C_o$ を厚く生成する。
+従って $0\ne C\in\mathcal C_o$ に対し、少なくとも一つの
+$K_p,L_a$ から $C$ への次数付き射が非零である。
+全て零なら $C$ 自身からの射も零となるからである。
+補題\ref{lem:turnextract}によって、この一つは
+$C$ とその一回の回転から取り出せる。
+
+次に補題\ref{lem:turngraph}の各辺の中点に $L_a$ を置き、
+元の頂点に $K_p$ を置く。隣り合う二対象の間に両向きに非零の射がある。
+既に得た対象と、それを隣の頂点の切れ目で回転した対象を使って、
+補題\ref{lem:turnextract}をもう一度適用する。
+長さ $l$ 以下の回転の積から作った対象を一回回すと、
+長さ $l+1$ 以下の積の厚い包に入る。
+従ってグラフの距離に沿って全て得られる。
+この細分したグラフの直径は $2n-2$ 以下である。
+実際、最短路では元の頂点は高々 $n$ 個であり、
+端が中点ならそこから遠い方の元の頂点を通れない。
+両端が中点でも同じ議論で少なくとも一つの元の頂点が省かれる。
+これで式\eqref{eq:turngen}を得る。逆の包含には補題\ref{lem:turnpush}を使う。
+
+出発点となる三トーラスは次のように取る。
+\cite[定理37.1、第38節]{DPX} の分解で、次の二因子を
+それぞれ $A$ と $B$ に振り分け、残りを任意に割り当てる。
+$\iota$ は原始三乗根である。
+\[
+\begin{array}{c|cc|c}
+ \text{型}&A\text{ の因子}&B\text{ の因子}&(s,t)\\\hline
+ 5,\sixf&1+s&1+t&(-1,-1)\\
+ \sixp&1+s+t&1+s^{-1}+t^{-1}&(\iota,\iota^2)\\
+ 7&1+s+t&1+(st)^{-1}&(s_0,-1/s_0),\quad s_0^2+s_0-1=0\\
+ 8&s+t&1+(st)^{-1}&(1,-1)
+\end{array}
+\]
+局所系の第三座標は $1$ としてよい。ここで $s,t$ はトーラスの指標座標である。
+両因子が消えるので \cite[定理34.1、補題34.4]{DPX} より
+中心の $x,y$ がともに零で作用する。完全性により自己 Floer コホモロジーは
+三トーラスのコホモロジーだから、この対象は原点上で非零である。
+回転の積は実際の三トーラスと階数一局所系を保つ。
+\end{proof}
+
+\begin{corollary}\label{cor:allcompact}
+九型全て、全ての $h\ge1$ について複素係数で
+\begin{equation}\label{eq:allcompact}
+        \mathcal F(X^{(h)})=\Cat(X^{(h)})_{\mathrm{prop}}
+                           \simeq\Perf_{\mathrm{prop}}(U_{d,h}).
+\end{equation}
+生成に用いる埋め込みの位相型は $S^3,\ S^2\times S^1,\ T^3$ の
+三種類で足り、局所系は階数一でよい。
+\end{corollary}
+\begin{proof}
+原点の外には定理\ref{th:annulargen}を使う。
+原点には $h\ge2$ または $d\le4$ なら定理\ref{th:origin}の三球面、
+その他では定理\ref{th:turngen}の三トーラスを使う。
+\end{proof}
+
+型 $\sixp,7$ で $h=1$ の場合にも式\eqref{eq:allcompact}が成り立つが、
+球面対象 $K_{\gamma,p}$ が三球面で実現されることはない。
+また系\ref{cor:nogeomkernel}によれば、これらを
+$\mathcal K_\gamma$ 内部の部分多様体で生成することもできない。
+補題\ref{lem:turnextract}では、一般にこの核の外にある二対象の間の
+射を取り、その錐の直和因子を使う。

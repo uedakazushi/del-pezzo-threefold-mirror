@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.6}
+\newcommand{\PaperVersion}{0.7}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -36,10 +36,11 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 さらに超平面束の正則ファイバーでは、消滅球面に二方向の
 閉完全二トーラスと局所系を加えると固有対象を厚く生成する。
 これを正則円環上で使い、さらに基底での異なる切れ目を組み合わせて
-中心の原点上を扱う。その結果、二枚の補集合の七型と、
-切断の比の二次以上の任意の巡回被覆の九型で、
-閉完全次数付きラグランジュと局所系により
-全固有対象を厚く生成する証明案を得る。
+中心の原点上を扱う。次数五以上の二枚の補集合では、円板の境界の
+次数付き回転を用い、一つの三トーラスと階数一局所系から
+原点上の全体を厚く生成する。その結果、二枚の補集合と
+切断の比の任意の巡回被覆の全九型で、閉完全次数付きラグランジュと
+階数一局所系により全固有対象を厚く生成する証明案を得る。
 原点上の三球面による三角生成については、二節点の分裂が
 かえって生成の障害となる二つの型を与える。
 \end{abstract}
@@ -132,15 +133,23 @@ thimble との交点数を用いる。逆に消滅路を一周させて二倍を
 一方で消える対象が他方では元の消滅二球面まで復元することがある。
 定理\ref{th:origin}でこの現象を用いて、有限個の切れ目から
 原点上の全体を厚く生成する。
-とくに系\ref{cor:compactX}で、二枚の七型と、巻数による被覆の次数が
-二以上なら全九型で、コンパクトな深谷圏と全固有対象との一致を得る。
-$h=1$ の型 $\sixp,7$ での一致は未解決である。
+系\ref{cor:compactX}では、$h=1$ の型 $\sixp,7$ を除くと
+この生成を実際の部分多様体で実現できる。
 さらに原点上の代数的 $K$ 理論を分裂させ（定理\ref{th:originK}）、
 一周分の $hN$ 個の三球面による生成の際に、直和因子を取る必要性を
 全型で定量化する（定理\ref{th:origintri}）。
 生成系を増やすとこの障害が消える場合を定理\ref{th:trianX}で決める。
 型 $\sixp,7$ の $h\ge2$ では、全ての三球面を使って
 三角生成できることと、係数体上で二節点が共役であることが同値になる。
+
+型 $\sixp,7$ の $h=1$ では三球面が存在せず、この方法は使えない。
+そこで円板の境界の回転を、停止を外すと $[2]$ が残り、
+解消からの押し出しを変えない自己同値として用いる。
+定理\ref{th:turngen}では次数五以上の全ての型について、
+原点上の任意の非零対象から、有限個の回転によって
+原点上の全体を厚く生成する。この出発点に二つの円板ポテンシャルの
+共通零点を使うことで、系\ref{cor:allcompact}で全九型とその全被覆について
+コンパクトな深谷圏と全固有対象との一致を得る。
 
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
@@ -177,6 +186,13 @@ Coates--Corti--Galkin--Kasprzyk \cite{CCGK} の二つの周期係数により、
 一つの格子上でその階数と次数を測り、二つの独立な類が
 既約ファイバー上で十分であることを導く。
 
+停止を一周する操作と球面関手の関係は
+Sylvan \cite[定理1.3、第4.2節]{Sy} が調べている。
+本稿の命題\ref{prop:gradedturn}では停止上で次数付きの恒等に補正し、
+その外側の円環まで延長する。停止解除後のシフトとミラーの
+押し出しの保存を比較することで、幾何的な回転から
+一つずつの節点の球面対象を取り出す。
+
 \input{sections/augmentation}
 \input{sections/galois}
 \input{sections/closedlag}
@@ -194,6 +210,8 @@ Coates--Corti--Galkin--Kasprzyk \cite{CCGK} の二つの周期係数により、
 \input{sections/origin}
 \input{sections/origink}
 \input{sections/triangles}
+\input{sections/rotation}
+\input{sections/torusgen}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
