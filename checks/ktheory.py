@@ -3,6 +3,7 @@ from itertools import product
 from math import comb, gcd
 
 from sympy import Matrix, Poly, ZZ, eye, factor_list, kronecker_product, zeros
+from sympy import cancel, discriminant, symbols
 from sympy.matrices.normalforms import smith_normal_form
 
 from fibres import intersections
@@ -293,7 +294,35 @@ def check_sign_and_edge():
             [0, 1] if m == 2 else [0])
 
 
+def check_two_points():
+    """Eliminate r from both moving probes. This does not test Floer theory."""
+    a, b, c, d, e, s, t, u, z = symbols('a b c d e s t u z')
+    poly6 = e*d*s**2 + (1-e-c*d)*s + c
+    poly7 = s**2 - c*s + 1/d
+    assert cancel((s + t - d*s*t).subs(t, c-e*s) - poly6) == 0
+    assert cancel((1/d-s*t).subs(t, c-s) - poly7) == 0
+    for poly, beta, special, disc, offdiag in (
+            (poly6, b*z-1, -3, e*(e-4), c-e*s),
+            (poly7, b*z-e, 5, 1+4/e, c-s)):
+        sigma = -poly.coeff(s, 1)/poly.coeff(s, 2)-s
+        assert cancel(poly.subs(s, sigma) - poly) == 0
+        assert cancel(sigma.subs(s, sigma) - s) == 0
+        assert cancel((sigma-offdiag).subs({c: -1, d: -1, e: 1})) == 0
+        delta = discriminant(poly.subs({c: a/z-1, d: beta}), s)
+        assert cancel(delta.subs({a: 0, b: 0}) - disc) == 0
+        assert disc.subs(e, 1) == special
+    assert cancel(discriminant(poly6, s) - ((c*d-1-e)**2-4*e)) == 0
+    # Fibre of u(z)=(a/z-1)(bz-1) and its branch values.
+    fib = cancel(z*((a/z-1)*(b*z-1)-u))
+    assert cancel(discriminant(fib, z) - ((u-1-a*b)**2-4*a*b)) == 0
+    # The second graph contains the exceptional line. Its local defining
+    # equations differ by -c times the nonconstant transition coordinate t.
+    assert cancel((t*x-c*t*y) - (-c*t)*(y-x/c)) == 0
+
+
 if __name__ == "__main__":
+    check_two_points()
+    print("Both torus discriminants, branch polynomials and graph sign verified.")
     check_sign_and_edge()
     cyclic_pairing()
     print("Intersection cokernels for I_2 and index-two sublattices verified for h<=16.")
