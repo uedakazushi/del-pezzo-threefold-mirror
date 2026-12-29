@@ -1,5 +1,6 @@
 """Finite discriminants, Kodaira--Spencer numerator, and selected fibres."""
 import sympy as sp
+from sympy.matrices.normalforms import smith_normal_form
 
 x, y, w = sp.symbols("x y w")
 
@@ -86,8 +87,54 @@ def check_nodes():
     print("Split h=2: opposite changes of parameter at the two nodes verified.")
 
 
+def check_polygons():
+    # On the resolved I_(2s), use independent formal exponents for
+    # the 2s marked line bundles and the 2s smoothing coefficients.
+    for s in (2, 4, 8, 16, 32, 64):
+        n = 2*s
+        rows = sp.zeros(n, 2*n)
+        for i in range(n):
+            rows[i, (i-1) % n] += 1
+            rows[i, i] -= 2
+            rows[i, (i+1) % n] += 1
+            rows[i, n+i] += 1
+            rows[i, n+(i+1) % n] -= 1
+        degree = rows[:, :n]
+        diagonal = smith_normal_form(degree, domain=sp.ZZ).diagonal()
+        assert sorted(map(abs, diagonal)) == [0] + [1]*(n-2) + [n]
+
+        # The lift of the order-n degree class has n-th multiple
+        # equal to the inverse product of all smoothing coefficients.
+        coeff = sp.Matrix([0] + list(range(1-n, 0)))
+        lift = sp.zeros(1, 2*n)
+        lift[0, 1], lift[0, 0], lift[0, n+1] = 1, -1, -1
+        product = sp.zeros(1, n).row_join(sp.ones(1, n))
+        assert coeff.T * rows == n*lift + product
+
+        # Reverse the circle. Action on glued units includes inversion.
+        rev = [(-i) % n for i in range(n)]
+        signs = [n+(1-i) % n for i in range(n)]
+
+        def reverse(line):
+            return line[:, rev].row_join(-line[:, signs])
+
+        assert reverse(rows) == rows[rev, :]
+        assert lift + reverse(lift) == rows[0, :]
+        # Rotation by an s-th root moves the i-th point by its i-th power.
+        power = sp.Matrix(list(range(n)) + [0]*n)
+        assert all(t % s == 0 for t in rows*power)
+        assert (lift*power)[0] == 1
+        assert (reverse(lift)*power)[0] % s == s-1
+
+    # K=Q(zeta_60) in the h=5 example contains fourth but not eighth roots.
+    assert sp.totient(120) == 2 * sp.totient(60)
+    print("I_(2s): degrees, lifted relation, reflection and rotation checked",
+          "for s=2,4,...,64. The h=5 example needs only s=8.")
+
+
 def main():
     check_nodes()
+    check_polygons()
     for (degree, parameter), factors in fibres.items():
         assert sp.expand(polynomials[degree] + parameter*x*y - factors) == 0
     for degree, polynomial in polynomials.items():

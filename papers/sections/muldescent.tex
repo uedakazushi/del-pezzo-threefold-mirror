@@ -1,0 +1,141 @@
+% !TeX root = ../multiple.tex
+\section{回転を使った平方類の降下}\label{sec:muldescent}
+
+\begin{proposition}\label{prop:muloddall}
+$h\ge3$ が奇数で、$\SG(hF)\simeq\SG(hF')$ とする。
+$k$ の平方類として $a(Y)=a(Y')$ が成り立つ。
+\end{proposition}
+
+\begin{proof}
+\proofstep{体の準備}
+命題\ref{prop:mulmodels}により二つの近傍を三次曲線の族によって実現し、
+補題\ref{lem:mulspread}により同値を有限生成部分体に降ろす。
+この部分体で示せば十分なので、初めから $k$ を $\QQ$ 上有限生成とする。
+$\Delta(F)=\Delta(F')$ は命題\ref{prop:mullattice}から従う。
+従って命題\ref{prop:mulshear}での符号 $\omega$ は両側で同じである。
+
+$K=k(\mu_h)$ とする。$K$ に含まれる二冪位数の一の根は有限個である。
+実際、超越基底を選べば $K$ は有理関数体上有限であり、その中に含まれる
+円分体の有理数体上の次数はこの有限拡大の次数を超えない。
+$K$ の二冪位数の一の根が全て $s/2$ 乗で一となるように、
+十分大きな二の冪 $s$ を選ぶ。
+$N=2s$ とする。$\lambda,\lambda'$ は式\eqref{eq:mulprod}の元とする。
+
+\proofstep{枝の回転}
+命題\ref{prop:mulcompare}を $d=sh$ として適用し、
+式\eqref{eq:multors}の二群の間に移す。
+得られる同型 $\Psi$ は $\mu_h,\mu_s$ 両方の回転と可換であり、
+\begin{equation}\label{eq:mulconj}
+       \Psi\gamma=\delta_\gamma^{-1}\gamma\Psi,\qquad
+       \delta_\gamma=\gamma b_0/b_0,\qquad b_0^{sh}=c\in k^\times
+\end{equation}
+を満たす。ここで $\delta_\gamma$ は $z$ の回転の倍率でもある。
+
+$\gamma\in\Gal(\kb/K)$ とする。最大可除部分群
+$\mu_{2^\infty}\otimes W_2$ 上で、$\gamma$ は両側ともに
+二進円分指標に $\omega$ を掛けたスカラーとして作用する。
+この部分群は群の同型によって保たれ、スカラーはその同型と可換である。
+従って式\eqref{eq:mulconj}から $\delta_\gamma$ はここで自明に作用する。
+$\mu_s$ は自明に作用し、$\mu_h$ は忠実に作用するから
+$\delta_\gamma\in\mu_s$ である。実際、$W_2$ は和が零の正則表現の部分であり、
+$h\ge3$ の非自明な回転は基底ベクトルの差を全て保つことはできない。
+この相違は十分高い二冪の剰余でも見える。
+
+$h u\equiv1\bmod s$ となる整数 $u$ を取る。
+この $\gamma$ では $\delta_\gamma=\delta_\gamma^{hu}$ だから
+\[
+            \delta_\gamma=\frac{\gamma(b_0^{hu})}{b_0^{hu}},
+        \qquad (b_0^{hu})^N=c^{2u}.
+\]
+従って式\eqref{eq:mulshear}で標的の作用を
+$\delta_\gamma^{-1}\gamma$ に取り替えることは、
+$\rho'$ を $\rho'/b_0^{hu}$ に取り替えることに等しい。
+つまり標的の $\lambda'$ の代わりに $\lambda'c^{-2u}$ を使えばよい。
+
+\proofstep{解消した一つの枝の回転}
+$\Psi$ を $N$ 捩れに制限する。
+$\mu_N$ の生成元 $\zeta$ を固定し、その指数で第一成分を書き、
+第二成分を命題\ref{prop:mulshear}の $d$ の係数で書く。
+$W_2$ の同じ基底を両側で使う。
+最大可除部分群の $N$ 捩れが保たれるため、
+$\Psi$ と $\xi=\zeta^2\in\mu_s$ の行列は
+\[
+        \Psi=\begin{pmatrix}A&B\\0&D_0\end{pmatrix},\qquad
+        \xi=\begin{pmatrix}1&2\\0&1\end{pmatrix}
+                      \quad\bmod N
+\]
+となる。各ブロックの大きさは $h-1$ で、スカラーは単位行列の倍を表す。
+特に $A,D_0$ は可逆であり、二つの行列の可換性から
+\begin{equation}\label{eq:mulblocks}
+                         A=D_0\pmod s
+\end{equation}
+を得る。
+
+$\chi_N$ を $N$ を法とする円分指標とする。
+$\zeta^{\kappa_N(a)(\gamma)}=\gamma(a^{1/N})/a^{1/N}$
+という規約で、一つずつ根を選び、$s$ ではそれを二乗して使う。
+標的には上述の取り替えた根を用いる。
+命題\ref{prop:mulshear}の二つの Galois 行列から共通の符号を除くと
+\[
+   \begin{pmatrix}\chi_N&\kappa_N(\lambda)\\0&1\end{pmatrix},
+   \qquad
+   \begin{pmatrix}\chi_N&\kappa_N(\lambda'c^{-2u})\\0&1\end{pmatrix}
+\]
+となる。$\Psi$ はこれらを交絡する。
+右上のブロックを比較して式\eqref{eq:mulblocks}を用いると、
+\begin{equation}\label{eq:mulkummer}
+ \big(\kappa_s(\lambda)-\kappa_s(\lambda'c^{-2u})\big) I_{h-1}
+                      =(\chi_s-1) A^{-1}B\quad\bmod s .
+\end{equation}
+ここで $B$ は $\gamma$ に依存しない。
+対角の一つの成分を取ると、左辺は余境界となる。
+すなわち、二つの $s$ 乗根の比を、右辺の行列の対応する指数の
+$\zeta^2$ の冪で割れば、$\Gal(\kb/K)$ によって固定される。
+よって
+\[
+                      \lambda c^{2u}/\lambda'=b_1^s
+                              \qquad(b_1\in K^\times)
+\]
+である。
+
+\proofstep{元の体の平方根}
+任意の $\gamma\in\Ga$ に対し、$K/k$ は Galois 拡大なので
+$\gamma b_1/b_1$ は $K$ の元であり、その $s$ 乗が一である。
+$s$ の選び方により $(\gamma b_1/b_1)^{s/2}=1$ であるから
+$b_1^{s/2}\in k^\times$ である。
+従って $\lambda/\lambda'$ は $k$ で平方となる。
+式\eqref{eq:mulprod}により結論を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{th:mul}の証明のまとめ]
+まず $h$ は命題\ref{prop:mullattice}の捩れ部分の指数で決まる。
+節点の置換は命題\ref{prop:mullattice}、偶数のときの必要性は
+第\ref{sec:mulsquare}節と定理\ref{th:mulflip}、
+奇数のときの必要性は命題\ref{prop:muloddall}による。
+二つの平方類が等しい場合の十分性は命題\ref{prop:mulmodels}により、
+厚みを付けた曲線そのものが同型になることから従う。
+残る符号の違いは定理\ref{th:mulflip}で実現した。
+\end{proof}
+
+\begin{corollary}\label{cor:mulraw}
+$h\ge2$ とする。直和因子を加える前の増強付き三角圏
+$\Dsg(hF)=\Db(hF)/\Perf(hF)$ が準同値であるための必要十分条件は、
+$\Delta$ と $a$ の両方が等しいことである。
+\end{corollary}
+\begin{proof}
+十分性は命題\ref{prop:mulmodels}による。
+必要性については、直和因子を加えると森田同値となるので
+定理\ref{th:mul}から、$h=2$ で節点が分裂する場合だけを考えればよい。
+このとき $\OO_{C_1}$ は直和因子を加える前からある。
+従ってその像は、相手の $D'$ 上の有界連接複体で表される。
+幾何学的な係数に拡大した後にも二節点での長さの差は等しい。
+もとの類は $r$ で、Euler 形式は同値で保たれるから、
+相手の格子での像は $\pm(1,1)$ である。
+従って命題\ref{prop:mulfirst}の二等分の議論を $k$ 上で使え、
+$a(Y)=a(Y')$ を得る。
+\end{proof}
+
+ここで準同値とは、全射複体の上で擬同型を誘導し、
+ホモトピー圏の上で本質的全射となる関手のジグザグを指す。
+特に式\eqref{eq:mulintro2}で平方類の符号だけが異なるときは、
+直和因子を加えた後に初めて同値となる。

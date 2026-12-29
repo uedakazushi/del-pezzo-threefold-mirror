@@ -1,0 +1,142 @@
+% !TeX root = ../multiple.tex
+\section{多角形の線束と三つの作用}\label{sec:mulpolygon}
+
+\subsection{平滑化係数の積}
+$G_i$ に座標 $X_i$ を取り、前の成分との交点を零、次の成分との交点を
+無限遠とする。曲面と混同しないよう、この節では $X_i$ は
+座標を表し、解消曲面を $\widetilde Y$ と書く。
+$G_0$ と $G_s$ では、補題\ref{lem:mulproduct}の座標 $u,v$ を用いて
+$X_0=1/u,\ X_s=v$ とする。
+隣接する二成分 $G_{i-1},G_i$ の節点で、$w$ の二次の項を
+\[
+                 \lambda_i\, (1/X_{i-1})X_i
+\]
+と書く。両方の接座標は、もう一方の成分で零とする規約である。
+
+\begin{lemma}\label{lem:mulcycle}
+$\mu_s$ の元 $\xi$ が $X_i$ を $\xi^i X_i$ に移し、
+節点を保つ Galois 元が各座標を保つように取れる。
+もとの二節点を交換する元があれば、これは
+$G_i$ を $G_{-i}$ に移し、座標を反転する。
+このとき $\lambda_i$ は $\lambda_{1-i}$ に移る。さらに
+\begin{equation}\label{eq:mulprod}
+               \lambda:=\prod_{i\in\ZZ/N}\lambda_i=a_pa_q
+\end{equation}
+であり、$\lambda$ の平方類は $a(Y)$ である。
+\end{lemma}
+\begin{proof}
+最初の節点の上で、前節の局所式 $w^s=a_p xy$ を使う。
+$x$ と $y$ の二成分上での一次項は $1/X_0$ と $X_s$ である。
+鎖上で $1\le i<s$ に対し $w^i/x$ は $G_i$ 上の座標になる。
+実際、$G_{i-1}$ と $G_i$ の交点付近のパラメーターは
+\[
+            x/w^{i-1},\qquad w^i/x
+\]
+で、積は $w$ である。これは最初と最後の二チャートで直接確認でき、
+間のチャートでは $x/w,y/w,s-2$ に同じ式を使って帰納する。
+各成分の他端のパラメーターはこの座標の逆数である。
+最後の $w^s/x=a_p y$ より、鎖の $s$ 個の係数の積は $a_p$ である。
+二つ目の鎖を $G_s$ から $G_0$ に向けて同様に扱えば積は $a_q$ となる。
+座標を途中で定数倍しても隣接する二つの係数の変化は相殺する。
+
+回転の主張は $w^i/x$ から従い、二つ目の鎖でも $\xi^s=1$ により同じである。
+節点が共役のときは第一の鎖で座標を選び、第二の鎖ではその共役の逆数を取る。
+これで Galois 作用も指定通りになる。反転のときは二接座標が入れ替わるから
+係数は $\lambda_{1-i}$ に移る。最後に補題\ref{lem:mulproduct}を使う。
+\end{proof}
+
+\subsection{垂直線束の関係}
+$Q_i$ を $X_i=1$ で定める点とし、$e_i$ をその線束の類とする。
+この節での添字は常に $\ZZ/N$ に属する。
+多重次数が零の線束には、$G_{i-1}$ から $G_i$ への
+ファイバーの同一視の倍率の積で $\kb^\times$ の座標を入れる。
+すなわち、前の成分の枠が次の成分の枠の何倍になるかを取る。
+各成分上の枠の定数倍による変化が相殺される。
+これで
+\[
+        \Pic G=\left(\bigoplus_i\ZZ e_i\right)\oplus\kb^\times
+\]
+となる。実際、各成分上で線束は次数で決まり、全ての倍率のうち
+最後の一つを除いて枠の変更で一にできる。
+第二項の元を $\langle b\rangle$ と書き、
+$\langle b\rangle+\langle c\rangle=\langle bc\rangle$ とする。
+
+\begin{lemma}\label{lem:mulvert}
+垂直な線束は次の式で表される。
+\begin{equation}\label{eq:mulvert}
+      \OO_{\widetilde Y}(G_i)|_G
+         = e_{i-1}-2e_i+e_{i+1}+
+                           \langle \lambda_i/\lambda_{i+1}\rangle .
+\end{equation}
+$P_s$ の中で
+\[
+                 b=e_1-e_0-\langle\lambda_1\rangle
+\]
+とおくと
+\begin{equation}\label{eq:mulrel}
+                       N b=-\langle\lambda\rangle .
+\end{equation}
+$P_s$ は $\ZZ e_0$、$\ZZ b$ と $\kb^\times$ を
+この一つの関係で割ったものである。
+\end{lemma}
+\begin{proof}
+$G_i$ 上では $w$ の乗法で二つの節点の負の因子の束に同定する。
+両隣では交点の正の因子の束に同定する。
+$G_i$ とその両隣において、点 $Q_j$ による同じ次数の束からの同型には、
+順に次の関数を掛ける。
+\[
+ \frac{X_i}{(X_i-1)^2},\qquad X_{i-1}-1,\qquad
+                                      \frac{X_{i+1}-1}{X_{i+1}} .
+\]
+$G_i$ 上の関数は零と無限遠で一次の係数がともに一である。
+節点 $i$ では補題\ref{lem:mulproduct}と同じ局所枠により
+$\lambda_i$ が寄与し、次の節点では $\lambda_{i+1}^{-1}$ が寄与する。
+両隣での二関数から出る負号は、前者の零と後者の零で一つずつである。
+よって積は式\eqref{eq:mulvert}の通りになる。
+
+$d_i=e_i-e_{i-1}$ とおく。
+垂直線束を割ると、式\eqref{eq:mulvert}から
+$d_{i+1}-\langle\lambda_{i+1}\rangle=d_i-\langle\lambda_i\rangle$
+である。全てが $b$ に等しく、$\sum_i d_i=0$ により
+式\eqref{eq:mulrel}を得る。逆に $e_0$ と全ての $d_i$ には、
+もとの自由な群でこの和以外の関係はないので主張が従う。
+\end{proof}
+
+\subsection{回転と Galois 作用}
+$\omega\colon\Ga\to\{1,-1\}$ をもとの二節点の置換の符号とする。
+$P_s$ の二冪捩れの最大可除部分群は
+$\mu_{2^\infty}=\bigcup_j\mu_{2^j}(\kb)$ であり、
+これを割った群は $\ZZ/N$ となる。
+$\rho^N=\lambda$ として $d=b+\langle\rho\rangle$ とおくと、
+式\eqref{eq:mulrel}により $d$ は位数 $N$ である。
+
+\begin{proposition}\label{prop:mulshear}
+$P_s[N]=\mu_N(\kb)\oplus(\ZZ/N)d$ である。
+元を $\langle x\rangle+j d$ と書くと、三つの作用は次の通りとなる。
+\begin{equation}\label{eq:mulshear}
+ \begin{aligned}
+  \gamma(\langle x\rangle+j d)&=
+      \omega(\gamma)\left(\left\langle
+                \gamma(x)(\gamma\rho/\rho)^j\right\rangle+j d\right),\\
+  \xi(\langle x\rangle+j d)&=\langle x\xi^j\rangle+j d
+                               &&(\xi\in\mu_s).
+ \end{aligned}
+\end{equation}
+さらに式\eqref{eq:multors}の $\mu_h$ は $W_2$ の枝の番号を回転する。
+\end{proposition}
+\begin{proof}
+最大可除部分群と位数は補題\ref{lem:mulvert}の表示から従う。
+輪の向きの反転は、貼り合わせの倍率の積を逆元に移す。
+節点を交換する $\gamma$ については
+\[
+           b+\gamma b=e_1+e_{-1}-2e_0+
+                               \langle\lambda_0/\lambda_1\rangle=0
+\]
+が式\eqref{eq:mulvert}である。交換しない元は $b$ を保つ。
+従って $\gamma$ の式を得る。
+回転 $\xi$ は $\Pic^0$ に自明に作用し、
+$Q_1$ を座標 $\xi$ の点に、$Q_0$ をそれ自身に移す。
+$G_1$ 上で $(X_1-1)/(X_1-\xi)$ を用いると、この点の移動は
+倍率の積に $\xi$ を掛けることになる。実際、零と無限遠での値は
+それぞれ $1/\xi,1$ である。以上で回転の式も得られた。
+\end{proof}
