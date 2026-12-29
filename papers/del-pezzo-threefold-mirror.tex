@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.50}
+\newcommand{\PaperVersion}{0.51}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -158,6 +158,12 @@ Ganatra--Pardon--Shende \cite{GPS} の降下と Sylvan \cite{Sy} の球面性に
 一つの円板に対する関手が残る（第\ref{sec:pencil}節）。
 二分割を繰り返すときは外部の頁を無限遠の停止として保ち、
 切断壁を持つ模型に戻す比較を式\eqref{eq:gpscompare}で同時に行う。
+三次型の別稿 \cite{TriStop} の三つの商の方法と、二つの停止を交換する
+Sylvan の方法を合わせ、本稿で用いる球面性の証明も記した。
+挿入の像が円板の圏を生成するとの仮定を置かず、
+両随伴とその標準比較を二停止の圏から求める（補題\ref{lem:swapadj}）。
+一周後に残る作用はまず帯の上で計算し、
+原始形式の変化を伴う場合を含めて頁の標識と比較する（命題\ref{prop:bandmon}）。
 低次数に現れる有限回転では、安定化の増強付き同値を
 最小模型での平均により同変に選ぶ（命題\ref{prop:eqstab}）。
 この方法は \cite[注意8.14]{GPS} にある選択独立性を必要としない。
@@ -461,6 +467,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/nodes}
 \input{sections/resolution}
 \input{sections/pencil}
+\input{sections/bandswap}
 \input{sections/high}
 \input{sections/transport}
 \input{sections/variation}
