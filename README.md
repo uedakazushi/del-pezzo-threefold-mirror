@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.103　研究中
+2026-12-29 / v0.104　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.50](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -42,7 +42,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
 | 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[系 17.6](papers/sections/order.tex) |
 | 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
-| 固有対象からの復元の可否と生成の段数 | [反射性稿](papers/reflexivity.tex) |
+| 固有対象からの復元と生成の段数、Viterbo 関手 | [反射性稿](papers/reflexivity.tex) |
 | 一枚を戻す操作、分岐被覆、係数体 | [相対特異点圏](papers/sections/excision.tex)、[重複ファイバー稿](papers/multiple.tex) |
 | 二軸と固有台の格子、円周作用から来る類 | [主稿第 30 節の Chern 指標の計算](papers/sections/chern.tex) |
 | 低次数を保つ変形と二形式で重み付けした余芯の圏 | [変形稿](papers/deformations.tex) |
@@ -101,8 +101,9 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 ## 一枚を戻す操作と係数体
 
 - **二枚と一枚の関手**　[解消の相対特異点圏](papers/sections/excision.tex) を使い、一枚を戻す商と Rabinowitz 圏への標準関手を一つの引き戻し図に記述する。解消からの押し出しで消える部分が、一枚を戻した圏の固有対象に対応する。全 9 型と任意の巡回分岐次数が対象である。
-- **一枚と二枚での反射性の違い**　[反射性稿 v0.2](papers/reflexivity.tex) は、滑らかな圏の射が有限個の負の偶数次の Hochschild 類の上で有限生成なら、固有対象の上の擬完全加群から全体が復元できることを示す。標数零の全九型と全ての分岐次数で [一枚の側の反射性](papers/sections/rfperiod.tex) を HMS を使わずに導く。主稿のミラー同値を用いると、 [一枚を戻す関手](papers/sections/rfpairs.tex) が解消の押し出しの核への制限米田関手になる。これに対し、[二枚での障害](papers/sections/rffinite.tex) は HMS を使わず任意の連結有限被覆の半反射性を否定する。三次の族による復元では基底上の情報も使う。
+- **一枚と二枚での反射性の違い**　[反射性稿 v0.3](papers/reflexivity.tex) は、滑らかな圏の射が有限個の負の偶数次の Hochschild 類の上で有限生成なら、固有対象の上の擬完全加群から全体が復元できることを示す。標数零の全九型と全ての分岐次数で [一枚の側の反射性](papers/sections/rfperiod.tex) を HMS を使わずに導く。主稿のミラー同値を用いると、 [一枚を戻す関手](papers/sections/rfpairs.tex) が解消の押し出しの核への制限米田関手になる。これに対し、[二枚での障害](papers/sections/rffinite.tex) は HMS を使わず任意の連結有限被覆の半反射性を否定する。三次の族による復元では基底上の情報も使う。
 - **Reeb 流の一周と射の増分**　[定理 4.1](papers/sections/rfbesse.tex) は周期的な接触端と閉軌道の次数差から負次数の中心作用を作る。[補題 5.1、5.2 と系 5.3](papers/sections/rfaction.tex) で、一周を加える写像の錐を有限段で計算し、余芯の射の次元の一周ごとの増分を自由階数で表す。[命題 6.3](papers/sections/rfperiod.tex)、[命題 7.2](papers/sections/rfpairs.tex) から、円板のミラー計算を仮定すれば幾何的な周期元は $y^h$ の零次単元倍である。
+- **Viterbo 制限と切断の商**　[反射性稿の定理 1.4](papers/sections/rftransfer.tex) は、一停止円板と正則円環への切断に対し、全九型の一枚を戻す商を増強付き Viterbo 関手と比較する。[有限部分で安定化を揃える命題 9.2](papers/sections/rfstrip.tex) により、両側の安定化を同時に選べば一致するという HMS によらない証明案。任意の積の選択の独立性は仮定しない。閉弦の移送には [円周作用稿の別の比較](papers/sections/cyctransfer.tex) が必要である。
 - **固有対象の生成の段数**　[定理 2.6](papers/sections/rflength.tex) と [系 8.3](papers/sections/rfgeom.tex) は、負二次の作用が零となる最小の冪で、一枚側の固有対象を作る拡大の段数を上下から評価する。幾何的生成が成り立つ場合、全ての埋め込み閉対象は有限の生成系から一様に有界な段数で作れる。固有対象全体では、全ての埋め込み閉対象と有限階数の局所系を使っても一様な上界がない。
 - **分岐と零因子**　[一枚を戻す操作](papers/sections/branched.tex) と戻す切断に沿う $h$ 重巡回分岐被覆に対して、ミラーの $x^h=0$ の $\mathbb G_m$ 同変特異点圏を用いる。[重みごとの射の比較](papers/sections/weights.tex) から $y\ne0$ への制限が Rabinowitz 圏への標準関手になる。次数 1〜3 では [Brieskorn–Pham 型の別表示](papers/sections/pham.tex) とも比較した。
 - **一枚を戻した後の分類（複素係数）**　[負二次の元の作用](papers/sections/shfill.tex) と [境界の周期軌道](papers/sections/reeb.tex) により、分岐後の Rabinowitz Floer 群の次元は全次数で $3h+n-3$ と得られる。wrapped 圏では各 $h$ で 7 同値類が残る。$I_2$ を持つ 3 型は第二 Betti 数が異なるが同値になる。
