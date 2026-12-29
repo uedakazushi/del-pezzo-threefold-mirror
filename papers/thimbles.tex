@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.4}
+\newcommand{\PaperVersion}{0.5}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -51,6 +51,8 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 懸垂で得る三トーラスは、二つの円板ポテンシャルがともに零になるときも
 ミラーの点を区別する。両多項式が二次元の Newton 多角形を持ち、
 閉三様体内でも互いに移り合わない無限族を得る。
+さらに全九型の巻数被覆で、両端に加えて中間の各段に現れる点の層を
+一つの同値で同時に三トーラスに対応させる。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -262,7 +264,7 @@ $\operatorname{div}(A)=(l/m)j^*F$ として分ける。
 \begin{equation}\label{eq:bothbig}
                   P_S=zA(s,t),\qquad P_T=B(s,t)/z
 \end{equation}
-となる。$l$ を固定するとき、
+となる。$l$ にもよらず、
 補題\ref{lem:stackback}の解消 $U$ と一つの同値
 $\Cat(X)\simeq\Perf(U)$ で、全てのこのチャートについて
 普遍局所系をグラフの構造層にできる。
@@ -276,6 +278,55 @@ $Z$ の単調ラグランジュとして互いにシンプレクティック同�
 単元の取り替えを除く全ての非自明な因子分解となる。
 \end{enumerate}
 \end{theorem}
+
+\subsection{被覆の各段の点を同時に指定する}
+
+再び全ての $h\ge1$ を扱う。$h$ 枚の被覆には、
+両端の間に $h-1$ 個の整数の段がある。
+例えば $F$ の被約な成分の一般点の上では、$xy=f^h$ の解消の
+$h-1$ 本の例外曲線に対応する。次数三と四では、中央成分の上で
+この間をさらにそれぞれ三つと二つに分けられる。
+
+\begin{theorem}\label{th:levels}
+九型のそれぞれと各 $h$ に対し、射影的クレパント解消 $U\to W_h$ と
+一つの同値
+\[
+               \Psi\colon\Cat(X^{(h)})\xrightarrow{\ \sim\ }\Perf(U)
+\]
+を選び、以下の全ての点の族を同時に実現できる。
+\begin{enumerate}
+\item $0\le a\le h$ を整数とする。$Y$ の任意のトーラスチャート $j$ で
+\begin{equation}\label{eq:levels}
+                p=j(s,t),\qquad x=f(p)^a z,\qquad
+                                  y=f(p)^{h-a}/z
+\end{equation}
+による開埋め込みのグラフの構造層を、閉完全次数付きの
+埋め込まれた三トーラス上の普遍局所系で表せる。
+ここで解消には $F$ の列を $h$ 組続けた順を使い、
+$z$ は第 $a$ 組までを吹いたところでの $x/f^a$ である。
+\item 次数三と四では、さらに $a=l/m$、$0<l<mh$、$m\nmid l$
+を許す。このときは $Y^\circ$ の任意のチャート $j$ を取る。
+$Y^\circ$ では $aF$ が整因子である。
+式\eqref{eq:levels}で $f^a,f^{h-a}$ の代わりに、
+積が $f$ の $h$ 乗で、零因子がそれぞれ $aF,(h-a)F$ となる
+二つの切断をチャート上で自明化して使う。
+解消の順序は補題\ref{lem:stackback}のものを取る。
+\end{enumerate}
+指標トーラスの同型と一様シフトを許す。
+任意の有限階数の局所系は対応する有限長の層の押し出しになる。
+整数の各段で、上の表示は次数八の四固定点の上を除いて
+$Y$ の全ての点の上の $z\ne0$ を覆う。
+非整数の各段では $Y^\circ$ の全ての点の上を同様に覆う。
+\end{theorem}
+
+特に $f(p)=0$ のとき、異なる段の点は異なる。
+同じ頁のチャートから作ったこれらの三トーラスは
+$X^{(h)}$ 内で互いに Hamilton 同位でない。
+実際、台の開集合は同位なら一致する一方、
+各チャートは零因子に会う \cite[定理37.9]{DPXflags}。
+段の区別は $x,y$ への射影では失われる。
+式\eqref{eq:levels}は被覆でのミラー上の座標であり、
+$h>1$ のコンパクト化での円板計数は主張していない。
 
 \subsection{先行結果と論点}
 
@@ -365,6 +416,11 @@ Casnati \cite[定理1.1]{Casnati} の Ulrich 束を用いる。
 帰還の必要条件を与えた。第\ref{sec:return}節以下で、
 自由な被覆を持つ二型について、一つの代表でこれが十分であることを示す。
 次数九で用いる補助的な結果は命題\ref{prop:nine}である。
+\cite[定理37.11、系37.15]{DPXflags} は、二端の正則な円環の点を
+同じ同値で同定する。途中の段には、中心の作用に加えて、
+頁の引き戻しへの一つの自然変換が必要になる。
+第\ref{sec:twocoords}節で、円環を反対から切ってもこの変換が保たれることを、
+Ben-Zvi--Francis--Nadler \cite{BFNstop} の関手の核の表示を用いて示す。
 第\ref{sec:suspend}節で有限群の作用を残して懸垂の点を求め、
 Bridgeland--King--Reid \cite{BKR}、Kawamata \cite{Kawamata-flops}、
 Chen \cite{Chen} を適用する際に、既に決まった点を保つ。
@@ -393,6 +449,7 @@ Diogo--Tonkonog--Vianna--Wu \cite[定理A、B]{DTVW} の
 \input{sections/threturn}
 \input{sections/thnine}
 \input{sections/thdescent}
+\input{sections/thtwocoords}
 \input{sections/thsuspend}
 \input{sections/thinfinite}
 

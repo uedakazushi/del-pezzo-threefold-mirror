@@ -1,4 +1,5 @@
 """Counts and local chart tests for xy=f_d^h.  Run with python3 checks/flops.py."""
+from functools import lru_cache
 from itertools import combinations, product
 from math import comb, factorial, prod
 
@@ -78,6 +79,53 @@ def check_local(m, n):
                 assert Matrix(prev)+Matrix(post) == Matrix(A[k])+Matrix(B[l])
             else:
                 assert Matrix(prev)+Matrix(post) == 2*Matrix(A[k] if a != k else B[l])
+
+
+@lru_cache(maxsize=None)
+def primitive_orbit(s, t):
+    """The two rays span a saturated plane with primitive normal u."""
+    basis = Matrix([(1, 0, s), (0, 1, t), (0, 0, 1)])
+    assert basis.det() == 1
+    return tuple(basis.inv()[:, 2])
+
+
+def check_levels(m, n):
+    """Open sets of Thimbles, Theorem 1.8, at smooth points and crossings."""
+    count = 0
+    for path in paths(m, n):
+        for h in range(1, 17):
+            walk = [(a*m+k, a*n+l) for a in range(h) for k, l in path[:-1]]
+            walk.append((h*m, h*n))
+            # Order along a ray on the two sides of the local polygon.
+            def orders(v, k, l):
+                return v[0]+v[2]*k, v[1]+v[2]*l
+
+            assert len(walk) == h*(m+n)+1 and len(set(walk)) == len(walk)
+            for a in range(h):
+                xi = -a*m, -a*n, 1
+                eta = (a+1)*m, (a+1)*n, -1
+                assert tuple(x+y for x, y in zip(xi, eta)) == (m, n, 0)
+                valid = [i for i, (k, l) in enumerate(walk)
+                         if min(*orders(xi, k, l), *orders(eta, k, l)) >= 0]
+                assert valid == list(range(a*(m+n), (a+1)*(m+n)+1))
+            # At multiples of the full block, x/f^a restricts to a
+            # generator of the orbit lattice. For a smooth component,
+            # discard the second (dummy) valuation.
+            levels = [1]
+            if (m, n) == (3, 0):
+                levels.append(3)
+            if (m, n) == (2, 0) or ((m, n) == (2, 2) and path[2] == (1, 1)):
+                levels.append(2)
+            for e in levels:
+                for a in range(e*h+1):
+                    s, t = a*m//e, a*n//e
+                    u = -s, -t, 1
+                    units = [i for i, (k, l) in enumerate(walk)
+                             if orders(u, k, l) == (0, 0)]
+                    assert units == [a*(m+n)//e]
+                    assert primitive_orbit(s, t) == u
+                    count += 1
+    return count
 
 
 def flop_defects(h):
@@ -214,5 +262,7 @@ if __name__ == "__main__":
     for m, n in local:
         check_local(m, n)
     print("Local words, degrees and boxes checked.")
+    levels = sum(check_levels(m, n) for m, n in sorted(local | {(i, 0) for i in range(1, 7)}))
+    print("Regular local level coordinates for winding 1..16:", levels)
     counts = [flop_defects(h) for h in range(1, 5)]
     print("Flop transport (ordered pairs, edges tested):", counts)
