@@ -1,0 +1,273 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\section{有限位数の余捻りと中心の根}\label{sec:unfold}
+
+この節では定理\ref{th:rootdisk}の仮定のもとで、挿入関手が通常の楕円曲線への
+特殊化になるところまで同変圏を使って移す。
+$S_\cD$ を Serre 関手とし、
+\[
+   T=S_\cD^{-1}[1]=(-)\otimes\omega_{\mathcal A}^{-1},
+   \qquad \Gamma=\ZZ/m,\qquad G=\Hom(\Gamma,\kk^*)
+\]
+とおく。$\omega_{\mathcal A}$ は随伴公式で
+$\OO_{\mathcal T}(\mathcal A)|_{\mathcal A}$ である。
+従って $T$ は位数 $m$ である。以下 $\Hom^j$ は増強付きの射の
+$j$ 次コホモロジーであり、関手間でも同じ記号を使う。
+
+\subsection{二つの作用と負次数}
+
+\begin{lemma}\label{lem:negroot}
+$C,T$ は $\cP,\cD$ にそれぞれ $\Gamma$ 作用を定め、
+$J$ にその同変構造を選べる。さらに
+\begin{align}
+  \Hom^j(T^a J,T^b J)&=0 &&(j<0),\qquad
+  \End^0(J)=\kk ,\label{eq:negj}\\
+  \Hom^j(C^a,C^b)&=0 &&(j<0)\label{eq:negc}
+\end{align}
+が任意の整数 $a,b$ で成り立つ。$\sigma$ はこの作用で不変であり、
+$C^m\simeq\id$ を選んで $\sigma^m=w$ とできる。
+さらに $\Gamma$ の次数を与えた合成代数は
+\begin{equation}\label{eq:rootcentre}
+           \bigoplus_{a=0}^{m-1}\Hom^0(C^a,\id)
+              =\kk[w,q]/(q^m-w),\qquad q=\sigma
+\end{equation}
+である。積は二つの自然変換を関手の合成方向に並べて取る。
+\end{lemma}
+\begin{proof}
+\proofstep{捻りと Serre 関手}
+$R$ の値は固有な台を持ち $\omega_{Y_d}=\OO$ なので
+$R^R=S_\cD J[-2]$ である。
+実際、$\RHom_\cP(RB,P)$ を双対性で $\RHom_\cP(P,RB)^\vee[-2]$
+とし、随伴と $\cD$ の双対性を使う。
+双対性はコンパクト化の対角に対する双対性を制限したもので、
+両側加群の比較にも使える。
+
+$\cD$ 上の捻り $W=\Cone(JR\to\id)$ は $S_\cD^{-1}[3]$ となる。
+これを確認するために自然な列
+\begin{equation}\label{eq:rootpair}
+ \RHom_\cD(B,B')\longrightarrow
+ \RHom_\cP(RB,RB')\longrightarrow
+ \RHom_\cD(B',B)^\vee[-2]
+\end{equation}
+を作る。第一の矢は $R$ で、第二の矢は $R$ の誘導する射を
+逆順の二対象に対して双対化したものである。
+この列は $\id\leftarrow JR\leftarrow S_\cD^{-1}[2]$ から来る。
+合成は $\Hom^0(S_\cD^{-1}[2],\id)=0$ なので零にホモトピックである。
+ここで $S_\cD^{-1}[2]=T[1]$、対角核の二つの層の間の負次数の消滅を使った。
+よって錐から第三項への比較ができる。
+この比較は $B=JX$ のときに同型となる。これを確認する。
+$\eta_X\colon X\to RJX$ を単位、$\delta_X\colon RJX\to CX[1]$ を
+連結射とする。$\eta_X$ との合成は第一射を分裂させる。
+一方、第二射に用いた双対化前の写像について
+\[
+        \RHom_\cD(B',JX)\xrightarrow{\ R\ }
+        \RHom_\cP(RB',RJX)\xrightarrow{\delta_X\circ-}
+        \RHom_\cP(RB',CX[1])
+\]
+は同型である。実際、$L\dashv J$ として左辺を
+$\RHom_\cP(LB',X)$ と書くと、合成は球面性の標準同型
+$RB'\xrightarrow{\sim} CLB'[1]$ と $C(-)[1]$ による。
+ここでは \cite[定理5.1]{al} を使った。
+双対化すると、$\delta_X$ による
+$\RHom_\cP(CX[1],RB')\to\RHom_\cP(RJX,RB')$
+の像、すなわち先の分裂の補因子が第三項に同型に移る。
+$J$ の像による厚い生成から全ての $B$ で主張を得る。
+従って式\eqref{eq:rootpair}は三角となり、捻りの式が従う。
+
+単位と余単位の合成が恒等であることから
+$WJ\simeq JC[2]$ である。実際、$J\to JRJ\to J$ の
+第一射の余錐と第二射のファイバーが同じ直和因子になる。
+これで $JC\simeq TJ$ となる。
+球面性から得られる三角
+$W^{-1}\to\id\to JL$ を使うと
+\[
+ \RHom(T^aJ,T^bJ)=\RHom(T^a,T^b JL),\qquad W^{-1}=T^{-1}[-2]
+\]
+である。ここで左の $J$ を右辺の $L$ に移す随伴を使った。
+$T^a$ は全て対角上の線束の押し出しで、
+その間の負次数の射は消える。また
+\begin{equation}\label{eq:rootnat}
+ \Hom^0(T^aJ,T^bJ)=\Hom^0(T^a,T^b)
+         =H^0(\mathcal A,\omega_{\mathcal A}^{a-b})
+         =
+ \begin{cases}
+    \kk & a\equiv b\pmod m,\\
+    0 & a\not\equiv b\pmod m .
+ \end{cases}
+\end{equation}
+実際、最初の等式には $W^{-1}=T^{-1}[-2]$ を使う。
+次は有限商の表示で対角の核を群のグラフの和に戻せばよい。
+異なるグラフ間の零次射は標的の捩れ自由性から消える。
+最後に、位数 $m$ の線束の各冪は、非零切断を持てばその $m$ 乗は
+非零定数なので自明である。これで式\eqref{eq:negj}を得る。
+
+\proofstep{余捻りの間の射}
+三角 $C^{a+1}\xrightarrow{\sigma C^a} C^a\to RJC^a$ に対して
+\[
+ \RHom(RJC^a,\id)=
+       \RHom(T^aJ,T^{-1}J[-1])
+\]
+であり、右辺は零次以下にコホモロジーを持たない。
+$\HH^{<0}(\cP)=0$ から帰納すれば
+$\Hom^{<0}(C^a,\id)=0$ を $a\ge0$ について得る。
+$C^m\simeq\id$ により式\eqref{eq:negc}が従う。
+
+さらに同じ三角と式\eqref{eq:rootnat}で零次まで調べると、
+次の完全列の最終項は $0\le a<m-1$ で零、$a=m-1$ で一次元である。
+\[
+ 0\longrightarrow\Hom^0(C^a,\id)
+ \xrightarrow{\ \circ(\sigma C^a)\ }\Hom^0(C^{a+1},\id)
+ \longrightarrow\Hom^0(T^aJ,T^{-1}J).
+\]
+従って $0\le a<m$ で各 $\Hom^0(C^a,\id)$ は
+$\kk[w]$ 上 $\sigma^a$ で自由に生成される。
+一方、$a=m$ では $\Hom^0(C^m,\id)=\kk[w]$ と同定できる。
+ここで $\sigma^m=f(w)$ と書けば、
+$\kk[w]/(f)$ は一次元以下である。
+$f$ は単元にはなれない。実際、三角恒等式により $\sigma R=0$ で、
+従って $f$ は $R$ の像を消し、その像は非零だからである。
+ゆえに $f$ は一次式となる。
+
+\proofstep{可約ファイバー}
+$R$ の像は $f$ の零ファイバーに台を持つ。
+$\cD$ の例外対象 $B$ を一つ取る。例えば $\mathcal A$ の構造層を使える。
+粗空間は射影直線で、有限群の不変部分を取る操作は完全だからである。
+式\eqref{eq:rootpair}により $\chi_Y(RB,RB)=2$ であり、
+第\ref{sec:high}節と同じ Riemann--Roch の計算から
+このファイバーは可約である。命題\ref{prop:lowY}により $w=0$ に限る。
+従って $C^m\simeq\id$ の定数倍を選んで $\sigma^m=w$ となる。
+
+\proofstep{巡回作用}
+$C$ は中心の $w$ を保つ。実際、$\sigma$ は $R$ の像の台の外で
+同型を与えるため、中心上の自己同型は稠密開集合で恒等である。
+$\sigma C=C\sigma$ も成り立つ。両辺に $C^{-1}$ を右から合成すれば
+$\Hom^0(C,\id)$ の二元で、$w\ne0$ で等しく、
+この加群は $\sigma$ を基底とする自由加群だからである。
+これで式\eqref{eq:rootcentre}の積も分かる。
+
+選んだ $C^m\simeq\id$ は $C$ と可換である。
+二通りの同型の差は $\kk[w]^\times=\kk^\times$ で、
+$\sigma$ により自明になる開集合で両者は一致するからである。
+よって巡回作用を得る。負次数の消滅からこれ以上の整合条件に障害はない。
+$T$ の側も線束の $m$ 乗の自明化を使う。
+$JC\simeq TJ$ を $m$ 回合成したときの二つの自明化の差は
+式\eqref{eq:negj}により非零スカラーであるから、
+この同型を定数倍して差を消す。再び同式により作用と可換な $J$ を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:least}
+$C$ の位数はちょうど $m$ である。
+\end{corollary}
+\begin{proof}
+$0<a<m$ に対し $C^a\simeq\id$ なら
+$T^aJ\simeq JC^a\simeq J$ となるが、式\eqref{eq:rootnat}に反する。
+\end{proof}
+
+\subsection{同変圏と特殊化}
+
+\begin{proposition}\label{prop:unfold}
+$\mathcal B=\cP^\Gamma,\ \mathcal E=\cD^\Gamma$ とし、同変化した関手を
+$J_0\colon\mathcal B\to\mathcal E$ とする。
+$\mathcal B$ は $w=q^m$ に対して $\kk[q]$ 線形となり、
+$\mathcal E$ は滑らかな楕円曲線の完全圏である。
+さらに
+\begin{equation}\label{eq:rootfibre}
+             \mathcal B\otimes_{\Perf(\kk[q])}\Perf(\kk)
+                         \ \xrightarrow{\ \sim\ }\ \mathcal E
+\end{equation}
+が $q=0$ で成り立ち、$J_0$ は基底変換関手である。
+また $\HH^0(\mathcal B)=\kk[q]$ であり、$q\ne0$ 上では $\mathcal B$ は $Y_d$ の開部分 $w\ne0$ を
+$w=q^m$ で引き戻した曲面の完全圏である。
+これらは同変構造に指標を掛ける $G$ の作用と可換であり、
+開部分での作用は基底変換の巡回作用である。
+\end{proposition}
+
+\begin{proof}
+\proofstep{楕円曲線と中心}
+$\mathcal E$ は $\omega_{\mathcal A}$ の $m$ 乗の自明化で作る
+巡回被覆の完全圏である。実際、直和代数
+$\bigoplus_{j=0}^{m-1}\omega_{\mathcal A}^{-j}$ の加群とは
+$T$ による同変構造を持つ対象である。
+被覆は $P=0$ の楕円曲線を $\ker\chi$ で割ったものであり、
+点に固定群があれば $\chi$ はその上で忠実なので、$\ker\chi$ は自由に作用する。
+よって滑らかな楕円曲線を得る。
+
+$(X,\ell\colon CX\simeq X)$ を $\mathcal B$ の対象とする。
+補題\ref{lem:negroot}により
+\[
+                      q_X=\sigma_X\ell^{-1}
+\]
+は同変な自然自己射で、$q^m=w$ となる。
+指標 $\lambda\in G$ を $\ell$ に掛けるとこの表示は
+$\lambda^{-1}$ 倍となる。これを以下での底の作用の規約とする。
+$\mathcal B$ の負の Hochschild コホモロジーは零である。
+実際、自由同変化による誘導の右随伴は忘却で、
+忘却後の誘導は $\bigoplus_a C^a$ である。
+恒等関手は誘導と忘却の合成の直和因子なので、
+その自己射は両端の随伴で、$C^a$ の間の射の有限和の直和因子となる。
+同様に $J_0$ の自己射については、誘導と $J$ が交換し、
+$T^aJ$ の間の射を使える。従って両方とも負次数が消える。
+
+ここで零次中心の元からの線形構造の取り方を明確にする。
+恒等関手の有限直和の間の写像空間は負次数の消滅により離散的である。
+従って有限自由 $\kk[q]$ 加群をこの直和に送り、
+行列を $q$ の多項式で評価すれば合成とテンソル積を保つ。
+この加法的圏からシフト、有限錐、直和因子を加えて
+$\Perf(\kk[q])$ に延長するとモノイド作用を得る。
+実際、有限自由加群の射を零次のみに置いた dg 圏の完全包であり、
+各変数について完全に延長すれば積の整合性も延びる。
+同じく $J_0$ についても、両側の $q$ 倍が一致すれば
+線形関手としての整合性は一意に延長できる。
+$J\sigma$ は $J\to JRJ$ が分裂単射なので零で、
+同変な射は標数零で不変部分を取って計算できるから $J_0q=0$ である。
+以上の構成は $G$ についても同時にできる。
+
+\proofstep{零ファイバー}
+同変化した右随伴を $R_0$ とする。
+$\id\to R_0J_0$ のファイバーは $C$ の誘導する関手である。
+その線形化の同定を確認する。単位を含む三角に作用させると
+$C$ には共役作用に対する構造が付くが、これは $C$ とその冪との
+通常の交換と同じである。差は $\End^0(C)^\times=\kk^\times$ の元で、
+$\sigma$ と可換であり $\sigma$ は一般点で非零なので一である。
+よって $\ell$ を使ってこのファイバーを恒等に同定すると第一射は $q$ となる。
+\[
+                 \id\xrightarrow{q}\id\longrightarrow R_0 J_0 .
+\]
+
+従って $J_0$ の線形性から来る式\eqref{eq:rootfibre}の比較は充満忠実である。
+詳細には、基底変換後の自由対象の間の射はもとの射への $q$ 倍の余錐である。
+比較を右随伴で書くと、$\Cone(q\colon\id\to\id)$ から $R_0 J_0$ へ
+単位を保つ射が得られる。これは上の三角で与えた同型に等しい。
+実際、選択の差は
+$\Hom^{-1}(\id,R_0J_0)=\Hom^{-1}(J_0,J_0)=0$ に入る。
+ゆえに自由対象の間で同型であり、完全包でも同型である。
+また $J$ の像による厚い生成に誘導と直和因子を使えば
+$J_0$ の像も厚く生成する。これで同値を得る。
+
+\proofstep{同変圏の中心}
+忘却を $U$、誘導を $I$ とする。
+$\HH^0(\mathcal B)$ から $\End^0(I)$ への制限は単射である。
+実際、$\id_\mathcal B$ は $IU$ の直和因子である。
+随伴と式\eqref{eq:rootcentre}により
+\[
+ \End^0(I)=\Hom^0(\id,UI)
+              \simeq\bigoplus_{a=0}^{m-1}\Hom^0(\id,C^a)
+\]
+は $\kk[w]$ 上階数 $m$ の自由加群である。
+この同定で $q^j$、$0\le j<m$ は
+$\id\to C^{-j}$ の成分に $\sigma^j C^{-j}$ を与える。
+実際、誘導した対象では $\ell^{-1}$ が添字を一つ戻す。
+これらは各成分の基底であるから制限は全射でもあり、
+環として $\HH^0(\mathcal B)=\kk[q]$ を得る。
+
+\proofstep{原点を除いた部分}
+$w$ の局所化や平坦な基底変換は同変化と交換する。
+実際、誘導した生成系の間で射は各群元の寄与の直和となり、
+変換後も誘導した対象が厚く生成する。
+$w\ne0$ では $\sigma$ が $C$ を恒等に同定し、その $m$ 乗は $w$ である。
+従って $\ell$ は可逆な $q_X$ で $q_X^m=w$ となるものと同値である。
+増強付きにも、誘導のモナド $\bigoplus C^a$ は
+この自明化により $\kk[w,w^{-1}][q]/(q^m-w)$ をテンソルするものになる。
+ここで $q$ に対応する作用を $\sigma\ell^{-1}$ としたので、
+誘導代数の一次の作用 $\ell\sigma^{-1}$ は $q^{-1}$ である。
+この有限エタール代数の加群の記述から開部分の主張が従う。
+\end{proof}

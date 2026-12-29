@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.36　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.37　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -15,6 +15,8 @@
 次数 1〜3 の [重み付き回転](papers/sections/hopf.tex) と [中間被覆](papers/sections/order.tex) では、停止の挿入と可換な回転を中心の因子の指標と同定した。位数 $e$ の部分群で同変化すると、曲面の基底変換 $w=q^e$ と $xy=q^e$ の解消が得られる。この回転は正則ファイバーに作用し、次の被覆のシートの巡回とは区別する。
 
 二超平面補集合の [巡回被覆](papers/sections/covers.tex) と [中心の一般点](papers/sections/torelli.tex) では全ての連結有限被覆を扱い、標識を忘れた圏の分類と自己同値の中心への作用を求めた。
+
+低次数に対し、[二つの圏と球面関手からの別証案](papers/sections/rootdisk.tex) を得た。曲面の同値、円板が軌道体直線の圏になること、挿入の球面性、厚い生成、余捻りの $m$ 乗の自明性を用いる。個々の消滅球面の像や順序も三様体の中心の計算も使わない。重み付き頁の芯を直接求め、[自然変換の積](papers/sections/unfold.tex) で同変圏の中心と特殊化を同定する。[二対象の変形](papers/sections/goodmodel.tex) と [有限群と可換な同値の延長](papers/sections/diskglue.tex) を経て、固定点のある二型でも挿入は曲線への制限になる。標識を使う経路のうち被覆と爆発の比較は共通である。
 
 [全型の解消](papers/sections/uniform.tex) は有理楕円曲面の特定のファイバーを $xy$ で引き戻す。さらに [解消上の微分形式](papers/sections/hodge.tex) から、HMS と独立に中心上の加群を計算した。また、[mirror $P=W$](papers/sections/perverse.tex) と [相対コホモロジー](papers/sections/relative.tex) では全型の Hodge 数、Gysin 写像とモノドロミーを比較した。[ポテンシャル](papers/sections/potential.tex) を閉三様体の量子周期と照合し、[K3 の格子](papers/sections/lattice.tex) を楕円曲面の基底変換から求めた。これらは圏同値の証明案に依存しない。
 
@@ -41,7 +43,7 @@
 三次の独立稿は [ノート](01_research_notes.md) の「三次の二変数族」から再開する。次は第7節の一接触での継続の自然性と、第10節で二本の帯を同時に縫う際の向きの同定を、端のデータまで固定して外部の検討に付す。第9節の一定重みへの比較は、他の滑らかな Calabi–Yau 圏に使える仮定を抽出し先行研究と比較する。主稿と可約境界の別稿では次を優先する。
 
 1. [超平面束の切断](papers/sections/pencil.tex) の円環の次数は停止解除後の非周期性でも確認した。切断の端と降下の関手の自然性を検証する。
-2. 低次数では補助束での弧の向き、次数構造と停止解除、二重被覆の作用の同変性を重点的に検証する。
+2. 低次数で個々の標識を使わない経路は、余捻り間の射、同変圏の線形性、完全加群の持ち上げと楕円曲線の良い還元を重点的に検証する。併せて補助束の弧の向き、次数構造と停止解除、二重被覆の作用の同変性を確認する。
 3. [節点](papers/sections/nodes.tex) での商の復元、[増強付きの局所化](papers/sections/linear.tex) の普遍性を点検する。有理数係数の別稿では、補助束における係数変換と商との整合性を検証する。二枚の補集合への持ち上げで一ハンドルに対応する余芯を点検する。隣接二枚の商、球面の基本類の偶数性と切れ目の移動、捩れた被覆における消滅球面の交換、二重の法円束への作用を再検査する。次数 1〜4 における個々の球面類を調べる。主稿での曲面の標識の降下と閉点上の周期作用を再検査する。分岐次数二以上の一般の体では、楕円束の完備近傍の二つ目の平方類を圏が検出するか調べる。別々の方法で出た不変量の一致と圏同値の証明を区別する。
 4. [重み付きの局所化](papers/sections/weights.tex) と [負二次の作用](papers/sections/shfill.tex) の自然性を検証する。閉弦と圏で次数ごとの次元を別々に計算した。三系列については [他の表示](papers/sections/pham.tex) の指標と照合する。
 5. [可約境界の別稿](papers/reducible.tex) では [拡大極限](papers/sections/scaling.tex) の同時比較、[二対の整合性](papers/sections/compact.tex) を点検する。四項式では半回転の中心への作用、円環上の次数と組紐の符号を別の方法でも確認する。

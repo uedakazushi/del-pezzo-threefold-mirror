@@ -100,7 +100,43 @@ def cubic_stop():
     assert residues == {(0, 0), (1, 1), (2, 2)}
 
 
+def weighted_page(exponents):
+    """Morse indices of the weighted page and traces of the deck action."""
+    m = max(exponents)
+    b = [m//p for p in exponents]
+    mu = prod(p-1 for p in exponents)
+    index_counts = [0, 0, 0]
+    for bits in product((0, 1), repeat=3):
+        support = [p for p, a in zip(exponents, bits) if a]
+        if not support or (2 in support and len(support) > 1):
+            continue
+        # H=10 on a pure quadratic axis. At any other critical point
+        # H<=6, and the missing quadratic coordinate adds one stable direction.
+        quadratic = 2 in exponents and 2 not in support
+        index = len(support)-1+int(quadratic)
+        index_counts[index] += prod(support)
+    assert index_counts[0]-index_counts[1]+index_counts[2] == 1+mu
+    # Pham join: tensor of the reduced permutation representations.
+    traces = [prod((p if j % p == 0 else 0)-1 for p in exponents) for j in range(m)]
+    assert traces[0] == mu and sum(traces) == 2*m
+    # q=-u. The character has image of order m and its kernel is free.
+    quotient = {}
+    for a in product(*(range(p) for p in exponents)):
+        orbit = min(tuple((i+k) % p for i, p in zip(a, exponents)) for k in range(m))
+        phase = -sum(i*w for i, w in zip(a, b)) % m
+        if orbit in quotient:
+            assert phase == quotient[orbit]
+        quotient[orbit] = phase
+    assert set(quotient.values()) == set(range(m))
+    assert sum(x == 0 for x in quotient.values()) == prod(exponents)//m**2
+    for j, p in enumerate(exponents):
+        assert len({k*b[j] % m for k in range(p)}) == p
+    print(f"Page {exponents}: critical counts {index_counts}, deck traces {traces}")
+
+
 if __name__ == "__main__":
+    for p in ((6, 3, 2), (4, 4, 2), (3, 3, 3)):
+        weighted_page(p)
     cubic_stop()
     for ell in range(1, 97):
         window(ell)

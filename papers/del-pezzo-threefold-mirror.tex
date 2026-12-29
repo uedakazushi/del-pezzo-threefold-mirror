@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.35}
+\newcommand{\PaperVersion}{0.37}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -20,6 +20,7 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 球面関手から Cartier 因子を取り出し、中心への作用の延長で基底の一次性を、
 節点での射の周期性で貼り合わせの一意性を示す。
 低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
+また、円板への挿入を有限位数の余捻りと楕円曲線の良い還元から復元する別証も与える。
 また、鎖上の例外列の変異によって、全型で停止付き円板と挿入を同定する。
 一方の超平面を戻す操作をミラーの一座標の関数で実現し、
 その超平面に沿う巡回分岐被覆と Rabinowitz 深谷圏に拡張する。
@@ -205,6 +206,17 @@ Koszul 双対性』の定理1.2では、球面の二変数変形と一定総重�
 開閉類を用いる。別稿『三次三様体の二超平面補集合のミラー対称性』
 の定理1.1では、三重被覆の指標から停止の挿入を復元する。
 いずれの別稿の結論も本稿の入力には含めない。
+
+これとは別に、第\ref{sec:rootdisk}--\ref{sec:diskglue}節では
+次数一から三を通じて、球面の標識と順序を使わずに
+一群の円板の挿入を決める。$\sigma$ を余捻りから恒等への射とすると、
+余捻りの各冪から恒等への自然変換を計算して $\sigma^m=w$ を得る。
+この部分では三様体の中心の計算も、個々の thimble の計算も不要である。
+同変圏で $\sigma$ を新しい底の座標とみなすと、零の上に
+滑らかな楕円曲線の圏が現れる。構造層と一点の層の持ち上げから
+完備局所環上で曲線を復元し、
+一般ファイバーの同値を延ばす。
+これで、重み付き回転に固定点がある二型でも商表示の別証を得る。
 第\ref{sec:single}節で一つの超平面を戻すと、
 $Z\setminus T$ の Rabinowitz 深谷圏が $F_d$ の特異点圏になる。
 この比較には \cite{GGV} の標準関手と、十分低い次数での射の一致を使う。
@@ -372,6 +384,10 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/realization}
 \input{sections/twisting}
 \input{sections/lattice}
+\input{sections/rootdisk}
+\input{sections/unfold}
+\input{sections/goodmodel}
+\input{sections/diskglue}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
