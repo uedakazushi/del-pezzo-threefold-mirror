@@ -59,8 +59,19 @@ def check_nodes():
         i, _, disc, _ = invariants(polynomials[d])
         term = disc.exquo(sp.Poly((w - lam)**2, w)).eval(lam)
         assert term == 256 * i.eval(lam)**3 * leading
+        # Compute both node-smoothing coefficients independently of j.
+        # Use (x-r)/(x-r') on each component, marked at x=infinity.
+        P, Q = [sp.solve(factor, y)[0] for factor in (f, g)]
+        kappa = sp.cancel(-eq.as_expr() / (x*y*(y-P)*(y-Q)))
+        a = sp.cancel(-kappa.subs(y, P) * delta * (P.diff(x)-Q.diff(x))**2)
+        num, den = sp.fraction(a)
+        numerator = sp.resultant(minimal.as_expr(), num, x)
+        denominator = sp.resultant(minimal.as_expr(), den, x)
+        assert denominator != 0
+        product = numerator / denominator
+        assert product * leading == 1
         print("I2: d =", d, "incidence =", list(basis), "disc =", delta,
-              "leading 1/j =", leading)
+              "smoothing product =", product, "leading 1/j =", leading)
 
 
 def main():

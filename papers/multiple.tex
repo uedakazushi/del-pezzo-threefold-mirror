@@ -1,0 +1,135 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\kb}{\bar k}
+\newcommand{\Ga}{\Gamma_k}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\SG}{\operatorname{D}_{\mathrm{sg}}^{\natural}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\divi}{div}
+\title{二成分の楕円ファイバーの厚みと\\特異点圏による平滑化の判別}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+二本の射影直線が二点で横断する曲線を、正則曲面上のファイバーとして考える。
+一方の成分の定める直線束をこの曲線に制限すると、多重次数は $(-2,2)$ になる。
+この線束の平方根のなす二点を、重複ファイバーの特異点圏から検出する。
+標数零で、重複度が四以上の偶数なら、圏同値はこの二点の平方類を保つ。
+重複度二で節点が共役の場合にも同じ結論を得る。
+奇数の重複度では、一の冪根を加えた体で判別する。
+
+証明では、底の座標の冪に同次数の冪根を添加した曲面を使う。
+圏の同値に二周期の同型との両立性を仮定せず、
+巡回作用の比較の不定性を曲面の枝の置換に帰着する。
+正規化の各枝上の直線束と二つの節点での長さの差を併用し、
+平方根への Galois 作用を取り出す。
+応用として、del Pezzo 三様体の一超平面補集合の分岐被覆について、
+節点の置換だけでは区別できない係数体上で wrapped 深谷圏を比較する。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+
+\subsection{二つの平方類}
+$k$ は標数零の体、$\kb$ は代数閉包、$\Ga=\Gal(\kb/k)$ とする。
+$Y$ は $k[[t]]$ 上の射影的平坦な正則曲面で、
+一般ファイバーは滑らかな幾何学的に連結な曲線とする。
+閉ファイバーは
+\[
+ F=C_1+C_2,\qquad C_i\simeq\PP^1_k,\qquad
+                  \Sigma=C_1\cap C_2
+\]
+で、$\Sigma$ は次数二のエタールな横断交叉とする。
+従って一般ファイバーの種数は一で、$F$ は $I_2$ 型である。
+成分は個々に $k$ 上にあり、二節点の置換だけが起こり得る。
+$F$ が主因子なので、線束
+\[
+                    L=\OO_Y(C_1)|_F
+\]
+の多重次数は $(-2,2)$ である。$\Pic^0(F_{\kb})=\kb^\times$ より
+$\Pic(F_{\kb})$ における $L$ の平方根はちょうど二つある。
+成分を入れ替えれば二つの根はともに逆元に移る。
+$\Sigma$ とこの平方根の集合の置換を与える平方類を、それぞれ
+\[
+                    \Delta(F),\quad a(Y)\ \in k^\times/k^{\times2}
+\]
+と書く。幾何学的点での記号 $F_{\kb}$ は $\kb$ への係数拡大である。
+曲面の方は常に $\kb[[t]]$ への基底変換を使う。
+
+$h\ge2$ とし、$D=hF=(t^h=0)$ とおく。
+$\SG(D)=(\Db(D)/\Perf(D))^\natural$ は有界連接複体の導来圏を
+完全複体の圏で割り、直和因子を加えたものである。
+圏は標準の増強付きで扱い、同値は $k$ 線形の森田同値とする。
+一般ファイバー、座標 $t$、周期同型や成分上の対象は標識しない。
+
+\begin{theorem}\label{th:mul}
+上の仮定を満たす二つの曲面 $Y,Y'$ で
+$\SG(hF)\simeq\SG(hF')$ とする。すると
+$\Delta(F)=\Delta(F')$ である。さらに次が成り立つ。
+\begin{enumerate}
+\item $h\ge4$ が偶数なら $a(Y)=a(Y')$ である。
+\item $h=2$ で $\Delta(F)\ne1$ なら、やはり $a(Y)=a(Y')$ である。
+\item $h\ge3$ が奇数なら、$k(\mu_h)$ の平方類として $a(Y)=a(Y')$ である。
+\end{enumerate}
+\end{theorem}
+
+一つ目の平方類は $K_0$ の行列式で見える
+\cite[定理28.1]{DPXmul}。二つ目には別の群が必要になる。
+例えば $k=\QQ(\sqrt{-3})$ で、三重積と三次元射影空間に対応する
+二曲面はともに二節点が分裂する。しかし $a$ はそれぞれ $1,-1$ であり、
+$h\ge3$ なら特異点圏は同値にならない（第\ref{sec:mulapp}節）。
+$h=1$ ではもとの被約曲線自体が同型である。
+二節点が分裂する $h=2$ の場合と、奇数の項で
+$k(\mu_h)$ への拡大により平方類の差が消える場合については
+この判定から結論を出さない。
+
+\subsection{考え方と先行研究}
+二つの節点での長さの差を用いて、$\SG(hF_{\kb})$ の数値格子を
+\[
+       \{(b_p,b_q)\in\ZZ^2:b_p\equiv b_q\pmod h\}
+\]
+と同定する。最短ベクトル、または Galois 不変なベクトルから
+成分の類を取り出せる。次に
+\[
+             B=\Spec_Y\OO_Y[z]/(z^h-t^h)
+\]
+を考える。幾何学的には $h$ 枚の $Y$ を重ねており、隣り合う二枚だけでなく
+全ての枝が $F$ 上で交わる。$K_0(\SG(B_{\kb}))$ に移した成分の類は
+$L$ を一枚に置くことに対応する。枝の順序が変わっても残る二等分の障害が
+二つ目の平方類になる。
+
+Ishii--Ueda \cite[定理1.6]{IUroot} は滑らかな因子の冪根スタックの
+半直交分解を与えた。Bergh--Lunts--Schnürer
+\cite[定理4.7、注意4.8]{BLSroot} は一般の有効 Cartier 因子で
+完全複体の分解を与えた。ここでは非被約な因子を使い、
+有界連接圏と完全圏の両方の分解から、商とその指標作用を計算する。
+Elagin \cite[定理4.2、6.9]{Elag} の有限アーベル群の同変化を用いる。
+Preygel \cite[定理4.1.3]{PreyTS} の行列因子化の Thom--Sebastiani 定理は
+周期変数を指定したテンソル積を与える。本稿では、与えられた同値が
+この変数を保つと仮定することを避けるため、冪根の側で巡回作用を比較する。
+正規化で負の群を調べるときは Kerz--Strunk--Tamme
+\cite[定理A]{KST} の無限小近傍の系に対する降下を用いる。
+通常の $K$ 理論について、有限な貼り合わせの正方形が常に
+ホモトピー引き戻しであるとは仮定しない。
+
+主結果は代数的な証明案である。最後の wrapped 深谷圏への応用では
+\cite[定理26.1、系27.6、第28節]{DPXmul} のミラー対応の証明案を用いる。
+独立の査読と新規性の確定は未了である。
+
+\input{sections/mulclasses}
+\input{sections/mulroots}
+\input{sections/mulbranches}
+\input{sections/mulsquare}
+\input{sections/mulapp}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

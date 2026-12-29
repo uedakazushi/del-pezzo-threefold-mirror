@@ -1,0 +1,96 @@
+% !TeX root = ../multiple.tex
+\section{二等分と置換}\label{sec:mulsquare}
+
+$L$ の平方根の一つを $M\in\Pic F_{\kb}$ と書く。
+$M$ の多重次数は $(-1,1)$ である。
+$\Pic F_{\kb}$ の二捩れ部分は $\mu_2$ であり、その非零元を $\epsilon$ とする。
+$\Ga$ はこの元を固定する。$a(Y)$ に対応する加法的指標を
+$\alpha\colon\Ga\to\ZZ/2$ とすると
+\[
+                         \gamma M=M+\alpha(\gamma)\epsilon .
+\]
+以下、式\eqref{eq:mulA}において線束の成分だけを書くときは
+階数を零とする。$e_\zeta$ は $W$ での像にも用いる。
+
+\begin{lemma}\label{lem:mulhalf}
+$h$ を偶数とする。$\gamma\in\Ga$ と、枝の任意の置換を組み合わせて
+$A(F,L)$ に作用させる。すなわち、$\Pic F_{\kb}$ に $\gamma$、
+$W$ に置換 $\sigma$ を作用させる。
+$2x=L\otimes e_1$ なる不変元があれば $\alpha(\gamma)=0$ である。
+逆に通常の Galois 作用では、$\alpha(\gamma)=0$ のとき
+$M\otimes e_1$ がそのような元である。
+\end{lemma}
+\begin{proof}
+階数の部分は自由なので無視できる。
+$x$ を $\Pic F_{\kb}\otimes W$ に持ち上げると、ある $v\in e_1+J$ により
+その二倍は $L\otimes v$ である。従って持ち上げは
+\[
+               M\otimes v+\epsilon\otimes u,\qquad u\in W/2W
+\]
+である。不変性は、作用による差が $L\otimes w$（$w\in J$）
+となることに等しい。多重次数を取ると $\sigma v-v=2w$ を得る。
+残りの式は
+\[
+           \alpha(\gamma)\,\overline{\sigma v}+\sigma u-u=0
+                               \quad\text{in } W/2W .
+\]
+$h$ が偶数なので成分の総和を二で割った剰余は $W/2W$ 上に定まる。
+置換で不変であり、$v$ の総和の剰余は一であるから
+$\alpha(\gamma)=0$ となる。逆は $e_1$ が通常の Galois 作用で
+固定されることから従う。
+\end{proof}
+
+\begin{lemma}\label{lem:mulodd}
+$h\ge3$ が奇数とする。$\gamma\in\Gal(\kb/k(\mu_h))$ の
+$A(F,L)[2]$ 上の作用は、$\alpha(\gamma)=0$ のとき、かつそのときに限り
+恒等である。この作用に枝の巡回移動を合成しても、
+その $h$ 乗が恒等かを調べれば同じ判定ができる。
+\end{lemma}
+\begin{proof}
+$W/J$ の位数は奇数なので $J/2J\to W/2W$ は同型である。
+$A(F,L)$ の二捩れ元は一意に
+\[
+       M\otimes v+\epsilon\otimes u,
+                \qquad v\in J/2J,\quad u\in W/2W
+\]
+と書ける。実際、持ち上げた元の二倍が $L\otimes v$ と書け、
+持ち上げの変更は $v$ を $2J$ だけ変える。
+多重次数を調べれば残りの二捩れ元に新しい関係はない。
+$\gamma$ は枝の全てを固定し、$(v,u)$ を
+$(v,u+\alpha(\gamma)\bar v)$ に移す。
+$J/2J$ が非零なので主張が従う。
+この作用は枝の巡回移動と可換で二乗が恒等だから、合成の $h$ 乗は
+もとの作用となる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:mul}の証明]
+命題\ref{prop:mullattice}の二座標の置換の行列式から $\Delta$ が決まる。
+$h\ge3$ では最短ベクトルは $\pm(1,1)$ だけである。
+$h=2$ で $\Delta\ne1$ なら、Galois 不変な部分格子の原始元が
+$\pm(1,1)$ である。いずれの場合も同値は $r$ を捩れを除いて $\pm r'$ に移す。
+命題\ref{prop:mulcompare}、\ref{prop:mulbr}により
+$A(F,L)$ と $A(F',L')$ の捩れ部分を比較できる。
+$L\otimes e_1$ は位数 $h$ の元であり、$\pm L'\otimes e_1$ に移る。
+実際、多重次数を取れば零となる最小倍数が $W/J$ での
+$e_1$ の位数であることが分かる。
+
+偶数のとき、$\alpha(\gamma)=0$ なら、もとの側で不変な二等分がある。
+この元は捩れ元なので、比較で移せる。符号は元を負にして調整できる。
+比較に伴う $\delta_\gamma$ を置換に含め、
+補題\ref{lem:mulhalf}を相手に適用すると $\alpha'(\gamma)=0$ を得る。
+逆の同値で同じことが言えるので両指標は一致する。
+ここでは一つの $\gamma$ ずつ検査した。$h=2$ の場合も
+$r$ の決定には初めの体の Galois 群全体を使える。
+
+奇数のときは比較を二捩れ部分に制限し、補題\ref{lem:mulodd}を用いる。
+$\gamma$ と比較に現れる巡回移動の合成を $h$ 乗することで、
+二つの指標の $k(\mu_h)$ への制限が等しいことを得る。
+\end{proof}
+
+\begin{remark}
+$h=2$ で二節点が分裂すると、命題\ref{prop:mullattice}には
+$(1,-1)$ という同じ長さの別の方向がある。
+また $W=\ZZ$、$J=2\ZZ$ なので、式\eqref{eq:mulA}の関係は
+$L$ の二倍である。線束に位数二の元を足しても関係は変わらない。
+従ってこの群の抽象的な比較だけで $L\otimes e_1$ の像を指定することはできない。
+\end{remark}
