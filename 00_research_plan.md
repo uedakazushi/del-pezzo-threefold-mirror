@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.99　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.100　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -17,8 +17,9 @@
 1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、式 (9.2) の四つの包含と [重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) での同変な選択を点検する。消滅球面の列に関しては [一臨界点の挿入](papers/sections/transport.tex) の Spin 構造と右随伴、[消滅弧の標識](papers/sections/matching.tex) の向きを照合する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
 2. **形式変形での HMS を調べる。** [変形稿](papers/deformations.tex) の定理 1.1 は低次数の持ち上げを課した変形を分類し、定理 1.2 はその接空間を定数軌道の像に同定する。定理 1.3 は [二形式による変形](01_research_notes.md#低次数を保つ圏の変形) に形式座標の取り替えを許した各 Artin 商での同値を与える証明案である。定理 1.4 は [トーラスの円板と局所系](papers/sections/dftori.tex) から指数関数で座標を与える。次は [標点の極限](papers/sections/dfincidence.tex) と [二出力の演算](papers/sections/dfvolume.tex) を照合し、[三形式の規格化](papers/sections/dfextension.tex) を変形方向の接続と比較する。
 3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[閉弦の移送](papers/sections/cyctransfer.tex) と [体積形式の微分](papers/sections/cycconnection.tex) を使う。定理 1.4 の semi-dilation の判定では、次数 7 に必要な [定数軌道からの写像](01_research_notes.md#商関手の留数と次数七の持ち上げ) を、[交点数の一次変分](papers/sections/cycincidence.tex) によって求めた。定理 1.5 は [周期化の前の格子と余芯の指標](01_research_notes.md#定数軌道と余芯の指標) を記述する。標点付きの領域の向きと、同じ余芯の単位を入れる円板の作用の評価を再検証する。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
-4. **埋め込みによる生成を調べる。** [K 理論稿の定理 16.1](papers/sections/karithmetic.tex) は標数零の体上で、九型と全ての巻数の被覆について、閉埋め込みと有限階数局所系による固有対象の三角生成の障害を計算する証明案である。[二点での交代長](01_research_notes.md#高次数の全ての埋め込み) と、既約節点曲線の節点を含むトーラスチャート、二次体からの係数制限を検証する。[主稿の定理 35.11](papers/sections/pagecharts.tex) は正則な頁の全チャートに一つの同値を与える証明案である。[K 理論稿の定理 16.12](papers/sections/kpoints.tex) は生成に必要な階数を中心の台から与える。[主稿定理 37.4 と 37.9](01_research_notes.md#多角形と二つの円板ポテンシャル) は、正則円環で一方が単項式の全ての対を実現し、同じ端での局所系を比較する。[定理 37.11 と系 37.15](01_research_notes.md#両端の点と一つの同値) は、両端で得る点の層の族を大域的な同値に合わせる。[定理 37.16](01_research_notes.md#二つの円板の間のトーラス) は両方が非単項式の対にも使える十分条件を与える。[定理 37.20](papers/sections/partial.tex) は頁のトーラスが同位まで戻るときに、ポテンシャルの因子を Euler 形式から計算する。[鉛筆の作用稿](01_research_notes.md#二つの端の自由群) は HMS を使わず二つの自由群の直積を検出し、HMS を用いて一方が単項式の全チャートで同じ対の無限族を与える。[定理 5.2、6.3、7.1](papers/pencil-actions.tex) は被覆指標別に核と実 Zariski 閉包を計算し、直和因子を加える前の群でも検出する。[定理 9.1](01_research_notes.md#小周回の球面関手) は各小周回を軸上の球面関手の捻りと同定する。[第 12〜16 節](01_research_notes.md#枠付き組紐と全回転) は枠付き組紐群を写像類群で検出し、小周回の積と全回転を区別し、ホモロジーへの作用の核を求める。[第 17、18 節](01_research_notes.md#有限対称性と回転の冪根) は低次数の対称性からさらに冪根を構成し、その指標を求める。次は三様体の HMS に依存しない余芯の検査、方程式の根の交換、二球面の幾何的な移送を調べる。
-5. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
+4. **制限関手と埋め込みを調べる。** [余芯と二つの制限](01_research_notes.md#余芯と二つの制限) では、三様体の HMS によらず全型とその連結有限被覆で三角包の $K_0$ を求め、巻数の被覆で二つの Viterbo 制限を計算した。次は増強付きの関手とミラーの開制限を比較する。[固有対象の三角生成](01_research_notes.md#高次数の全ての埋め込み) では二つの節点、係数制限と [局所系の階数](papers/sections/kpoints.tex) を検証する。[両端の点](01_research_notes.md#両端の点と一つの同値) の対応を [両方が非単項式の対](01_research_notes.md#二つの円板の間のトーラス) に広げるため、部分モノドロミーによる幾何的な移送を調べる。
+5. **鉛筆の作用を識別する。** [小周回](01_research_notes.md#小周回の球面関手) は軸上の球面関手の捻りであり、[枠付き組紐](01_research_notes.md#枠付き組紐と全回転) では写像類群への単射とホモロジーへの作用の核を求めた。[有限対称性と回転の冪根](01_research_notes.md#有限対称性と回転の冪根) から、低次数の方程式の根の交換へ進む。
+6. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
 
 ## 原稿の分担
 
@@ -35,7 +36,7 @@
 | [素分解 v0.1](papers/essential.tex) | 群環係数と基本群への制約 |
 | [鉛筆の作用 v0.5](papers/pencil-actions.tex) | 二端の自由群、小周回の球面関手、枠付き組紐と回転の冪根、同じポテンシャルの三トーラス |
 | [組紐 v0.1](papers/braids.tex) | 解消の相対自己同値と台、冪根 |
-| [代数的 K 理論 v0.8](papers/k-theory.tex) | 余芯と直和因子、被覆の作用と移送、三角生成の整数障害 |
+| [代数的 K 理論 v0.9](papers/k-theory.tex) | 余芯と二つの制限、直和因子、被覆の作用と移送、三角生成の整数障害 |
 | [境界 v0.1](papers/boundary.tex) | 無限遠の接触多様体と充填の区別 |
 | [境界捻り v0.3](papers/factorizations.tex) | 符号付き長さ、正分解からの充填 |
 | [重複ファイバー v0.4](papers/multiple.tex) | 分岐後の二つの圏、平方類と整数 Euler 形式 |

@@ -359,7 +359,47 @@ def check_two_points():
     assert cancel((t*x-c*t*y) - (-c*t)*(y-x/c)) == 0
 
 
+def check_page_and_torsion():
+    """Two pencils on dP6, and the only torsion term in the annulus test."""
+    # l, e1, e2, e3 on the blow-up of P^2. The two projections of the
+    # flag surface are l and the conic system through the three points.
+    cup = -eye(4)
+    cup[0, 0] = 1
+    flag = Matrix([[1, 0, 0, 0], [2, -1, -1, -1]])
+    prod = Matrix([[1, -1, 0, 0], [1, 0, -1, 0], [1, 0, 0, -1]])
+    assert Matrix([[1, 1]])*flag == Matrix([[1, 1, 1]])*prod
+    a2 = Matrix([[0, 1, -1, 0], [0, 0, 1, -1]])
+    a1 = Matrix([[1, -1, -1, -1]])
+    assert flag*cup*a2.T == zeros(2, 2) and prod*cup*a1.T == zeros(3, 1)
+    roots = a2.col_join(a1)
+    assert roots*cup*roots.T == Matrix([[-2, 1, 0], [1, -2, 0], [0, 0, -2]])
+    assert smith(roots) == [1, 1, 1]
+    # The 3-skeleton of the product of a circle with RP^3. The component
+    # contributing torsion has one edge tensor RP^2 per sheet. Restrict
+    # to the whole winding circle by summing all edge coefficients mod 2.
+    assert smith(Matrix([[2], [2]])) == [2]
+    for h in range(1, 49):
+        one_turn = eye(h)[:, [(j+1) % h for j in range(h)]]
+        relations = (one_turn-eye(h)).row_join(2*eye(h))
+        total = Matrix([[1]*h])
+        assert smith(relations) == [1]*(h-1) + [2]
+        assert all(v % 2 == 0 for v in total*relations)
+        for b in range(1, h+1):
+            if h % b:
+                continue
+            # One edge downstairs lifts to b edges, one upstairs to a
+            # single edge under projection. Check the induced maps.
+            base = h//b
+            fiber = [j % base for j in range(h)]
+            assert all(fiber[(j+1) % h] == (fiber[j]+1) % base for j in range(h))
+            assert all(fiber.count(i) == b for i in range(base))
+            assert sum(fiber[j] == 0 for j in range(h)) % 2 == b % 2
+            assert sum(fiber[0] == i for i in range(base)) % 2 == 1
+
+
 if __name__ == "__main__":
+    check_page_and_torsion()
+    print("Two dP6 pencils and the dP8 annular torsion test verified for h<=48.")
     check_residue_degree()
     print("Degree two over the rational value 5 on the degree-eight page verified.")
     check_field_lattice()
