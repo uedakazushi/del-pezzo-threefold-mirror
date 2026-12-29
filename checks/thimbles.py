@@ -129,12 +129,62 @@ def check_order(order):
     return len(objects), n
 
 
+def pentagon():
+    """I_5. Quotient by the radical, affine shift and local orders."""
+    vertices = range(5)
+    simple = range(4)
+    # The images of t_i modulo e in coordinates t_0,...,t_3.
+    t = [tuple(int(i == j) - int(i == 4) for j in simple)
+         for i in vertices]
+
+    def discriminant(a):
+        return sum((i+1)*ai for i, ai in enumerate(a)) % 5
+
+    pairing = [[-2 if j == i else int((j-i) % 5 in (1, 4))
+                for j in simple] for i in vertices]
+    assert not any(discriminant(row) for row in pairing)
+    assert {discriminant(a) for a in t} == set(vertices)
+    # Reflections in each of the five roots preserve the discriminant.
+    for i in vertices:
+        for a in t:
+            m = sum(x*y for x, y in zip(a, t[i]))
+            assert discriminant([x+m*y for x, y in zip(a, pairing[i])]) == discriminant(a)
+
+    rotations = set()
+    parity_checks = 0
+    for eps, c in product((1, -1), vertices):
+        b = [(eps*i+c) % 5 for i in vertices]
+        # Pullback of the first fundamental weight.
+        assert discriminant([t[b[j]][0] for j in simple]) == eps % 5
+        if eps == 1:
+            rotations.add(discriminant([int(b[j] == 4) for j in simple]))
+        for state in product((0, 1), repeat=5):
+            # A node is labelled by its first endpoint in positive order.
+            orders = [(i, (i+1) % 5)[::1-2*state[i]] for i in vertices]
+            target = {frozenset(edge): j for j, edge in enumerate(orders)}
+            fixed = []
+            for i, edge in enumerate(orders):
+                image = tuple(b[x] for x in edge)
+                j = target[frozenset(image)]
+                odd = int(image != orders[j])
+                assert odd == (state[i] ^ state[j] ^ (eps < 0))
+                if i == j:
+                    fixed.append(odd)
+                parity_checks += 1
+            if eps < 0:
+                assert fixed == [1]
+    assert rotations == set(vertices)
+    print(f'I_5: {len(rotations)} discriminant classes for rotations, '
+          f'{parity_checks} local orders under dihedral symmetries.')
+
+
 def main():
     for n in range(2, 6):
         results = Counter(check_order(order) for order in permutations(range(n)))
         assert set(results) == {(2*n, n)}
         print(f'I_{n}: {sum(results.values())} orders, {2*n} arcs, '
               f'{n} orthogonal boundary objects in degrees 0 and 3.')
+    pentagon()
     # Coefficient fields for the two geometrically non-split rows.
     assert [a*a-4*b for a, b in [(1, 1), (1, -1)]] == [-3, 5]
 

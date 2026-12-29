@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.8}
+\newcommand{\PaperVersion}{0.9}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -65,6 +65,9 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 点の層に移すのに必要なフロップの符号付き回数を節点ごとに求める。
 さらに次数六以上では、臨界値の二群を繰り返し交換して得る三トーラスの
 最小交点数が一往復の差につき十六であることを示す。
+次数五では、切断帯を保つ移送から頁の全ての自己同値を得る。
+この作用により、五つの節点での点の実現を、
+一つの節点に直像される一つの局所系の存在に帰着する。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -445,6 +448,25 @@ $h=1$ では二つの円板ポテンシャルが個別に等しい。
 二つの非単項式への標準の分解を指定し、列内の二項の交点数を決定できる。
 ここでの判別は HMS を使う。
 
+\subsection{次数五での頁の移送}
+
+次数五の鉛筆の正則な二元を結ぶ帯を取る。
+この二元と帯を動かして戻すと、補集合の完全自己同型を得る。
+同時に、帯からの包含を通して頁の圏に作用する。
+定理\ref{th:pentall}で、その像がシフトも許せば
+頁の増強付き自己同値群全体であることを示す。
+とくに、零ファイバーの五角形の任意の回転と反射を
+このように誘導できる。反射を与える持ち上げは
+全体の圏でシフトを除いても無限位数になる（命題\ref{prop:pentshift}）。
+
+これを用いると、$h=1$ では次の一例があれば十分になる。
+閉完全三トーラス上の階数一局所系で、
+頁への直像が五つの節点のどれか一点の層であり、
+二つの中心座標 $x,y$ が零になるものを一つ取る。
+すると全ての固有解消で、一つずつの同値を固定して
+$U^\diamond$ の全ての点を実現できる（定理\ref{th:onepent}）。
+ここでの帰着には、そのような一例の存在は含めていない。
+
 \subsection{先行結果と論点}
 
 挿入の右随伴を
@@ -577,6 +599,20 @@ matching sphere どうしの標数二の Floer 階数に
 例外曲線の上に来る複素局所系を選び、
 同変横断性を用いずに次数別の次元を計算する。
 
+Hacking--Keating \cite[第7.3節]{HKsym} は del Pezzo 曲面と
+滑らかな反標準曲線の対の移送を調べ、交点形式の根基への
+作用を楕円ファイバーの階数と次数に対する作用と比較した。
+第\ref{sec:pentagon}節では、次数五で補集合の帯まで同時に動かす。
+根基への全射性には Lvovski \cite[命題6.1]{LvMon} を用いる。
+その核で重要なのは、平面三次曲線の標点の運動と
+$A_4$ の判別群である。Uehara \cite[定理4.1]{Ueh16} は
+正の小平次元の射影的な楕円曲面で、可約ファイバーが
+$I_n$ 型のときの自己同値群を記述した。
+ここでは一点の類を保つ変換の核を別の曲面に貼り、
+この定理を開有理楕円曲面で使う。
+第\ref{sec:pentshift}節では、頁で有限位数の反射を持ち上げたときに
+曲線上のシフトが奇数となることを、二つの小解消の座標で示す。
+
 \input{sections/thsurface}
 \input{sections/thnode}
 \input{sections/thtwo}
@@ -607,6 +643,8 @@ matching sphere どうしの標数二の Floer 階数に
 \input{sections/thchartbound}
 \input{sections/thpointflop}
 \input{sections/thmanytwists}
+\input{sections/thpentagon}
+\input{sections/thpentshift}
 
 \bibliographystyle{alpha}
 \bibliography{references}
