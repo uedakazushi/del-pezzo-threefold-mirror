@@ -1,51 +1,97 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.74　研究中
+2026-12-29 / v0.75　研究中
 
-滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
+[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.43](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
-- [研究方針と再開点](00_research_plan.md)
-- [主原稿 v0.42](papers/del-pezzo-threefold-mirror.tex) ・ [文献](papers/references.bib)
-- [可約切断の別稿](papers/reducible.tex) ・ [研究ノート](01_research_notes.md)
+滑らかな複素射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、$-K_Z\sim 2H$ とする。$S,T\in\lvert H\rvert$ を互いに横断的な滑らかな二元とする。$S\cap T$ は楕円曲線で、$X=Z\setminus(S\cup T)$ はアフィンな対数 Calabi–Yau 三様体である。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の例を、半反標準系の鉛筆から一様に扱う。
 
-## 主結果の見方
+## ミラーと主張の範囲
 
-全 9 型に対し、$I_d$ を無限遠に置いた有理楕円曲面からそのファイバーを除き、$f_d\colon Y_d\to\mathbb A^1$ とする。$d=H^3$ である。[共通のミラー](papers/sections/uniform.tex) は $xy=f_d$ の射影的クレパント解消 $\widetilde W_d$ である。解消は零ファイバーの各成分を重複度の回数だけ順に吹くことで作る。
+**主稿定理 1.2 は全九型に対する証明案である。** 標準の完全シンプレクティック構造、対数体積形式による整数次数、背景類零、複素係数で
 
-| $d$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$（旗） | $6$（積） | $7$ | $8$ |
-|---|---|---|---|---|---|---|---|---|---|
-| 零ファイバー | $\mathrm{II}^*$ | $\mathrm{III}^*$ | $\mathrm{IV}^*$ | $I_1^*$ | $I_5$ | $I_3$ | $I_2$ | $I_2$ | $I_2$ |
+$$
+\operatorname{Perf}\mathcal W(X)\simeq \operatorname{Perf}(\widetilde W_d),
+\qquad W_d=\{(p,x,y)\in Y_d\times\mathbb A^2\mid xy=f_d(p)\}
+$$
+
+を提案する。左辺は有限のシフト、直和、錐と直和因子を加えた圏である。右辺の $Y_d$ は有理楕円曲面から無限遠の $I_d$ を除いたもの、$f_d$ はその楕円束の座標である。$Y_d\times\mathbb A^1_x$ の零切断の中で $f_d=0$ の各成分を重複度の回数だけ順に吹き、最後の零切断の狭義変換を除くと [クレパント解消](papers/sections/uniform.tex) $\widetilde W_d$ が得られる。
+
+$d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ を書く。主稿の符号は $d\le4$ で $\varepsilon_d=1$、$d\ge5$ で $\varepsilon_d=-1$ である。トーラス上の式だけで成分を数えると、基点の解消で現れる成分を落とし得る。各行の曲面は [低次数](papers/sections/tubular.tex)、[次数 4](papers/sections/uniform.tex)、[高次数](papers/sections/high.tex) の記述に従って取る。
+
+| $d$ | 偏極三様体の型 | $f_d=0$ | $\varphi(s,t)$ | HMS の証明箇所 |
+|---|---|---|---|---|
+| 1 | 重み $(1,1,1,2,3)$ の六次 | $\mathrm{II}^*$ | $(1+s+t)^6/(st^2)$ | [定理 17.3](papers/sections/order.tex) |
+| 2 | 重み $(1,1,1,1,2)$ の四次 | $\mathrm{III}^*$ | $(1+s+t)^4/(st)$ | [定理 17.3](papers/sections/order.tex) |
+| 3 | 三次超曲面 | $\mathrm{IV}^*$ | $(1+s+t)^3/(st)$ | [定理 17.3](papers/sections/order.tex) |
+| 4 | 二次式二本の完全交叉 | $I_1^*$ | $(1+s)^2(1+t)^2/(st)$ | [定理 12.4](papers/sections/degree-four.tex) |
+| 5 | $\operatorname{Gr}(2,5)\cap\mathbb P^6$ | $I_5$ | $(1+s)(1+t)(1+s+t)/(st)$ | [定理 10.1](papers/sections/high.tex) |
+| 6 | 旗多様体 $\operatorname{Fl}(1,2;3)$ | $I_3$ | $(1+s)(1+t)(1+st)/(st)$ | [定理 10.1](papers/sections/high.tex) |
+| 6 | $(\mathbb P^1)^3$ | $I_2$ | $(1+s+st)(1+t+st)/(st)$ | [定理 10.1](papers/sections/high.tex) |
+| 7 | $\mathbb P^3$ の一点の爆発 | $I_2$ | $(1+s+t)(1+st)/(st)$ | [定理 10.1](papers/sections/high.tex) |
+| 8 | $(\mathbb P^3,\mathcal O(2))$ | $I_2$ | $s+t+s^{-1}+t^{-1}$ | [定理 10.1](papers/sections/high.tex) |
+
+ここでの超平面は偏極の切断で、次数 1、2 を含む。指数を厳密に 2 とする場合は最後の行を除く。次数 6 の二行は同一の楕円曲面上で原点を変える。[次数 5 の例](papers/sections/high.tex) ではトーラス内の三成分が基点の解消後に五角形となる。特異な三様体や非横断的な境界は主張に含めない。和が被約単純正規交叉で一方が可約なら [可約切断稿](papers/reducible.tex) を参照。
+
+圏同値の構成、両側を別々に計算して得る一致、有限範囲の検算を分けている。HMS は追加の標識仮定を置かない証明案まで進んだ。独立査読、形式検証、新規性の確定は未了である。
+
+## 読み方
+
+| 調べたいこと | 入口 |
+|---|---|
+| 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
+| 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
+| 一枚を戻す操作、分岐被覆、係数体 | [相対特異点圏](papers/sections/excision.tex)、[重複ファイバー稿](papers/multiple.tex) |
+| 直和因子、余芯、被覆の移送 | [代数的 K 理論稿](papers/k-theory.tex) |
+| ラグランジュ部分多様体の存在、基本類、位相 | [閉完全ラグランジュ稿](papers/lagrangians.tex)、[素分解稿](papers/essential.tex) |
+| 切れ目の回転と自己同値 | [組紐稿](papers/braids.tex) |
+| 接触境界、捻りの長さと充填 | [境界稿](papers/boundary.tex)、[境界捻り稿](papers/factorizations.tex) |
+| 三次に固有の二経路 | [Koszul 双対性稿](papers/cubic-koszul.tex)、[停止解除稿](papers/cubic-stop.tex) |
+| 可約な超平面切断 | [可約切断稿](papers/reducible.tex) |
+| 手元での再現 | [組版手順](#再現)、[各スクリプトの検算範囲](checks/README.md) |
+
+## 二切断の HMS の構成
 
 - **圏同値の証明案**　$\operatorname{Perf}\mathcal W(X)\simeq\operatorname{Perf}(\widetilde W_d)$ を目標に、[次数 5〜8](papers/sections/high.tex) で節点の剛性、[次数 4](papers/sections/degree-four.tex) で二つの対合、[次数 1〜3](papers/sections/order.tex) で重み付き超曲面の有限群商を使う。圏の貼り合わせ、完全シンプレクティック構造と標識の独立検証、新規性確認を残す。
-- **直和因子を加える前の同値**　[代数的 K 理論稿 v0.5](papers/k-theory.tex) は上の対応の下で $\operatorname{Tw}\mathcal W(X;k)\simeq\operatorname{Perf}(\widetilde W_d)$ を得る証明案。標数零の任意の体で [全連結有限被覆の商スタック表示](papers/sections/kdeck.tex) を与え、[次数 8 の二系列](papers/sections/kextra.tex) も含めて $K_0$ を整数の $H^3$ と同定する。[余芯の持ち上げ](papers/sections/ksheets.tex) を使い、全有限被覆で同時に [引き戻しと移送](papers/sections/kdescent.tex) を保ち、[余芯の写像を実現する比較](papers/sections/kmark.tex) をスペクトルの上で選べる。[ミラーの計算](papers/sections/kblow.tex) と [補集合・被覆のホモトピー型](papers/sections/kcoch.tex) は HMS を仮定しない。
-- **固有対象の包含**　[閉埋め込みの基本類と Euler 数](papers/sections/keuler.tex) から、三重積と次数 7 では複素係数で巻数の全被覆について、全ての閉完全次数付きラグランジュと有限階数局所系から固有対象を生成するには直和因子が必要だと分かる。[交点形式](papers/sections/kpair.tex) でその偶奇の障害が wrapped 圏の $K_0$ に残るのは偶数次のときである。[次数 8 の別系列](papers/sections/kaxes.tex) では、同じホモトピー型でも三次交点形式の階数が異なる例を得る。いずれも上の対応に基づく証明案である。
-- **接触境界と充填**　[境界稿 v0.1](papers/boundary.tex) は [境界のモノドロミー](papers/sections/bdmon.tex)、[有限位数の回転](papers/sections/bdfinite.tex) から交点形式の余核を HMS と独立に計算する。比例型を含む 11 型の全連結有限被覆について、境界の整数ホモロジーと三重カップ積の符号数の絶対値で接触境界を分類する。[次数 6 の二型](papers/sections/bdcontact.tex) では同じ巻数の被覆の境界が接触同型になる。充填の Euler 標数も加えると [開多様体の固有ホモトピー型と整数次数付き Liouville 変形型](papers/sections/bdclass.tex) が決まる。主稿の証明案を用いると圏同値類の分類と一致する。
-- **正分解の長さ**　[境界捻り稿 v0.3](papers/factorizations.tex) では [二本の擬正則球面と反標準曲線との交点](papers/sections/faclines.tex) を追い、[評価差の次数](papers/sections/facarea.tex) を衝突の個数と根系の反射の両方で計算する。境界のファイバー捻りの $h$ 乗の正分解の長さは、次数 1〜5 で順に $60h,36h,24h,16h,10h$、次数 6 で $4h,4h+2,\ldots,6h$、次数 7 と 8 で $4h$ に限られる。消滅格子と球面類も HMS に依存しない証明案を得た。次数 6 の実現は Oba による。[輪を開いた被覆](papers/sections/faccover.tex) と [同変な微分](papers/sections/factrace.tex) から $I_n$ の球面捻りの符号付き長さを求め、[高次数でミラーによる別証](papers/sections/facsymp.tex) を与える。
-- **正分解からの充填**　[二成分の輪の正分解](papers/sections/facfree.tex) では球面対象の列が Hurwitz 移動で標準列となる。[挿入関手の同定](papers/sections/facdisc.tex) を用いると、[次数 6 の混合した充填](papers/sections/facfill.tex) の円環のミラーは $xz=(w-3)^a(w-2)^b$ の解消となる。$a+b=h$ の $h+1$ 組が同じ接触境界を持ち、互いに異なる圏を与える。任意の正分解については [消滅球面の整数格子](papers/sections/facarcs.tex) と [中心・ホモロジー・直和因子完備性](papers/sections/faclocal.tex) を参照。複素係数で一超平面補集合とその巡回分岐被覆は、次数 1〜4 で有限錐までの圏がすでに直和因子完備、次数 5〜8 で完備化により $K_0$ の自由階数が一増えるという証明案である。
 - **超平面束の切断**　[切断帯からの包含と挿入](papers/sections/pencil.tex) を同じ関手に移し、円環と円板を貼る。図 1 に基づいて例外列の順を指定する。[一臨界点の計算](papers/sections/transport.tex) では図 2 の清浄交叉と円板から来るスピンにより、消滅円を含めて挿入の右随伴を決定する。正の法円を先に置くと、[円板の Euler 形式](papers/sections/variation.tex) は巻数 $h$ の被覆で交線の交点形式の $-h$ 倍である。交線の一次格子は、ミラー楕円曲線の階数と次数の格子に行列式 $-1$ で移る。
-- **解消の選択**　[固有クレパント解消の分類](papers/sections/flops.tex) は、各交点で成分の重複度だけの二列を併合する。全交点で一つの全順序を使える場合が射影的な解消であり、この九型では Kähler 性とも同値になる。各交点でのフロップで同値を移すことにより、非射影的な解消にも HMS と切除の図式を拡張する。[トーラスチャートの同時実現](papers/sections/chartflops.tex) は列の先頭に現れる記号で判定できる。
 - **中心からの復元**　[球面関手のモナド](papers/sections/cartier.tex) で現れる関数 $f$ について、[零切断で消える作用](papers/sections/linear.tex) を円板側に延長する。中心が一意分解整域なら $f$ は一次式となる。ここでは射の有限生成性は要らない。さらに [Hochschild コチェインの正方形](papers/sections/centre.tex) により、中心が正規かどうかにかかわらず中心全体が $zv=f(w)$ の関数環となることを示す。解消前の空間への制限は 0、1 次で同型、2 次で単射である。[三次での消滅球面のトレース](papers/sections/hodge.tex) の余核には、一枚を戻した三様体の $H^3$ が現れる。
 - **境界からの復元**　[一周の移送と挿入の Euler 形式](papers/sections/variation.tex) からも一次性を得る。全型で [消滅格子](papers/sections/vanlattice.tex) を $G_0(F_d)$ に同定し、消滅球面の生成する部分圏を求めた。三つの単純楕円型では Keating の式 (7.6) の直和因子完備化後の同値を与える証明案である。[分岐後の三次交点形式](papers/sections/fieldk.tex) の余核は完備化前の特異点圏の $K_0$ となる。
-- **次数 1〜3 の別証案**　[頁の芯](papers/sections/rootdisk.tex) を三つの有限集合の結合に同定する。挿入を決めるには、両端の圏のほかに球面性、像による厚い生成、余捻りの $m$ 乗の自明性だけで足りる。[余捻りからの自然変換](papers/sections/unfold.tex) が $q^m=w$ を与える。[完備局所環上での楕円曲線](papers/sections/goodmodel.tex) の復元と [一般点の同値の延長](papers/sections/diskglue.tex) により、個々の球面の標識と三様体の中心の計算を経ずに挿入を復元する。
-- **重み付き回転**　[接触球面の頁と三つの挿入](papers/sections/hopf.tex) を比較し、[回転と同変圏](papers/sections/order.tex) を指標で記述した。次数 1〜3 で重み付き回転の位数はそれぞれ 6、4、3 である。位数 $e$ の部分群で同変化した二超平面補集合の圏には、曲面の基底変換 $w=q^e$ と三様体 $xy=q^e$ の解消を用いる。
 - **停止付きの同定**　[鎖の変異](papers/sections/hurwitz.tex) を用いると、各成分の重複度が例外対の個数として現れる。全臨界値を含む円板と挿入を逐次爆発によって同定する第二の証明案である。[一超平面補集合](papers/sections/single.tex) の Rabinowitz 深谷圏は零ファイバーの特異点圏に対応する。
+- **解消の選択**　[固有クレパント解消の分類](papers/sections/flops.tex) は、各交点で成分の重複度だけの二列を併合する。全交点で一つの全順序を使える場合が射影的な解消であり、この九型では Kähler 性とも同値になる。各交点でのフロップで同値を移すことにより、非射影的な解消にも HMS と切除の図式を拡張する。[トーラスチャートの同時実現](papers/sections/chartflops.tex) は列の先頭に現れる記号で判定できる。
+- **重み付き回転**　[接触球面の頁と三つの挿入](papers/sections/hopf.tex) を比較し、[回転と同変圏](papers/sections/order.tex) を指標で記述した。次数 1〜3 で重み付き回転の位数はそれぞれ 6、4、3 である。位数 $e$ の部分群で同変化した二超平面補集合の圏には、曲面の基底変換 $w=q^e$ と三様体 $xy=q^e$ の解消を用いる。
+- **次数 1〜3 の別証案**　[頁の芯](papers/sections/rootdisk.tex) を三つの有限集合の結合に同定する。挿入を決めるには、両端の圏のほかに球面性、像による厚い生成、余捻りの $m$ 乗の自明性だけで足りる。[余捻りからの自然変換](papers/sections/unfold.tex) が $q^m=w$ を与える。[完備局所環上での楕円曲線](papers/sections/goodmodel.tex) の復元と [一般点の同値の延長](papers/sections/diskglue.tex) により、個々の球面の標識と三様体の中心の計算を経ずに挿入を復元する。
+
+## 九型を区別する不変量とトーラス
+
+- **圏同値を前提にしない計算**　[A 側](papers/sections/hochschild.tex) で次数環から全 9 型を区別する証明を記した。[B 側](papers/sections/hodge.tex) では解消上の微分形式から同じ階数と捩れを検査する。零ファイバーの成分数を $n$、重複度の和を $b$ とすると、原点上の有限長部分の次元は $2(b-n)=b_3(Z)$ である。
+- **通常のコホモロジー**　[mirror $P=W$ の四変数等式](papers/sections/perverse.tex) と、[Gysin 写像とモノドロミーの比較](papers/sections/relative.tex) を全型で示した。閉三様体の HMS は含まない。
+- **閉三様体との比較**　[二座標の和と量子周期](papers/sections/potential.tex) では同じミラーを既存の Laurent 多項式と比較する。[K3 ファイバー](papers/sections/lattice.tex) では楕円曲面の二重被覆により、Picard 格子とモノドロミーの固定格子の違いを求めた。
+- **二つの生成元の同定**　[対数 PSS と完全トーラス](papers/sections/normalization.tex) で、各面の単位元の像を $x,\varepsilon_d y$ に合わせる証明案を記した。$\varepsilon_d$ は次数 4 以下で $1$、それ以外で $-1$。完全かつ次数付きの任意の三トーラスの円板ポテンシャルを、対数体積形式を符号まで保つ双有理変換によって上の Laurent 多項式に移す。原始部分に対する積の作用を [直線の二点不変量](papers/sections/lines.tex) からも直接求めた。
+- **トーラスチャートの分類**　[ミラーのチャート](papers/sections/toruscharts.tex) は有理楕円曲面の開トーラスと Laurent 多項式の分解で記述できる。変異での連結性と双対多面体の格子点数を得た。圏同値と円板の比較を使うと、上記トーラスのポテンシャルも同じ変異類に属し、その非零項の指数は一次ホモロジー全体を生成する。次数 8 では、この二切断で得るチャートに現れないトーリック特殊化もある。
+- **完全トーラスの構成**　[成分の選択と円板](papers/sections/realization.tex) で、標準の Laurent 多項式の順序付き分解を九型で計 53 通り、追加の二型で計 6 通り実現する証明案を記した。特異値の内外の選択、最大値原理、量子周期を用いる。HMS の証明案には依存しない。この数は同位類の数を表さない。
+- **同じポテンシャルを持つ無限列**　[基底の円の捻り](papers/sections/twisting.tex) で、九型と三次元二次曲面のそれぞれに、二つのポテンシャルがともに同じ完全トーラスの列を構成した。補集合内ではラグランジュ同位、一成分を戻すと Hamilton 同位である。補集合の圏で局所系の族を比較し、弧の上の対象との Floer 階数 $4(2n+1)$ から補集合内の Hamilton 同位類を区別する証明案を与えた。HMS の証明案を使わない。
+- **元の三次型との関係**　[比例する二成分](papers/sections/proportional.tex) まで広げると $\mathbb P^3$ の三次曲面と平面、三次元二次曲面の二次切断と超平面が加わる。連結有限被覆も含めて分類し、ミラーのチャートを二つの付値で記述した。二次曲面二枚では完全かつ次数付きにならない Pascaleff–Tonkonog のトーラスは三次曲面と平面では実現できる。
+
+## 一枚を戻す操作と係数体
+
 - **二枚と一枚の関手**　[解消の相対特異点圏](papers/sections/excision.tex) を使い、一枚を戻す商と Rabinowitz 圏への標準関手を一つの引き戻し図に記述する。解消からの押し出しで消える部分が、一枚を戻した圏の固有対象に対応する。全 9 型と任意の巡回分岐次数が対象である。
 - **分岐と零因子**　[一枚を戻す操作](papers/sections/branched.tex) と戻す切断に沿う $h$ 重巡回分岐被覆に対して、ミラーの $x^h=0$ の $\mathbb G_m$ 同変特異点圏を用いる。[重みごとの射の比較](papers/sections/weights.tex) から $y\ne0$ への制限が Rabinowitz 圏への標準関手になる。次数 1〜3 では [Brieskorn–Pham 型の別表示](papers/sections/pham.tex) とも比較した。
 - **一枚を戻した後の分類（複素係数）**　[負二次の元の作用](papers/sections/shfill.tex) と [境界の周期軌道](papers/sections/reeb.tex) により、分岐後の Rabinowitz Floer 群の次元は全次数で $3h+n-3$ と得られる。wrapped 圏では各 $h$ で 7 同値類が残る。$I_2$ を持つ 3 型は第二 Betti 数が異なるが同値になる。
 - **係数体と直和因子**　[曲面の標識](papers/sections/rational.tex) と [節点の剰余体](papers/sections/fielddisk.tex) を用い、二枚と一枚の同値を有理数上で構成する証明案を得た。一枚を戻した後、任意の分岐次数 $h$ で同値類は有理数体上で 9、実数体上で 8、複素数体上で 7 となる。[Grothendieck 群](papers/sections/fieldk.tex) の行列式が節点の交換を検出する。代数閉体上で Rabinowitz 圏の $K_0$ の捩れは $(\mathbb Z/h\mathbb Z)^2$ である。
 - **重複ファイバーの平方類**　[重複ファイバー稿 v0.4](papers/multiple.tex) は、標数零の任意の体で、二節点の置換と成分の線束の平方根の置換を使い、一枚を戻した後の wrapped 圏と Rabinowitz 圏の完全包を全分岐次数で分類する証明案である。$h\ge3$ では両者が一致することが必要十分である。$h=2$ で二節点が分裂するときは、[片側のシフト](papers/sections/mulglue.tex) で二つ目の平方類の符号を変更できる。$\mathbb Q(\sqrt{-3})$ 上では $h=1,2$ で 8 類、$h\ge3$ で 9 類となる。$\mathbb Q(\sqrt{-15})$ 上では $h=1$ で 8 類、$h\ge2$ で 9 類に分かれる。
 - **直和因子を加える前の圏**　[停止解除と開制限](papers/sections/multw.tex) を三角圏の段階で比較した。[同値類の表](papers/sections/multri.tex) では $h=2$ の符号の例外が消え、$\mathbb Q(\sqrt{-3})$ で 9 類になる。余芯の群は $H^3$ に同型で、[固有対象との Euler 形式](papers/sections/muldual.tex) は完全包で行列式の絶対値が二節点が共役なら 2、他は 1 となる。
+
+## 有限被覆と整数の格子
+
 - **被覆への拡張**　[単元の根と巻数](papers/sections/covers.tex) では $t=s^h$ に対して $xy=f_d^h$ の解消を取り、次数 8 の基本群の捩れから来る被覆も扱う。[中心の一般点](papers/sections/torelli.tex) の楕円曲線と二つの付値によって、連結有限被覆を含めた圏の同値類と自己同値の中心への像を記述した。
-- **圏同値を前提にしない計算**　[A 側](papers/sections/hochschild.tex) で次数環から全 9 型を区別する証明を記した。[B 側](papers/sections/hodge.tex) では解消上の微分形式から同じ階数と捩れを検査する。零ファイバーの成分数を $n$、重複度の和を $b$ とすると、原点上の有限長部分の次元は $2(b-n)=b_3(Z)$ である。
-- **通常のコホモロジー**　[mirror $P=W$ の四変数等式](papers/sections/perverse.tex) と、[Gysin 写像とモノドロミーの比較](papers/sections/relative.tex) を全型で示した。閉三様体の HMS は含まない。
-- **閉三様体との比較**　[二座標の和と量子周期](papers/sections/potential.tex) では同じミラーを既存の Laurent 多項式と比較する。[K3 ファイバー](papers/sections/lattice.tex) では楕円曲面の二重被覆により、Picard 格子とモノドロミーの固定格子の違いを求めた。
-- **二つの生成元の同定**　[対数 PSS と完全トーラス](papers/sections/normalization.tex) で、各面の単位元の像を $x,\varepsilon_d y$ に合わせる証明案を記した。$\varepsilon_d$ は次数 4 以下で $1$、それ以外で $-1$。完全かつ次数付きの任意の三トーラスの円板ポテンシャルを、対数体積形式を符号まで保つ双有理変換によって上の Laurent 多項式に移す。原始部分に対する積の作用を [直線の二点不変量](papers/sections/lines.tex) からも直接求めた。
-- **トーラスチャートの分類**　[ミラーのチャート](papers/sections/toruscharts.tex) は有理楕円曲面の開トーラスと Laurent 多項式の分解で記述できる。変異での連結性と双対多面体の格子点数を得た。圏同値と円板の比較を使うと、上記トーラスのポテンシャルも同じ変異類に属し、その非零項の指数は一次ホモロジー全体を生成する。次数 8 では、この二切断で得るチャートに現れないトーリック特殊化もある。
+- **直和因子を加える前の同値**　[代数的 K 理論稿 v0.5](papers/k-theory.tex) は上の対応の下で $\operatorname{Tw}\mathcal W(X;k)\simeq\operatorname{Perf}(\widetilde W_d)$ を得る証明案。標数零の任意の体で [全連結有限被覆の商スタック表示](papers/sections/kdeck.tex) を与え、[次数 8 の二系列](papers/sections/kextra.tex) も含めて $K_0$ を整数の $H^3$ と同定する。[余芯の持ち上げ](papers/sections/ksheets.tex) を使い、全有限被覆で同時に [引き戻しと移送](papers/sections/kdescent.tex) を保ち、[余芯の写像を実現する比較](papers/sections/kmark.tex) をスペクトルの上で選べる。[ミラーの計算](papers/sections/kblow.tex) と [補集合・被覆のホモトピー型](papers/sections/kcoch.tex) は HMS を仮定しない。
+- **固有対象の包含**　[閉埋め込みの基本類と Euler 数](papers/sections/keuler.tex) から、三重積と次数 7 では複素係数で巻数の全被覆について、全ての閉完全次数付きラグランジュと有限階数局所系から固有対象を生成するには直和因子が必要だと分かる。[交点形式](papers/sections/kpair.tex) でその偶奇の障害が wrapped 圏の $K_0$ に残るのは偶数次のときである。[次数 8 の別系列](papers/sections/kaxes.tex) では、同じホモトピー型でも三次交点形式の階数が異なる例を得る。いずれも上の対応に基づく証明案である。
 
-- **元の三次型との関係**　[比例する二成分](papers/sections/proportional.tex) まで広げると $\mathbb P^3$ の三次曲面と平面、三次元二次曲面の二次切断と超平面が加わる。連結有限被覆も含めて分類し、ミラーのチャートを二つの付値で記述した。二次曲面二枚では完全かつ次数付きにならない Pascaleff–Tonkonog のトーラスは三次曲面と平面では実現できる。
-- **完全トーラスの構成**　[成分の選択と円板](papers/sections/realization.tex) で、標準の Laurent 多項式の順序付き分解を九型で計 53 通り、追加の二型で計 6 通り実現する証明案を記した。特異値の内外の選択、最大値原理、量子周期を用いる。HMS の証明案には依存しない。この数は同位類の数を表さない。
+## 接触境界と充填
 
-- **同じポテンシャルを持つ無限列**　[基底の円の捻り](papers/sections/twisting.tex) で、九型と三次元二次曲面のそれぞれに、二つのポテンシャルがともに同じ完全トーラスの列を構成した。補集合内ではラグランジュ同位、一成分を戻すと Hamilton 同位である。補集合の圏で局所系の族を比較し、弧の上の対象との Floer 階数 $4(2n+1)$ から補集合内の Hamilton 同位類を区別する証明案を与えた。HMS の証明案を使わない。
+- **接触境界と充填**　[境界稿 v0.1](papers/boundary.tex) は [境界のモノドロミー](papers/sections/bdmon.tex)、[有限位数の回転](papers/sections/bdfinite.tex) から交点形式の余核を HMS と独立に計算する。比例型を含む 11 型の全連結有限被覆について、境界の整数ホモロジーと三重カップ積の符号数の絶対値で接触境界を分類する。[次数 6 の二型](papers/sections/bdcontact.tex) では同じ巻数の被覆の境界が接触同型になる。充填の Euler 標数も加えると [開多様体の固有ホモトピー型と整数次数付き Liouville 変形型](papers/sections/bdclass.tex) が決まる。主稿の証明案を用いると圏同値類の分類と一致する。
+- **正分解の長さ**　[境界捻り稿 v0.3](papers/factorizations.tex) では [二本の擬正則球面と反標準曲線との交点](papers/sections/faclines.tex) を追い、[評価差の次数](papers/sections/facarea.tex) を衝突の個数と根系の反射の両方で計算する。境界のファイバー捻りの $h$ 乗の正分解の長さは、次数 1〜5 で順に $60h,36h,24h,16h,10h$、次数 6 で $4h,4h+2,\ldots,6h$、次数 7 と 8 で $4h$ に限られる。消滅格子と球面類も HMS に依存しない証明案を得た。次数 6 の実現は Oba による。[輪を開いた被覆](papers/sections/faccover.tex) と [同変な微分](papers/sections/factrace.tex) から $I_n$ の球面捻りの符号付き長さを求め、[高次数でミラーによる別証](papers/sections/facsymp.tex) を与える。
+- **正分解からの充填**　[二成分の輪の正分解](papers/sections/facfree.tex) では球面対象の列が Hurwitz 移動で標準列となる。[挿入関手の同定](papers/sections/facdisc.tex) を用いると、[次数 6 の混合した充填](papers/sections/facfill.tex) の円環のミラーは $xz=(w-3)^a(w-2)^b$ の解消となる。$a+b=h$ の $h+1$ 組が同じ接触境界を持ち、互いに異なる圏を与える。任意の正分解については [消滅球面の整数格子](papers/sections/facarcs.tex) と [中心・ホモロジー・直和因子完備性](papers/sections/faclocal.tex) を参照。複素係数で一超平面補集合とその巡回分岐被覆は、次数 1〜4 で有限錐までの圏がすでに直和因子完備、次数 5〜8 で完備化により $K_0$ の自由階数が一増えるという証明案である。
 
 ## 解消の自己同値と正則円環
 
@@ -59,7 +105,7 @@
 
 これら二つの非存在例を除く 7 型に対し、[斉次な方程式のモノドロミー](papers/sections/compgen.tex) と [消滅球面の構成](papers/sections/spheres.tex) から、一枚の補集合と任意の巡回分岐被覆の固有対象を、実際の閉完全ラグランジュと局所系で厚く生成する。生成の証明案は代数的ミラーの同定に依存しない。さらに [基底の一ハンドルと制限](papers/sections/handle.tex) で、この生成系を二枚の補集合と巡回被覆へ持ち上げ、解消の押し出しの核を幾何的に実現する。次数 5、旗、次数 8 では被覆前の全ての例外曲線について $\mathcal O_C(-1)$ を実現する。
 
-$h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](papers/sections/pairkernel.tex) $N(h-1)$ 個が固有対象を厚く生成する証明案を得た。$N=-\chi(X)$ である。[固有対象の代数的 K 理論](papers/sections/propkt.tex) は各成分と節点の剰余体から決まる。三重積と次数 7 では全ての三球面を使っても直和因子を取る操作が要る。
+$h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](papers/sections/pairkernel.tex) $N(h-1)$ 個が固有対象を厚く生成する証明案を得た。$N=-\chi(X)$ である。[固有対象の代数的 K 理論](papers/sections/propkt.tex) は各成分と節点の剰余体から決まる。三重積と次数 7 の場合、複素係数では全ての三球面を使っても直和因子を取る操作が要る。二節点が係数体上共役なら [三角生成](papers/sections/triangles.tex) が可能になる。
 
 [三次ホモロジーでの計算](papers/sections/sphclasses.tex) と [二枚の補集合での切れ目](papers/sections/slits.tex) では、閉完全ラグランジュ三球面の基本類が張る整数の部分群を記述した。元の $X$ では次数 1〜5 で全体、旗で巻数とのキャップ積の核、三重積・次数 7・次数 8 で零である。巻数による $h\ge2$ の被覆では最後の三型に指数二の条件が現れる。[残りの有限被覆](papers/sections/extraspheres.tex) では次数 8 の捩れにより切れ目で消滅類が交換される。
 
@@ -97,41 +143,19 @@ $h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](pape
 
 ## 再現
 
-リポジトリ直下で実行する。LuaTeX-ja、和文フォント、TikZ、BibTeX と latexmk を含む TeX Live を用いる。VS Code では LaTeX Workshop の設定を同梱した。
+リポジトリ直下で実行する。LuaTeX-ja、和文フォント、TikZ、BibTeX と latexmk を含む TeX Live を用いる。LuaHBTeX 1.18.0 と latexmk 4.86 で、全 11 稿を補助ファイルのない状態から組版して確認した。主原稿は次のコマンドで組版できる。
 
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/del-pezzo-threefold-mirror.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reducible.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/lagrangians.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/essential.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/braids.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/k-theory.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/boundary.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/factorizations.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/multiple.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-koszul.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-stop.tex"
-python3 checks/numerics.py
-python3 checks/pencils.py
-python3 checks/order.py
-python3 checks/fibres.py
-python3 checks/periods.py
-python3 checks/lattices.py
-python3 checks/hurwitz.py
-python3 checks/covers.py
-python3 checks/reducible.py
-python3 checks/weights.py
-python3 checks/fill.py
-python3 checks/lines.py
-python3 checks/cubic_family.py
-python3 checks/charts.py
-python3 checks/realization.py
-python3 checks/cubic_stop.py
-python3 checks/flops.py
-python3 checks/braids.py
-python3 checks/ktheory.py
-python3 checks/boundary.py
-python3 checks/factorizations.py
 ```
 
-PDF と SyncTeX の出力先は `build/`。数値表の検査は Python 3.8 以降の標準ライブラリのみを使う。二つ目の検査は SymPy（1.14.0 で確認）を用い、楕円曲面の判別式と Kodaira–Spencer 写像の分子、三つの $I_2$ の節点の方程式と横断性、平滑化係数の積と二重のときの変数変換、$j^{-1}$ の先頭係数を計算する。さらに重複ファイバー稿第10節の垂直線束の関係、反転と回転、多重次数の整数基本因子を $4,8,16,32,64,128$ 角形で検査する。三つ目は標準ライブラリで三組の指数について球面捻りの反射行列、積の $K_0$ 上での作用と部分群の固定点の型を検査する。四つ目は SymPy で成分の交点行列、重複度と解消上の制限写像の階数を検査し、最初の計算と照合する。さらに四変数の mirror $P=W$ 等式と相対 Hodge 数を各型で係数ごとに検査する。五つ目は正則化量子周期を三様体では 20 次、曲面では 10 次まで、量子周期の公式と Laurent 多項式の定数項から独立に計算する。六つ目は K3 の格子の階数、判別式と判別形式の比較のほか、全 9 型で $h=1,2,3$ の停止付き円板の Euler 行列、挿入後の二次の形式と三次交点形式の整数基本因子を検査する。トレースの階数と三次の余核は線束の評価と交点行列から検算する。全捻りについては各交差から整数行列を作り、随伴と軸上の交点による式と照合する。さらに重複ファイバー稿第14、15節の共役な二節点で生じる指数二の部分格子、交代形式と整数上の置換の作用を、三重積では分岐次数 12、次数 7 では分岐次数 3 まで検算する。五、六本目も SymPy を用いる。七つ目は SymPy による交点行列を使い、次数 1〜4 の例外列と鎖の変異で、局所操作、線束の次数、重複度と数値的な作用を検査する。八つ目は SymPy を用いて被覆の指標格子と付値の表を $1\le h\le64$ で検査し、次数 5〜8 の楕円曲線の極と拡大縮小の位数を検算する。九つ目は SymPy で可約境界の対数 Chern 数、単元の階数、三重被覆の分岐、根の条件、正方形での数値作用と判別式、中心の類群と mirror $P=W$、四点のメリディアンと実球面の周期の 24 項を検算する。十本目は標準ライブラリで指標の窓と第四の指数に対する群の重みを 96 まで検算し、重み付きの三つの頁の臨界点、回転のトレースと指標の核、三次の頁の芯の有理係数境界行列、二つの被覆の指標、粗商の不変単項式を調べる。停止解除稿の補題3.1では、始点と長さ 0〜7 の次数列の計 9840 組について、各段のシートの一意性、中性な列の対角性、全シートの同時移動と逆指標を検算する。継続元自体の同定は本文の証明による。十一本目は SymPy を用い、9 型で分岐次数 64 までの導来外冪の次元、周期軌道と局所化の数値、低次数の Milnor ファイバーのモノドロミー、7 型の補助束の臨界点数と Euler 数の関係、節点の次数による整数行列とシートごとの差の格子、原点上の階数と一周の両端での旗の値、符号を除いた重みの軌道の長さと二つの反射の積を検査する。さらに特異な楕円ファイバーでの二元の格子、Jordan ブロックの大きさ 7、局所系の長さ 4 までの巻数による作用を検査する。十二本目は SymPy を用い、次数 6, 7 の直線の二点不変量と楕円曲面上の Kodaira–Spencer 写像の零点から中心の作用を照合する。さらに五型の量子積の関係式から半反標準類の作用の行列式、旗での標数二の一次変形、曲面の根の張る格子と二端からの整数基本因子を検算する。十三本目は SymPy で三次の81指標、同時固有空間の組、Koszul 微分の二乗と二方向の一次変形のホモトピーを検算し、有理数で30種類の作用差と挿入の評価を確認する。混合演算の費用の標本、シートの指標による共役と各指数40までの巻数零の閉路に加え、三根の27通りの割当てと三頂点の一意性、円環の分裂時の費用の標本も検算する。さらに添字区間 $[-4,4]$ の全 6912 通りの分割と打切り、二本のバーで左右独立の 6400 通りの切断、根の泡の座標変換の行列式、外周分裂・薄い端・二つの出力の符号指数を有限範囲で検算する。内周の挿入を三列に切る場合は、領域と入力の置換および演算の指数を 2048 組で照合する。転置多項式の変数変換と、両軸・原点・両座標非零の代表で長さ九の係数環の乗法も調べる。行列式直線の向きの同定や解析的な貼り合わせを判定する計算ではない。十四本目は SymPy を用いて切断の高さの補正項、双対の 16 倍までの格子点数、固定したトーラス表示での順序付き因数分解と指数格子を検査する。十五本目は SymPy を用い、11 型での円板の零極の割り当て、順序付きの分解、冪の定数項と、被覆次数 64 までの付値条件、共通零点と 256 回転までの交叉順を検査する。十六本目は SymPy で停止解除稿の補題2.1の半平面の流れ、相対 Moser 場、端の交換子、幅の微分方程式、動く埋め込みの Hamiltonian と斉次な持ち上げの符号、補題2.3の扇形の原始形式と標識、反転とシフトの式、命題3.2の襟座標、二頁の偏角差と回転の二乗位相を検算する。一点を係数とする矢の圏で、三挿入の全9組の射の次元と余単位の錐も確かめる。流れの完備性、共通幅、圏同値の論証は原稿で行う。十七本目は SymPy を用い、九型の解消数と順序、局所格子と壁を越える式、標準チャート内の因子の交点、被覆次数 10 までの対称鎖分解を検算する。十八本目は同じ交点行列を使って、組紐稿の表 1、953 通りの局所順序で二切片と全捻りの制限、$1\le h\le64$ と $2\le q\le129$ で回転の冪根の数値条件を検算する。十九本目は SymPy で Laurent 多項式から付値と狭義変換の交点数を再構成し、記号の境界の符号、多重次数の全射性、被覆次数 1〜4 の整数基本因子を検算する。次数 8 の追加の二系列では、$1\le h\le24$ で増大イデアルからの整数表現、巻数による拡大類と全部分群のノルム、余不変部分の捩れを検算する。誘導に使う行列式、Milnor 記号の符号と巻数 96 までの切れ目の位置も検査する。$I_2$ の二成分の交点行列と指数二の部分格子では巻数 1〜16、次数 8 の二系列での二軸の商では巻数 1〜8 の整数基本因子を確認する。二十本目は SymPy で境界の法円束の回転と二重被覆変換の行列、二乗根と三乗根の行列例、分類表の一致条件を巻数 64 まで検算する。二十一本目は SymPy で一つの捻りの行列を検査し、$I_2$ から $I_9$、長さ 32 までのサンプルで被覆変換、対数微分の補正、線束による作用を検算する。次数 6 の 2144 組について巻数 64 まで重複度を再構成する。次数 1〜7 で全ての根に対する直線の組と衝突を調べ、9 型で巻数 1〜3 の反射による多角形の面積を検算する。圏同値の形式検証は行っていない。
+別稿はファイル名を替える。全稿をまとめて組むときは次の通りである。
+
+```sh
+set -e
+for paper in papers/*.tex; do
+    latexmk -norc -r "$PWD/.latexmkrc" "$PWD/$paper"
+done
+```
+
+生成される PDF と SyncTeX は `build/` に置き、Git では追跡しない。VS Code では LaTeX Workshop の設定を同梱している。数値表は `python3 checks/numerics.py` で再現できる。ほかの検算を含む実行方法と必要な Python のパッケージは [計算の再現と範囲](checks/README.md) を参照。
