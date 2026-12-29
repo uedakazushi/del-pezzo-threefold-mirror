@@ -184,3 +184,85 @@ for a, c, j in product(range(8), range(8), range(2, 10)):
     twist = triangular(k)+triangular(j)+triangular(r+1)+a+1
     assert (domain+c*(j-2)+twist-k) % 2 == 0
 print("root Jacobians and sign parities OK (no determinant-line or gluing test)")
+
+# The two sides of the bar in Proposition 9.4 are independent.
+chains = [v for length in range(1, 6)
+          for v in combinations(range(-2, 3), length)]
+pairs = 0
+for i, j in product(chains, repeat=2):
+    P, Qr = 4, 5
+    top = P+Qr+i[0]-j[-1]
+    for h, l in product(i, j):
+        left, right = h-i[0], j[-1]-l
+        assert (P+i[0]+left, Qr-j[-1]+right) == (P+h, Qr-l)
+        assert top+left+right == P+Qr+h-l
+        for q in (0, 1):
+            for w in range(1, top+1-q):
+                for used in range(q+1):
+                    assert w+used+left+right+(q-used) <= P+Qr+h-l
+        # Independent small weights for testing constructibility by restriction.
+        assert (3+h+i[-1]-h, 3-l+l-j[0]) == (3+i[-1], 3-j[0])
+        pairs += 1
+print("independent two-sided cuts OK:", pairs)
+
+
+# Determinant-line parity tests. Use the ordered words for each vertex
+# separately. The chosen orientations of the moduli spaces are inputs.
+def multi(v):
+    return sum(j*x for j, x in enumerate(v, 1))
+
+
+def oc(M, v):
+    return len(v)*M+multi(v)
+
+
+def move(src, dst, deg):
+    return sum(deg[u]*deg[v] for i, u in enumerate(src)
+               for v in src[i+1:] if dst.index(u) > dst.index(v))
+
+
+words = [w for i in range(3) for w in product((0, 1), repeat=i)]
+for x, y, w, M, L, h in product(words, words, words, range(2), range(2), range(2)):
+    r, s, t = map(len, (x, y, w))
+    X, Y, W = map(sum, (x, y, w))
+    R = (r+s+h+X+M+Y+L) % 2
+    deg = dict(x=X, y=Y, w=W, m=M, l=L, r=R, z=h)
+    cyc = (X+r)*(M+Y+W+s+t)
+    raw = oc(M, x+w+y)
+    bubble = multi(y+(M,)+x)+oc(M+X+Y+1-r-s, w)
+    inputs = move("mywx", "xmyw", deg)
+    bar = cyc+W+t+1+Y+s
+    main = s*(r+t)+r+1+inputs+raw+bubble+bar+t
+    assert (main-(X+M+Y+W+r+s+t)) % 2 == 0
+
+    split = multi(y)+s*M+multi(x)+s*X
+    triangle = multi((L,)+w+(R,))
+    inputs = move("mywxz", "xmyzw", deg)+move("lrw", "rwl", deg)
+    algebra = cyc+h*(W+t)+L*(R+W+t)+L+W+t
+    thin = 1+s*(r+t)+t+inputs+raw+split+triangle+algebra
+    assert thin % 2 == 1
+
+for x, y, z, M in product(words, words, words, (0, 1)):
+    if not z:
+        continue
+    j, a, c = len(z), len(x), len(y)
+    v = x+z+y
+    twists = oc(M, v)+multi(z)+oc(M, x+(sum(z)+2-j,)+y)
+    domain = a+1+(j-2)*(a+2)
+    inputs = (j-2)*(M+sum(y))
+    assert (domain+inputs+twists+sum(x)+a+a+c+1-M-sum(v)-len(v)) % 2 == 0
+
+for n, a, d, m, y in product(range(2), range(5), range(4), range(2), range(2)):
+    k = a+d
+    I = n+m+y
+    deg = dict(b=a, i=I, u=y, j=a-1, p=n+d)
+    first = move("bi", "ib", deg)+move("ub", "bu", deg)
+    second = move("bpu", "pub", deg)+move("uj", "ju", deg)
+    dom1 = a+(a-1)*(n+d)
+    dom2 = a*d+(a-1)*(n+d)
+    tw = triangular(k)+triangular(d)+triangular(a)
+    diff1 = dom1+first+tw+(a+1)*m
+    diff2 = dom2+second+tw+a+m
+    assert (diff1-(I+k+y)) % 2 == 0
+    assert (diff2-(I+k)) % 2 == 0
+print("outer faces, thin end and both output differentials OK (parities only)")
