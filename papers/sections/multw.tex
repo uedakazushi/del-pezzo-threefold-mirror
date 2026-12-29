@@ -1,0 +1,141 @@
+% !TeX root = ../multiple.tex
+\section{直和因子を加える前の二つのミラー}\label{sec:multw}
+
+\subsection{商スタックと開部分}
+ここからは $I_2$ 以外の場合にも戻り、\cite[表1]{DPXmul} の全九型を扱う。
+$F=F_d$ は同表の重複度込みのファイバー、$D=hF$ とする。
+異なる成分の数を $n$、重複度の和を $b$ とする。
+$zv=f_d$ のうち $z=0$ にある各成分を指定の順に使って得る
+小解消またはクレパント解消を $\widetilde W_d$ とする
+\cite[定理1.2、第8、18節]{DPXmul}。ここでは座標の順を
+\cite[命題21.3]{DPXmul} に合わせる。次の開埋め込みを使う。
+\[
+      D=\mathcal Z_h|_{v\ne0}
+          \ \lhook\joinrel\longrightarrow\
+      \mathcal Z_h=[\{z^h=0\}_{\widetilde W_d}/\GG_m] .
+\]
+$z,v$ の重みは $1,-1$ である。
+
+$\Tw$ は有限のシフト、直和、錐を加える操作とする。
+$\Perf$ ではさらに全ての直和因子を加える。
+$K_0^{\mathrm{tr}}$ は三角圏そのものの Grothendieck 群であり、
+直和因子を加えた後の群を $K_0$ と書く。
+
+\begin{theorem}\label{th:multw}
+\cite[命題9.3、補題21.2、命題21.3、定理26.1、系27.6]{DPXmul} の
+停止付き円板からの対応の下で、全九型と $h\ge1$ に対して、
+直和因子を加える前に次の可換図式を得る。
+\begin{equation}\label{eq:multw}
+ \begin{array}{ccc}
+          \Tw\cW(X_{1,h};k)&\simeq&\Dsg(\mathcal Z_h)\\
+          \downarrow&&\downarrow\\
+          \Tw\mathcal{RW}(X_{1,h};k)&\simeq&\Dsg(D)
+ \end{array}
+\end{equation}
+横は準同値、左は標準関手、右は開制限である。
+さらに左上に直和因子を加えても、その中の固有対象は全て
+もとの左上に属する。左下は左上を固有対象で割った Verdier 商に等しい。
+\end{theorem}
+
+\subsection{停止を外す前の生成}
+$\cD_h$ は $2bh$ 個の臨界点を持つ一停止円板の完全圏である。
+\cite[補題21.2、命題21.3]{DPXmul} により
+$\cD_h\subset\Db(\mathcal Z_h)$ と置ける。
+$\cD_h$ から $v\ne0$ への制限を $G_h$ と書く。
+次の図式の各行は直和因子完備化を含む局所化列である。
+\begin{equation}\label{eq:multwdiag}
+ \begin{array}{ccccc}
+       \Perf(D)&\longrightarrow&\cD_h&\longrightarrow&\cQ_h\\
+       \Vert&&\downarrow G_h&&\downarrow q_h\\
+       \Perf(D)&\longrightarrow&\Db(D)&\longrightarrow&\cS_h
+ \end{array}
+   \quad
+   \begin{matrix}
+           \cQ_h=\SG(\mathcal Z_h),\\
+           \cS_h=\SG(D).
+   \end{matrix}
+\end{equation}
+上段左の矢は $\mathcal Z_h\to D$ による引き戻しである。
+$\cQ_h,\cS_h$ はそれぞれ wrapped 圏と Rabinowitz 圏の完全包に同定される。
+
+\begin{lemma}\label{lem:multhimble}
+$\cD_h$ の $K_0$ は一臨界点の各片の thimble の像で生成される。
+一停止円板では、$\Tw$ までで既に $\cD_h$ が得られる。
+\end{lemma}
+\begin{proof}
+\cite[補題7.1の円板の計算]{DPK} を分岐後の一停止円板に使う。
+実際、\cite[命題9.3の証明、補題21.2]{DPXmul} の
+木に沿う極限では、$i$ 番の片への射影は旗の第 $i$ 係数 $A_i$ を取る。
+これは $\Ind$ 圏における片の包含の右随伴である。
+その片で生成元の thimble を取り、包含した対象を $T_i$ とする。
+局所での一様なシフトを $T_i$ に含める。
+$A_j=k$ だけを持つ標準旗を $D_j$ とすると、
+\[
+                  \RHom(T_i,D_j)=
+                    \begin{cases}k&i=j,\\0&i\ne j.\end{cases}
+\]
+$D_j$ は充満例外列だから、Euler 行列は整数上で可逆である。
+従って $[T_i]$ も $K_0(\cD_h)$ の整数基底である。
+この計算は正則値の原点のまわりで $h$ 枚の帯を連結したときも
+各葉の係数を使うので変わらない。各 $T_i$ は片からの幾何的包含で得られ、
+直和因子を取る必要はない。旗とその係数の比較は
+\cite[第26、27節]{DPXmul} により $k$ 上で使える。
+
+$\Tw$ の像は完全包の充満稠密三角部分圏であり、
+その $K_0$ の像が全体である。従って Thomason
+\cite[補題2.2]{ThomDense} で結論を得る。
+\end{proof}
+
+\subsection{二つの稠密部分圏}
+\begin{proof}[定理\ref{th:multw}の証明]
+\proofstep{局所化列の比較}
+式\eqref{eq:multwdiag}の中央から右への $K_0$ の像を、
+上で $I_Q$、下で $I_S$ とする。このとき
+\begin{equation}\label{eq:mulpreimage}
+                 I_Q=(q_h)_*^{-1} I_S,\qquad (q_h)_* I_Q=I_S
+\end{equation}
+である。第一式は非連結 $K$ 理論の局所化列で、
+右端からの境界射が同じ $K_{-1}(D)$ に可換に入ることから従う。
+第二式には $K_0(\cD_h)\to G_0(D)$ の全射性を使う。
+実際、各成分は $k$ 上の射影直線であり、その閉埋め込みで送った
+二つの連続する次数の線束が例外ブロックから得られる。
+成分のイデアルによるろ過でこれらは $G_0(D)$ を生成する。
+この計算には \cite[定理8.1の証明]{DPLaxis} も参照されたい。
+
+\proofstep{左側の二つの圏}
+停止解除は Ganatra--Pardon--Shende
+\cite[定理1.20、補題3.14]{GPS} により、実際の対象について
+本質的全射である。外部停止には Weinstein な頁の芯を使い、
+mostly Legendrian の仮定を満たす。
+従って左上の圏の $K_0^{\mathrm{tr}}$ を $\cQ_h$ の群に送った像は
+$I_Q$ に含まれる。逆に、補題\ref{lem:multhimble}と停止解除により
+$I_Q$ が全て得られる。
+また Ganatra--Gao--Venkatesh \cite[式(4.5)、定義4.10、補題4.11]{GGV}
+では、$\cW\to\mathcal{RW}$ は同じ許容可能な対象の集合を使う。
+両圏で共通に生成に必要な円板を含めて取る。
+従って左下の像は式\eqref{eq:mulpreimage}の第二式から $I_S$ である。
+
+\proofstep{右側の二つの圏}
+下段で、$\Dsg(D)$ の像の群は定義から $I_S$ である。
+上段の $\Dsg(\mathcal Z_h)$ では、有界連接複体の開制限も
+有界連接複体だから、像は第一式から $I_Q$ に含まれる。
+逆に $\cD_h$ の対象は $\Db(\mathcal Z_h)$ の対象であるから
+$I_Q$ の類は全て得られる。従って各段の両側は同じ稠密部分圏である
+\cite[定理2.1、補題2.2]{ThomDense}。
+同型な対象を全て含めた充満部分圏で比較することにより、
+完全包での可換図式を増強付きで制限できる。
+
+\proofstep{固有対象による商}
+任意の対象からの射が全次数を合わせて有限次元となる条件は、
+射の始域に有限錐と直和因子を加えても保たれる。
+従って固有性は完全包で測ってよい。
+完全包で $q_h$ の核は固有対象であり、
+これらの類は式\eqref{eq:mulpreimage}により $I_Q$ に入る。
+再び Thomason の補題から、固有対象は既に直和因子を加える前にある。
+従ってその商から $\cS_h$ への関手は充満忠実である。
+実際、完全包の中で二対象間の屋根を取ると、分母の錐がその固有部分圏にあるため、
+屋根の中間対象ももとの充満三角部分圏内に取れる。屋根の比較も同様である。
+像は標準関手の対象を含む三角部分圏であり、
+これらは式\eqref{eq:multw}の左下を有限の錐までで生成する。
+従って直和因子を加えずに所望の商を得る。
+\end{proof}

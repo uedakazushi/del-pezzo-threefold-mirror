@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.3}
+\newcommand{\PaperVersion}{0.4}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\kb}{\bar k}
 \newcommand{\Ga}{\Gamma_k}
@@ -11,6 +11,7 @@
 \newcommand{\cK}{\mathcal K}
 \newcommand{\SG}{\operatorname{D}_{\mathrm{sg}}^{\natural}}
 \DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tw}{Tw}
 \DeclareMathOperator{\Cl}{Cl}
 \DeclareMathOperator{\divi}{div}
 \title{二成分の楕円ファイバーの厚みと\\特異点圏による平滑化の判別}
@@ -22,7 +23,7 @@
 標数零の体上で二本の射影直線が二点で横断する曲線を、
 正則曲面上のファイバーとして考える。
 一方の成分の定める直線束をこの曲線に制限すると、多重次数は $(-2,2)$ になる。
-重複度が三以上なら、重複ファイバーの特異点圏は、二節点のなす二点と
+重複度が三以上なら、重複ファイバーの特異点圏の直和因子完備化は、二節点と
 この線束の平方根のなす二点によって分類される。
 重複度二で節点が共役の場合にも同じ結論を得る。
 重複度二で二節点が分裂するときは、平方根の二点に対応する平方類が
@@ -36,6 +37,8 @@
 その解消を使い、円分体への拡大で失われる情報を回復する。
 応用として、del Pezzo 三様体の一超平面補集合の分岐被覆について、
 節点の置換だけでは区別できない係数体上で wrapped 深谷圏を比較する。
+直和因子を加える前には、重複度二での符号の例外が消える。
+九型全てで、余芯と固有対象の格子およびその間の Euler 形式を決める。
 \end{abstract}
 \tableofcontents
 
@@ -109,10 +112,26 @@ $h=2$ で二節点が分裂するときの結論は
 \end{equation}
 である（定理\ref{th:mulflip}）。十分性の同値は、
 整数次数を持つ商スタックの特異点圏の間にも構成できる。
-従って上の $\QQ(\sqrt{-3})$ の例で二つの wrapped 深谷圏は
+従って上の $\QQ(\sqrt{-3})$ の例で二つの wrapped 深谷圏の完全包は
 $h=1,2$ で同値だが、$h=3$ から先で異なる。
 直和因子を加える前の特異点圏では、重複度二でも
 文字通りの平方類の一致が必要である（系\ref{cor:mulraw}）。
+
+この違いは三角圏としての wrapped 深谷圏にも現れる。
+第\ref{sec:multw}節では、直和因子を加える前に停止を外し、
+Rabinowitz 深谷圏への関手を開制限と同定する。
+この比較には Ganatra--Pardon--Shende \cite[定理1.20、補題3.14]{GPS} と
+Ganatra--Gao--Venkatesh \cite[定義4.10、補題4.11]{GGV} を用い、
+Thomason \cite[定理2.1]{ThomDense} の稠密部分圏の分類で
+両側の対象を決める。これにより、上の体で $h=2$ のとき、
+九型から来る同値類の数は完備化前に九、完備化後に八となる
+（定理\ref{th:mulcounts}、例\ref{ex:multwchange}）。
+さらに余芯の群は Lazarev \cite[系2.8]{LazG} の写像で
+$H^3$ に同定される（定理\ref{th:multwk}）。
+完全包と固有対象の Euler 形式の行列式の絶対値は、
+二節点が共役のときだけ二、それ以外は一である（定理\ref{th:muldual}）。
+固有対象どうしの交代形式にも、分岐次数が偶数ならば
+この指数の違いが現れる（系\ref{cor:mulalt}）。
 
 \subsection{考え方と先行研究}
 二つの節点での長さの差を用いて、$\SG(hF_{\kb})$ の数値格子を
@@ -187,6 +206,9 @@ Segal \cite[注意2.21--2.23]{SegLine} は三つ又の模型で、
 \input{sections/mulpolygon}
 \input{sections/muldescent}
 \input{sections/mulapp}
+\input{sections/multw}
+\input{sections/multri}
+\input{sections/muldual}
 
 \bibliographystyle{alpha}
 \bibliography{references}

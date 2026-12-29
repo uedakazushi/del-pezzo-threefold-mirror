@@ -1,0 +1,265 @@
+% !TeX root = ../multiple.tex
+\section{整数の群と同値類}\label{sec:multri}
+
+\subsection{三角圏の群}
+$n,b$ を前節と同じとする。$F_{\mathrm{red}}$ の
+二つの節点が共役な $I_2$ の場合に $\epsilon=1$、
+それ以外で $\epsilon=0$ とおく。
+さらに $F_{\mathrm{red}}$ が輪で全節点が $k$ 有理なら
+$\delta_k=1$、それ以外なら $\delta_k=0$ とする。
+
+\begin{theorem}\label{th:multwk}
+定理\ref{th:multw}の下で、次の同型がある。
+\begin{align}
+ K_0^{\mathrm{tr}}\big(\Tw\cW(X_{1,h};k)\big)
+       &\simeq\ZZ^{\,2bh-n-1}, \label{eq:multwK}\\
+ K_0^{\mathrm{tr}}\big(\Tw\mathcal{RW}(X_{1,h};k)\big)
+       &\simeq\ZZ^{\,n-1}\oplus(\ZZ/h)^2
+                 \oplus(\ZZ/\gcd(2,h))^\epsilon .\label{eq:multwR}
+\end{align}
+直和因子を加えた群への自然な写像は両方で単射であり、
+余核はどちらも $\ZZ^{\delta_k}$ である。
+特に両方の $\Tw$ が直和因子完備となるための必要十分条件は
+$\delta_k=0$ である。さらに式\eqref{eq:multwK}の群への
+余芯の写像
+\[
+             H^3(X_{1,h};\ZZ)\longrightarrow
+                   K_0^{\mathrm{tr}}\big(\Tw\cW(X_{1,h};k)\big)
+\]
+は同型である。
+\end{theorem}
+
+\begin{proof}
+\proofstep{二つの余核}
+\cite[系2.3]{ThomDense} により、前節の二つの稠密部分圏の群は
+それぞれ $I_Q,I_S$ に等しい。
+従って式\eqref{eq:multwdiag}の上段と下段で、
+$K_0(D)$ からの写像の余核を計算すればよい。
+
+上では $K_0(\cD_h)$ に各成分の例外対が重複度込みで $h$ 回現れる。
+\cite[補題22.3、定理28.1の証明]{DPXmul} のろ過を用いる。
+各対の中で線束の捻りを戻すと、写像は成分への同時制限である。
+各成分は $k$ 上の射影直線なので、階数と次数を座標にできる。
+像の階数の座標は全て等しく、次数の座標は同じ成分の全ての出現で等しい。
+逆に全ての多重次数を指定できる。
+実際、無限体上で各成分の節点を避けた有理点を取り、
+その因子から作った線束を厚みへ延長すればよい。
+よって像は階数 $n+1$ の直和因子であり、式\eqref{eq:multwK}を得る。
+
+下では \cite[式(8.2)、定理17.1の証明]{DPLaxis} により
+$G_0(D)$ は、各成分の $\OO(-1)$ と有理点の類から、
+節点の両側への押し出しの差を除いて得られる。
+$\epsilon=0$ では全ての点の類が等しくなり、
+一般点での長さと Euler 標数で $\ZZ^n\oplus\ZZ$ となる。
+$F=\sum_i m_i C_i$ とおく。$K_0(D)$ の像は
+\[
+              (h(m_i)_i,0),\qquad (0,h)
+\]
+で生成される。実際、$\OO_D$ の Euler 標数は零であり、
+多重次数 $d_i$ の線束の Euler 標数は $h\sum_i m_i d_i$ である。
+いずれも $F$ とその成分によるろ過で得られ、
+$m_i=1$ となる成分がある。従ってこの場合の第二式が従う。
+
+\proofstep{一つの二次閉点}
+$\epsilon=1$ では、各成分の有理点の類を $p_1,p_2$ とし、
+$\tau=p_2-p_1$ とおく。
+閉点の次数から生じる関係は $2\tau=0$ だけである。
+従って
+\[
+ G_0(D)=\ZZ[\OO_F]\oplus\ZZ[\OO_{C_2}(-1)]
+                                  \oplus\ZZ p_1\oplus(\ZZ/2)\tau .
+\]
+実際、$[\OO_F]=[\OO_{C_1}(-1)]+[\OO_{C_2}(-1)]+\tau$
+は正規化の列から従う。$t$ によるろ過で、完全複体の像は
+$h[\OO_F],h p_1,h p_2$ によって生成される。
+ここで $F$ 上の階数 $a$、多重次数 $(d_1,d_2)$ の束の類は
+$a[\OO_F]+d_1p_1+d_2p_2$ である。両成分の束を正規化から押し、
+階数 $a$ の節点上のファイバーを引けばよい。
+よって式\eqref{eq:multwR}の最後の項は $\tau$ から生じる。
+幾何学的な係数に拡大してから不変元だけを取る方法では、
+この項を落としてしまう。
+
+\proofstep{負一次の群}
+$\cD_h$ の充満例外列と $\Db(D)$ の有界な $t$ 構造から、
+両者で負一次は零である \cite[定理1.1]{AGH}。
+よって各段で余分に現れる群は $K_{-1}(D)$ である。
+命題\ref{prop:mullattice}と同じく $F_{\mathrm{red}}$ に取り替えられる。
+正規化の正方形に \cite[定理A]{KST} を用いる。
+中心は節点集合で、中心とその逆像の厚みは零次元アフィンであるから、
+$K_0,K_{-1}$ には被約点だけでよい。
+正規化は正則なので、得られる表示は
+\[
+ \ZZ^n\longrightarrow\bigoplus_{p\in|\Sigma|}\ZZ
+     \longrightarrow K_{-1}(D)\longrightarrow0,
+ \qquad (a_i)\longmapsto(a_{i(p)}-a_{j(p)})_p .
+\]
+ここで $i(p),j(p)$ は二枝の属する成分で、$\Sigma$ は被約曲線の節点集合である。
+正規化上の二つのファイバーにおける階数を、
+節点からの対角で割った写像であり、ここには剰余体の次数は掛からない。
+木では全射で、分裂した輪では余核は $\ZZ$、
+二次閉点一つのときは全射である。これで $\delta_k$ による記述が従う。
+直和因子完備性の判定は \cite[補題2.2]{ThomDense} による。
+
+\proofstep{余芯}
+\cite[定理11.11、定理28.3の証明]{DPXmul} の相対ホモロジーを使う。
+正則ファイバー $M$ の上に $2bh$ 個の thimble を付けたとき、
+その境界の像は $H_2(M;\ZZ)$ の階数 $n+1$ の原始部分格子である。
+これは一枚の列を $h$ 回繰り返しても変わらない。
+$H_2(M;\ZZ)$ は自由で $H_3(M;\ZZ)=0$ だから、
+$H_2(X_{1,h};\ZZ)$ は自由で、$H_3(X_{1,h};\ZZ)$ の階数は
+$2bh-n-1$ である。従って $H^3$ も同じ階数の自由群となる。
+アフィン三様体の有限型 Weinstein 表示に対し
+Lazarev の余芯による全射を使う
+\cite[系2.8、命題2.9、2.10]{LazG}、
+\cite[式(7.1)とその証明]{DPK}。
+標的は直和因子を加える前の群であり、自由階数が一致するから同型である。
+\end{proof}
+
+\begin{corollary}\label{cor:mulimage}
+固有対象の包含が誘導する $K_0$ から式\eqref{eq:multwK}の群への写像の余核は
+式\eqref{eq:multwR}の群である。
+特に、二節点が共役で $h$ が偶数の場合、係数を代数閉包に拡大すると、
+余芯の格子における固有対象の像は指数二だけ大きくなる。
+\end{corollary}
+\begin{proof}
+定理\ref{th:multw}の Verdier 商で $K_0^{\mathrm{tr}}$ を取る。
+式\eqref{eq:multwK}の表示は係数拡大で変わらない。
+実際、各例外対の全ての基底と関係は $k$ 上で定まり、
+係数拡大でそのまま同じ基底と関係に移る。
+式\eqref{eq:multwR}の余核では $\tau$ だけが消え、
+残りへの写像は同型である。従って主張を得る。
+\end{proof}
+
+\subsection{二節点における整数表現}
+\begin{corollary}\label{cor:mulG}
+$n=2$ とし、$\ZZ_\Delta$ は節点の置換の符号で作用する
+階数一の格子とする。$\Ga$ 加群として
+\[
+ K_0(\cS_{h,\kb})\simeq (\ZZ/h)^2\ \oplus\
+ \begin{cases}
+           \ZZ[\Sigma(\kb)] &h\text{ が奇数},\\
+           \ZZ\oplus\ZZ_\Delta&h\text{ が偶数}
+ \end{cases}
+\]
+である。捩れ部分の作用は自明である。
+$K_0(\cS_h)$ から右辺の不変部分への写像は全射で、
+核は $(\ZZ/\gcd(2,h))^\epsilon$ である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:mullattice}の $U_p,U_q$ の類を $u_p,u_q$ とする。
+これらは節点とともに置換される。$hC_1$ の構造層をろ過すると
+商は $\OO_{C_1}(-jC_1)=\OO_{C_1}(2j)$、$0\le j<h$ である。
+従って点の類を $x$ とすれば
+\[
+           u_p+u_q=hr+h(h-1)x=hr
+\]
+が捩れを残した群でも成り立つ。よって $r,u_p$ で張る自由部分は
+$\Ga$ 不変で、捩れから分裂する。
+$h=1$ にも同じ計算が使える。このときは各節点の枝の類を取るだけでよい。
+$h$ が奇数なら $u_p-\frac{h-1}2r,u_q-\frac{h-1}2r$ が置換基底、
+偶数なら $r,u_p-\frac h2r$ が自明と符号の基底である。
+
+節点がともに $k$ 有理なら、これらの類も捩れの二生成元も $k$ 上で定義できる。
+係数拡大は従って全射で、定理\ref{th:multwk}から同型である。
+節点が共役なら自由部分の不変元は $r$ で生成される。
+定理\ref{th:multwk}の証明で用いた $\tau$ だけが拡大で零となるから、
+全射と核の主張が従う。
+\end{proof}
+
+\subsection{四つの分類の比較}
+\begin{theorem}\label{th:mulcounts}
+定理\ref{th:multw}の仮定の下で、固定した $h\ge1$ ごとに
+四つの圏
+\[
+                 \Tw\cW,\qquad \Tw\mathcal{RW},\qquad
+                 \Perf\cW,\qquad \Perf\mathcal{RW}
+\]
+をそれぞれ分類する。$\Tw$ には準同値、$\Perf$ には森田同値を使う。
+いずれも $h$ または $n$ が異なれば同値ではない。
+$n=2$ の三型で表\eqref{eq:multable}の
+$(\Delta,a)$ を $k$ の平方類として取ると、
+各欄のデータが一致することが同値の必要十分条件である。
+\[
+\begin{array}{c|ccc}
+ & h=1 & h=2 & h\ge3\\ \hline
+ \Tw\cW,\ \Tw\mathcal{RW}
+    &\Delta&(\Delta,a)&(\Delta,a)\\
+ \Perf\cW,\ \Perf\mathcal{RW}
+    &\Delta&(\Delta,a_*)&(\Delta,a)
+\end{array}
+\qquad
+ a_*=\begin{cases}
+    a\bmod\{1,[-1]\}&\Delta=1,\\
+    a&\Delta\ne1.
+ \end{cases}
+\]
+同じ横段では、二つの圏の同値を標準関手と両立させられる。
+\end{theorem}
+\begin{proof}
+十分性については、同じ行の補集合は対の変形で比較できるので、
+異なる行の間の問題を扱う。
+
+\proofstep{二つの整数}
+wrapped 圏の二つの版はいずれも完全包の Hochschild ホモロジーから
+$h,n$ が分かる。Rabinowitz 圏では、幾何学的係数への拡大後の完全包の
+$K_0$ の捩れ部分が $(\ZZ/h)^2$ である
+\cite[定理28.1]{DPXmul}。
+また各次数の Hochschild ホモロジーの次元は $3h+n-3$ である
+\cite[定理22.1]{DPXmul}。
+係数体については $\SG(D)$ の表示を使う。
+この圏は係数拡大と可換であり、$\QQ$ から $k$ と複素数体に移せば
+次元の式を得る。よってこの場合も両整数を復元できる。
+$n$ の値が複数の行に現れるのは $n=2$ だけである。
+
+\proofstep{重複度二以上}
+$\Perf\mathcal{RW}$ の分類は定理\ref{th:mul}そのものであり、
+$\Perf\cW$ については系\ref{cor:mulcount}で証明した。
+$\Tw\mathcal{RW}$ の必要性は系\ref{cor:mulraw}による。
+$\Tw\cW$ の準同値は固有性を保つから、定理\ref{th:multw}で
+固有対象による商も準同値となり、同じ必要性が従う。
+逆に両平方類が等しければ、命題\ref{prop:mulmodels}で
+完備近傍を同定できる。底のパラメーターの変換を $t'=t u(t)$ として
+$z'=z,\ v'=u(t)v$ とすれば、小解消の成分の順を合わせて
+$\mathcal Z_h$ とその開部分を同時に同定できる。
+従って直和因子を加える前にも図式\eqref{eq:multw}を比較できる。
+
+\proofstep{被約な二成分の輪}
+$h=1$ のとき、$\Delta$ の必要性は両方の完全包で
+\cite[定理28.1]{DPXmul} の行列式による。
+$\Delta$ が等しければ被約曲線は同型であり、
+\cite[命題27.1、系27.5、27.6]{DPXmul} により
+完全包での二圏と標準関手の同値を得る。
+$\Delta\ne1$ なら $\delta_k=0$ であり、
+定理\ref{th:multwk}で両方とも既に直和因子完備である。
+
+$\Delta=1$ のとき、各節点について完全包での関手は
+\[
+            \Perf(k[\beta])\longrightarrow
+                          \Perf(k[\beta,\beta^{-1}]),\qquad|\beta|=-2
+\]
+である。右側二つの積の $K_0=\ZZ^2$ で、
+$[\OO_{C_1}]$ は各座標が $1$ または $-1$ となる。
+実際、各節点での制限は一方の枝の層であり、
+$x,y$ を交互に用いる分解で偶数次の自己射は一次元、奇数次は零である。
+従って各周期的な体の圏で自由加群の一つのシフトである。
+もう一つの成分の類はその負で、点の類は零である。
+よって $I_S$ はこの一つのベクトルの張る群である。
+両側の圏で同じ節点の因子だけにシフトを施すことができるので、
+開制限を保ったまま相手の $I_S$ と合わせられる。
+式\eqref{eq:mulpreimage}から $I_Q$ も合う。
+従って再び Thomason の分類により、両方の $\Tw$ とその関手に
+同値が制限される。
+\end{proof}
+
+\begin{example}\label{ex:multwchange}
+$k=\QQ(\sqrt{-3})$ とし、$h=2$ とする。
+$(\PP^1)^3$ と $(\PP^3,\OO(2))$ の一超平面補集合の分岐二重被覆では、
+$\Perf\cW$ 同士、$\Perf\mathcal{RW}$ 同士は同値だが、
+$\Tw\cW$ 同士、$\Tw\mathcal{RW}$ 同士は準同値でない。
+実際、最初の二つの同値類の数はそれぞれ八、
+後の二つではそれぞれ九である。
+単に $K_0^{\mathrm{tr}}$ の抽象的な群だけを比べると、
+両三様体とも式\eqref{eq:multwK}は $\ZZ^5$、
+式\eqref{eq:multwR}は $\ZZ\oplus(\ZZ/2)^2$ であり、
+この差は分からない。
+\end{example}

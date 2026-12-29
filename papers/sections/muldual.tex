@@ -1,0 +1,227 @@
+% !TeX root = ../multiple.tex
+\section{固有対象との整数双対性}\label{sec:muldual}
+$\cK_h=(\cQ_h)_{\mathrm{prop}}$ とおく。
+定理\ref{th:multw}では、固有対象は既に $\Tw$ に入ることを示した。
+他方、固有対象との Euler 数を完全包の全体で取ることには意味がある。
+
+\begin{theorem}\label{th:muldual}
+定理\ref{th:multw}の下で、Euler 形式
+\[
+ \begin{split}
+     K_0(\cQ_h)\times K_0(\cK_h)&\longrightarrow\ZZ,\\
+            (A,B)&\longmapsto\sum_j(-1)^j\dim_k\Hom^j(A,B)
+ \end{split}
+\]
+は同じ階数 $2bh-n-1+\delta_k$ の自由群の対を与え、
+その行列式の絶対値は $2^\epsilon$ である。
+幾何学的係数への拡大後の $K_0(\cQ_h)$ は、整数上の Galois 表現として
+\[
+           \ZZ^{\,2bh-2n}\oplus\ZZ[\Sigma(\kb)]
+\]
+に同型である。ここで $\Sigma$ は $F_{\mathrm{red}}$ の節点である。
+従って有理数をテンソルせずに節点上の置換表現が現れる。
+係数拡大は $K_0(\cQ_h)$ を幾何学的な群の不変部分に同型に写す。
+\end{theorem}
+
+\subsection{一枚への射影}
+$j\colon F\hookrightarrow hF$、$i\colon\mathcal Z_1\hookrightarrow\mathcal Z_h$ とする。
+式\eqref{eq:multwdiag}の上段左の関手を $p_h^*$ と書く。
+
+\begin{lemma}\label{lem:mulproj}
+$i_*$ は $\cD_1$ を $\cD_h$ に充満忠実に送る。
+この関手を $U$ とし、左随伴を $V$ とする。すると
+\begin{equation}\label{eq:mulproj}
+                  G_h U=j_*G_1,\qquad Vp_h^*\simeq p_1^*Lj^*
+\end{equation}
+であり、$V$ は $\overline V\colon\cQ_h\to\cQ_1$ を誘導する。
+$\cK_a\simeq\ker G_a$ を使うと $U$ は $\cK_1$ を $\cK_h$ に送り、
+この関手を $\overline U$ と書けば
+\begin{equation}\label{eq:muladjQ}
+     \RHom_{\cQ_h}(A,\overline U B)
+          \simeq\RHom_{\cQ_1}(\overline V A,B)
+           \qquad(A\in\cQ_h,\ B\in\cK_1)
+\end{equation}
+となる。
+\end{lemma}
+\begin{proof}
+\cite[命題21.3の証明、式(21.4)、(21.5)]{DPXmul} の重みの記述を用いる。
+$\cD_1$ の生成元は重み零の例外ブロックであり、
+$i_*$ により $\cD_h$ の重み零の同じブロックとなる。
+両者から周囲の滑らかなスタックに押し出すと
+この重みで射複体が保たれるので、合成の比較により充満忠実である。
+充満例外列によりこの部分圏には左随伴がある。
+
+第一式は開制限であり、第二式には
+$P\in\Perf(hF)$、$E\in\cD_1$ に対する次の自然な同型を使う。
+\[
+ \begin{aligned}
+ \RHom_{\cD_1}(Vp_h^*P,E)
+      &\simeq\RHom_{hF}(P,G_h UE)\\
+      &\simeq\RHom_F(Lj^*P,G_1 E)
+       \simeq\RHom_{\cD_1}(p_1^*Lj^*P,E).
+ \end{aligned}
+\]
+ここで $p_a^*$ と $G_a$ の随伴は第一変数が完全なときのもの
+\cite[式(21.6)の証明]{DPXmul} である。
+よって $V$ が商に降りる。$U$ については局所化の核を保つので、
+\cite[命題20.3、補題21.2]{DPXmul} の $\ker G_a\simeq\cK_a$ を使える。
+この同定は $\ker G_a\subset\cD_a$ と上段の商関手の合成による
+\cite[定理8.1の証明]{DPLaxis}。
+
+式\eqref{eq:muladjQ}をまず $A$ が $\cD_h$ から来るときに確認する。
+射の終域が $\ker G_a$ にあるときは、
+式\eqref{eq:multwdiag}の上段で射複体が保存される。
+$G_a$ による像が零で、割る部分圏からの射が完全に消えるからである。
+よって $V$ と $U$ の随伴により求める自然同型が得られる。
+両辺とも第一変数について商を経由するので、
+商の普遍性と直和因子への延長で主張を得る。
+\end{proof}
+
+\subsection{二つの余分な群}
+$L_h=K_0(\cD_h)$ とし、
+\[
+ H_h=\ker\big(L_h\to G_0(hF)\big),\qquad
+ H_h^{\mathrm{sat}}=\ker\big(L_h\to G_0(hF)/\tors\big)
+\]
+とおく。後者は前者の飽和である。
+式\eqref{eq:mulpreimage}の $I_Q$ をここでは $I_{Q,h}$ と書く。
+
+\begin{proof}[定理\ref{th:muldual}の証明]
+\proofstep{円板で見える部分}
+左から測る $\cD_h$ の Euler 形式は充満例外列により完全な整数双対性を与える。
+$p_h^*K_0(hF)$ の像は、この形式で $H_h$ を消す左側の格子に等しい。
+実際、一方の包含は補題\ref{lem:mulproj}の証明でも使った随伴から従う。
+右辺の階数は $n+1$ で、左辺は定理\ref{th:multwk}の計算により
+同じ階数の原始部分格子である。従って
+\[
+                  I_{Q,h}\simeq (H_h^{\mathrm{sat}})^\vee .
+\]
+$K_0(\cK_h)\to L_h$ の像は、$G_h$ による局所化からちょうど $H_h$ である。
+従って $I_{Q,h}$ と $K_0(\cK_h)$ の組の Euler 形式は、
+上の同定と $K_0(\cK_h)\to H_h$ を使う通常の評価となる。
+$L_h\to G_0(hF)$ は全射であり、
+定理\ref{th:multwk}で見た通り $H_h$ の飽和における指数は $2^\epsilon$ である。
+
+\proofstep{核と余核}
+$K_0(\cK_h)$ は \cite[定理8.1]{DPLaxis} により階数
+$2bh-2n+\#|\Sigma|=2bh-n-1+\delta_k$ の自由群である。
+従って
+\[
+ Z_h=\ker\big(K_0(\cK_h)\to L_h\big),\qquad
+ A_h^-=K_0(\cQ_h)/I_{Q,h}=K_{-1}(hF)
+\]
+はどちらも階数 $\delta_k$ の自由群である。
+$\delta_k=0$ なら既に行列式の結論が従う。
+$\delta_k=1$ のとき、残る $A_h^-$ と $Z_h$ の対が
+完全であることを示す。
+
+補題\ref{lem:mulproj}により、$\overline V$ は
+$A_h^-\to A_1^-$ に
+$K_{-1}(hF)\to K_{-1}(F)$ を誘導する。これは冪零不変性で同型である。
+一方、$\overline U$ は $Z_1\to Z_h$ に同型を誘導する。
+実際、$Z_a$ には表示
+\[
+ Z_a=\coker\big(K_1(\cD_a)\longrightarrow G_1(aF)\big)
+\]
+がある。ここで $G_1(aF)$ は曲線の一次の $G$ 群である。
+$j_*\colon G_1(F)\to G_1(hF)$ は dévissage により同型である。
+両方で例外ブロックからの像は各成分の $G_1$ からの像の和である。
+各成分の一対でその成分の $G$ 理論を全て得て、
+繰り返される他の項も成分を経由するからである。
+従って第一式 $G_h U=j_*G_1$ から余核も同型となる。
+この二つの同型は式\eqref{eq:muladjQ}により対を保つ。
+
+\proofstep{被約な輪での評価}
+$\delta_k=1$ なら $F$ は全節点が $k$ 有理な被約な輪である。
+\cite[命題27.1、系27.5]{DPXmul} により $\cQ_1$ は
+節点ごとの $\Perf(k[\beta])$ の積である。
+各節点の自由加群と各節点の $k[\beta]/(\beta)$ を取る。
+後者は完全な固有対象で、両組の Euler 行列は単位行列となる。
+両方の群はともに節点数と同じ階数の自由群なので、
+全体の対は整数上完全である。
+さらに第一段の評価でも $\epsilon=0$ により指数一である。
+$Z_1$ は $I_{Q,1}$ からの評価で零となるから、
+適合する基底で行列はブロック三角行列である。
+従って $A_1^-$ と $Z_1$ の対も完全である。
+同じことが $h$ でも成り立ち、行列式が求まる。
+
+\proofstep{整数表現}
+代数閉包上ではこの対は完全で、半線形な係数の作用は対を保つ。
+従って $K_0(\cQ_{h,\kb})$ は
+\cite[定理8.1]{DPLaxis} の固有対象の整数表現の双対となり、
+表示した置換表現が得られる。
+全節点が有理なら、固有対象の群は係数拡大で幾何学的な群に同型に移る。
+対が両方で完全なので $\cQ_h$ でも同様である。
+二節点が共役なときは $K_0(\cQ_h)=I_{Q,h}$ であり、
+拡大後の $I_{Q,h}$ に同型に移る。
+幾何学的な群でこれを割った群は、節点を交換する元が
+負号で作用する $\ZZ$ である \cite[定理28.1の証明]{DPXmul}。
+この商には不変元がないので、やはり不変部分がちょうど得られる。
+\end{proof}
+
+\subsection{固有対象の交代形式}
+定理\ref{th:muldual}の第一変数も固有対象に制限する。
+標準交代形式に $a$ を掛けた平面を
+\[
+              E(a)=\left(\ZZ^2,\begin{pmatrix}0&a\\-a&0\end{pmatrix}\right)
+\]
+と書く。
+
+\begin{corollary}\label{cor:mulalt}
+$K_0(\cK_h)$ 上の Euler 形式は交代形式であり、
+その根基の階数は $n-1+\delta_k$ である。
+根基で割った格子は $bh-n$ 個の平面の直交和である。
+$h=1$ なら全て $E(1)$ となる。$h>1$ のとき、$E(1)$ と異なる平面は
+\[
+   \begin{cases}
+          E(2),\, E(h)& \epsilon=1\text{ かつ }h\text{ が偶数},\\
+          E(h)&\text{それ以外}
+   \end{cases}
+\]
+である。特に共役の場合、分岐次数が偶数なら、
+三次ホモロジーの交点形式からは見えない $E(2)$ が現れる。
+\end{corollary}
+\begin{proof}
+$\ker G_h\subset\cD_h$ と $\cK_h\subset\cQ_h$ での射は同じである。
+従って求める形式は $\cD_h$ の Euler 形式を $H_h$ に制限し、
+$K_0(\cK_h)\to H_h$ によって引き戻したものである。
+$H_h^{\mathrm{sat}}$ への制限は交代的である。
+実際、旗の行列と、一般点での長さおよび Euler 標数への写像は
+どの体でも同じ整数行列である。従って複素数上で計算してよい。\cite[定理28.3の証明]{DPXmul} により、
+長さと Euler 標数が消える部分への旗の形式の制限は、
+三次交点形式に全体の符号を掛けたものとなる。
+
+包含による射を $J\colon K_0(\cK_h)\to K_0(\cQ_h)$、
+定理\ref{th:muldual}の対で定まる射を
+$B\colon K_0(\cQ_h)\to K_0(\cK_h)^\vee$ とおく。
+$B$ は単射で指数 $2^\epsilon$、$J$ の像は $I_{Q,h}$ に含まれる。
+系\ref{cor:mulimage}と定理\ref{th:multwk}より
+\[
+ \coker J\simeq\ZZ^{n-1+\delta_k}\oplus(\ZZ/h)^2
+                           \oplus(\ZZ/\gcd(2,h))^\epsilon .
+\]
+求める行列は $BJ$ であり、これで根基と平面の個数が分かる。
+整数交代形式の標準形により、$\coker(BJ)$ の捩れ部分では
+全ての基本因子が二つずつ現れる。$\epsilon=0$ なら結論を得た。
+
+$\epsilon=1$ の場合には完全列
+\[
+       0\to\coker J\longrightarrow\coker(BJ)
+                              \longrightarrow\ZZ/2\to0
+\]
+を使う。奇素数の部分は変化しない。
+$h$ が奇数のとき二冪位数の部分は高々位数二なので零である。
+$h=2^a u$、$u$ が奇数、$a\ge1$ とする。
+二冪位数の部分は $(\ZZ/2^a)^2\oplus\ZZ/2$ を指数一または二で含み、
+位数は平方数だから指数二である。
+必要な生成元の数は三以上四以下であり、対をなすことから四である。
+最大の基本因子は少なくとも $2^a$、しかも二回現れ、
+残りもともに二以上である。全体の位数は $2^{2a+2}$ だから
+$2,2,2^a,2^a$ しかあり得ない。奇素数の部分を戻せば主張を得る。
+\end{proof}
+
+例えば $n=2$、$h=2$ で $k=\QQ$ とする。三重積と次数七はともに
+根基の階数が一で、残りは $E(2)\oplus E(2)$ である。
+次数八は根基の階数が二で、残りは $E(1)\oplus E(2)$ である。
+この例での三次交点形式は三型とも、根基の階数が一で
+残りが $E(1)\oplus E(2)$ となる。

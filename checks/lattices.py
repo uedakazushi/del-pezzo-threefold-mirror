@@ -140,6 +140,46 @@ def check_turn(Q, order, A, inv):
     assert by_braid.T*A*by_braid == A
 
 
+def check_quadratic_node(V, K, C, h):
+    """Use the degree-two closed node instead of two rational nodes.
+
+    In the rank and point basis, the two point classes differ by 2-torsion.
+    K = ker V, and T cuts out the kernel of the extra parity row on K.
+    The inclusion into the wrapped group is C.T*T in the Euler dual basis.
+    """
+    parity = Matrix([[int(i % 4 == 3) for i in range(V.cols)]])
+    row = parity*K
+    i = next(j for j, x in enumerate(row) if x % 2)
+    T = eye(C.rows)
+    for j in range(C.rows):
+        T[i, j] = 2 if j == i else row[j] % 2
+    assert T.det() == 2 and all(x % 2 == 0 for x in row*T)
+    assert K.cols == 4*h - 3
+    J = C.T*T
+    # Compute the cokernel on G_0 by a separate small presentation.
+    relations = Matrix([[h, 0, 0, 0], [0, h, h, 0], [0, 0, h, 2]])
+    raw = [abs(int(e)) for e in smith_normal_form(relations, domain=ZZ).diagonal()]
+    assert raw == ([2, h, h] if h % 2 == 0 else [1, h, h])
+    if h <= 5:
+        got = [abs(int(e)) for e in smith_normal_form(J, domain=ZZ).diagonal()]
+        assert got == [1] * (C.rows - 1 - sum(x > 1 for x in raw)) + [
+            x for x in raw if x > 1] + [0]
+    restricted = T.T*C*T
+    assert restricted == -restricted.T
+    nonunit = ([2, 2] if h % 2 == 0 else []) + ([h, h] if h > 1 else [])
+    assert plane_factors(restricted) == (
+        [0] + [1]*(C.rows - 1 - len(nonunit)) + nonunit)
+    # Geometric singularity K_0 / torsion with basis r and u_p.
+    action = Matrix([[1, h], [0, -1]])
+    if h % 2:
+        change = Matrix([[-((h-1)//2), (h+1)//2], [1, -1]])
+        block = Matrix([[0, 1], [1, 0]])
+    else:
+        change = Matrix([[1, -h//2], [0, 1]])
+        block = diag(1, -1)
+    assert abs(change.det()) == 1 and action*change == change*block
+
+
 def check_disk(d, rho, h, N):
     """The ordered resolution pairs give a basis of the same disk lattice.
 
@@ -190,6 +230,8 @@ def check_disk(d, rho, h, N):
     k = n-1
     ell = N*h-2*k-2
     assert factors == [0]*k + ([1]*ell if h == 1 else [1]*(ell-2)+[h]*2)
+    if (d, rho) in {(6, 3), (7, 2)}:
+        check_quadratic_node(V, K, C, h)
     return ell
 
 
@@ -207,6 +249,7 @@ if __name__ == "__main__":
         assert rank == 20-rho and mw == int(d == 7)
         assert fixed == ({(6, 3): 16, (7, 2): 8, (8, 1): 4}.get((d, rho), 2*d))
         check_forms(d, rho)
-        for h in (1, 2, 3):
+        upto = 12 if (d, rho) == (6, 3) else 3
+        for h in range(1, upto+1):
             assert check_disk(d, rho, h, N) == r+(h-1)*N
         print(f"{d} {rho:3} {ns:6} {det:5} {rank:5} {fixed:4}")
