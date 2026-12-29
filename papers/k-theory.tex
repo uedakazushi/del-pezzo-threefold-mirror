@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\cV}{\mathcal V}
 \newcommand{\sM}{\mathsf M}
@@ -32,7 +32,8 @@
 先行するホモロジー的ミラー対称性の証明案を使うと、
 wrapped 深谷圏の代数的 $K$ 理論は、係数体の $K$ 理論に値を取る
 通常のコチェインスペクトルを三つ懸垂したものと同値になる。
-複素係数では巻数の被覆変換の作用も比較する。
+複素係数では全ての連結有限被覆について被覆変換の作用も比較し、
+群の位数を可逆にせずに代数的 $K$ 理論での降下を示す。
 零次では余芯により定まる中間コホモロジーからの写像が
 整数上の同型になり、二枚を除いた場合の圏同値から
 直和因子完備化を外せる。
@@ -87,6 +88,12 @@ $G=\ZZ/h$ の作用と両立させられる。
 その余芯の類に送る。特にこの二枚の補集合では、完全包のどの対象も
 幾何的対象のシフト、有限直和と錐だけで作れる。
 \end{theorem}
+
+次数七以下では以上で全ての連結有限被覆を扱ったことになる。
+次数八には別の系列がある。複素係数ではその系列にも両定理が成り立つ
+（定理\ref{th:kall}）。定理\ref{th:kdescent}により有限個の被覆について
+引き戻し、移送と整合する同値を取れる。次数八の別系列の被覆変換群の整数表現は、
+正則表現とは異なる階数 $2h$ の部分を持つ。
 
 一枚を戻した場合とはこの点が異なる。
 例えば次数五以上で $h=1$ の一枚の補集合の $H^3$ の階数は
@@ -182,7 +189,10 @@ Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対す�
 第\ref{sec:ktor}節から第\ref{sec:kblow}節は代数幾何だけの計算である。
 第\ref{sec:kcoch}節でこれを位相と比較し、
 第\ref{sec:kdeck}節で巡回作用を入れ、第\ref{sec:kgeo}節で
-整数の写像を調べる。スペクトルの同値には選択が入り、
+整数の写像を調べる。第\ref{sec:kanti}、\ref{sec:kextra}節では
+次数八の基本群の捩れを検出する被覆を調べる。
+第\ref{sec:kdescent}節で有限被覆の降下と整数上の不変部分との差を求める。
+スペクトルの同値には選択が入り、
 環の同型や全てのシンプレクティック同型に関する自然性は主張しない。
 深谷圏への結論は \cite{DPX} の研究原稿に記した対応の証明案に依存する。
 本稿の主張について独立の査読および新規性の調査は完了していない。
@@ -193,6 +203,9 @@ Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対す�
 \input{sections/kcoch}
 \input{sections/kdeck}
 \input{sections/kgeo}
+\input{sections/kanti}
+\input{sections/kextra}
+\input{sections/kdescent}
 
 \bibliographystyle{alpha}
 \bibliography{references}

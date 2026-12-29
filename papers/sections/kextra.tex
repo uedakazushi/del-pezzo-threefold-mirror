@@ -1,0 +1,192 @@
+% !TeX root = ../k-theory.tex
+\section{全ての連結有限被覆}\label{sec:kextra}
+$X$ の連結有限被覆で第\ref{sec:kdeck}節に含まれないものを
+$X_8^{(h,e)}$ とする。これは次数八で
+$\ZZ\oplus\ZZ/2$ の部分群 $\langle(h,e)\rangle$ に対応する。
+$h\ge1$、$e=0,1$ で、被覆変換群とその指標群は
+\[
+\begin{aligned}
+ G&=\langle\tau,\eta\mid \eta^2=1,\ \tau\eta=\eta\tau,\
+                                  \tau^h=\eta^e\rangle,\\
+ H'&=\{(c,\ell)\in\kk^\times\times\ZZ/2\mid c^h=(-1)^{e\ell}\}.
+\end{aligned}
+\]
+ここで $\tau$ は巻数、$\Gamma=\langle\eta\rangle$ は
+正則ファイバーの被覆変換に対応する。
+$A$ 加群 $B$ に対し $B_G=R[G]\otimes_A B$ と書く。
+群環スペクトル上のテンソルは導来する。
+$B_G$ は $\Gamma$ から $G$ への誘導で、ここでは余誘導でもある。
+
+\begin{theorem}\label{th:kall}
+複素係数で \cite[定理24.2、24.4]{DPX} の対応の下、
+全ての連結有限被覆に定理\ref{th:kmain}の同変な結論と
+定理\ref{th:kzero}が成り立つ。特に、次数八の残る被覆で
+\begin{align}
+ K(\Cat(X_8^{(h,e)}))&\simeq
+                 R^{8h}\oplus\Sigma^2R\oplus\Sigma^3R
+                  \qquad\text{（作用を忘れたとき）},\label{eq:k8forget}\\
+ K_0(\Cat(X_8^{(h,e)}))&\simeq H^3(X_8^{(h,e)};\ZZ)
+                      \simeq \ZZ[G]^3\oplus Q .\label{eq:k8zero}
+\end{align}
+$L=\ZZ[G]$、$D=(1-\eta)L$ として、最後の項は
+\begin{equation}\label{eq:k8Q}
+ Q=(D\oplus L)/\{((1-\tau)b,b)\mid b\in D\}
+\end{equation}
+である。有理数上で $Q$ は正則表現であるが、整数上で
+\[
+       Q|_\Gamma\simeq\Lambda^{h-1}\oplus\ZZ\oplus\ZZ_- .
+\]
+特に $Q$ は $L$ と同型ではない。
+\end{theorem}
+
+\subsection{一周して対合が残る場合}
+\begin{proposition}\label{prop:kextra}
+$P=A^3\oplus L_2$、$\beta=1\oplus p_3\colon P\to A^4$ とする。
+$K(\Cat(X_8^{(h,e)}))$ と $\Sigma^3\sC(X_8^{(h,e)};R)$ は共に、
+$G$ 作用も含めて次の余錐に同値である。
+\begin{equation}\label{eq:kcyc8}
+              \cof\left(P_G\xrightarrow{\ \binom{1-\tau}{\beta_G}\ }
+                            P_G\oplus R[G]^4\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{位相}
+補題\ref{lem:kattach}の円周を、一頂点と一辺で書いて持ち上げる。
+頂点上では二重被覆 $\widetilde M$ の $h$ 個のコピーがあり、
+$\Gamma$ の作用は各コピー内の被覆変換である。
+辺の一端での同定は $\tau$ だけずれる。
+実際、$t=0$ を戻した正則円板で $Q_\infty$ の平方根の被覆は
+ファイバー上の二重被覆と底の積に取れる。
+従って $\tau$ を $h$ 回繰り返したときのずれはちょうど $\eta^e$ である。
+付着球面は頂点の一つのコピーで $\alpha_{\mathrm a}$ を与え、
+他はその移送である。
+命題\ref{prop:kcoch}の計算を誘導に置き換え、
+命題\ref{prop:kantiA}を施すと式\eqref{eq:kcyc8}を得る。
+
+\proofstep{ミラー}
+\cite[定理24.4]{DPX} での作用は
+\[
+             (P',x,y)\longmapsto
+                  (\sigma^\ell P',cx,(-1)^\ell c^{-1}y)
+                    \qquad(xy=f_8(P'))
+\]
+の $U_1$ への持ち上げである。
+補題\ref{lem:kduality}の議論は指標 $\chi$ を $H'$ で動かせば
+そのまま使える。作用の比較には
+\cite[命題12.2、補題12.3、定理24.4の証明]{DPX} を用いる。
+特に二つの持ち上げの交換子が自明なことが必要である。
+従ってミラー側で $K_{H'}(U_1)$ と指標のテンソルの作用を計算すればよい。
+
+$Y_8$ と各 $C_i$ には $H'$ の部分群 $\mu_h$ が自明に作用する。
+$\mu_h$ の自明指標の部分は $\langle\sigma\rangle$ 同変圏で、
+他の部分は $\tau^j$ とのテンソルで得られる。
+$\tau(c,\ell)=c$、$\eta(c,\ell)=(-1)^\ell$ である。
+従って自明指標部分から全体へ誘導して得る自然な射
+\[
+      V_G\longrightarrow K_{H'}(Y_8),\qquad
+      (A^4)_G\longrightarrow K_{H'}(C_1)\oplus K_{H'}(C_2)
+\]
+は同値である。忘却後に各指標部分で同値であることを使った。
+制限は $(J_{\mathrm a})_G$ になる。
+命題\ref{prop:kequation}と同じ同変爆発と局所化を使う。
+式\eqref{eq:zerosect}では $\OO_Y(-F)$ が今度は符号を持つが、
+押し出しの源における自己同値なので余錐は変わらない。
+例外部分の線束とのテンソルは標的で取り除く。
+この計算は全て作用と両立する関手の完全三角およびろ過による。
+非同変な加法性に留まらず、同変な図式から自然に得る
+$K$ 理論の加法性のホモトピーを使っている。
+零切断には $1-\tau^{-1}$ が現れる。
+標的の第一項を $-\tau$ 倍し、命題\ref{prop:kantimap}を誘導して
+式\eqref{eq:kcyc8}を得る。
+\end{proof}
+
+\begin{proof}[式\eqref{eq:k8forget}、\eqref{eq:k8zero}の証明]
+作用を忘れれば $\beta$ は $R^7$ から $R^8$ への原始的な包含と
+$\Sigma^2R$ からの零写像である。
+$\Sigma^2R$ は定数コチェインであり、$\Gamma$ 作用込みで
+$P$ に射がある。従って $\beta_G$ の単位成分を消去した後に残る射は、
+各頂点の $\Sigma^2 R$ から辺への巡回差だけである。
+最後の辺に $\eta$ が入っても定数では自明である。
+$h$ 個の $R^7$ と $h$ 個の余分の $R$、巡回差の余錐を合わせれば
+式\eqref{eq:k8forget}となる。
+
+$\pi_0$ の群作用には、標的の両成分を同時に使う。
+$\pi_0 P_G=L^3\oplus D$ において
+$D=L\otimes_\Lambda I$ である。
+作用を忘れずに自由な三項を消去した残りが式\eqref{eq:k8Q}になる。
+全ての項が連結なので通常の余核を取ればよい。
+$K(k)$ から $H\ZZ$ への写像はここでも $\pi_0$ に同型を与える。
+
+完全列 $0\to D\to Q\to L/D\to0$ は有理数上で分裂する。
+従って $Q$ は有理数上で $L$ と同型である。
+$\Gamma$ に制限すると左項は符号表現 $h$ 個で右項は自明表現 $h$ 個である。
+後者の基底を $Q$ に持ち上げ、$1-\eta$ を施して左項で読むと、
+基底の持ち上げを取り替える自由度は左項の二倍である。
+標準の持ち上げ $(0,\tau^j)$ では
+\[
+       (1-\eta)(0,\tau^j)=(-(1-\tau)(1-\eta)\tau^j,0)
+\]
+だから、二を法とする行列は $h$ 個の巡回差となり、
+階数は $h-1$ である。$\tau^h=\eta^e$ の符号もここでは影響しない。
+左右の基底の整数基本変形と持ち上げの変更で、$h-1$ 個の単位と
+一つの零にできる。単位ごとに一つの正則表現が得られ、
+最後の二項だけは自明表現と符号表現に分かれる。
+例えば不変部分を $1+\eta$ の像で割ると $\ZZ/2$ となり、
+正則表現だけの場合と区別できる。
+
+別の表示として、$I_G$ を $L$ の増大イデアルとすると
+\[
+ 0\longrightarrow\ZZ\longrightarrow Q
+        \xrightarrow{(d',l)\mapsto d'+(\tau-1)l} I_G\longrightarrow0
+\]
+も完全である。像は二生成元 $\eta-1,\tau-1$ を含む。
+核は $l$ の $L/D$ での像を取ると、$\tau$ 不変な部分の全体に同型である。
+\end{proof}
+
+\subsection{余芯を一段下へ移す}
+\begin{proof}[定理\ref{th:kall}の証明]
+スペクトルの比較は命題\ref{prop:kextra}で得た。
+幾何的な対象による $K_0$ の生成のため次の二重被覆を使う。
+\[
+                 X_4^{(h)}\simeq X_8^{(2h,0)}
+                                \longrightarrow X_8^{(h,e)} .
+\]
+左は二次形式二つの平方根を取る代表を使う
+\cite[第12節、定理24.4]{DPX}。$H'$ は
+$H''=\mu_{2h}\times\ZZ/2$ の部分群である。
+$H''$ 同変構造を $H'$ に制限する関手によって
+\begin{equation}\label{eq:kres2}
+                 K_0(\Cat(X_8^{(2h,0)}))
+                    \longrightarrow K_0(\Cat(X_8^{(h,e)}))
+\end{equation}
+が得られる。ミラー対応は $H''$ について一つ選び、
+その制限を $H'$ について使う。
+
+\proofstep{全射性}
+式\eqref{eq:kres2}は全射である。
+実際、同変爆発の局所化列で狭義変換の負の $K$ 群は零だから、
+両方の群は曲面からの引き戻しと例外部分で生成される。
+各々が $\langle\sigma\rangle$ 同変な部分の指標による捻りの和である。
+$H'$ の任意の指標は $H''$ の指標の制限であり、
+$\langle\sigma\rangle$ への射影は共通である。
+従って二種類の生成元が全て制限で得られる。
+
+\proofstep{円板の像}
+下の $X_8$ で Weinstein 表示を選び、両方の被覆に引き戻す。
+式\eqref{eq:kres2}は余芯を対応する一つ下の余芯に送る。
+これには一般の埋め込みを被覆で押し出す操作は必要ない。
+実際、一つの余芯 $C$ 上で正則局所系を自明化し、
+各持ち上げにシートの元を付ける。
+補題\ref{lem:kduality}の Fourier 表示で、全逆像は誘導対象であり、
+個々のシートは $C$ と各指標局所系のテンソルを
+この自明化とシートでの指標の値で比較した同変対象である。
+指標を $H'$ に限れば、値は一つ下のシートだけで決まり、
+線形化も一つ下の対応する余芯のものになる。
+これは円板上のスピン構造と次数を引き戻した比較である。
+
+左の群は定理\ref{th:kzero}と \cite[定理1.13]{GPS} により、
+この表示での余芯で生成される。よって右の群もそうである。
+系\ref{cor:ktw}と同じ稠密部分圏の議論を使い、
+続いて式\eqref{eq:Klaz}と\eqref{eq:k8zero}を使えば
+余芯の写像は同型となる。
+\end{proof}

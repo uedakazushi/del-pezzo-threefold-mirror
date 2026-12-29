@@ -112,7 +112,79 @@ def compute(d, rho, a, k, b3, count):
     print(d, rho, c, smith(val), n, dets.pop(), count+a)
 
 
+def double_deck(h, e):
+    """Use Q=(D+L)/graph(1-tau), with D=(1-eta)L and L=Z[G]."""
+    # Read tau and eta off the group law in the basis (1,tau,...;eta,...).
+    eta = zeros(2*h)
+    tau = zeros(2*h)
+    for i in range(2*h):
+        eta[(i+h) % (2*h), i] = 1
+        shift = e*h if i % h == h-1 else 0
+        tau[(i//h*h + (i+1) % h + shift) % (2*h), i] = 1
+    delta = eye(h).col_join(-eye(h))
+    twist = (tau*delta)[:h, :]
+    assert delta*twist == tau*delta
+    # Quotient basis: signed D orbit, and lifts of the h cosets in L/D.
+    rel = (eye(h)-twist).col_join(delta)
+    lifts = eye(3*h)[:, :2*h]
+    to_q = eye(2*h).row_join((eye(h)-twist).col_join(eye(h)))
+    assert to_q*rel == zeros(2*h, h) and to_q*lifts == eye(2*h)
+    assert smith(rel) == [1]*h
+    te = to_q*Matrix.diag(-eye(h), eta)*lifts
+    tt = to_q*Matrix.diag(twist, tau)*lifts
+    assert te*te == eye(2*h) and tt**h == te**e and te*tt == tt*te
+    for s in (1, -1):
+        assert smith(eye(2*h)+s*te) == [1]*(h-1)+[2]
+    # Compare rational characters and test the short exact sequence
+    # 0 -> Z -> Q -> augmentation ideal of Z[G] -> 0.
+    regular = eye(2*h)
+    quotient = eye(2*h)
+    for j in range(h):
+        assert quotient.trace() == regular.trace()
+        assert (te*quotient).trace() == (eta*regular).trace() == 0
+        regular = regular*tau
+        quotient = quotient*tt
+    aug_map = delta.row_join(tau-eye(2*h))*lifts
+    assert aug_map*to_q == delta.row_join(tau-eye(2*h))
+    assert aug_map*te == eta*aug_map and aug_map*tt == tau*aug_map
+    assert smith(aug_map) == [1]*(2*h-1)
+    (v,) = aug_map.nullspace()
+    assert tt*v == te*v == v
+    # Every subgroup projects onto a cyclic subgroup of G/Gamma.
+    # It either contains Gamma or is the graph of one of the lifts below.
+    one = eye(2*h)
+    for step in range(1, h+1):
+        if h % step:
+            continue
+        r = h//step
+        for a in (None, 0, 1):
+            if a is not None and (e+a*r) % 2:
+                continue
+            gen = tt**step
+            if a == 1:
+                gen = gen*te
+            norm = one
+            for _ in range(1, r):
+                norm = one+gen*norm
+            coinv = gen-one
+            if a is None:
+                norm = norm*(one+te)
+                coinv = coinv.row_join(te-one)
+            invariants_rank = step if a is None else 2*step
+            diag = smith(norm)
+            rel_diag = smith(coinv)
+            assert len(diag) == invariants_rank == 2*h-len(rel_diag)
+            expected = [2] if a is None else []
+            assert [c for c in diag if c != 1] == expected
+            assert [c for c in rel_diag if c != 1] == expected
+
+
 if __name__ == "__main__":
     print("d rho c Smith(V) n det free_rank_K0(U_1)")
     for row in table():
         compute(*row)
+    lattice = Matrix([(u, (u-v)//2) for u, v in sorted(boundary(torus(8, 1)))])
+    assert smith(lattice) == [1, 1]
+    for h, e in product(range(1, 25), range(2)):
+        double_deck(h, e)
+    print("Degree eight: deck modules and all subgroup norms verified for 1<=h<=24.")

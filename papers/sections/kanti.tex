@@ -1,0 +1,251 @@
+% !TeX root = ../k-theory.tex
+\section{次数八の正則ファイバーの二重被覆}\label{sec:kanti}
+ここから $k=\kk$ とする。次数八の $X$ の基本群は
+$\ZZ\oplus\ZZ/2$ である。第二成分を検出する二重被覆は、
+$T=(Q_\infty=0)$ として切断 $Q_\infty$ の平方根を取るものである
+\cite[補題24.1]{DPX}。正則ファイバー $M_8$ 上のその制限を
+$\widetilde M$ と書く。被覆変換群を $\Gamma=\langle\eta\rangle=\ZZ/2$ とする。
+\[
+                   A=R[\Gamma],\qquad \Lambda=\pi_0 A=\ZZ[\Gamma]
+\]
+と置く。$\Gamma$ 作用を持つ $R$ 加群スペクトルの圏は
+$A$ 加群の圏と同値である。
+$A$ は誘導でも余誘導でもあるので、$A$ からの射は単位の像で、
+$A$ への射は恒等元の成分への射で決まる。後者では作用を忘れてよい。
+この二つの随伴をたびたび使う。
+
+\subsection{反対点作用の赤道分解}
+$S^j_{\mathrm a}$ を反対点作用のある $j$ 次元球面として
+\[
+                        L_j=\Sigma^j\sC(S^j_{\mathrm a};R)
+\]
+と置く。$L_0=A$ である。赤道で球面を切ると、
+二つの相対胞体が交換されるので、完全三角
+\begin{equation}\label{eq:kequator}
+                 L_{j-1}\xrightarrow{p_j} A
+                         \longrightarrow L_j\longrightarrow\Sigma L_{j-1}
+\end{equation}
+がある。特に $p_1=1-\eta$ に取れる。
+$L_1\to\Sigma A$ を $q$ とする。
+作用を忘れると $L_j=R\oplus\Sigma^jR$ で、第二項は定数コチェインである
+（$j>0$）。従って $p_2$ は第一項で $1+\eta$、
+第二項で零である。$p_3$ は第一項で $1-\eta$、
+第二項で零である。これらの符号は半球の一方を向き付け、
+他方を移送して選んだ。実際、境界は赤道での評価で、
+赤道の反対点作用の次数は $(-1)^j$ である。
+
+\begin{proposition}\label{prop:kantiA}
+$\widetilde M$ における消滅球面への被約制限を
+$\alpha_{\mathrm a}\colon\Sigma^2\sC(\widetilde M;R)\to A^4$ とすると、
+$A$ 加群の射として次の表示がある。
+\begin{equation}\label{eq:kantistd}
+      \big(\Sigma^2\sC(\widetilde M;R)\xrightarrow{\alpha_{\mathrm a}}A^4\big)
+         \simeq \big(A^3\oplus L_2\xrightarrow{\,1\oplus p_3\,}A^3\oplus A\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$S$ を戻してから二重被覆を取ると
+$\{Q_\infty=1\}\subset\kk^4$ となる。実部をその長さで割る写像により
+$S^3_{\mathrm a}$ に同変変形収縮する。ここで $Q_\infty=\sum z_i^2$
+とし、虚部を零に縮める際は実部の長さを調整する。
+この空間を $\widetilde M$ から作る相対三胞体は、元の四臨界点から
+自由な軌道四つで来る。従って同変な付着の三角は
+\[
+    \Sigma^2\sC(\widetilde M;R)\xrightarrow{\alpha_{\mathrm a}}
+                  A^4\longrightarrow L_3 .
+\]
+最後の射は各項で $\pi_0L_3=\ZZ$ の元で与えられる。
+$\widetilde M$ は二次元の胞体模型を持つので、この射は
+$\pi_0$ で全射である。$\Gamma$ は $\pi_0 L_3$ に自明に作用するから、
+四つの整数の最大公約数は一である。
+整数上の基底変換で最後の一つだけを単位にできる。
+式\eqref{eq:kequator}で $A\to L_3$ もこの単位を与えるから、
+ファイバーに移れば式\eqref{eq:kantistd}が従う。
+\end{proof}
+
+\subsection{商トーラスの記号と二乗根}
+$Y_8$ に $\sigma(s_8,t_8)=(-s_8,-t_8)$ を作用させる。
+$\Gamma$ はここでは $\langle\sigma\rangle$ の指標群であり、
+$\eta$ の作用は符号表現とのテンソルである。
+$A$ 加群
+\[
+            V=K_{\langle\sigma\rangle}(Y_8),\qquad
+            L=K_{\langle\sigma\rangle}(\GG_{m,w}),\quad \sigma w=-w
+\]
+を考える。開トーラスでは
+\[
+             w=s_8,\qquad u=s_8/t_8,\qquad z=w^2
+\]
+とする。このとき商の座標は $u,z$ であり、
+第\ref{sec:ktor}節の次数四の座標は $(u,z/u)$ になる。
+
+\begin{lemma}\label{lem:kcir}
+$L$ と $L_1$ を、零点の局所化による境界を $q$ に移して
+$A$ 加群として同定できる。この同定を、作用を忘れたとき
+$1,[-z]$ による分解を球面の二項分解に移すように取れる。
+\end{lemma}
+\begin{proof}
+符号作用のあるアフィン直線の原点を除く。
+命題\ref{prop:kequation}の零切断の計算から完全三角
+\[
+                        A\xrightarrow{1-\eta}A
+                          \xrightarrow{i}L\xrightarrow{q}\Sigma A
+\]
+がある。他方、作用は開部分で自由なので $L$ は非同変には
+$K(\GG_{m,z})=R\oplus\Sigma R$ である。
+$1$ は $i$ の単位の像であり、$q[-z]$ は $1+\eta$ である。
+実際、$w^2$ の零点の局所環の商は二つの指標を一つずつ持つ。
+従って赤道の三角との比較を取ったときに残る差は
+$\Sigma R\to R$ の成分 $\kappa\in K_1(\kk)$ だけである。
+これを消すため $\xi\in K_1(\kk)$ を $2\xi=-\kappa$ となるように取る。
+$\kk^\times$ は可除である。
+$\xi$ に対応する $\Sigma A\to A$ を $b$ とすると、
+$1+ibq$ は $L$ の自己同値で $i,q$ を保つ。
+これが問題の成分に加える値は $\xi+\xi$ であり、主張を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:kantiY}
+                $V\simeq A^3\oplus L_2$ が $A$ 加群として成り立つ。
+\end{proposition}
+\begin{proof}
+\proofstep{台のある部分}
+$Y_8$ に加えた四本のアフィン直線 $D_j$ は各々符号作用を持つ。
+実際、境界のトーリック座標で法方向は符号表現、
+境界の開軌道は固定され、爆発すると例外直線上にも符号作用を得る。
+各々の $K_{\langle\sigma\rangle}$ は $A$ である。
+開部分では $-u$ を使う Laurent 分解が $A$ 線形である。
+従って $V$ は次の射のファイバーとなる。
+\begin{equation}\label{eq:kantibound}
+               L\oplus\Sigma L\xrightarrow{\delta}\Sigma A^4 .
+\end{equation}
+
+\proofstep{境界を決める四つの元}
+作用を忘れて四つの生成射を $1,[-z],[-u],\{-u,-z\}$ とする。
+最初は延びる。付値 $(a_j,b_j)=(\pm1,\pm1)$ に対し、
+二つの単元の境界はそれぞれ
+\[
+                     a_j(1+\eta),\qquad
+                     \tfrac{a_j-b_j}{2}(1+\eta)
+\]
+である。いずれも不変単元なので、境界は二つの指標で等しい。
+実際、忘却後の付値は $2a_j,a_j-b_j$ であり、
+群環の不変部分は $1+\eta$ の整数倍である。
+
+最後の記号は $\{-u,-z/u\}$ と同じである。
+$\{-u,u\}=0$ を用いた。よって補題\ref{lem:symbol}により
+$Y_4$ に延びる。これが商スタックにも延びることを確認する。
+$Y_8$ の $\sigma$ の四固定点を吹いて $\widehat Y_8$ とする。
+\cite[補題18.1]{DPX} の局所式で接表現は $(-1,-1)$ であり、
+$\widehat Y_8$ の商は $Y_4$ である。
+実際、爆発の各チャートでは一座標の符号を変えるだけで、
+商で例外曲線の自己交点は $-2$ となる。
+$Y_4$ から引き戻し、$\widehat Y_8\to Y_8$ で同変に押し出すと、
+開トーラス上で恒等である。従って記号の境界は $A^4$ の両指標で消える。
+ここでは一般点での忘却だけから零とは結論できない。
+
+\proofstep{行列の消去}
+式\eqref{eq:kantibound}の標的は余誘導である。
+従って以上の四成分の計算で射が決まる。
+列 $(a_j)$ と $((a_j-b_j)/2)$ は二次小行列式に単位を持つので、
+整数上の標的の基底変換と補題\ref{lem:kcir}により
+$\delta$ は $q,\Sigma p_2$ と残りの零に分かれる。
+$q$ のファイバーは $A$、$\Sigma p_2$ のファイバーは $L_2$ であり、
+残りの二項から $A^2$ を得る。
+\end{proof}
+
+\subsection{二成分への同時制限}
+$Y_8$ の零ファイバーの二成分を $C_1,C_2$ とする。
+両方の作用は $[s:t]\mapsto[-s:t]$ と書ける。
+$\OO(-1),\OO$ に自然な線形化を入れた同変な射影束分解によって
+\[
+    J_{\mathrm a}\colon V\longrightarrow
+        K_{\langle\sigma\rangle}(C_1)\oplus K_{\langle\sigma\rangle}(C_2)
+                   \simeq A^4
+\]
+を制限として定める。以下、$\mathrm{aug}\colon A\to R$ は
+二つの成分の和、$I=\ker(\Lambda\to\ZZ)=\ZZ(1-\eta)$ とする。
+
+\begin{lemma}\label{lem:kaug}
+標的の四項の整数基底変換により次を満たすように取れる。
+\begin{enumerate}
+\item $\mathrm{aug}\circ\pr_4\circ J_{\mathrm a}=0$ が、
+作用を忘れた $R$ 加群の射として成り立つ。
+\item $\pi_0 J_{\mathrm a}$ は $\pi_0 V$ を
+      $\Lambda^3\oplus I\subset\Lambda^4$ へ同型に移す。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+二成分で一つずつ共通の節点への制限を取る。
+同変構造を忘れたとき、各射影束の分解では、点への制限は
+二つの項の $\mathrm{aug}$ の和である。
+二つの制限の差は $Y_8$ から取ると零である。
+従って $(1,1,-1,-1)$ を最後の行に持つ基底変換で第一の条件を得る。
+
+各成分の二つの固定点を除くと、商は $\GG_m$ になる。
+局所化により両成分の $K_0$ の各階数の核は
+四つの固定点の同変構造層で生成される。各点で二つの指標を使う。
+これらは全て $D_j$ の同変構造層から来る。
+実際、各 $D_j$ は二成分のうち一方だけとその固定点で横断的に一点で交わる。
+表\ref{tab:krays}で $(1,1),(-1,-1)$ は $s_8+t_8=0$ の両端、
+残りの二本は $1+s_8t_8=0$ の両端である。
+従って $Y_8$ の構造層を加えれば二つの階数が等しい部分全体が得られる。
+これが表示した像である。源は命題\ref{prop:kantiY}により
+階数七の自由アーベル群であり、像もそうなので単射である。
+\end{proof}
+
+\begin{proposition}\label{prop:kantimap}
+同変な $R$ 加群の射として
+\[
+                   (V\xrightarrow{J_{\mathrm a}}A^4)
+                  \simeq(A^3\oplus L_2\xrightarrow{1\oplus p_3}A^4)
+\]
+である。
+\end{proposition}
+\begin{proof}
+\proofstep{零次の基底変換を持ち上げる}
+$P=A^3\oplus L_2$ とする。
+式\eqref{eq:kequator}により
+$\pi_0 L_2=\Lambda/(1+\eta)=\ZZ_-$ は符号表現で、
+$p_3$ がこれを $I$ に同定する。
+$\Lambda^3\oplus\ZZ_-$ の任意の $\Lambda$ 線形自己同型が
+$P$ の自己同値に持ち上がることを示す。
+自由項間では行列をそのまま使える。
+$A$ から $L_2$ へは $A\to L_2$ の標準射を、
+逆へは $p_3$ を使って任意の零次の射を持ち上げる。
+最後の対角成分の整数 $d$ は奇数である。
+実際、$\ZZ_-$ から自由加群を通る自己射は偶数なので、
+逆行列との積を二を法として見ればよい。
+$e\colon A\to L_2$ の向きを選び、$ep_3$ は零次で二倍とする。
+このとき
+\[
+                         1+\tfrac{d-1}2 ep_3
+\]
+を最後の成分に取る。得られた射は、作用を忘れた
+$R^7\oplus\Sigma^2R$ 上で、整数可逆な七次行列と恒等を
+対角成分に持つ三角行列である。
+実際、$\pi_iR=0$（$i<0$）なので $R\to\Sigma^2 R$ は零であり、
+$ep_3$ は自由項を通る。従ってこれは自己同値である。
+
+\proofstep{高次の成分}
+命題\ref{prop:kantiY}と補題\ref{lem:kaug}より、
+上の自己同値を合成して $J_{\mathrm a}$ と $1\oplus p_3$ を
+零次で一致させる。$A^3$ からは既に射が一致する。
+$L_2$ から最初の三項への射を、源の三角行列で取り除く。
+その後も第四項は変わらない。
+残る差は $L_2\to A$ で零次が消えるものであり、
+余誘導の随伴から $R\oplus\Sigma^2R\to R$ の第二成分
+$\lambda\in K_2(\kk)$ で決まる。
+
+$\Sigma^2R\to L_2$ は定数コチェインなので、
+この項で二つの指標成分に出る値はともに $\lambda$ である。
+一方、補題\ref{lem:kaug}から和は零である。
+$p_3$ についても定数からの合成は零である。
+従って $2\lambda=0$ となる。
+代数閉体の $K_2$ の一意可除性
+\cite[第III章、定理6.4]{WeibK} から $\lambda=0$ である。
+\end{proof}
+
+これにより正則ファイバーの比較は
+式\eqref{eq:kantistd}の\emph{射}を含めて得られた。
+単に $\Gamma$ 表現として自由部分と符号部分を比較するだけでは、
+最後の $\lambda$ は検査できない。
