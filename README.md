@@ -1,8 +1,8 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.85　研究中
+2026-12-29 / v0.86　研究中
 
-[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.44](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
+[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.45](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
 滑らかな複素射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、$-K_Z\sim 2H$ とする。$S,T\in\lvert H\rvert$ を互いに横断的な滑らかな二元とする。$S\cap T$ は楕円曲線で、$X=Z\setminus(S\cup T)$ はアフィンな対数 Calabi–Yau 三様体である。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の例を、半反標準系の鉛筆から一様に扱う。
 
@@ -40,6 +40,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 調べたいこと | 入口 |
 |---|---|
 | 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
+| 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[系 17.6](papers/sections/order.tex) |
 | 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
 | 一枚を戻す操作、分岐被覆、係数体 | [相対特異点圏](papers/sections/excision.tex)、[重複ファイバー稿](papers/multiple.tex) |
 | 二軸と固有台の格子、円周作用から来る類 | [主稿第 30 節の Chern 指標の計算](papers/sections/chern.tex) |

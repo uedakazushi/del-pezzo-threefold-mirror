@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.85　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.86　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -8,13 +8,13 @@
 
 [九型の方程式と参照表](README.md#ミラーと主張の範囲) で零ファイバーの選び方を固定する。主原稿の定理 1.2 は、対応する開有理楕円曲面 $f_d:Y_d\to\mathbb A^1$ から $xy=f_d$ のクレパント解消を取るという、全型の **証明案** である。個別の球面の標識を未知の仮定として残していない。外部査読・形式検証と新規性の確定は未了。特異な三様体や非横断的な二元は範囲外とする。
 
-- **構成**　[超平面束の切断](papers/sections/pencil.tex) で円板の例外列と正則な円環を頁に沿って貼る。頁の同値には Hacking–Keating らの既知の結果を用いる。挿入と零ファイバーの同時同定には、[節点の剛性](papers/sections/nodes.tex)、[二つの対合](papers/sections/degree-four.tex)、[低次数の順序](papers/sections/order.tex) を使い分ける。[逐次爆発](papers/sections/uniform.tex) は代数側の同じ貼り合わせを与える。
+- **構成**　[超平面束の切断](papers/sections/pencil.tex) で円板の例外列と正則な円環を頁に沿って貼る。外部停止は無限遠に置き、[安定化と有限群作用](papers/sections/hopf.tex) の同時選択には最小模型を使う。頁の同値には Hacking–Keating らの既知の結果を用いる。挿入と零ファイバーの同時同定には、[節点の剛性](papers/sections/nodes.tex)、[二つの対合](papers/sections/degree-four.tex)、[低次数の順序](papers/sections/order.tex) を使い分ける。[逐次爆発](papers/sections/uniform.tex) は代数側の同じ貼り合わせを与える。
 - **独立の検査**　定理 1.1 は [シンプレクティックコホモロジー](papers/sections/hochschild.tex) から九型を識別する。中心だけでは足りない。[余鎖の貼り合わせ](papers/sections/centre.tex) と [ミラー側の計算](papers/sections/hodge.tex) では、一次以下の一致と三次で現れる核を調べる。不変量の一致から圏同値は推論しない。
 - **応用**　[交点形式](papers/sections/variation.tex)、[一枚を戻す操作](papers/sections/single.tex)、[固有解消](papers/sections/flops.tex)、[対数 PSS 類](papers/sections/normalization.tex) を圏同値と比較する。標数零の係数、巻数の被覆、直和因子を加える前の圏では個別に仮定を確認する。一枚の補集合、二枚の補集合、停止付きの円板を区別する。
 
 ## 優先課題
 
-1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、帯の幅の一様な制御と包含の同位、複数の停止の自然性、頁と安定化の同値の増強、回転の次数と Spin 構造を照合する。[重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) では対角回転と消滅弧の向きを検査する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
+1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、式 (9.2) の四つの包含と [重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) での同変な選択を点検する。消滅球面の列に関しては [一臨界点の挿入](papers/sections/transport.tex) の Spin 構造と右随伴、[消滅弧の標識](papers/sections/matching.tex) の向きを照合する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
 2. **形式変形での HMS を調べる。** [変形稿](papers/deformations.tex) の定理 1.1 は低次数の持ち上げを課した変形を分類し、定理 1.2 はその接空間を定数軌道の像に同定する。定理 1.3 は [二形式による変形](01_research_notes.md#低次数を保つ圏の変形) に形式座標の取り替えを許した各 Artin 商での同値を与える証明案である。定理 1.4 は [トーラスの円板と局所系](papers/sections/dftori.tex) から指数関数で座標を与える。次は [標点の極限](papers/sections/dfincidence.tex) と [二出力の演算](papers/sections/dfvolume.tex) を照合し、[三形式の規格化](papers/sections/dfextension.tex) を変形方向の接続と比較する。
 3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[閉弦の移送](papers/sections/cyctransfer.tex) と [体積形式の微分](papers/sections/cycconnection.tex) を使う。定理 1.4 の semi-dilation の判定では、次数 7 に必要な [定数軌道からの写像](01_research_notes.md#商関手の留数と次数七の持ち上げ) を、[交点数の一次変分](papers/sections/cycincidence.tex) によって求めた。定理 1.5 は [周期化の前の格子と余芯の指標](01_research_notes.md#定数軌道と余芯の指標) を記述する。標点付きの領域の向きと、同じ余芯の単位を入れる円板の作用の評価を再検証する。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
 4. **埋め込みによる生成を決める。** [高次数の全ての埋め込み](01_research_notes.md#高次数の全ての埋め込み) を参照。三重積と次数 7 の非自明な巡回被覆で、複素係数の三角生成に残る巡回群の有限性を、原点上の球面空間形の因子と巻数を捩る局所系から検討する。
@@ -24,7 +24,7 @@
 
 | 日本語 LuaLaTeX | 主な対象 |
 |---|---|
-| [主稿 v0.44](papers/del-pezzo-threefold-mirror.tex) | 九型の HMS、解消、閉弦、切除と被覆 |
+| [主稿 v0.45](papers/del-pezzo-threefold-mirror.tex) | 九型の HMS、解消、閉弦、切除と被覆 |
 | [変形 v0.3](papers/deformations.tex) | 低次数を保つ変形の普遍族、二形式の重みを入れた余芯の圏の HMS |
 | [円周作用 v0.5](papers/cyclic.tex) | 負巡回ホモロジー、dilation、閉弦の移送と定数軌道 |
 | [Brieskorn–Pham v0.1](papers/brieskorn.tex) | 行列因子分解による低次数の再計算と全周期の最小指数 |
