@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.46}
+\newcommand{\PaperVersion}{0.47}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -400,6 +400,20 @@ Hacking--Keating \cite[第3.4.8、6.1節]{HK} の区別路の変換を
 中間の分解も特異値の選択により直接得られる。
 各円板の正則性と平滑化、計数の符号の議論は圏同値によらない。
 
+九型ではさらに、定理\ref{th:pagemono}で任意のチャートに移り、
+一方が単項式となるポテンシャルの対を尽くす。
+正則円環の積と切断の記述を中心上で比較し、
+同じ端から作るトーラス上の指標が同型な対象を与える条件も求める。
+系\ref{cor:longedge}では二方向の変異を交互に施して辺の格子長を増やし、
+各 $Z$ 内でシンプレクティック同型で移り合わない単調トーラスを無限個得る。
+\cite[定理B、第3.2節]{DTVW} の持ち上げの結果と比べ、ここでは指定した
+二切断の補集合での完全性と次数を同時に課している。
+さらに定理\ref{th:polyorbits}では Kasprzyk--Nill--Prince の分類
+\cite[定理5.6]{KNP} と Lutz の一意性定理 \cite[定理2.9]{LutzT} を用い、
+積 $P_SP_T$ の候補を $T$ 多角形から判定する。
+同じ多角形を与える開トーラスの個数は楕円曲面の切断群と格子対称性から決まり、
+次数七では各多角形に無限個ある。
+
 同じポテンシャルに対応するトーラスは一意ではない。
 第\ref{sec:twistedtori}節では、特異値を二つ選んでその間で円を捻る。
 \begin{theorem}\label{th:infintro}
@@ -465,6 +479,8 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/pagecharts}
 \input{sections/proportional}
 \input{sections/realization}
+\input{sections/pagemono}
+\input{sections/polyorbits}
 \input{sections/twisting}
 \input{sections/lattice}
 \input{sections/rootdisk}

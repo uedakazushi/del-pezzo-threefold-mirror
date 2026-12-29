@@ -4,14 +4,16 @@ For each row, consider all factorizations in the chosen two-variable
 chart, modulo units, with the two factors ordered.  These are candidates
 for disk potentials. Their Lagrangian realizability is not assumed.
 """
+from collections import defaultdict
 from itertools import combinations, product
-from math import comb
+from math import comb, gcd, isqrt, prod
 
 import sympy as sp
 from sympy.matrices.normalforms import hermite_normal_form
 
 from fibres import OTHERS, intersections
 from ktheory import boundary
+from lattices import roots
 from numerics import table
 from pencils import x, y
 from periods import torus
@@ -122,9 +124,165 @@ def check_page(d, p):
     return 1+count
 
 
+def det(v, w):
+    return v[0]*w[1] - v[1]*w[0]
+
+
+def dot(p, v):
+    return p[0]*v[0] + p[1]*v[1]
+
+
+def change_chart(poly, v, q):
+    """Substitute x=x'(1+y)^q, leaving the basis of exponents fixed."""
+    a, b = v
+    result = defaultdict(int)
+    slices = defaultdict(dict)
+    for p, c in poly.items():
+        slices[dot(p, v)][p] = c
+    for level, row in slices.items():
+        power = q*level
+        if power < 0:
+            # Exact division by 1+X^(-b,a), ordered from the lowest term.
+            for _ in range(-power):
+                quotient = {}
+                lo = min(row, key=lambda p: det(v, p))
+                hi = max(row, key=lambda p: det(v, p))
+                i, j = lo
+                last = 0
+                while (i, j) != hi:
+                    assert det(v, (i, j)) < det(v, hi)
+                    last = row.get((i, j), 0)-last
+                    if last:
+                        quotient[i, j] = last
+                    i, j = i-b, j+a
+                assert last == row[hi]
+                row = quotient
+            result.update(row)
+        else:
+            for (i, j), c in row.items():
+                for r in range(power+1):
+                    result[i-r*b, j+r*a] += c*comb(power, r)
+    return {p: c for p, c in result.items() if c}
+
+
+def polygon_data(poly):
+    """Recover the T-cone multiplicities, and test edge coefficients."""
+    def half(points):
+        result = []
+        for a, b in points:
+            while len(result) >= 2:
+                i, j = result[-2]
+                r, s = result[-1]
+                if det((r-i, s-j), (a-i, b-j)) > 0:
+                    break
+                result.pop()
+            result.append((a, b))
+        return result[:-1]
+
+    vertices = half(sorted(poly)) + half(sorted(poly, reverse=True))
+    data = {}
+    for (a, b), (c, e) in zip(vertices, vertices[1:]+vertices[:1]):
+        assert gcd(a, b) == poly[a, b] == 1
+        length = gcd(c-a, e-b)
+        i, j = (c-a)//length, (e-b)//length
+        u = -j, i
+        height = -dot(u, (a, b))
+        assert height > 0 and length % height == 0
+        data[u] = length//height
+        for r in range(length+1):
+            assert poly[a+i*r, b+j*r] == comb(length, r)
+    return vertices, data
+
+
+def symmetry_count(poly):
+    """Check all cyclic and anticyclic permutations of the vertices."""
+    vertices, _ = polygon_data(poly)
+    basis = sp.Matrix(vertices[:2]).T
+    count = 0
+    for row in (vertices, vertices[::-1]):
+        for shift in range(len(vertices)):
+            image = row[shift:]+row[:shift]
+            matrix = sp.Matrix(image[:2]).T*basis.inv()
+            if abs(matrix.det()) != 1 or not all(x.is_Integer for x in matrix):
+                continue
+            a, b, c, e = map(int, matrix)
+            def transform(p):
+                i, j = p
+                return a*i+b*j, c*i+e*j
+            if list(map(transform, vertices)) != image:
+                continue
+            assert {transform(p): f for p, f in poly.items()} == poly
+            count += 1
+    return count
+
+
+def check_orbits(d, rho, poly):
+    symmetry = symmetry_count(poly)
+    root = roots(d, rho)
+    others = OTHERS[d, rho]
+    rank = 9-d-root.rows-sum(m-1 for m in others)
+    assert rank == int(d == 7)
+    if rank:
+        return symmetry, 'infinite'
+    disc = d*abs(int(root.det()))*prod(others)
+    assert isqrt(disc)**2 == disc
+    size = 2*isqrt(disc)
+    assert size % symmetry == 0
+    return symmetry, size//symmetry
+
+
+def check_long_edges(d, poly, steps=12):
+    """Compute the Laurent transforms, independently of the ray recurrence."""
+    start = poly
+    if d <= 5:
+        v, w, q = (1, 0), (0, 1), 2
+    elif d <= 7:
+        start = change_chart(start, (1, 0), 1)
+        v, w, q = (2, -1), (0, 1), 1
+    else:
+        v, w, q = (1, -1), (1, 1), 1
+    assert q*det(v, w) == 2
+    moments = (poly.get((0, 0), 0),
+               sum(c*poly.get((-i, -j), 0) for (i, j), c in poly.items()))
+    current = start
+    _, data = polygon_data(start)
+    rays = (v, w, tuple(-t for t in v), tuple(-t for t in w))
+    for l in range(steps):
+        direction = rays[l % 4]
+        u = v if l == 0 else tuple((1-l)*a + (2-l)*b for a, b in zip(v, w))
+        height = -min(dot(p, u) for p in start)
+        assert height == -min(dot(p, direction) for p in current)
+        edge = sorted(p for p in current if dot(p, direction) == -height)
+        length = gcd(*(a-b for a, b in zip(edge[-1], edge[0])))
+        assert length >= q*height and length % height == 0
+        assert [current[p] for p in edge] == [comb(length, r) for r in range(length+1)]
+        next_data = defaultdict(int)
+        for (a, b), multiplicity in data.items():
+            k = q*min(0, det(direction, (a, b)))
+            if (a, b) == direction:
+                assert multiplicity >= q
+                multiplicity -= q
+                next_data[-a, -b] += q
+            if multiplicity:
+                next_data[a-k*direction[0], b-k*direction[1]] += multiplicity
+        current = change_chart(current, direction, q)
+        _, data = polygon_data(current)
+        assert data == next_data
+        assert sum(data.values()) == 12-d
+        assert gcd(*(det(a, b) for a, b in combinations(data, 2))) == 1+(d == 8)
+        assert moments == (current.get((0, 0), 0),
+                           sum(c*current.get((-i, -j), 0)
+                               for (i, j), c in current.items()))
+    return height, length
+
+
 def check(d, rho):
     p = torus(d, rho)
     atlas = check_page(d, p)
+    height, length = check_long_edges(d, p)
+    sym, number = check_orbits(d, rho, p)
+    assert (sym, number) == [(1, 2), (2, 2), (6, 1), (8, 1), (2, 5),
+                              (12, 1), (2, 'infinite'), (8, 1)][d-1]
     bound = correction_bound(d, rho)
     vertices = dual_vertices(p)
     # Count the integral slices of k Delta^* for all k up to 16.
@@ -146,7 +304,8 @@ def check(d, rho):
         assert period == (4 if d == 8 else 2)
         splits += 1
     print((d, rho), 'max finite correction =', bound,
-          'ordered splittings =', splits, 'period =', period, 'page charts =', atlas)
+          'ordered splittings =', splits, 'period =', period, 'page charts =', atlas,
+          'last pole and edge =', (height, length), 'orbit =', number)
     return bound, splits
 
 
