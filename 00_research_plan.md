@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.91　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.92　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -17,14 +17,14 @@
 1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、式 (9.2) の四つの包含と [重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) での同変な選択を点検する。消滅球面の列に関しては [一臨界点の挿入](papers/sections/transport.tex) の Spin 構造と右随伴、[消滅弧の標識](papers/sections/matching.tex) の向きを照合する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
 2. **形式変形での HMS を調べる。** [変形稿](papers/deformations.tex) の定理 1.1 は低次数の持ち上げを課した変形を分類し、定理 1.2 はその接空間を定数軌道の像に同定する。定理 1.3 は [二形式による変形](01_research_notes.md#低次数を保つ圏の変形) に形式座標の取り替えを許した各 Artin 商での同値を与える証明案である。定理 1.4 は [トーラスの円板と局所系](papers/sections/dftori.tex) から指数関数で座標を与える。次は [標点の極限](papers/sections/dfincidence.tex) と [二出力の演算](papers/sections/dfvolume.tex) を照合し、[三形式の規格化](papers/sections/dfextension.tex) を変形方向の接続と比較する。
 3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[閉弦の移送](papers/sections/cyctransfer.tex) と [体積形式の微分](papers/sections/cycconnection.tex) を使う。定理 1.4 の semi-dilation の判定では、次数 7 に必要な [定数軌道からの写像](01_research_notes.md#商関手の留数と次数七の持ち上げ) を、[交点数の一次変分](papers/sections/cycincidence.tex) によって求めた。定理 1.5 は [周期化の前の格子と余芯の指標](01_research_notes.md#定数軌道と余芯の指標) を記述する。標点付きの領域の向きと、同じ余芯の単位を入れる円板の作用の評価を再検証する。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
-4. **埋め込みによる生成を調べる。** [K 理論稿の定理 16.1](papers/sections/karithmetic.tex) は標数零の体上で、九型と全ての巻数の被覆について、閉埋め込みと有限階数局所系による固有対象の三角生成の障害を計算する証明案である。[二点での交代長](01_research_notes.md#高次数の全ての埋め込み) と、既約節点曲線の節点を含むトーラスチャート、二次体からの係数制限を検証する。[主稿の定理 35.11](papers/sections/pagecharts.tex) は正則な頁の全チャートに一つの同値を与える証明案である。[K 理論稿の定理 16.12](papers/sections/kpoints.tex) は生成に必要な階数を中心の台から与える。[主稿定理 37.4 と 37.9](01_research_notes.md#多角形と二つの円板ポテンシャル) は、正則円環で一方が単項式の全ての対を実現し、同じ端での局所系を比較する。次は [点の層の同定](01_research_notes.md#閉点の次数と局所系の階数) を大域的な同値に合わせ、両方が非単項式の対について消滅球面の積と切断の比較を試す。
+4. **埋め込みによる生成を調べる。** [K 理論稿の定理 16.1](papers/sections/karithmetic.tex) は標数零の体上で、九型と全ての巻数の被覆について、閉埋め込みと有限階数局所系による固有対象の三角生成の障害を計算する証明案である。[二点での交代長](01_research_notes.md#高次数の全ての埋め込み) と、既約節点曲線の節点を含むトーラスチャート、二次体からの係数制限を検証する。[主稿の定理 35.11](papers/sections/pagecharts.tex) は正則な頁の全チャートに一つの同値を与える証明案である。[K 理論稿の定理 16.12](papers/sections/kpoints.tex) は生成に必要な階数を中心の台から与える。[主稿定理 37.4 と 37.9](01_research_notes.md#多角形と二つの円板ポテンシャル) は、正則円環で一方が単項式の全ての対を実現し、同じ端での局所系を比較する。[定理 37.11 と系 37.15](01_research_notes.md#両端の点と一つの同値) は、両端で得る点の層の族を大域的な同値に合わせる。次は共通帯からの関手と次数 4 の四曲線上での補正を検証し、両方が非単項式の対について部分的なモノドロミーと挿入の比較を試す。
 5. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
 
 ## 原稿の分担
 
 | 日本語 LuaLaTeX | 主な対象 |
 |---|---|
-| [主稿 v0.47](papers/del-pezzo-threefold-mirror.tex) | 九型の HMS、解消、閉弦、切除と被覆 |
+| [主稿 v0.48](papers/del-pezzo-threefold-mirror.tex) | 九型の HMS、解消、閉弦、切除と被覆 |
 | [変形 v0.3](papers/deformations.tex) | 低次数を保つ変形の普遍族、二形式の重みを入れた余芯の圏の HMS |
 | [円周作用 v0.5](papers/cyclic.tex) | 負巡回ホモロジー、dilation、閉弦の移送と定数軌道 |
 | [Brieskorn–Pham v0.1](papers/brieskorn.tex) | 行列因子分解による低次数の再計算と全周期の最小指数 |

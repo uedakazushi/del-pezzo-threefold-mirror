@@ -276,6 +276,37 @@ def check_long_edges(d, poly, steps=12):
     return height, length
 
 
+def check_page_cover():
+    """The conormals, quotient torus and A1 chart in Lemma 37.13."""
+    eight = boundary(torus(8, 1))
+    four = boundary(torus(4, 1))
+    # Lift the four attaching circles and restrict their covectors.
+    lattice = sp.Matrix([[1, 1], [1, -1]])
+    circles = sp.Matrix([(-b, a) for a, b in eight]).T
+    assert abs(lattice.det()) == 2
+    assert hermite_normal_form(circles) == hermite_normal_form(lattice)
+    lifted = {}
+    for v in eight:
+        a, b = lattice.T*sp.Matrix(v)
+        degree = gcd(a, b)
+        assert degree == 2
+        lifted[a//degree, b//degree] = degree
+    assert lifted == {v: q for v, (q, _) in four.items()}
+
+    def phi(d, s, t):
+        return sum(c*s**i*t**j for (i, j), c in torus(d, 1).items())
+    assert sp.cancel(phi(4, x/y, x*y)-phi(8, x, y)**2) == 0
+
+    # The two affine charts at E are (x,u) and (W=x*u^2,V=1/u).
+    u, W, V = sp.symbols('u W V')
+    left = sp.cancel(phi(4, x, x*u-1))
+    right = sp.cancel(phi(4, W*V**2, W*V-1))
+    assert sp.cancel(right.subs({W: x*u**2, V: 1/u})-left) == 0
+    assert left.subs(x, 0) == right.subs(W, 0) == 0
+    assert right.subs(V, 0) == -W
+    assert sp.cancel(left/x).subs(x, 0) == -u**2
+
+
 def check(d, rho):
     p = torus(d, rho)
     atlas = check_page(d, p)
@@ -310,6 +341,7 @@ def check(d, rho):
 
 
 if __name__ == "__main__":
+    check_page_cover()
     cases = [check(d, rho) for d, rho, *_ in table()]
     assert [a for a, _ in cases] == [sp.Rational(i, j) for i, j in [
         (0, 1), (3, 2), (4, 3), (5, 4), (6, 5),
