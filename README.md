@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.40　研究中
+2026-12-29 / v0.41　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -52,7 +52,7 @@ $h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](pape
 
 ## 三次三様体の二つの独立稿
 
-[独立稿 v0.9](papers/cubic-threefold-mirror.tex) はコンパクトな球面の二変数変形から三次の全 wrapped HMS を導く**追加仮定を置かない証明案**（定理1.2）。主稿と停止解除稿の同値は用いない。二つの対数 PSS 類の像がそれぞれミラーの二座標の非零定数倍になり、各点の捻った球面の和が対応するファイバーに台を持つ圏を厚く生成する（系1.3）。命題5.4〜系5.6は代数側での生成、固有台に制限した射の完備化、通常の Koszul 双対性への障害。第2節で変数を残した核を使い、第7〜10節で一接触、二本のバーと一定重みの余積、内周に入力を持つ円環を用いて $D=1$ を導く。はめ込み経由の仮定6.5は別の十分条件。先行研究との比較と未確認点は[研究ノート](01_research_notes.md)を参照。外部査読・形式検証は未了。
+[独立稿 v0.9](papers/cubic-koszul.tex) はコンパクトな球面の二変数変形から三次の全 wrapped HMS を導く**追加仮定を置かない証明案**（定理1.2）。主稿と停止解除稿の同値は用いない。二つの対数 PSS 類の像がそれぞれミラーの二座標の非零定数倍になり、各点の捻った球面の和が対応するファイバーに台を持つ圏を厚く生成する（系1.3）。命題5.4〜系5.6は代数側での生成、固有台に制限した射の完備化、通常の Koszul 双対性への障害。第2節で変数を残した核を使い、第7〜10節で一接触、二本のバーと一定重みの余積、内周に入力を持つ円環を用いて $D=1$ を導く。はめ込み経由の仮定6.5は別の十分条件。先行研究との比較と未確認点は[研究ノート](01_research_notes.md)を参照。外部査読・形式検証は未了。
 
 [停止解除稿 v0.7](papers/cubic-stop.tex) は三次型の別証である。第1節では Hori–Vafa の商の粗空間、標準 Laurent 多項式、Doran–Kostiuk–You の階数二の模型を座標で比較する。定理1.1はポテンシャルを忘れた全空間への整数次数付き wrapped HMS。Fermat 型の $W=(V/U)^3$ を使う。補題2.1で切り口の襟と挿入を比較し、補題3.1で継続元をシートごとに持ち上げる。命題3.2で頁の挿入を因子への制限として復元する。補題3.3で単位を固定したモナドの積と高次の整合性を決めてから、因子が被約であることを導く。式 (1.3) で外部停止の解除を開制限に同定する。個別の消滅球面の標識や追加の切断仮定は用いない。主稿との関係、Abouzaid–Sylvan などの先例、証明の点検箇所は[研究ノート](01_research_notes.md)を参照。外部査読・形式検証は未了。
 
@@ -70,7 +70,7 @@ $h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](pape
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/del-pezzo-threefold-mirror.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reducible.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/lagrangians.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-threefold-mirror.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-koszul.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-stop.tex"
 python3 checks/numerics.py
 python3 checks/pencils.py
