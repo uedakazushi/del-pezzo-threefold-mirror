@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.68　研究中
+2026-12-29 / v0.69　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -22,7 +22,7 @@
 - **接触境界と充填**　[境界稿 v0.1](papers/boundary.tex) は [境界のモノドロミー](papers/sections/bdmon.tex)、[有限位数の回転](papers/sections/bdfinite.tex) から交点形式の余核を HMS と独立に計算する。比例型を含む 11 型の全連結有限被覆について、境界の整数ホモロジーと三重カップ積の符号数の絶対値で接触境界を分類する。[次数 6 の二型](papers/sections/bdcontact.tex) では同じ巻数の被覆の境界が接触同型になる。充填の Euler 標数も加えると [開多様体の固有ホモトピー型と整数次数付き Liouville 変形型](papers/sections/bdclass.tex) が決まる。主稿の証明案を用いると圏同値類の分類と一致する。
 - **正分解の長さ**　[境界捻り稿 v0.3](papers/factorizations.tex) では [二本の擬正則球面と反標準曲線との交点](papers/sections/faclines.tex) を追い、[評価差の次数](papers/sections/facarea.tex) を衝突の個数と根系の反射の両方で計算する。境界のファイバー捻りの $h$ 乗の正分解の長さは、次数 1〜5 で順に $60h,36h,24h,16h,10h$、次数 6 で $4h,4h+2,\ldots,6h$、次数 7 と 8 で $4h$ に限られる。消滅格子と球面類も HMS に依存しない証明案を得た。次数 6 の実現は Oba による。[輪を開いた被覆](papers/sections/faccover.tex) と [同変な微分](papers/sections/factrace.tex) から $I_n$ の球面捻りの符号付き長さを求め、[高次数でミラーによる別証](papers/sections/facsymp.tex) を与える。
 - **正分解からの充填**　[二成分の輪の正分解](papers/sections/facfree.tex) では球面対象の列が Hurwitz 移動で標準列となる。[挿入関手の同定](papers/sections/facdisc.tex) を用いると、[次数 6 の混合した充填](papers/sections/facfill.tex) の円環のミラーは $xz=(w-3)^a(w-2)^b$ の解消となる。$a+b=h$ の $h+1$ 組が同じ接触境界を持ち、互いに異なる圏を与える。任意の正分解については [消滅球面の整数格子](papers/sections/facarcs.tex) と [中心・ホモロジー・直和因子完備性](papers/sections/faclocal.tex) を参照。複素係数で一超平面補集合とその巡回分岐被覆は、次数 1〜4 で有限錐までの圏がすでに直和因子完備、次数 5〜8 で完備化により $K_0$ の自由階数が一増えるという証明案である。
-- **超平面束の切断**　[切断帯からの包含と挿入](papers/sections/pencil.tex) を同じ関手に移し、円環と円板を貼る。図 1 に基づいて例外列の順を指定する。正の法円を先に置くと、[円板の Euler 形式](papers/sections/variation.tex) は巻数 $h$ の被覆で交線の交点形式の $-h$ 倍である。交線の一次格子は、ミラー楕円曲線の階数と次数の格子に行列式 $-1$ で移る。
+- **超平面束の切断**　[切断帯からの包含と挿入](papers/sections/pencil.tex) を同じ関手に移し、円環と円板を貼る。図 1 に基づいて例外列の順を指定する。[一臨界点の計算](papers/sections/transport.tex) では図 2 の清浄交叉と円板から来るスピンにより、消滅円を含めて挿入の右随伴を決定する。正の法円を先に置くと、[円板の Euler 形式](papers/sections/variation.tex) は巻数 $h$ の被覆で交線の交点形式の $-h$ 倍である。交線の一次格子は、ミラー楕円曲線の階数と次数の格子に行列式 $-1$ で移る。
 - **解消の選択**　[固有クレパント解消の分類](papers/sections/flops.tex) は、各交点で成分の重複度だけの二列を併合する。全交点で一つの全順序を使える場合が射影的な解消であり、この九型では Kähler 性とも同値になる。各交点でのフロップで同値を移すことにより、非射影的な解消にも HMS と切除の図式を拡張する。[トーラスチャートの同時実現](papers/sections/chartflops.tex) は列の先頭に現れる記号で判定できる。
 - **中心からの復元**　[球面関手のモナド](papers/sections/cartier.tex) で現れる関数 $f$ について、[零切断で消える作用](papers/sections/linear.tex) を円板側に延長する。中心が一意分解整域なら $f$ は一次式となる。ここでは射の有限生成性は要らない。
 - **境界からの復元**　[一周の移送と挿入の Euler 形式](papers/sections/variation.tex) からも一次性を得る。全型で [消滅格子](papers/sections/vanlattice.tex) を $G_0(F_d)$ に同定し、消滅球面の生成する部分圏を求めた。三つの単純楕円型では Keating の式 (7.6) の直和因子完備化後の同値を与える証明案である。[分岐後の三次交点形式](papers/sections/fieldk.tex) の余核は完備化前の特異点圏の $K_0$ となる。

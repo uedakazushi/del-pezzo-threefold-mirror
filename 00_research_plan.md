@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.68　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.69　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -20,7 +20,7 @@
 
 [標数零の体への拡張](papers/sections/rational.tex) は [閉点の標識](papers/sections/fielddisk.tex) を用い、二枚と一枚の補集合、巻数による被覆と分岐被覆、Rabinowitz 圏への商を有理数上で同定する証明案である。[整数の Grothendieck 群](papers/sections/fieldk.tex) 上の行列式により、分岐次数ごとの一枚の圏の類は有理数体で 9、実数体で 8、複素数体で 7 となる。
 
-高次数では、[中心への延長](papers/sections/linear.tex) によって、一意分解整域という仮定から基底の一次性が従う。[一つの球面だけでの検査](papers/sections/transport.tex) で、実次元 2 以上の消滅球面は thimble と挿入の清浄交叉から同定できる。さらに [相対特異点圏](papers/sections/excision.tex) を用い、正則円環を消す商と解消からの押し出しが共通の Rabinowitz 圏への引き戻しと押し出しをともに与える証明案を得た。
+高次数では、[中心への延長](papers/sections/linear.tex) によって、一意分解整域という仮定から基底の一次性が従う。[一つの球面だけでの検査](papers/sections/transport.tex) では、thimble と挿入の清浄交叉から、補助束の消滅円を含めて右随伴の値を決めた。[次数 4 の二重被覆](papers/sections/degree-four.tex) では共終列と Künneth 関手の三重加群を持ち上げる。さらに [相対特異点圏](papers/sections/excision.tex) を用い、正則円環を消す商と解消からの押し出しが共通の Rabinowitz 圏への引き戻しと押し出しをともに与える証明案を得た。
 
 次数 1〜3 の [重み付き回転](papers/sections/hopf.tex) と [中間被覆](papers/sections/order.tex) では、停止の挿入と可換な回転を中心の因子の指標と同定した。位数 $e$ の部分群で同変化すると、曲面の基底変換 $w=q^e$ と $xy=q^e$ の解消が得られる。この回転は正則ファイバーに作用し、次の被覆のシートの巡回とは区別する。
 
