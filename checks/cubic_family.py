@@ -266,3 +266,34 @@ for n, a, d, m, y in product(range(2), range(5), range(4), range(2), range(2)):
     assert (diff1-(I+k+y)) % 2 == 0
     assert (diff2-(I+k)) % 2 == 0
 print("outer faces, thin end and both output differentials OK (parities only)")
+
+# The transposed monomials and coordinate change in Section 4.
+from sympy import Matrix, kronecker_product
+exponents = Matrix([[3, 0, 0, 3], [0, 3, 0, 3],
+                    [0, 0, 3, 3], [0, 0, 0, 3]])
+assert exponents.det() == 81
+assert exponents * Matrix([0, 0, 0, 1]) == Matrix([3]*4)
+assert exponents.T * Matrix([1, 1, 1, -2]) == Matrix([3]*4)
+a, b, c, z, v = symbols("a b c z v")
+dual = sum(a**i * b**j * c**k * z**l for i, j, k, l in exponents.T.tolist())
+u0 = symbols("u0")
+F = a**3 + b**3 + c**3 - a*b*c*z*v
+assert expand(F.subs(v, -u0-(a*b*c*z)**2) - dual - u0*a*b*c*z) == 0
+for g in letters:
+    assert (2*sum(g)+sum(g)) % 3 == 0
+
+# Fibre lengths on the open stratum, axes and origin. For each test value 0 or 1
+# use multiplication on the full length-nine fibre, not just the reduced roots.
+def companion(p):
+    return Matrix([[0, 0, p], [1, 0, 0], [0, 1, 0]])
+
+
+for x0, y0 in product((0, 1), repeat=2):
+    L = kronecker_product(companion(x0), eye(3))
+    R = kronecker_product(eye(3), companion(y0))
+    assert L*R == R*L
+    assert L**3 == x0*eye(9) and R**3 == y0*eye(9)
+    for i, j in product(range(4), repeat=2):
+        expected = (3 if x0 else 3-i)*(3 if y0 else 3-j)
+        assert (L**i * R**j).rank() == expected
+print("transpose, potential change and length-nine fibre actions OK")
