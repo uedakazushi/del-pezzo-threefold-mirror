@@ -216,6 +216,107 @@ def symmetric_box(lengths):
     return len(chains)
 
 
+def toric_pages():
+    """Recover the four lists of attachments and orders of the discriminant."""
+    from ktheory import boundary
+    from sympy import discriminant
+
+    for d, rho, *_ in table():
+        if d < 6:
+            continue
+        # Start with a square of side two, cut one or both opposite vertices.
+        points = list(product((-1, 1), repeat=2))
+        for sign in range(8-d):
+            k = 1-2*sign
+            points.remove((k, k))
+            points.extend([(0, k), (k, 0)])
+        active = boundary(torus(d, rho))
+        assert set(active) == set(points)
+        assert all(r == (1, 1) for r in active.values())
+        orders, nodes = visible(d, rho)
+        n = 3 if (d, rho) == (6, 2) else 2
+        assert orders == [1]*n and sum(e for i, j, e in nodes) == n
+
+    u, v, t = x, y, Symbol("t")
+    # A repeated eigenvalue in the pencil diag(0,u,v).
+    assert (discriminant(t*(t-u)*(t-v), t) - u**2*v**2*(u-v)**2).expand() == 0
+    # The binary determinant of the two slices in format (2,2,2).
+    # Retain degree two even when a diagonal slice has rank one.
+    q = Matrix.diag(u, t*v).det()
+    assert q.diff(t)**2 - 4*q.coeff(t, 0)*q.coeff(t, 2) == (u*v)**2
+    quad = Matrix([[0, u, 0, 0], [u, 0, 0, 0], [0, 0, 0, v], [0, 0, v, 0]])
+    assert quad.det() == u**2*v**2
+
+
+def common_prefix(h):
+    """A reduced path to every word through each prescribed initial set.
+    Group targets by that set. Disjoint inversions certify all pairs at once.
+    """
+    words = [tuple(i if a > i else h+j for (i, j), (a, b) in zip(p, p[1:]))
+             for p in paths(h, h)]
+    starts = [tuple(k for i in range(h) for k in (i, h+i)),
+              tuple(k for i in range(h) for k in (h+i, i))]
+    checked = 0
+    for root in starts:
+        pos = {b: i for i, b in enumerate(root)}
+
+        def inversions(w):
+            return {(b, c) for c, b in combinations(w, 2) if pos[b] < pos[c]}
+
+        for a, b in product(range(h+1), repeat=2):
+            first = set(range(a)) | set(range(h, h+b))
+            k = a+b
+            pivot = tuple(sorted(root, key=lambda i: i not in first))
+            left = inversions(pivot)
+            assert all(i not in first and j in first for i, j in left)
+            targets = [w for w in words if set(w[:k]) == first]
+            assert len(targets) == comb(k, a)*comb(2*h-k, h-a)
+            for w in targets:
+                inside = inversions(w[:k]) | inversions(w[k:])
+                assert not left & inside and inversions(w) == left | inside
+                # Powers of q,r on the common orbit of the two resolutions.
+                assert (sum(i < h for i in w[:k]), sum(i >= h for i in w[:k])) == (a, b)
+            checked += len(targets)**2
+    return checked
+
+
+def point_charts(h, n):
+    """Thimbles Theorem 1.9: individual orbits vs. simultaneous charts."""
+    seqs = list(map(tuple, paths(h, h)))
+    edges = [(0, 1), (0, 1)] if n == 2 else [(0, 1), (1, 2), (0, 2)]
+    vectors = list(product(range(h+1), repeat=n))
+    incidence = [{path: {v for v in vectors if (v[i], v[j]) in path} for path in seqs}
+                 for i, j in edges]
+    for (i, j), patterns in zip(edges, incidence):
+        for path, good in patterns.items():
+            assert len(good) == (2*h+1)*(h+1)**(n-2)
+            assert {(v[i], v[j]) for v in good} == set(path)
+    def orbit_key(v):
+        return min(tuple(sorted(v)), tuple(sorted(h-i for i in v)))
+
+    keys = {v: orbit_key(v) for v in vectors}
+    needed = set(keys.values())
+    mid = n*h//2
+    assert sum(sum(v) == mid for v in vectors) == symmetric_box([h]*n)
+    # Even infinitely many equivalences with a fixed target can use
+    # only the permutations and simultaneous complements of this chain.
+    total = simultaneous = 0
+    for words in product(seqs, repeat=n):
+        good = set.intersection(*(patterns[path] for patterns, path in zip(incidence, words)))
+        if n == 2:
+            assert good == set(words[0]) & set(words[1])
+        assert ({keys[v] for v in good} == needed) == (h == 1 and len(good) == n+1)
+        # A full common chain meets every rank, hence comes from a total order.
+        assert len({sum(v) for v in good}) == len(good)
+        if len(good) == n*h+1:
+            chain = sorted(good, key=sum)
+            assert all(all(i <= j for i, j in zip(v, w)) for v, w in zip(chain, chain[1:]))
+            simultaneous += 1
+        total += 1
+    assert simultaneous == factorial(n*h)//factorial(h)**n
+    return total, simultaneous
+
+
 def check_charts(d, rho):
     v, edges = visible(d, rho)
     if d <= 3:
@@ -266,3 +367,8 @@ if __name__ == "__main__":
     print("Regular local level coordinates for winding 1..16:", levels)
     counts = [flop_defects(h) for h in range(1, 5)]
     print("Flop transport (ordered pairs, edges tested):", counts)
+    toric_pages()
+    print("Prefix comparisons, h<=5:", sum(common_prefix(h) for h in range(1, 6)))
+    for n, stop in [(2, 5), (3, 3)]:
+        print("Independent vs. global orders at", n, "nodes:",
+              [point_charts(h, n) for h in range(1, stop+1)])

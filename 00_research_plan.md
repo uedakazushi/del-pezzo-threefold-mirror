@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.112　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.113　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -17,7 +17,7 @@
 1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、式 (9.2) の四つの包含、[命題 9.6](papers/sections/bandswap.tex) の原始形式に沿う帯の移送と、[重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) での同変な選択を点検する。[頁の判定](01_research_notes.md#頁と三様体での点の判定) では、標識で消える自己同値、作用の整合性、局所系を付けた制限米田加群を検証する。[消滅路の同時標識](01_research_notes.md#消滅路と零ファイバーの成分) によって、零因子の分割ごとに二円板の列を選べる。[外部停止の一周](01_research_notes.md#三次元の平面と二つの生成) から射影的解消の全直線束と最小本数の三角生成を得た。[非射影的な場合](01_research_notes.md#非射影的な解消と平面) の点の判定は三、五節点で可能、二節点では不可能という証明案を得た。次は双対列の向きと台を持つ群での交換を検証する。消滅球面の列に関しては [一臨界点の挿入](papers/sections/transport.tex) の Spin 構造と右随伴、[消滅弧の標識](papers/sections/matching.tex) の向きを照合する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
 2. **形式変形での HMS を調べる。** [変形稿](papers/deformations.tex) の定理 1.1 は低次数の持ち上げを課した変形を分類し、定理 1.2 はその接空間を定数軌道の像に同定する。定理 1.3 は [二形式による変形](01_research_notes.md#低次数を保つ圏の変形) に形式座標の取り替えを許した各 Artin 商での同値を与える証明案である。定理 1.4 は [トーラスの円板と局所系](papers/sections/dftori.tex) から指数関数で座標を与える。次は [標点の極限](papers/sections/dfincidence.tex) と [二出力の演算](papers/sections/dfvolume.tex) を照合し、[三形式の規格化](papers/sections/dfextension.tex) を変形方向の接続と比較する。
 3. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[閉弦の移送](papers/sections/cyctransfer.tex) と [体積形式の微分](papers/sections/cycconnection.tex) を使う。定理 1.4 の semi-dilation の判定では、次数 7 に必要な [定数軌道からの写像](01_research_notes.md#商関手の留数と次数七の持ち上げ) を、[交点数の一次変分](papers/sections/cycincidence.tex) によって求めた。定理 1.5 は [周期化の前の格子と余芯の指標](01_research_notes.md#定数軌道と余芯の指標) を記述する。標点付きの領域の向きと、同じ余芯の単位を入れる円板の作用の評価を再検証する。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
-4. **制限関手と埋め込みを調べる。** [余芯と二つの制限](01_research_notes.md#余芯と二つの制限) では、三様体の HMS によらず全型とその連結有限被覆で三角包の $K_0$ を求め、巻数の被覆で二つの Viterbo 制限を計算した。[制限関手と開集合](01_research_notes.md#制限関手と開集合) では、任意のトーラスで普遍局所系の式を与え、両端の正則円環で開制限を同定した。[反射性と制限米田関手](01_research_notes.md#反射性と制限米田関手) で、一枚を戻す商は解消の核への制限として復元できる。一枚の側の反射性には [Reeb 流の一周](papers/sections/rfaction.tex) による独立の証明案もある。[Viterbo 制限と商](papers/sections/rftransfer.tex) は安定化を同時に選ぶと増強付きで一致する証明案。次は最高作用の比較と曲率、有限の有向圏での円筒化、停止の近くの包含を再検証する。[固有対象の三角生成](01_research_notes.md#高次数の全ての埋め込み) では二つの節点、係数制限と [局所系の階数](papers/sections/kpoints.tex) を検証する。[両端の点](01_research_notes.md#両端の点と一つの同値) と [中間の点](01_research_notes.md#被覆からの帰還と中間の点) の同時実現を全九型の整数段と次数 3, 4 の分数段で示す案を得た。[一点の実現条件](01_research_notes.md#一点の表示とチャートの合併) から、次は交点にある軌道に対し、零因子を成分ごとに分けた懸垂を調べる。次数 1, 2 では固定点のある対角回転でもトーラス上で自由になる退化を使う。
+4. **制限関手と埋め込みを調べる。** [余芯と二つの制限](01_research_notes.md#余芯と二つの制限) では、三様体の HMS によらず全型とその連結有限被覆で三角包の $K_0$ を求め、巻数の被覆で二つの Viterbo 制限を計算した。[制限関手と開集合](01_research_notes.md#制限関手と開集合) では、任意のトーラスで普遍局所系の式を与え、両端の正則円環で開制限を同定した。[反射性と制限米田関手](01_research_notes.md#反射性と制限米田関手) で、一枚を戻す商は解消の核への制限として復元できる。一枚の側の反射性には [Reeb 流の一周](papers/sections/rfaction.tex) による独立の証明案もある。[Viterbo 制限と商](papers/sections/rftransfer.tex) は安定化を同時に選ぶと増強付きで一致する証明案。次は最高作用の比較と曲率、有限の有向圏での円筒化、停止の近くの包含を再検証する。[固有対象の三角生成](01_research_notes.md#高次数の全ての埋め込み) では二つの節点、係数制限と [局所系の階数](papers/sections/kpoints.tex) を検証する。[両端の点](01_research_notes.md#両端の点と一つの同値) と [中間の点](01_research_notes.md#被覆からの帰還と中間の点) の同時実現を全九型の整数段と次数 3, 4 の分数段で示す案を得た。[一点の実現条件](01_research_notes.md#一点の表示とチャートの合併) を、[次数 6 以上の四型](01_research_notes.md#次数六以上の交点と指標の族) では非射影的な解消も含めて決定した。次は次数 5 で、標準チャートから見えない二成分を避けて部分移送を調べる。次数 1, 2 では固定点を避けたトーラスを調べる。
 5. **鉛筆の作用を識別する。** [小周回](01_research_notes.md#小周回の球面関手) は軸上の球面関手の捻りであり、[枠付き組紐](01_research_notes.md#枠付き組紐と全回転) では写像類群への単射とホモロジーへの作用の核を求めた。[有限対称性と回転の冪根](01_research_notes.md#有限対称性と回転の冪根) から、低次数の方程式の根の交換へ進む。
 6. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
 
@@ -26,7 +26,7 @@
 | 日本語 LuaLaTeX | 主な対象 |
 |---|---|
 | [主稿 v0.52](papers/del-pezzo-threefold-mirror.tex) | 九型の HMS、解消、閉弦、切除と被覆 |
-| [消滅路 v0.6](papers/thimbles.tex) | 消滅路と零因子の分割、平面による直線束の実現と最小生成系、解消ごとの点の判定、被覆の各段の三トーラスと一点の実現条件 |
+| [消滅路 v0.7](papers/thimbles.tex) | 消滅路と零因子の分割、平面による直線束の実現と最小生成系、解消ごとの点の判定、被覆の各段の三トーラス、次数六以上での一点の実現と全指標の比較 |
 | [変形 v0.3](papers/deformations.tex) | 低次数を保つ変形の普遍族、二形式の重みを入れた余芯の圏の HMS |
 | [円周作用 v0.5](papers/cyclic.tex) | 負巡回ホモロジー、dilation、閉弦の移送と定数軌道 |
 | [Brieskorn–Pham v0.1](papers/brieskorn.tex) | 行列因子分解による低次数の再計算と全周期の最小指数 |

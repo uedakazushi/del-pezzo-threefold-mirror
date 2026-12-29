@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.6}
+\newcommand{\PaperVersion}{0.7}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -57,6 +57,10 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 それは階数一の局所系を持つ三トーラスで、
 点は巻数作用の固定点を避け、頁のトーラスチャートに射影される。
 この必要条件と三次元トーラスチャートに入る条件との差も決定する。
+次数六以上では、任意の固有クレパント解消について、
+一つの同値のもとでこの必要条件が十分にもなる。
+非射影的な二節点の解消では、どのチャートにも入らない点を
+閉三トーラスで実現する。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -351,6 +355,54 @@ $h>1$ のコンパクト化での円板計数は主張していない。
 曲面のチャートを動かす。差が現れるのは二節点の非射影的な解消に限る。
 一点の実現と全指標での実現を区別すべき箇所が明示できる。
 
+\subsection{次数六以上での一点の実現の決定}
+
+$p\colon U\to Y$ とし、$U^\diamond$ を
+巻数作用の固定点を除き、さらに次数八で $Y$ の四固定点の上を
+除いた開集合とする。式\eqref{eq:holetorus}の標準チャートを $j_0$ とする。
+$F$ の各成分 $C$ はここで一つの既約因子 $g_C$ を与える。
+各成分は重複度一である。
+
+\begin{theorem}\label{th:allpts}
+次数六の二型と次数七、八のそれぞれについて $h\ge1$ とする。
+全ての固有クレパント解消 $U\to W_h$ に同値
+$\Psi_U\colon\Cat(X^{(h)})\simeq\Perf(U)$ を一つずつ取れる。
+次が同時に成り立つ。
+\begin{enumerate}
+\item $\Psi_U$ で点の層を一つの閉完全次数付きスピンラグランジュと
+有限階数の局所系で表せるための必要十分条件は
+その点が $U^\diamond$ に入ることである。
+\item 各成分に $0\le a_C\le h$ を指定する。
+$\mathbf a=(a_C)_C$ に対し一つの閉完全次数付きの埋め込まれた
+三トーラス $N_{\mathbf a}$ があり、全ての $U$ について
+その指標に次の規則を使える。
+指標トーラスに座標 $(s,t,z)$ を選び、$W_h$ への射を
+\begin{equation}\label{eq:allpoint}
+       p=j_0(s,t),\qquad x=z\prod_C g_C^{a_C},\qquad
+                     y=\frac{1}{z}\frac{(j_0^*f)^h}{\prod_C g_C^{a_C}}
+\end{equation}
+で定める。この射が $U$ に持ち上がる最大の開集合で
+普遍局所系は持ち上げのグラフの構造層になる。次数は一様に合わせる。
+残る各指標では点の層のシフトにはならない。
+\item $n$ を $F$ の成分数とする。第二項の $(h+1)^n$ 個の
+三トーラスは互いに Hamilton 同位でない。
+\end{enumerate}
+\end{theorem}
+
+開集合の補集合は具体的に求まる。$C,D$ の交点での解消の局所列の
+初めの $a_C+a_D$ 文字が $C$ を $a_C$ 回含まないとき、
+その交点に射影される指標を全て除く。これを交点ごとに行う。
+従って第一項では、同じトーラスの他の指標が点の層に移るかを
+問わないことが本質的である。例\ref{ex:singletorus}に
+もとの二超平面補集合での違いを示す。
+
+同じトーラスの全指標を点の層に移すことを要求すると、
+同値の個数に下限が生じる。定理\ref{th:freedom}では、
+$(h+1)^n$ 族を覆うのに必要な同値の最小個数を決定する。
+終域も動かせば式\eqref{eq:minhms}の個数で足りるが、
+$h\ge2$ のときはどの一つの解消を固定しても、
+同値を何通りに選び直しても覆い尽くせない。
+
 \subsection{先行結果と論点}
 
 挿入の右随伴を
@@ -454,6 +506,16 @@ Diogo--Tonkonog--Vianna--Wu \cite[定理A、B]{DTVW} の
 第\ref{sec:infinite}節では両方の面に対して二次元の多項式を指定して
 同じ問題を扱う。
 
+定理\ref{th:allpts}では \cite[第37.1節]{DPXflags} の
+特殊な鉛筆に戻る。Acu ら \cite[定理4.2]{AcuToric} の平滑化の表示と、
+Hacking--Keating \cite[命題6.3]{HK} の付着を比較する。
+第\ref{sec:thtoric}節ではとくに、鉛筆の中で動かしている
+トーラスを付着前の零切断と同定する。
+第\ref{sec:thcluster}節では、個々の消滅球面をあらかじめ指定せず、
+二臨界値をまとめて一周する作用の標準射で成分を指定する。
+第\ref{sec:thallpts}節では、この二本ずつの路を動かす比較と
+帯の上での二つの座標の比較を同時に使う。
+
 \input{sections/thsurface}
 \input{sections/thnode}
 \input{sections/thtwo}
@@ -478,6 +540,10 @@ Diogo--Tonkonog--Vianna--Wu \cite[定理A、B]{DTVW} の
 \input{sections/thnormal}
 \input{sections/thpointloc}
 \input{sections/thchartloc}
+\input{sections/thtoric}
+\input{sections/thcluster}
+\input{sections/thallpts}
+\input{sections/thchartbound}
 
 \bibliographystyle{alpha}
 \bibliography{references}
