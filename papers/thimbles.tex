@@ -1,0 +1,162 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\bbB}{\mathrm B}
+\newcommand{\Mod}{\operatorname{Mod}}
+\title{del Pezzo 三様体の超平面束の消滅路と\\ミラーの零ファイバーの成分}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+滑らかな del Pezzo 三様体の超平面束を、横断的な二つの正則値を除いて考える。
+既存のミラー対称性の証明案では、一停止円板の圏に、ミラーの零ファイバーの
+成分ごとに二項一対、重複度の回数だけ現れる充満例外列を構成した。
+本稿では、実際に消滅路を選んでこの対の列を得る。
+鍵は、節点の輪に対する円板の圏を、一境界成分に一標点を持つ
+種数一の曲面の圏に同定することである。二節点の場合には
+充満例外列の変異の軌道は無限個あるが、境界を回る弧の像が消えるため、
+頁に制限した列を合わせられる。
+この境界の弧は三様体のミラーでは小解消の例外曲線上の次数 $-1$ の直線束となる。
+二節点を交換する対称性を用いると、像を取る前の幾何的な列の軌道も決まる。
+次数一から四には重み付き射影直線の例外列と被覆を用いる。
+\end{abstract}
+
+\section{消滅球面の標識}\label{sec:flags}
+
+\subsection{問題と主張}
+
+$Z$ を滑らかな複素射影三様体、$H$ を $-K_Z\sim2H$ を満たす豊富な
+Cartier 因子とする。$S,T\in|H|$ は滑らかで横断的とし、
+$X=Z\setminus(S\cup T)$ とする。問題は
+\[
+      \tau=s_S/s_T\colon X\longrightarrow\GG_m,\qquad
+      M=S\setminus(S\cap T)
+\]
+において、正則な頁を $M$ と同定したときの消滅球面の列を決めることである。
+$X^{(h)}$ を $\tau=t^h$ による引き戻しとする。
+$h=1$ も含めて自然数 $h$ を扱う。
+一般の鉛筆または同じ変形型の代表を用い、
+離れた臨界点で臨界値だけが重なるときには局所的に分ける。
+対象の像は $\kk$ 係数の整数次数付き wrapped 深谷圏の完全包 $\Cat$ で考える。
+背景類を零とし、次数は対数体積形式を用いる。
+同値は増強付きとする。
+
+\cite[定理1.2、19.4、24.2]{DPXflags} の証明案で用いた頁のミラーは
+無限遠の $I_d$ を除いた有理楕円曲面 $Y$ とその関数 $f$ である。
+表\ref{tab:types}に必要なデータを示す。
+$F=(f=0)$ の各成分は滑らかな有理 $(-2)$ 曲線である。
+$C(e)$ で $\OO_{\PP^1}(e)$ の $C$ から $Y$ への押し出しを表し、
+\[
+                      [C;e]=(C(e),C(e+1))
+\]
+を一対と呼ぶ。個々の対象の次数シフトは無視する。
+ここで $e$ は曲線上の次数であり、コホモロジーのシフトと区別する。
+
+\begin{table}[htbp]
+\centering
+\caption{一つの円板に置く対。$d=H^3$、$\rho=\rank\Pic(Z)$。
+最終列は被覆前の対の数である。}\label{tab:types}
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+$d$ & $\rho$ & 偏極三様体 & $F$ & $\sum_C\operatorname{ord}_C f$\\
+\midrule
+1 & 1 & 重み $(1,1,1,2,3)$ の六次 & $\mathrm{II}^*$ & 30\\
+2 & 1 & 重み $(1,1,1,1,2)$ の四次 & $\mathrm{III}^*$ & 18\\
+3 & 1 & 三次 & $\mathrm{IV}^*$ & 12\\
+4 & 1 & 二つの二次式の完全交叉 & $I_1^*$ & 8\\
+5 & 1 & $V_5$ & $I_5$ & 5\\
+6 & 2 & 旗多様体 & $I_3$ & 3\\
+6 & 3 & $(\PP^1)^3$ & $I_2$ & 2\\
+7 & 2 & $\Bl_p\PP^3$ & $I_2$ & 2\\
+8 & 1 & $(\PP^3,\OO(2))$ & $I_2$ & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{th:flags}
+\cite[命題9.3、定理19.4、補題37.13]{DPXflags} の円板と頁の同定を用いる。
+九型のいずれにも一つの同値 $\Phi_M\colon\Cat(M)\simeq\Perf(Y)$ を選べ、
+次が成り立つ。$hF=C_1+\cdots+C_r$ を重複を含む任意の順序で書き、
+$e_1,\ldots,e_r$ を任意の整数とする。
+$X^{(h)}$ の全臨界値を含む一停止円板で、内向きの区別路を選んで、
+消滅球面の像の列を
+\begin{equation}\label{eq:pairs}
+                   [C_1;e_1]\,[C_2;e_2]\,\cdots\,[C_r;e_r]
+\end{equation}
+にできる。列の順は同文献の標準旗の順である。
+同じ $\Phi_M$ のもとで $Y$ の全ての直線束を、それぞれ
+完全次数付きの埋め込まれたラグランジュ平面で表せる。
+\end{theorem}
+
+ここでの消滅路は鉛筆の底の中の路であり、最後の平面を与える
+頁上の補助 Lefschetz 束の路とは異なる。
+また、像の列を指定しているのであって、同じ像を持つ二球面が
+Hamilton 同位であるとは主張しない。
+証明は \cite{DPXflags} の頁と円板に関する結果を入力とする。
+三様体の全空間について独立に圏同値を証明するものではない。
+
+\subsection{先行結果と論点}
+
+挿入の右随伴を
+$R\colon\cD\to\Cat(M)$ と書く。
+$\cD$ は一停止円板の圏であり、区別路の thimble は充満例外列をなす。
+$R$ は各項を対応する消滅球面に、順向きの射をその間の射に同型に移す
+\cite[命題9.3、補題11.1、11.3、35.12]{DPXflags}。
+同文献の定理19.4では、$\Phi_M R$ がある充満例外列を
+式\eqref{eq:pairs}に送る。
+しかしこの圏論的な条件だけでは、区別路を動かしてその列にできるとはいえない。
+実際、\cite[定理5.4]{CHSflags} の非推移性が本稿の三つの型に現れる。
+
+第\ref{sec:surface}節で Chang--Haiden--Schroll
+\cite[定理2.1、3.1、4.2、4.4]{CHSflags} の弧と分岐被覆の対応を用いる。
+標点が三つ以上のときの推移性は、同文献の定理3.5と
+Licata--Vértesi \cite[補題4.1]{LVlift} の組み合わせから従う。
+本稿で必要な種数一の場合には有理型関数を用いる別証を与え、
+二標点で残る境界の枠を調べる。
+第\ref{sec:node}節で、節点曲線の挿入からこの曲面の圏が現れることを示す。
+Lekili--Polishchuk \cite[定理A、B]{LP} の対応では
+Auslander 層代数から出発する。ここでは例外列の片方向だけを残した
+射の積を、節点への制限で直接計算する。
+第\ref{sec:two}節では二節点の場合の境界の弧に対し、
+Haiden--Katzarkov--Kontsevich \cite[第3節]{HKKarc} の多角形の式を
+$Y$ 上の各節点で評価する。Nakago--Takahashi
+\cite[第3.1節]{ATnontrans} は同じ四頂点の代数で二つの球面対象を
+用いて非推移性を証明する。ここでの論点は、この障害が
+$R$ の値に残るかである。
+
+第\ref{sec:low}節で小次数を扱う。
+重み付き射影直線の充満例外列に関する推移性
+\cite[定理1.1]{AMMexc} を、次数一から三では下の一枚の円板に使い、
+次数四では二重被覆で得る二つの部分列に使う。
+第\ref{sec:split}節で、零因子を二つに分配するときに必要な
+二つの円板の同時標識を得る。
+定理\ref{th:links}で、弧の境界条件を幾何学的に追跡する。
+標点を回る弧は、二枚を除くと小解消の例外曲線上の
+$\OO_{\PP^1}(-1)$ に、一枚を戻すと節点での単純加群に移る。
+これらの圏そのものの計算と局所化には \cite[第20節]{DPXflags} を用いる。
+定理\ref{th:actual}では、二つの節点を交換する作用で
+幾何的な例外列の軌道を決め、次数五以上では円板の圏の中で既に
+爆発公式の例外列を得る。二つの型では係数の半線形作用、
+残る一つでは符号局所系のテンソルを使う。
+
+\input{sections/thsurface}
+\input{sections/thnode}
+\input{sections/thtwo}
+\input{sections/thlow}
+\input{sections/thsplit}
+\input{sections/thlinks}
+\input{sections/thsymmetry}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

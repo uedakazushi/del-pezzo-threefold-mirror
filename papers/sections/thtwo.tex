@@ -1,0 +1,125 @@
+% !TeX root = ../thimbles.tex
+\section{二節点で残る境界捻り}\label{sec:two}
+
+$n=2$ とし、節点を $p,q$、二つの成分を $C_1,C_2$ とする。
+曲面の弧に対応する対象を $A,B,C,D$ と書く。
+二つの標点での順序はどちらも $A,B,C,D$ である。
+境界成分に沿い、その成分の一つの標点に両端を持つ境界の弧を
+$L_p,L_q$ とする。標点を区間に開くとき、
+弧はその区間の外の境界を一周して戻る。
+
+\begin{lemma}\label{lem:link}
+              $R L_p=R L_q=0$ である。
+\end{lemma}
+\begin{proof}
+\proofstep{境界の一辺}
+命題\ref{prop:surface}の分割の $p$ 側の領域の辺は、
+$L_p$ のほかに四辺 $A,B,C,D$ である。
+実際、$p$ から $A$ で $q$ へ渡り、$B$ で $p$ へ戻り、
+$C$ で $q$ へ渡り、$D$ で $p$ に戻る。
+多角形の一辺を他の全ての辺で表す式
+\cite[第3.3節、式(3.21)直後と補題3.2]{HKKarc} から、
+$L_p$ は全体のシフトを除いて
+\begin{equation}\label{eq:pentagon}
+           A[1]\xrightarrow{u_{1,q}}B\xrightarrow{v_p} C
+                          \xrightarrow{u_{2,q}}D[-1]
+\end{equation}
+の捻れ複体である。矢はシフト後には全て次数一である。
+これは標点での向きに従う境界の道であり、
+$u$ を $p$ の矢と取り違えると、以下の消滅は得られない。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.92]
+\foreach \x/\start/\other in {0/p/q,6.5/q/p}{
+\begin{scope}[xshift=\x cm]
+\coordinate (a) at (0,0);
+\coordinate (b) at (-.7,1.8);
+\coordinate (c) at (1.7,3.05);
+\coordinate (d) at (4.1,1.8);
+\coordinate (e) at (3.4,0);
+\path[fill=blue!4] (a)--(b)--(c)--(d)--(e)--cycle;
+\draw[thick,blue!65!black] (a)--node[left] {$A$}(b)--node[above left] {$B$}(c)
+     --node[above right] {$C$}(d)--node[right] {$D$}(e);
+\draw[very thick] (a)--node[below] {$L_{\start}$}(e);
+\foreach \s/\v/\j in {a/\start/below left,b/\other/left,c/\start/above,d/\other/right,e/\start/below right}{
+  \fill (\s) circle (1.6pt);
+  \node[\j] at (\s) {$\v$};
+}
+\draw[->,orange!75!black] (.48,1.04) to[bend left=47] (.62,1.96);
+\draw[->,orange!75!black] (1.25,2.26) to[bend left=50] (2.15,2.26);
+\draw[->,orange!75!black] (2.78,1.96) to[bend left=47] (2.92,1.04);
+\end{scope}}
+\end{tikzpicture}
+\caption{二節点の分割を切り開いた二つの五角形。同じ文字の辺を頂点の
+標識を合わせて貼る。三つの矢は両側で別の節点を通る。}
+\label{fig:two}
+\end{figure}
+
+\proofstep{点の層での計算}
+$R u_{i,q}$ は $q$ で非零、$p$ で零となる
+$\OO_{C_i}(1)$ の切断である。従って式\eqref{eq:pentagon}の
+初めの二項の像は $\OO_p$、後の二項の像は $\OO_p[-1]$ である。
+全体の像は三角
+\[
+             \OO_p[-1]\longrightarrow R L_p
+                   \longrightarrow\OO_p\xrightarrow{\partial}\OO_p
+\]
+に入る。ここでは全体のシフトを合わせた。
+$\partial$ の前に $R B\to\OO_p$ を付け、
+後に $\OO_p\to R C[1]$ を付けたものは、符号を除き $R v_p$ である。
+実際、これは二項ずつの間の境界射を、最初の組の最後から
+次の組の最初へ射影した成分であり、一つの矢そのものである。
+増強付き関手を施した後もこの合成の等式は保たれる。
+順向きの比較で $R v_p\ne0$ だから $\partial$ は非零、
+従って同型である。$q$ についても同様である。
+\end{proof}
+
+\begin{lemma}\label{lem:boundary}
+$p,q$ を結ぶ任意の埋め込まれた弧 $a$ と各境界捻り $t$ に対し、
+対応する対象を同じ文字で書くと、$R(ta)$ と $R(a)$ は
+シフトを除いて同型である。
+\end{lemma}
+\begin{proof}
+$p$ の側で考える。$p$ を開いた標点区間内で、
+$L_p$ の二端の間に $a$ のこの側の端を置く。
+$L_p$ は標点区間の外の境界のすぐ内側に置けるので、
+$a$ の内部とは交わらない。
+$a$ の端と一方の $L_p$ の端を、標点区間の短い部分でつなぎ、
+角を丸める。元の弧は境界の襟の中で一周だけ延長される。
+他方の端を使うと逆向きの一周になる。
+実際、襟を帯に展開すると外の端だけが隣の基本区間に移る。
+これらは $t_p a$ と $t_p^{-1}a$ である。
+
+この連結には $a,L_p$ と連結後の弧を三辺とする小さい三角形が使える。
+二辺の近くに平行に三辺目を取り、標点は開いたままとする。
+一枚の三角形の式 \cite[式(3.21)、補題3.2]{HKKarc} により、
+連結後の弧は一方から他方への射の錐であり、各項のシフトを許す。
+同じことは \cite[定理4.4の証明、式(4.6)]{CHSflags} で用いる
+一つの角での連結でもある。$R L_p=0$ だから主張が従う。
+$q$ でも同じ議論ができる。
+\end{proof}
+
+\begin{theorem}\label{th:reduced}
+第\ref{sec:node}節の仮定のもと、$n\ge2$ のいずれでも、
+$\cD$ の任意の充満例外列から変異で得られる列の一つは
+$R$ により、シフトを除いて
+\[
+                     [C_1;-1]\cdots[C_n;-1]
+\]
+に移る。
+\end{theorem}
+
+\begin{proof}
+$n\ge3$ は命題\ref{prop:surface}の直後に示した。
+$n=2$ なら命題\ref{prop:arcs}で、変異後の列を、指定した四本の弧に
+二境界の捻りを施したものにできる。
+実際、弧に対する境界捻りは分岐被覆の源の標識変更であり、
+底の区別路の変更と可換である。弧に戻して次数を任意に付ければよい。
+四本は全て二つの異なる標点を結ぶから、
+補題\ref{lem:boundary}を反復すればよい。
+\end{proof}
+
+境界の弧は円板の圏で零ではない。
+補題\ref{lem:link}は $R$ の像に関する主張であって、
+二節点での例外列そのものの推移性を与えない。
