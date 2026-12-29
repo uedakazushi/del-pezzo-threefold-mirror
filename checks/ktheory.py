@@ -41,6 +41,58 @@ def boundary(poly):
     return rays
 
 
+def plane_classes(d, rows, val, q, mult, expected_rank, count):
+    """Test (11.2) of thimbles.tex including all integral indices.
+
+    The page basis here uses strict transforms. A total transform is
+    a tail of ones in this basis. On the exceptional part of K_0 a line
+    of the j-th prefix has the rank/degree pairs of all j restrictions,
+    with opposite sign and up to pullback from the base.
+    """
+    from random import Random
+    rng = Random(1000*d + count)
+    omitted = {(1, 1, 1)} if d == 8 else {(1, 0, 1), (0, 1, 1)}
+    tails = Matrix.hstack(*(Matrix([int((s, t) == (u, v) and m >= j)
+                                    for s, t, m in rows])
+                            for u, v, j in rows if (u, v, j) not in omitted))
+    assert tails.cols+1 == 11-d+int(d == 8)
+    assert smith(val.row_join(tails)) == [1]*len(rows)
+
+    for h in range(1, 5):
+        word = [i for i, m in enumerate(mult) for _ in range(h*m)]
+        r, n = len(word), len(mult)
+        # Construct the balanced ruled surface of Theorem 1.3.
+        for i, m in enumerate(mult):
+            if h*m < 2:
+                continue
+            others = [c for c in word if c != i and q[c, i]]
+            selected = []
+            for c in sorted(others, key=lambda c: -q[c, i]):
+                selected.append(c)
+                if sum(q[k, i] for k in selected) >= 2:
+                    break
+            assert sum(q[k, i] for k in selected) == 2
+            assert all(selected.count(k) <= word.count(k) for k in selected)
+        for trial in range(3):
+            if trial:
+                rng.shuffle(word)
+            # Use the untwisted exceptional basis. In degree position j
+            # the -F_(j-1) twist contributes the negative prefix pairing.
+            degree = [-sum(int(q[k, c]) for k in word[:j])
+                      for j, c in enumerate(word)]
+            def prefix(j, i=None):
+                return [v for s, c in enumerate(word) for v in
+                        ((1, degree[s]+int(i == c)) if s < j else (0, 0))]
+            # Classes of the removed divisor: ranks, then degrees.
+            relations = [prefix(r)] + [
+                [v for c in word for v in (0, int(c == i))] for i in range(n)]
+            lines = [prefix(j) for j in range(1, r)]
+            lines.extend(prefix(j+1, c) for j, c in enumerate(word) if c in word[j+1:])
+            assert len(lines)+tails.cols+1 == expected_rank+h*count+int(d == 8)
+            assert len(relations)+len(lines) == 2*r
+            assert smith(Matrix(relations+lines)) == [1]*(2*r)
+
+
 def compute(d, rho, a, k, b3, count):
     p = torus(d, rho)
     rays = boundary(p)
@@ -66,6 +118,7 @@ def compute(d, rho, a, k, b3, count):
     assert count == 2*n+b3
     (z,) = q.nullspace()
     assert sorted(z/min(z)) == sorted(multiplicities)
+    plane_classes(d, rows, val, q, [int(x) for x in z/min(z)], a, count)
     dets = {(-q.minor_submatrix(i, i)).det() for i in range(n) if z[i] == min(z)}
     assert dets == {([0, 1, 2, 3, 4, 5][d] if d <= 5 else n)}
     # Pair each D_j with each component C_i.  Every nontrivial face of
@@ -412,6 +465,7 @@ if __name__ == "__main__":
     print("d rho c Smith(V) n det free_rank_K0(U_1)")
     for row in table():
         compute(*row)
+    print("Minimal line systems and balanced ruled surfaces verified for 1<=h<=4.")
     lattice = Matrix([(u, (u-v)//2) for u, v in sorted(boundary(torus(8, 1)))])
     assert smith(lattice) == [1, 1]
     for h, e in product(range(1, 25), range(2)):

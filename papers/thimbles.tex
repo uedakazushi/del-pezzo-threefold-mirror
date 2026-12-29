@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -11,6 +11,8 @@
 \newcommand{\cV}{\mathcal V}
 \newcommand{\bbB}{\mathrm B}
 \newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Tw}{\operatorname{Tw}}
 \title{del Pezzo 三様体の超平面束の消滅路と\\ミラーの零ファイバーの成分}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -29,6 +31,13 @@
 この境界の弧は三様体のミラーでは小解消の例外曲線上の次数 $-1$ の直線束となる。
 二節点を交換する対称性を用いると、像を取る前の幾何的な列の軌道も決まる。
 次数一から四には重み付き射影直線の例外列と被覆を用いる。
+
+さらに、正則な円環から始めて各対を一つずつ貼る。
+途中の外部停止の一周は、途中までに現れた例外因子の和とのテンソルである。
+これにより、任意の射影的クレパント解消に対し、同じ圏同値のもとで
+各直線束を一つの完全ラグランジュ $\RR^3$ で実現する。
+直和因子を取らずに圏全体を生成する最小本数を求め、
+直和因子を許せば三本で足りることを示す。後者の三本からの射で点の層も判定できる。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -65,20 +74,21 @@ $C(e)$ で $\OO_{\PP^1}(e)$ の $C$ から $Y$ への押し出しを表し、
 \begin{table}[htbp]
 \centering
 \caption{一つの円板に置く対。$d=H^3$、$\rho=\rank\Pic(Z)$。
-最終列は被覆前の対の数である。}\label{tab:types}
-\begin{tabular}{@{}cclcc@{}}
+$r_0$ は被覆前の対の数、
+$g_h$ は定理\ref{th:planes}の三角生成の最小本数である。}\label{tab:types}
+\begin{tabular}{@{}cclccc@{}}
 \toprule
-$d$ & $\rho$ & 偏極三様体 & $F$ & $\sum_C\operatorname{ord}_C f$\\
+$d$ & $\rho$ & 偏極三様体 & $F$ & $r_0$ & $g_h$\\
 \midrule
-1 & 1 & 重み $(1,1,1,2,3)$ の六次 & $\mathrm{II}^*$ & 30\\
-2 & 1 & 重み $(1,1,1,1,2)$ の四次 & $\mathrm{III}^*$ & 18\\
-3 & 1 & 三次 & $\mathrm{IV}^*$ & 12\\
-4 & 1 & 二つの二次式の完全交叉 & $I_1^*$ & 8\\
-5 & 1 & $V_5$ & $I_5$ & 5\\
-6 & 2 & 旗多様体 & $I_3$ & 3\\
-6 & 3 & $(\PP^1)^3$ & $I_2$ & 2\\
-7 & 2 & $\Bl_p\PP^3$ & $I_2$ & 2\\
-8 & 1 & $(\PP^3,\OO(2))$ & $I_2$ & 2\\
+1 & 1 & 重み $(1,1,1,2,3)$ の六次 & $\mathrm{II}^*$ & 30 & $60h$\\
+2 & 1 & 重み $(1,1,1,1,2)$ の四次 & $\mathrm{III}^*$ & 18 & $36h$\\
+3 & 1 & 三次 & $\mathrm{IV}^*$ & 12 & $24h$\\
+4 & 1 & 二つの二次式の完全交叉 & $I_1^*$ & 8 & $16h$\\
+5 & 1 & $V_5$ & $I_5$ & 5 & $10h$\\
+6 & 2 & 旗多様体 & $I_3$ & 3 & $6h+1$\\
+6 & 3 & $(\PP^1)^3$ & $I_2$ & 2 & $4h+2$\\
+7 & 2 & $\Bl_p\PP^3$ & $I_2$ & 2 & $4h+1$\\
+8 & 1 & $(\PP^3,\OO(2))$ & $I_2$ & 2 & $4h+1$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -103,7 +113,53 @@ $X^{(h)}$ の全臨界値を含む一停止円板で、内向きの区別路を�
 また、像の列を指定しているのであって、同じ像を持つ二球面が
 Hamilton 同位であるとは主張しない。
 証明は \cite{DPXflags} の頁と円板に関する結果を入力とする。
-三様体の全空間について独立に圏同値を証明するものではない。
+この入力により、次のように全空間の同値に幾何的な標識を付けられる。
+
+\subsection{三次元の平面と直線束}
+
+$W_h=\{xy=f^h\}\subset Y\times\AAf^2$ とする。
+解消の射影性は $W_h$ に対する条件とする。
+$hF$ の相異なる成分数を $n$、重複度を数えた長さを $r=hr_0$ とし、
+$d=8$ なら $\epsilon=1$、それ以外なら $\epsilon=0$ と置く。
+\emph{三角生成}には、有限直和、シフト、錐と同型だけを許す。
+
+\begin{theorem}\label{th:planes}
+任意の射影的クレパント解消 $U\to W_h$ に対し、一つの同値
+\[
+             \Psi\colon\Cat(X^{(h)})\xrightarrow{\ \sim\ }\Perf(U)
+\]
+を選べ、次が成立する。
+\begin{enumerate}
+\item 任意の $L\in\Pic(U)$ に、$\RR^3$ と微分同相な
+完全次数付きラグランジュの固有な埋め込み $D_L$ を対応させ、
+$\Psi D_L\simeq L$ とできる。局所系は自明な階数一でよい。
+\item これらのうち
+\[
+                     g_h=2r+10-d-n+\epsilon
+\]
+本で $\Cat(X^{(h)})$ を三角生成できる。
+より少ない本数では、任意の対象を使っても三角生成できない。
+\end{enumerate}
+\end{theorem}
+
+ここでの本数は対象の個数である。有限直和を一つの対象と数えても、
+直和因子を自由に取れないため下限が意味を持つ。
+特に $\Tw\cW(X^{(h)})\to\Cat(X^{(h)})$ の本質的全射性
+\cite[定理1.2]{DPKflags} に、複素係数の場合の別の証明が得られる。
+直和因子を許すと本数は大きく変わる。
+
+\begin{theorem}\label{th:three}
+定理\ref{th:planes}の $D_L$ のうち三本で $\Cat(X^{(h)})$ を厚く生成できる。
+同じ三本からの射の全次元がそれぞれ一であるという条件は、
+$\Psi$ で点の層のシフトに移る対象を特徴付ける。
+$hF$ が被約ならば二本で足り、どの射影的解消でも判定のために二本を要する。
+非被約となる各 $(d,\rho,h)$ では、
+二本では判定できない射影的解消が少なくとも一つある。
+\end{theorem}
+
+この場合の点は閉点とする。次数五以上で $h=1$ のときが被約である。
+上の二本・三本は三角生成系にはならない。
+表\ref{tab:types}で全ての場合に $g_h>3$ である。
 
 \subsection{先行結果と論点}
 
@@ -149,6 +205,35 @@ $\OO_{\PP^1}(-1)$ に、一枚を戻すと節点での単純加群に移る。
 爆発公式の例外列を得る。二つの型では係数の半線形作用、
 残る一つでは符号局所系のテンソルを使う。
 
+直線束とラグランジュ切断の対応について、
+Gross--Matessi \cite[予想3.16]{GMflags} はトーリック Calabi--Yau 三様体で
+導来圏への埋め込みを予想し、Chan--Pomerleano--Ueda \cite[定理1.1]{CPU} は
+トーリックなミラーの正則直線束を SYZ 変換で与える切断を構成した。
+曲面上では Hacking--Keating \cite[定理5.5]{HKsym} が、指定した複素構造を持つ
+対数 Calabi--Yau 曲面で境界に自明に制限される直線束との
+テンソルをコンパクト台の平行移動で実現した。
+本稿では、楕円曲面上の三様体 $U$ の代数的な直線束を扱う。
+トーラス束の切断であることや Hamilton 同位の一意性は課さない。
+
+第\ref{sec:annbl}節では、Ganatra--Pardon--Shende の降下と
+Sylvan の挿入の比較 \cite{GPS,Sy,DPXflags} で、外部停止のある
+円環を途中の爆発と同定する。
+第\ref{sec:rotlines}節では、その一周を用いて直線束を作る。
+重要なのは、円環の完備化ごとに作用を用い、次の段へは共変な包含で移る点である。
+全段の回転を同時に全空間の自己同型に延長することは要しない。
+第\ref{sec:gen}節では、開曲面のトーラスの補集合と零因子の多重次数の
+整数格子 \cite[表2、補題3.1]{DPKflags} を使って最小本数を決める。
+
+第\ref{sec:cutprobe}節では、Orlov \cite[定理4]{OrlGen} の連続する冪による
+厚い生成で、絶対次元に代えて最大ファイバー次元を使う。
+さらに一般の切断による台の次元の低下から、
+射の全次元の上限をコホモロジー層の長さに移す。
+これによって射影的な場合には
+\cite[系35.24]{DPXflags} の四本を三本に減らせる。
+二本への障害は射影直線の積で具体的に作れる。
+一般の解消で十分高い偏極の二つの冪が持つ障害には、
+Casnati \cite[定理1.1]{Casnati} の Ulrich 束を用いる。
+
 \input{sections/thsurface}
 \input{sections/thnode}
 \input{sections/thtwo}
@@ -156,6 +241,10 @@ $\OO_{\PP^1}(-1)$ に、一枚を戻すと節点での単純加群に移る。
 \input{sections/thsplit}
 \input{sections/thlinks}
 \input{sections/thsymmetry}
+\input{sections/thannbl}
+\input{sections/throtlines}
+\input{sections/thgen}
+\input{sections/thcutprobe}
 
 \bibliographystyle{alpha}
 \bibliography{references}

@@ -1,0 +1,286 @@
+% !TeX root = ../thimbles.tex
+\section{停止を残した円環と逐次爆発}\label{sec:annbl}
+
+\subsection{一対ずつ貼る}
+
+$hF=C_1+\cdots+C_r$ を任意の順序で書き、$F_a=C_1+\cdots+C_a$、
+$F_0=0$ と置く。同じ曲線が違う添字で現れてよい。
+まず、以下の操作で円環に外部停止を一つ置く。
+内端には停止を置かない。
+\begin{enumerate}
+\item 内端を埋めると正則な円板となる円環を取り、
+その外部停止に対応する辺を用意する。これを第零段とする。
+\item 第 $a$ 段では、反時計回りの三辺を $0,1,2$ とする正則な三角形を使う。
+辺 $0$ に前段の円環、辺 $1$ に $C_a$ に対応する二臨界点の円板を付け、
+辺 $2$ を新しい外部停止とする。
+\end{enumerate}
+ここで辺に付けるとは、切断に用いた積の帯に沿って貼り戻すことである。
+各段の完備化での一停止付きの圏を $\cT_a$、
+停止からの挿入を $K_a\colon\Perf(Y)\to\cT_a$ とする。
+各段の帯の標識には定理\ref{th:flags}の $\Phi_M$ を用いる。
+一様シフトを停止ごとに選ぶ。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick,rounded corners=6pt] (0,0) rectangle (9.6,3.35);
+\draw[thick] (1.1,1.8) circle (.57);
+\draw[blue!65!black,very thick] (0.53,1.8)--(0,1.8);
+\draw[->,thick] (2.35,3.35)--(1.3,3.35);
+\node at (1.1,1.8) {内端};
+\node[blue!65!black,left] at (0,1.8) {$\gamma$};
+\foreach \i in {1,2,3}{
+  \pgfmathsetmacro{\xx}{2.02+2.26*(\i-1)}
+  \draw[dashed] (\xx,.01) to[out=88,in=-100] (\xx+.06,3.33);
+  \draw[dashed] (\xx+.45,.01) .. controls (\xx+.45,1.68) and (\xx+2,1.68) .. (\xx+2,.01);
+  \fill[orange!85!black] (\xx+.99,.49) circle (2.2pt);
+  \fill[orange!85!black] (\xx+1.45,.49) circle (2.2pt);
+  \node at (\xx+1.2,.89) {$C_{\i}$};
+  \node[blue!55!black,fill=white,inner sep=1pt] at (\xx+.04,2.25) {$K_{\the\numexpr\i-1\relax}$};
+  \node at (\xx+1.16,2.83) {第 $\i$ 段};
+}
+\draw[line width=2.2pt,blue!55!black] (9.6,1.90)--(9.6,2.36);
+\node[blue!55!black,right] at (9.6,2.13) {$K_3$};
+\draw[->,thick] (8.86,1.88) arc[start angle=10,end angle=270,radius=.34];
+\end{tikzpicture}
+\caption{三対を貼る例。各段では右の切り口を凸化してから停止を動かす。
+破線は積の帯を表す。$\gamma$ は自由加群のための弧である。
+右端から時計回りに二臨界点の組を読む順序は $C_3,C_2,C_1$ となる。}
+\label{fig:prefix}
+\end{figure}
+
+\begin{lemma}\label{lem:annchoice}
+第 $r$ 段は $X^{(h)}$ に外部停止を一つ加えたものの模型に選べる。
+第 $a$ 段の二臨界点の一停止円板の圏と挿入は
+\[
+                   (\Perf(C_a),\,i_a^*) ,\qquad i_a\colon C_a\hookrightarrow Y
+\]
+と同定できる。各段で \cite[第9.4節、命題9.6]{DPXflags} の降下と
+一周の構成を適用できる。
+\end{lemma}
+
+\begin{proof}
+\proofstep{枝の順序と標識}
+根のある三角形の辺を反時計回りに $0,1,2$ とし、根を $2$ に取る。
+時計回りの区別路では $1$ の枝が先になる。
+図\ref{fig:prefix}で円環の枝を除いた円板に
+定理\ref{th:flags}を適用し、時計回りに
+$[C_r;-1],\ldots,[C_1;-1]$ を取る。
+二本一組をまとめ、正則な細い通路に沿って根まで延ばし、
+最後に残る側を正則な円環にする。
+これは区別路に沿って切り開いた円板で、各組を先端から囲い、
+残る多角形を円環の辺から順に三角形に分ける操作である。
+三角形の内部と共通帯からなる木での自明化は根から続けて取れる。
+木の中の道の違いは完全同位を与えるので、
+\cite[系9.7、35.19]{DPXflags} により安定化した標識も比較できる。
+正則円環での根の移動は、内端を戻した円板の中で行える。
+したがって各組の \emph{円板内} の旗の像は
+$C_a(-1),C_a(0)$ である。
+$\PP^1$ 上の $\OO(-1),\OO$ の順向きの射は
+$i_{a*}$ で変わらない。法束から来る余分な項が
+$H^*(\OO(-1))[-1]=0$ だからである。
+\cite[補題11.3]{DPXflags} により右随伴を $i_{a*}$ と同定し、
+左随伴を取ればよい。
+ここでは標準旗そのものを、外向きの片の包含による像とはしていない。
+
+\proofstep{途中の円環の Weinstein 条件}
+切断と凸化は \cite[補題9.1]{DPXflags} の積の帯を使う。
+臨界値を含む円環にも同文献の補題9.2の議論が適用できることを確認する。
+底の座標を $\rho_-\le\rho\le\rho_+$、$\theta\in\RR/2\pi\ZZ$ とし、
+複素 Morse 模型の近くでは $\rho e^{\sqrt{-1}\theta}$ を複素座標に取る。
+内端を埋められるので、全臨界値より内側の襟を積にできる。
+すなわち正則な円板上の放射状移送で自明化し、
+垂直原始形式の差の完全項を除き、残った水平成分を切る。
+共通のファイバー端の積を保ち、基底の正面積を大きくすればよい。
+この襟の中で $\rho_-<\rho_c<\rho_0$ と取る。
+底に $c(\rho^2-\rho_c^2)\,\mathrm d\theta$ を用いると、
+両境界で正、微分も正であり、元のものと凸補間できる。
+
+外側では同補題の通り、臨界点で原始形式を零にし、
+局所の二形式を標準にしておく。さらに
+$K h_0(\rho)\,\mathrm d\theta$ を加える。
+$h_0$ は $\rho_c$ の近くまで零、$\rho_0$ の手前から一の
+滑らかな非減少関数である。
+$\rho\ge\rho_0$ では Liouville 場に
+$\iota_V\mathrm d\lambda=\mathrm d\theta$ なる $V$ の $K$ 倍が加わる。
+正則部で $\mathrm d\log\rho(V)>0$、臨界点の近くでは
+$V=\nabla\log\rho$ で、この量は距離の二乗の正定数倍を下界に持つ。
+元の場による微分はそこでは二次以上なので、
+大きい $K$ で $\log\rho$ は外側の Lyapunov 関数となる。
+
+内側は Weinstein ファイバーと
+$p\,\mathrm d\theta$、$p=c(\rho^2-\rho_c^2)+K h_0(\rho)$ の積である。
+零断面の近くで $-\delta\,\mathrm d(pH'(\theta))$ を加える。
+$H$ は円周上の Morse 関数、$\delta>0$ は小さく取る。
+場の底の成分は
+$\delta H'\partial_\theta+(1-\delta H'')p\partial_p$ で、
+$p^2+H$ が使える。摂動を $|p|>0$ の帯で切れば、
+その帯では $p^2$ の狭義増加性が保たれる。
+$H$ とファイバーの Morse 関数の係数はさらに外側で零まで下げ、
+動径関数の微分を大きくしてつなぐ。内端側では $\rho$ の減少に伴って動径関数を増加させる。
+積の水平境界はファイバーの襟の増加関数で丸める。
+以上は Weinstein 変形型を調べるための変形であり、
+標識を決める段階では元の平行移送を使う。
+
+\proofstep{降下と一周}
+各段で三角形を一方、前段の円環と新たな円板の非交和をもう一方として、
+両者を二つの離れた帯で重ねる。
+このときの全体は無限遠に外部停止の芯を残した壁のない完備化だから、
+\cite[定理1.28、式(11.7)と(11.8)]{GPS} と
+\cite[第9.4節、式(9.2)]{DPXflags} を使える。
+外部停止は三角形の辺 $2$ にあって、共通帯から離れている。
+
+一周の計算では外周の小区間で二つの停止を近接させ、
+そこだけ三角形で切り取る。残りの凸化は同じ型の円環である。
+\cite[補題9.5、命題9.6]{DPXflags} で使うのは
+この分割、正則な外襟での二枚の移動と、それぞれを外す商だけである。
+すなわち、短い方の停止が積の小区間を動く間、切り取った三角形の外からの
+包含は一定である。長い方は正の向きで残る一周分を与える。
+内端は全ての移動の外に取れる。
+よって $K_a$ の像による生成も、円環のモノドロミーの自明性も仮定せずに、
+正の一周の作用は
+\begin{equation}\label{eq:twstop}
+                 \rho_a=\Cone(K_a K_a^R\to\id)^{-1}
+\end{equation}
+となる。交換を使う議論は \cite[定理1.3]{Sy} の枠組みによる。
+\end{proof}
+
+\subsection{三角形での符号}
+
+\begin{lemma}\label{lem:binary}
+三角形の辺 $0,1$ に、$\cP$ からの挿入
+$\alpha\colon\cP\to\cA$、$\beta\colon\cP\to\cB$ をそれぞれ貼る。
+$\beta$ は右随伴 $R_\beta$ を持つとする。
+このとき、貼った後の圏は包含 $u,v$ による半直交分解
+$\langle u\cA,v\cB\rangle$ を持ち、順向きの射は
+\begin{equation}\label{eq:binary}
+        \RHom(uA,vB)\simeq\RHom_{\cA}(A,\alpha R_\beta B)
+\end{equation}
+である。辺 $2$ からの挿入は、一様シフトを除き
+\[
+             \fib(u\alpha\longrightarrow v\beta)
+\]
+である。この矢は式\eqref{eq:binary}で $\alpha$ を
+$\id\to R_\beta\beta$ に施したものに対応する。
+\end{lemma}
+
+\begin{proof}
+三つの帯の次数を、辺 $0$ から $1$ への矢の錐が辺 $2$ となるように選ぶ
+\cite[補題9.4]{DPXflags}。貼り口の区間反転はシフトに吸収する。
+二つの圏の右加群を $X,Y'$ とし、制限を $\alpha^\sharp,\beta^\sharp$ と書く。
+右加群での引き戻しは
+\[
+              (X,Y',\ \beta^\sharp Y'\longrightarrow\alpha^\sharp X)
+\]
+の圏である。これは三角形での右加群が二辺への制限と
+辺 $1$ から辺 $0$ への矢であることによる。
+$\alpha_!\dashv\alpha^\sharp$ で矢を移す。$h_A$ を表現可能加群とすると、
+各成分への射影の左随伴は
+\[
+      uA=(h_A,0,0),\qquad
+      vB=(h_{\alpha R_\beta B},h_B,\id)
+\]
+を与える。すなわち $\alpha_!\beta^\sharp h_B=h_{\alpha R_\beta B}$ である。
+これらからの射は各成分を評価するからコンパクトで、同時に零対象を検出する。
+よって完全包の生成、充満忠実性、直交性と式\eqref{eq:binary}を得る。
+二辺の間の矢を引き戻しの各組で評価すると、
+まさに組に付けた矢になる。$v\beta P$ でこれを読むと単位の式を得る。
+従って残る辺の主張も関手として成り立つ。
+\end{proof}
+
+\subsection{零切断の法束を残す}
+
+$B_0=Y\times\AAf^1_x$ とし、
+$b_0\colon Y\hookrightarrow B_0$ を零切断とする。
+第 $a$ 段で $b_{a-1}(C_a)$ を吹き、射を
+$p_a\colon B_a\to B_{a-1}$ とする。
+$b_a\colon Y\hookrightarrow B_a$ は零切断の狭義変換であり、
+$H_a=b_aY$、$\pi_a\colon B_a\to Y$ と書く。
+爆発の例外因子を $e_a\colon E_a\hookrightarrow B_a$、
+その射影を $q_a\colon E_a\to C_a$ とする。
+$1\le i\le a$ に対し、$E_i$ の $B_a$ 上の全変換を $\Gamma_i^{(a)}$ と置く。
+\begin{equation}\label{eq:prefixG}
+    G_a=\sum_{i=1}^a\Gamma_i^{(a)},\qquad
+    (x)_0=H_a+G_a,\qquad b_a^*G_a=F_a .
+\end{equation}
+実際、$p_a^*H_{a-1}=H_a+E_a$ であり、
+$b_a^*E_a=C_a$ である。特に $H_a$ の法束は $\OO_Y(-F_a)$ である。
+$F_a$ は途中では主因子とは限らない。
+
+\begin{proposition}\label{prop:prefix}
+各段で、次の図を可換にする増強付き同値 $\Psi_a$ を選べる。
+\[
+ \begin{array}{ccc}
+       \cT_{a-1}&\xrightarrow{\ u_a\ }&\cT_a\\
+       \downarrow\scriptstyle\Psi_{a-1}&&\downarrow\scriptstyle\Psi_a\\
+       \Perf(B_{a-1})&\xrightarrow{\ Lp_a^*\ }&\Perf(B_a).
+ \end{array}
+ \qquad
+  \Psi_aK_a(P)\simeq b_{a*}(P(-F_a)).
+\]
+$u_a$ は辺 $0$ 側からの包含である。停止の正の一周は
+\begin{equation}\label{eq:rotG}
+               \Psi_a\rho_a\Psi_a^{-1}
+                    \simeq (-)\otimes\OO_{B_a}(G_a)
+\end{equation}
+となる。
+\end{proposition}
+
+\begin{proof}
+\proofstep{第零段}
+\cite[命題9.3の「円環の脚」]{DPXflags} によって
+$\cT_0\simeq\Perf(B_0)$、挿入は $b_{0*}$ である。
+内端での次数付き移送は、相対二形式が内端に延び、
+$\mathrm dt/t$ の接線の位相が一周で変化しないため恒等である。
+
+\proofstep{新たなブロック}
+帰納法で $\alpha=b_{a-1,*}((-)\otimes L)$、$L=\OO_Y(-F_{a-1})$ とする。
+補題\ref{lem:annchoice}の $\beta=i_a^*$ は $R_\beta=i_{a*}$ を持つ。
+双対化した爆発公式 \cite[定理C]{Khan} で
+\[
+    uA=p_a^*A,\qquad
+    vB=e_{a*}q_a^*(B\otimes i_a^*L)
+\]
+と置く。後者に直線束が入ってもその像は同じである。
+$p_a e_a=b_{a-1}i_a q_a$ と $\mathrm Rq_{a*}\OO_{E_a}=\OO_{C_a}$ から
+\[
+      \mathrm Rp_{a*}vB
+          \simeq b_{a-1,*}((i_{a*}B)\otimes L)
+          =\alpha R_\beta B.
+\]
+従って順向きの両側加群は式\eqref{eq:binary}である。
+両側加群の同型で二つの半直交和が同定されるのは、
+混合射を一度だけ使う右加群の記述からも分かる。
+引き戻し、押し出し、制限は全て導来的に取る。
+
+\proofstep{残る挿入}
+補題\ref{lem:binary}の構造射は、$P\otimes L$ を全ての項に
+$Y$ から引いて掛けることにすれば、
+\[
+        p_a^* b_{a-1,*}\OO_Y=\OO_{H_a+E_a}
+                         \longrightarrow \OO_{E_a}
+\]
+である。実際、引き戻した Cartier 方程式は非零因子のままであり、
+随伴で戻すと中心への制限 $\OO_Y\to i_{a*}\OO_{C_a}$ となる。
+この射の核は $\OO_{H_a}(-E_a)$ である。
+従ってファイバーは $b_{a*}(P(-F_a))$ になる。
+この計算は各 $P$ での同型を選ぶものではなく、
+因子の完全列に $\pi_a^*(P\otimes L)$ を掛けた三角による。
+三角形の二辺のシフトは、必要なら新たな $\cB$ の同定に吸収し、
+$\cT_{a-1}$ の同定を変えない。辺 $2$ の最後のシフトを
+$K_a$ の規約にすれば帰納法が完了する。
+
+\proofstep{正負の区別}
+$b=b_a$ と書く。挿入の始域に付けた自己同値は
+$K_aK_a^R\to\id$ で相殺する。
+Cartier 因子の列から来る関手の三角は
+\[
+                b_*b^!\longrightarrow\id
+                     \longrightarrow (-)\otimes\OO_{B_a}(H_a).
+\]
+実際、$\OO_{B_a}\to\OO_{B_a}(H_a)$ の余錐は
+$b_*\OO_Y(-F_a)$ で、回転による第一射は Cartier 双対性の余単位である。
+局所方程式の二項自由分解に双対を取れば標準射と確認できる。
+式\eqref{eq:twstop}で用いるのはこの捻りの\emph{逆}である。
+よって $-H_a\sim G_a$ から式\eqref{eq:rotG}を得る。
+\end{proof}
