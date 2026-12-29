@@ -353,6 +353,58 @@ def check_thimble_tests(d, p):
     return n+2
 
 
+def check_missing_nodes():
+    """Section 25 of thimbles. Check the chart and boundary identities."""
+    t = sp.symbols('t')
+
+    def laurent(f, u, v):
+        g = sp.cancel(f.subs({x: u, y: v}, simultaneous=True))
+        assert len(sp.Poly(sp.denom(g), x, y).terms()) == 1
+        return g
+
+    five = (1+x)*(1+y)*(1+x+y)/(x*y)
+    a, b = x, y
+    for i in range(5):
+        a, b = b, sp.cancel((1+b)/a)
+        assert sp.cancel(laurent(five, a, b)-five) == 0
+        assert (a == x and b == y) == (i == 4)
+    laurent(five, y/(x*(1+y)), 1/(x*(1+y)))
+    assert sp.cancel(1/t/(1+(-1-t)/t)) == -1
+
+    a, b = x*(1+x*y), y/(1+x*y)
+    sixf = (1+x)*(1+y)*(1+1/(x*y))
+    seven = (1+x+y)*(1+1/(x*y))
+    eight = x+y+1/x+1/y
+    for f in (sixf, seven, eight):
+        laurent(f, a, b)
+    laurent(eight, x*(1+x/y), y*(1+x/y))
+    laurent(laurent(sixf, x*(1+y), y), x, y*(1+x))
+    assert sp.cancel(t/(1-1/(1+t))).subs(t, 0) == 1
+    for f, polynomial in [(seven, x**2+x-1), ((1+x+y)*(1+1/x+1/y), x**2+x+1)]:
+        assert sp.cancel(f.subs(y, -1-x)) == 0
+        factor = sp.cancel((f/(1+x+y))).subs(y, -1-x)
+        assert sp.Poly(sp.numer(sp.cancel(factor)), x).monic().as_expr() == polynomial
+        assert sp.Poly(polynomial, x).is_irreducible
+    roots = sp.solve(x**2+x-1, x)
+    assert sp.simplify((roots[0]/roots[1])**2 - 1) != 0
+
+    sixp = (1+x+y)*(1+1/x+1/y)
+    g = laurent(laurent(sixp, x*(1+y), y), x, y*(1+x))
+    u = x*y
+    assert sp.cancel(g-x*(1+u)**2/u-(1+u)/x-3-2*u) == 0
+    for a, b in [(x*(1+y/x), y*(1+y/x)), (x*(1+u), y/(1+u)),
+                 (x/(1+u)**2, y*(1+u)**2)]:
+        laurent(g, a, b)
+    a, b = -t/(1+t)**2, t*(1+t)**2/(t**2+t+1)
+    assert sp.cancel(g.subs({x: a, y: b})) == 0
+    assert sp.cancel(b*(1+a)-t) == 0 and sp.cancel(a*(1+t)+t/(1+t)) == 0
+    for r, c, d, i, j in [(0, a/(1+b/a), b/(1+b/a), sp.Rational(1, 3), -sp.Rational(1, 3)),
+                          (sp.oo, a/(1+a*b), b*(1+a*b), -1, 1),
+                          (-1, a*(1+a*b)**2, b/(1+a*b)**2, 1, -1)]:
+        assert (sp.limit(c, t, r), sp.limit(d, t, r)) == (i, j)
+    print('Curves in I_2, I_3 and I_5: Laurent and boundary identities verified.')
+
+
 def check(d, rho):
     p = torus(d, rho)
     probes = check_thimble_tests(d, p)
@@ -390,6 +442,7 @@ def check(d, rho):
 
 if __name__ == "__main__":
     check_page_cover()
+    check_missing_nodes()
     cases = [check(d, rho) for d, rho, *_ in table()]
     assert [a for a, _ in cases] == [sp.Rational(i, j) for i, j in [
         (0, 1), (3, 2), (4, 3), (5, 4), (6, 5),

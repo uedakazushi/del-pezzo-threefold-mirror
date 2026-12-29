@@ -1,0 +1,111 @@
+% !TeX root = ../thimbles.tex
+\section{一つの閉ラグランジュで表せる点}\label{sec:pointloc}
+
+$p\colon U\to Y$ を射影とする。曲面のチャートの合併を $Y_{\mathrm{tor}}$ と書く。
+これは次数八の四点を除いて $Y$ 全体である
+\cite[定理35.11]{DPXflags}。次の開集合を考える。
+\begin{equation}\label{eq:diamond}
+       U^\diamond=p^{-1}(Y_{\mathrm{tor}})\setminus U^{\GG_m}.
+\end{equation}
+$\Psi\colon\Cat(X^{(h)})\simeq\Perf(U)$ に対し、
+$U_{\mathrm{Lag}}(\Psi)$ を次の条件を満たす閉点 $P$ の集合とする。
+シフトを除いて $\Psi^{-1}\OO_P$ が、一つの埋め込まれた
+閉完全次数付きスピンラグランジュ $L$ と、
+正の有限階数の局所系 $V$ で表せる。
+以後、開集合の比較は閉点の集合で行う。
+
+\begin{theorem}\label{th:pointloc}
+任意の固有クレパント解消 $U$ と任意の増強付き $\kk$ 線形同値 $\Psi$ に対して、
+$U_{\mathrm{Lag}}(\Psi)$ は $\GG_m$ 不変な開集合で
+\[
+                         U_{\mathrm{Lag}}(\Psi)\subset U^\diamond
+\]
+である。表示に使える $L$ は必ず三トーラスで、$\rank V=1$ である。
+定理\ref{th:levels}の $U,\Psi$ を選べば、
+以下の各部分の上で包含は等号である。
+\begin{enumerate}
+\item $Y\setminus F$ および重複度一の成分から他の成分を除いた部分。
+\item 次数三と四で $Y^\circ$ のうち、異なる成分の交点を除いた部分。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{階数と三重積}
+連結性は $\End^0(\OO_P)=\kk$ による。
+$D$ が定理\ref{th:planes}の生成系の平面なら、
+$\chi(D,L_V)$ は $\rank V$ の倍数である。
+実際、閉じた第二引数を持つので遠方の巻き付けから新たな弦は来ず、
+横断的な交点ごとに同じ階数が符号付きで寄与する。
+この生成系はある射影的解消で構成したが、三角生成は
+$\Cat(X^{(h)})$ 自体の性質である。従って
+\[
+              \chi(\Psi^{-1}\OO_U,L_V)=\pm1
+\]
+も同じ倍数であり、階数は一である。
+このとき自己射の環は $H^*(L;\kk)$ とカップ積である。
+一方、滑らかな三様体の点の自己射環は三次元空間上の外積代数である。
+よって一次類の三重積が有理数上で既に零でない。
+\cite[定理22.1]{DPLflags} により $L$ は三トーラスで、
+$t$ の巻数の制限は原始的である。
+
+\proofstep{指標の開集合}
+次数を合わせて、$\Lambda=\Hom(H_1(L;\ZZ),\GG_m)$ 上で
+階数一の普遍局所系を動かす。
+定理\ref{th:levels}の証明の普遍局所系の議論はここでも使える。
+すなわち $U\times\Lambda$ 上の完全複体で、
+中心から定まる正則写像 $\Lambda\to B_h$ のグラフの上に台があり、
+台は $\Lambda$ 上固有である。
+$\Psi$ が非射影的な解消を使う場合も、滑らかさと $B_h$ 上の固有性で十分である。
+従って次数零の点の層を得る指標は空でない開集合
+$\Lambda_0$ をなし、射 $g\colon\Lambda_0\to U$ がある。
+相異なる指標間の Floer コホモロジーは、
+非自明な階数一局所系を付けた三トーラスのコホモロジーなので零である。
+従って $g$ は閉点上単射である。次元が等しく標数零なので
+準有限双有理であり、正規性と Zariski の主定理から開埋め込みである。
+
+\proofstep{頁のチャート}
+定理\ref{th:autwind}により $\Lambda_0$ は巻数方向の平行移動で保たれ、
+$g$ は向きを合わせれば同変である。作用が自由なので
+$g$ の像には固定点がない。原始性により
+\[
+           \Lambda=\Theta\times\GG_m,\quad
+           \Theta=\GG_m^2,\qquad
+           \Lambda_0=\Theta_0\times\GG_m
+\]
+とできる。座標を $(s,t',z)$ とし、$\GG_m$ は $z$ を拡大するとする。
+中心の関数は $\Lambda$ 全体で正則なので、引き戻しは
+\begin{equation}\label{eq:localAB}
+       x=zA(s,t'),\qquad y=B(s,t')/z,\qquad
+       w=\varphi(s,t'),\qquad AB=\varphi^h
+\end{equation}
+で、全て Laurent 多項式である。
+$p g$ は $\Theta_0$ からの射に降り、不変体を取ると
+$\kk(U)^{\GG_m}=\kk(Y)$ だから、$\Theta\dashrightarrow Y$ は双有理である。
+$f$ は $\varphi$ になるので \cite[補題35.2]{DPXflags} により
+\begin{equation}\label{eq:forcedchart}
+                           j\colon\Theta\hookrightarrow Y
+\end{equation}
+に延びる。従って $g$ の像は $U^\diamond$ に入る。
+全ての表示についてこの開集合の合併を取ると必要条件が従う。
+
+\proofstep{等号を得る範囲}
+$F$ の台の滑らかな点で成分の重複度を $m_C$ とする。
+局所方程式を $q$ とし、単元を吸収すれば $xy=q^{hm_C}$ である。
+この点の上の非固定軌道は $0\le b\le hm_C$ に対応し、
+解消で $x/q^b$ が可逆となる部分である。
+実際、第 $i$ 枚目の局所座標は $\xi\eta=q$、
+$x=q^{i-1}\xi,\ y=q^{hm_C-i}\eta$ で、
+$\xi,\eta$ の重みは $1,-1$ である。
+$m_C=1$ なら定理\ref{th:levels}の整数段で全てを得る。
+第二項では $m_C=m$ であり、非整数段も合わせれば全てを得る。
+$F$ の外は初めの段だけでよい。
+\end{proof}
+
+\begin{remark}\label{rem:onept}
+この証明では式\eqref{eq:forcedchart}は $\Theta$ 全体に延びたが、
+$g$ が $\Lambda$ から $U$ への射に延びるとは限らない。
+$\Theta$ 内の一交点で式\eqref{eq:localAB}が解消に持ち上がることは、
+他の全ての交点での持ち上げを意味しない。
+一つの表示が存在すれば、その近くの点も同じ $L$ の指標で表示できる。
+これと一つのトーラスの全指標が点を与えることを区別しておく。
+\end{remark}

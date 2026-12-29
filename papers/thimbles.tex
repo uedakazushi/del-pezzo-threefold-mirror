@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.5}
+\newcommand{\PaperVersion}{0.6}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -53,6 +53,10 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 閉三様体内でも互いに移り合わない無限族を得る。
 さらに全九型の巻数被覆で、両端に加えて中間の各段に現れる点の層を
 一つの同値で同時に三トーラスに対応させる。
+逆に、どの圏同値でも一点の層が一つの閉ラグランジュで表せれば、
+それは階数一の局所系を持つ三トーラスで、
+点は巻数作用の固定点を避け、頁のトーラスチャートに射影される。
+この必要条件と三次元トーラスチャートに入る条件との差も決定する。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -328,6 +332,25 @@ $X^{(h)}$ 内で互いに Hamilton 同位でない。
 式\eqref{eq:levels}は被覆でのミラー上の座標であり、
 $h>1$ のコンパクト化での円板計数は主張していない。
 
+\subsection{一点の実現から従うこと}
+
+これまでは幾何から一つの同値を指定した。
+最後に同値を選び直しても残る制約を与える。
+定理\ref{th:autwind}では、巻数による $\GG_m$ 作用が向きを除いて決まる。
+定理\ref{th:pointloc}では、ミラーの点の層を一つの閉完全次数付き
+ラグランジュで実現する場合、局所系の階数が一であることを平面で検出する。
+\cite[定理22.1]{DPLflags} の三重積の判定を使うと三トーラスが得られ、
+その指標を動かすと点は巻数作用の固定点を避ける。
+さらに頁への射影は、開埋め込み $\GG_m^2\hookrightarrow Y$ の像に入る。
+この二条件は、重複度一の成分の滑らかな部分の上では
+定理\ref{th:levels}の同値について十分でもある。
+
+定理\ref{th:chartloc}では、二条件を満たす点のうち、
+どれが三次元トーラスの開埋め込みの像に入るかを求める。
+\cite[命題35.9]{DPXflags} の固定した因数分解の持ち上げ条件を用いて、
+曲面のチャートを動かす。差が現れるのは二節点の非射影的な解消に限る。
+一点の実現と全指標での実現を区別すべき箇所が明示できる。
+
 \subsection{先行結果と論点}
 
 挿入の右随伴を
@@ -452,6 +475,9 @@ Diogo--Tonkonog--Vianna--Wu \cite[定理A、B]{DTVW} の
 \input{sections/thtwocoords}
 \input{sections/thsuspend}
 \input{sections/thinfinite}
+\input{sections/thnormal}
+\input{sections/thpointloc}
+\input{sections/thchartloc}
 
 \bibliographystyle{alpha}
 \bibliography{references}
