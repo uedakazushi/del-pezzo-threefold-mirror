@@ -12,7 +12,7 @@ import sympy as sp
 from sympy.matrices.normalforms import hermite_normal_form
 
 from fibres import OTHERS, intersections
-from ktheory import boundary
+from ktheory import boundary, smith
 from lattices import roots
 from numerics import table
 from pencils import x, y
@@ -307,8 +307,55 @@ def check_page_cover():
     assert sp.cancel(left/x).subs(x, 0) == -u**2
 
 
+def check_thimble_tests(d, p):
+    """The marking of the page by line bundles, from the Newton polygon."""
+    rays = boundary(p)
+    positions = [(v, j) for v, (q, _) in rays.items() for j in range(1, q+1)]
+    n = len(positions)
+    assert n+2 == 14-d
+    relations = sp.Matrix([v for v, j in positions])
+    assert smith(relations) == [1, 1+(d == 8)]
+    assert n-relations.rank() == 10-d
+    final_sections = sum(m == 1 for q, m in rays.values())
+    assert final_sections == (1, 2, 3, 4, 5, 6, 5, 4)[d-1]
+
+    # Gamma_r is the total transform, so E_j = Gamma_j - Gamma_{j+1}.
+    basis = dict(zip(positions, sp.eye(n).columnspace()))
+    # P_j = pullback of -K after the first j blowups, in the
+    # formal basis P_0, Gamma_1, ..., Gamma_n.  The difference
+    # coefficient recipe must work before passing to the quotient.
+    anticanonical = sp.Matrix(n+1, n+1, lambda i, j:
+                             1 if i == 0 else (-1 if i <= j else 0))
+    turns = sp.Matrix(n+1, n, lambda j, r: int(r == j) - int(r+1 == j))
+    assert anticanonical*turns == sp.eye(n+1)[:, 1:]
+    curves = [u-basis[v, j+1] for (v, j), u in basis.items() if j < rays[v][0]]
+    incidence = -sp.Matrix.hstack(*curves) if curves else sp.zeros(n, 0)
+    assert incidence.rank() == n-len(rays)
+    assert sp.ones(1, n)*incidence == sp.zeros(1, len(curves))
+    assert relations.T*incidence == sp.zeros(2, len(curves))
+    if d <= 2:
+        hyperplane = sum((u for (v, j), u in basis.items() if v == (1, 0)),
+                         sp.zeros(n, 1))
+        central = hyperplane - sum((u for (v, j), u in basis.items() if j == 1), sp.zeros(n, 1))
+        origin = basis[(1, 0), rays[1, 0][0]]
+        # The section and fibre components span only over Q in degree two.
+        factors = smith(sp.Matrix.hstack(relations, *curves, central, origin))
+        assert factors == [1]*(n-1) + [d]
+
+    # Use the same smooth fan as for the thimbles. The three sections
+    # 1, s, t of twice the toric boundary distinguish the dense torus.
+    compass = [(1, 0), (1, 1), (0, 1), (-1, 1),
+               (-1, 0), (-1, -1), (0, -1), (1, -1)]
+    fan = [v for v in compass if v in rays or d >= 7 and 0 in v]
+    assert set(rays) <= set(fan)
+    assert all(det(v, w) == 1 for v, w in zip(fan, fan[1:]+fan[:1]))
+    assert all(dot(u, v) >= -2 for v in fan for u in [(0, 0), (1, 0), (0, 1)])
+    return n+2
+
+
 def check(d, rho):
     p = torus(d, rho)
+    probes = check_thimble_tests(d, p)
     atlas = check_page(d, p)
     height, length = check_long_edges(d, p)
     sym, number = check_orbits(d, rho, p)
@@ -336,7 +383,8 @@ def check(d, rho):
         splits += 1
     print((d, rho), 'max finite correction =', bound,
           'ordered splittings =', splits, 'period =', period, 'page charts =', atlas,
-          'last pole and edge =', (height, length), 'orbit =', number)
+          'last pole and edge =', (height, length), 'orbit =', number,
+          'thimble tests =', probes)
     return bound, splits
 
 

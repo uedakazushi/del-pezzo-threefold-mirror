@@ -1,0 +1,243 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\subsection{三様体の点の層と解消の選択}\label{sub:threepoints}
+
+$h\ge1$ とし、定理\ref{th:allflops}の任意の固有クレパント解消を
+\[
+             r\colon U\to W=W(f_d^h),\qquad
+             p\colon U\xrightarrow{r} W\longrightarrow Y=Y_d
+\]
+と書く。この小節は非射影的な解消も含む。
+$h F_d=\sum_i m_i C_i$ とし、$E_{i,k}$ は第\ref{sub:allflops}小節で用いた、
+$C_i$ 上で $x$ の位数が $k$ となる因子とする。
+$Y$ 上の式\eqref{eq:pagetestlines}の集合を $\mathcal L_Y$ と置く。
+次の有限集合を使う。
+\begin{equation}\label{eq:threepoints}
+ \begin{split}
+ \mathcal M_U&=\{\OO_U\}\ \cup\
+    \left\{\OO_U\left(\sum_{a=k}^{m_i}E_{i,a}\right):1\le k\le m_i\right\}_{i},\\
+ \mathcal L_U&=\{p^*L\otimes M:L\in\mathcal L_Y,\ M\in\mathcal M_U\}.
+ \end{split}
+\end{equation}
+$\mathcal M_U$ の第二の集合では、各直線束が一つの記号 $i_k$ にだけ傾き一を付ける。
+
+\begin{theorem}\label{th:threepoints}
+複素係数で、任意の $E\in\Perf(U)$ について
+\[
+    \dim\Hom^*_U(A,E)=1\quad(A\in\mathcal L_U)
+       \quad\Longleftrightarrow\quad
+    E\simeq\OO_u[j]\quad(u\in U\text{ は閉点},\ j\in\ZZ)
+\]
+となる。左辺の一を全て零に替えれば $E=0$ と同値である。
+解消が射影的なら $\mathcal M_U$ は
+$\{\OO_U,N^3\}$、$N$ は任意の $r$ 相対豊富な直線束、としてもよい。
+従ってこの場合には $2(14-d)$ 個で足りる。
+\end{theorem}
+
+\begin{proof}
+\proofstep{二つの固有射}
+$W\to\AAf^2_{x,y}$ は、$f_d$ と $h$ 乗写像との合成を
+$(x,y)\mapsto xy$ で引き戻したものである。
+従って固有であり、閉ファイバーは $Y$ の部分スキームで次元一である。
+被約台が非連結でも、定理\ref{th:pagetests}での次数の証明はそのまま使える。
+実際、$\pi_*C$ が非零なら $2\pi^*\bar D$ との交点数が四以上、
+零なら例外曲線の列から正負の次数が得られる。
+従って補題\ref{lem:degreeprobe}により、
+$\mathcal L_Y$ の引き戻しは $\Db(W)$ で点の層と零対象を検査する。
+ここで $W$ 上の点の層に完全性は要求しない。
+
+$r$ も固有で各ファイバーの次元は高々一である。
+一方で合成 $U\to\AAf^2$ は、重複度 $m_i>1$ があれば
+原点上に曲面を含む。従って合成に直接補題を適用することはできない。
+
+\proofstep{例外曲線上の次数}
+切り口の局所列が $b_1,\ldots,b_s$ のとき、$r$ のファイバーの曲線は
+隣り合う二記号に対応する $\ell_j$、$1\le j<s$ である。
+等しい成分に属する記号も異なる添字で区別する。
+有効サイクルを $\sum_{j=1}^{s-1} n_j\ell_j$、
+$n_0=n_s=0$ とする。式\eqref{eq:reldeg}により
+記号 $b_j$ に対応する直線束との交点数は $n_{j-1}-n_j$ である。
+従って非零なら正と負の両方が現れる。
+この計算は各交点で独立にでき、全順序を要しない。
+射影的なら $N^3$ は各曲線で次数三以上を持つ。
+
+\proofstep{直像を取る順}
+各 $M\in\mathcal M_U$ で
+$E_M=\mathrm Rr_*(M^\vee\otimes E)\in\Db(W)$ に第一段を用いる。
+射影公式によって、仮定の全次元一から、各 $E_M$ は点の層のシフトになる。
+そこで $r$ に同じ補題の第二項を用いれば結論が従う。
+零の場合も二度の適用でよい。逆向きはいずれも直線束のファイバーの計算である。
+\end{proof}
+
+特に、$M=\OO_U$ だけを使った条件は
+$\mathrm R r_* E$ が点の層のシフトであることをちょうど表す。
+例えば例外曲線 $\ell\simeq\PP^1$ の $\OO_\ell$ もこの条件を満たす。
+式\eqref{eq:threepoints}で他の $M$ を入れることにより
+このような対象と点の層を区別する。
+
+\begin{theorem}\label{th:geotest}
+$U,U'$ を本小節の解消とする。次数、型、被覆次数は初めに一致を仮定しない。
+増強付き同値 $\Psi\colon\Perf(U)\xrightarrow{\sim}\Perf(U')$ に対し、
+次の二条件は同値である。
+\begin{enumerate}
+\item 全ての $A\in\mathcal L_U$ に対し、$\Psi A$ が直線束のシフトである。
+\item $\Psi$ はスキームの同型による引き戻し、直線束のテンソル、
+一様シフトの合成である。
+\end{enumerate}
+特に同じ $W$ 上で $\Psi$ が $\Perf(W)$ 線形なら、
+第一項の検査には $\mathcal M_U$ だけで足り、このとき $U\simeq U'$ は $W$ 上の同型である。
+射影的な $U$ の場合、この最後の検査には $\OO_U,N^3$ だけが必要である。
+\end{theorem}
+
+\begin{proof}
+条件の非自明な向きを示す。
+$\OO_U$ の像により直線束とシフトを調整し、$\Psi\OO_U\simeq\OO_{U'}$ とする。
+任意の閉点 $u'\in U'$ で $\Psi^{-1}\OO_{u'}$ には
+$\mathcal L_U$ の各項から全次元一の射がある。
+定理\ref{th:threepoints}からこれは一点の層であり、
+$\OO_U$ からの射によりシフトは零である。
+
+定理\ref{th:pagestab}と同じ核の議論を $\Psi^{-1}$ に適用する。
+ここで必要な固有性を確認する。
+両者はそのアフィン化への固有射を持つ。
+実際、$U$ では $W$ とアフィン平面への二つの固有射があり、
+アフィン化の環は式\eqref{eq:centercover}である。
+この環は $\kk[x,y]$ 上有限であり、アフィン化射はグラフを経て固有となる。
+$U'$ でも同様である。
+核の台は同値の誘導する中心の同型で合わせたアフィン化の上の
+ファイバー積に含まれる。従ってどちらへの射影でも固有である。
+$U'$ の各点の上で先の判定が使えるので、
+核はある射 $g\colon U'\to U$ のグラフ上の直線束である。
+
+$g$ は固有である。異なる二点の層は直交するので、
+充満忠実性により閉点上で単射である。従って $g$ は有限であり、
+両者が整な三様体であるため全射である。
+標数零では一般点での次数が二以上なら開集合上に異なる逆像が生じるから、
+次数は一である。正規性により $g$ は同型となる。
+直線束も構造層の像から自明となる。
+$\Perf(W)$ 線形な場合には、$p^*L$ のテンソルとの可換性から
+$\mathcal M_U$ だけを調べればよい。また $u'$ に対して
+$W$ 上の完全複体の台を検査すると $r g(u')=r'(u')$ となる。
+詳しくは、点 $r'(u')$ でだけ非零の完全複体を $W$ 上に取る。
+これはアフィン近傍上の Koszul 複体を点の補集合上で零と貼ればよい。
+そのテンソルが点の層で零になるかを比較し、被約性から二射の一致を得る。
+\end{proof}
+
+定理\ref{th:root}、\ref{th:allflops}の同値のもとで、
+式\eqref{eq:threepoints}は $\Cat(X^{(h)})$ 内の有限個の標識となる。
+この標識を付けると、異なる局所列の間の $\Perf(W)$ 線形同値では、
+少なくとも一つの標識が直線束のシフトから外れる。
+全ての圏が同値であることと、どの点の層を選んでいるかはこの意味で区別できる。
+ここでは三様体の標識を完全包の対象としている。
+頁の定理\ref{th:pagetests}での thimble のような、
+単一の埋め込みによる全標識の実現は用いていない。
+
+\subsection{検査する直線束の個数}\label{sub:smalltests}
+
+非射影的な解消では、全ての例外曲線で正の次数を持つ直線束はない。
+それでも、次数の符号を各曲線で別に選んで本数を減らせる。
+
+\begin{lemma}\label{lem:chaintest}
+補題\ref{lem:degreeprobe}で $\mathcal L=\{\OO_V,L\}$ とし、
+複素数上で考える。式\eqref{eq:testdegrees}に替えて、
+各閉ファイバーが次のいずれかであると仮定しても、同じ結論を得る。
+\begin{enumerate}
+\item 式\eqref{eq:testdegrees}をそのファイバー上で満たす。
+\item 滑らかな有理曲線の被約な節点鎖で、全ての成分 $C$ で
+$|L\cdot C|\ge3$ である。
+\item 二成分以上の滑らかな有理曲線の被約な節点環で、
+全ての成分 $C$ で $|L\cdot C|\ge4$ である。
+\end{enumerate}
+特に、ファイバーが点かそのような鎖なら、各曲線上の絶対値三以上は
+二つの直像による点の層の判定に必要十分である。
+\end{lemma}
+
+\begin{proof}
+\proofstep{一本の曲線からの必要性}
+鎖の成分 $C$ で次数が零または二ならば $\OO_C$ を、
+一ならば $\OO_C\oplus\OO_C(-1)$ を取る。
+いずれも二通りの直像が点の層のシフトである。
+負の次数では $L^\vee$ での例を $L$ でテンソルして二つの検査を交換する。
+
+\proofstep{両端からの切断}
+第二、第三の場合に、一つの閉ファイバーの上に集合として台を持つ層 $Q$ が
+\begin{equation}\label{eq:leafbudget}
+ h^0(Q\otimes A)+h^1(Q\otimes A)\le1\qquad(A=\OO_V,L^\vee)
+\end{equation}
+を満たせば、その台が零次元以下であることを示す。
+最大零次元部分層を割っても二つの上界は保たれる。
+以下、$Q$ を非零な純一次元層と仮定する。
+
+底の点の極大イデアルを $\mathfrak m$ とし、
+$T=\mathfrak m^a Q\ne0$ となる最大の $a$ を取る。
+これは被約なファイバー上の純一次元層である。
+$T$ の台の各成分 $C$ で
+$Q_C=Q|_C/(\text{捩れ})$、$T_C=T|_C/(\text{捩れ})$ と置く。
+$Q_C$ は $Q$ の商だから、両方の $A$ で
+$h^1(Q_C\otimes A)\le h^1(Q\otimes A)\le1$ である。
+また $\mathfrak m^a$ の生成系を使えば $T_C$ は $Q_C$ の有限直和の商である。
+
+$L\cdot C>0$ なら $A_C=\OO_V$、負なら $A_C=L^\vee$ とし、
+他方を $A'_C$ とする。$\PP^1$ 上の分裂により、
+$Q_C\otimes A'_C$ の全ての直和成分の次数は $-2$ 以上である。
+従って $T_C\otimes A_C$ の各直和成分は次数 $|L\cdot C|-2$ 以上を持つ。
+$h^1(Q\otimes A'_C)=0$ ならば下界はさらに一上がる。
+
+$T$ の台の他の成分との交点を成分ごとに集めて $B_C$ と置くと
+\[
+             \bigoplus_C T_C(-B_C)\ \subset\ T\
+                \subset\ \bigoplus_C T_C
+\]
+である。右は純性から従う。左は、節点で各枝への切断の持ち上げに
+その枝の局所座標を掛ければ、他の枝で零になることによる。
+台の一つの連結成分を取る。一本だけなら $B_C=0$ なので、
+$T_C\otimes A_C$ は二つ以上の独立な切断を持ち矛盾する。
+鎖なら両端、環なら任意の二成分を取る。
+それぞれで $|L\cdot C|-2-\deg B_C\ge0$ だから、
+二つの成分から $Q\otimes A_C$ に一つずつ切断が生じる。
+$A_C$ が同じなら既に矛盾である。
+異なれば両方の $A$ で $h^1(Q\otimes A)=0$ となり、
+改善した下界から各成分で二つ以上の切断を得て、やはり矛盾する。
+
+\proofstep{複体への適用}
+式\eqref{eq:probesum}により、この議論は両方の検査で全次元零のときにも使える。
+まず補題\ref{lem:degreeprobe}の Koszul 複体で有限個のファイバーに帰着する。
+次に各コホモロジー層の各ファイバー上の部分に式\eqref{eq:leafbudget}を用いる。
+第一の場合は同補題の通り、一を与える層か、両方で零の層を調べればよい。
+実際、構造層からの射が一を与える部分が長さ一となれば、他は両方で零である。
+\end{proof}
+
+\begin{corollary}\label{cor:fewtests}
+定理\ref{th:threepoints}、\ref{th:geotest}の検査は次のようにできる。
+非射影的な解消を含む。
+\begin{enumerate}
+\item 任意の $d,h$ で、直線束四つで足りる。
+$\Perf(W)$ 線形同値の検査には二つで足りる。
+\item $d\ge5,\ h=1$ ならば、線形性を仮定せずに二つで足りる。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+全ての記号 $b=i_k$ に互いに異なる三の倍数を割り当て、
+それらを傾きとする直線束を $N$ とする。
+式\eqref{eq:threepoints}の各直線束の冪を掛ければ取れる。
+$r$ の正次元の各ファイバーはスキームとして被約な鎖である。
+実際、式\eqref{eq:stripchart}で $s=t=x=y=0$ と置いたイデアルは
+$(t,uv)$ で、列の最初では $u$、最後では $v$ をさらに加える。
+$t$ を使う段では $s,t$ を入れ替える。成分の一般の滑らかな点の上も同様である。
+式\eqref{eq:reldeg}と補題\ref{lem:chaintest}から $\OO_U,N$ で
+$r$ に対する判定ができる。$Y$ 上で豊富な $H$ を一つ選ぶと、
+$W\to\AAf^2$ では $\OO_Y,H^3$ の引き戻しで足りる。
+従って $\OO_U,N,p^*H^3,N\otimes p^*H^3$ が使える。
+線形な場合は定理\ref{th:geotest}と同じ射影公式を用いる。
+
+第二の場合は合成 $U\to\AAf^2$ を直接扱う。
+原点外のファイバーは楕円曲面のファイバーで、可約ならば節点環である。
+原点の上では $I_n$ の各節点に一本ずつ挿入した $I_{2n}$ となる。
+実際、局所列が $s,t$ の場合、初めのチャートで $x=y=0$ は
+$u=tv=0$、他方でも同様で、交点での重複はない。
+今度は傾きを異なる四の倍数として $N$ を作り、
+$N\otimes p^*H^e$ を用いる。例外曲線上では絶対値四以上である。
+他の成分では $e$ を十分大きくすれば次数四以上となる。
+可約ファイバーの成分の像は有限種類で、原点外の既約ファイバーでは
+$N$ の次数は零である。補題\ref{lem:chaintest}を用いればよい。
+\end{proof}

@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.51}
+\newcommand{\PaperVersion}{0.52}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -395,6 +395,26 @@ Hacking--Keating \cite[第3.4.8、6.1節]{HK} の区別路の変換を
 次数八ではその一次自己射への作用が四固定点で障害を与える。
 余接束への制限関手から変異を調べる \cite[第4節]{GL} との関係も述べる。
 
+二トーラスで表されない点も含め、定理\ref{th:pagetests}では
+$14-d$ 本の thimble からの射が全て全次元一であることだけで
+頁のミラーの点の層をシフトを除き特徴付ける。
+Bondal--Orlov \cite[命題4.2]{BOflop} の標準束の条件の代わりに、
+曲線上の有限個の次数を使う。
+定理\ref{th:pagestab}はこれらの thimble を保つ自己同値を決定する。
+特に、系\ref{cor:pageunique}、\ref{cor:pagegroup}では
+本稿の頁で安定化の同値を一意に比較できる。
+\cite[注意8.14]{GPS} の一般の積の選択独立性とは適用範囲が異なる。
+定理\ref{th:threepoints}では三様体の点の層を、
+非射影的な解消でも有限個の対象との射から判定する。
+重複度があればアフィン化のファイバーは曲面を含むため、
+特異な中間の空間への押し出しを先に調べる。
+定理\ref{th:geotest}はどの圏同値が解消の同型から来るかを判定する。
+系\ref{cor:fewtests}では、例外曲線ごとに次数の符号を変えてもよいことから、
+これらの検査に四つ、零ファイバーが被約な場合には二つの直線束で足りることを示す。
+定理\ref{th:pagelines}では、頁上の任意の直線束を、
+爆発の各段での例外列を巡回させて一本の thimble で実現する。
+これを使うと頁上の点の検査にも二本で足りる。
+
 第\ref{sec:proportional}節では $S,T$ を数値的に比例する豊富因子として、
 追加の二例とその有限被覆も含めて分類する。$\PP^3$ の二つの二次曲面と、
 \cite{EL} の三次曲面と平面では、同じ単調トーラスを完全かつ次数付きに
@@ -502,6 +522,9 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/toruscharts}
 \input{sections/chartflops}
 \input{sections/pagecharts}
+\input{sections/pagetests}
+\input{sections/threepoint}
+\input{sections/pagelines}
 \input{sections/proportional}
 \input{sections/realization}
 \input{sections/pagemono}
