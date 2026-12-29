@@ -1,0 +1,267 @@
+% !TeX root = ../pencil-actions.tex
+\section{被覆指標と停止付き円板の Euler 行列}\label{sec:character}
+
+\subsection{相対 thimble への作用}
+
+$T$ を固定して $S$ を動かす。$b=b_0$ とし、$b_\infty$ の外で
+鉛筆にアフィン座標 $q$ を取り直す。$u^h=q-b$ とし、
+$u=0$ を戻したものを $U_h$、その上の頁を $M$ と書く。
+正の被覆変換 $\sigma$ は $u$ を $e^{2\pi\sqrt{-1}/h}u$ に移す。
+全臨界値への区別路を $b$ から出し、切れ目から時計回りに $1,\ldots,l$ とする。
+出る偏角を $2\pi>\theta_1>\cdots>\theta_l>0$ としてよい。
+各路を初めの角が $\theta_i/h$ となるように持ち上げ、
+対応する相対 thimble の類を $e_i$ とする。
+$v_i=\partial e_i\in H_2(M;\ZZ)$ で向きを取り、次の上三角行列を定める。
+\begin{equation}\label{eq:seifert}
+     A_{ii}=1,\qquad A_{ij}=-v_i\cdot v_j\quad(i<j),\qquad
+     B(t)=A+tA^{\mathsf T}.
+\end{equation}
+$A$ は全臨界値を含む一停止円板の標準旗の Euler 行列である。
+実際、前から後ろへの射の Euler 数は頁の二球面の Euler 数に等しい
+\cite[命題9.3、定理11.7の証明]{DPXpage}。
+この同定を使わずに、式\eqref{eq:seifert}を交点から定義してもよい。
+
+\begin{theorem}\label{th:row}
+$R_h=\ZZ[t,t^{-1}]/(t^h-1)$ で $t$ を $\sigma$ として
+$H_3(U_h,M;\ZZ)=\bigoplus_i R_h e_i$ である。
+第 $i$ の臨界値への路に沿う正の小周回を $g_i$ とすれば、
+その作用は列ベクトルに対して
+\begin{equation}\label{eq:row}
+           g_i(t)=I-e_i\, B(t)_{i,*}
+\end{equation}
+である。従って
+\begin{equation}\label{eq:totalrow}
+      g_1(t)\cdots g_l(t)=-t A^{-1}A^{\mathsf T},\qquad
+                         \det B(t)=(1-t)^l .
+\end{equation}
+$\zeta^h=1,\ \zeta\ne1$ とする。被覆変換の $\zeta$ 固有部分では
+\begin{equation}\label{eq:unfill}
+ H_3(X^{(h)};\kk)_\zeta
+       \xrightarrow{\ \sim\ } H_3(U_h;\kk)_\zeta
+       \xrightarrow{\ \sim\ } H_3(U_h,M;\kk)_\zeta
+\end{equation}
+であり、射影 $E_\zeta=h^{-1}\sum_{k=0}^{h-1}\zeta^{-k}\sigma^k$ を用いた
+基底 $E_\zeta e_i$ で $g_i$ は $g_i(\zeta)$ になる。
+\end{theorem}
+
+\begin{proof}
+\proofstep{一つの路}
+$u$ 平面には各臨界値の持ち上げが $h$ 点ある。
+原点から出るように持ち上げた区別路を使えば、各点で一つの三次の
+thimble が付く。これで相対群の基底を得る。
+正の小周回は $\sigma$ と可換であり、対応する路の thimble は
+$\sigma$ で隣のものに移る。実際、対応する臨界値を $q_i$ とすれば
+$q_i-b$ の偏角が一周する。向きは $v_i$ が対蹠写像で負になるから
+\[
+                             g_i e_i=-t e_i
+\]
+である。これは式\eqref{eq:weighted}からも分かる。
+
+\proofstep{二本の路に制限する}
+$i<j$ とする。この二本を含む細い円板を、他の臨界値を含まないように取る。
+$b$ の近くでは角度の切れ目を印として残す。
+$b$ を円板の内部で動かせば、円板の上の相対群から全体への写像は
+移送と可換である。部分円板でも相対群の基底は二本の持ち上げである。
+従ってこの二本の間だけで計算してよい。
+
+向きを保つ円板座標で $b=0,\ q_i=-1,\ q_j=1$ とし、二本を線分にする。
+出る角度は順に $\pi,0$ とし、切れ目は $0$ の直後の時計回りの側に取る。
+この図での初めの持ち上げは、左端の偏角が $\pi/h$、
+右端が零である。座標を替えても、$b$ が動くときの被覆の同定には
+新たな被覆変換は入らない。実際、円板上の異なる二点 $(q,b)$ に対し
+新旧の差の比は、対角の周りの巻数が零である。
+二点の配置空間の基本群は対角の周りの一周で生成されるので、
+比には連続な $h$ 乗根がある。初期の持ち上げを角順に合わせればよい。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,>=stealth]
+\foreach \s/\x/\tag in {1/0/$g_i e_j$,-1/6.2/$g_j e_i$}{
+\begin{scope}[xshift=\x cm]
+  \node at (0,1.84) {\tag};
+  \begin{scope}[xscale=\s,yscale=\s]
+    \draw[gray!50] (-1,0) circle (1.04);
+    \draw[gray!55] (-1,0) circle (1.46);
+    \draw[gray,dashed] (-1,0)--(0,0);
+    \draw[very thick,black!70,->] (-1,0)--(-2.86,0);
+    \draw[blue!80!black,thick] (1,0)--(.46,0);
+    \draw[blue!80!black,thick,domain=0:360,samples=145,smooth,variable=\a]
+        plot ({-1+(1.46-.42*\a/360)*cos(\a)},{(1.46-.42*\a/360)*sin(\a)});
+    \draw[blue!80!black,thick] (.04,0)--(0,0);
+    \draw[blue!80!black,thick,->] (-.79,1.33)--(-1.04,1.36);
+    \fill[red!75!black] (-2.25,0) circle (2pt);
+    \fill (-1,0) circle (1.65pt);
+    \fill (1,0) circle (1.65pt);
+    \filldraw[fill=white] (0,0) circle (1.9pt);
+  \end{scope}
+  \node[below] at (-1,-.07) {$q_i$};
+  \node[below] at (1,-.07) {$q_j$};
+  \node[below] at (0,-.07) {$b$};
+\end{scope}}
+\end{tikzpicture}
+\caption{臨界値から $b$ へ向けて辿った、移送後の路。外向きの検査路との
+交点で、左は偏角 $\pi$、右は偏角 $2\pi$ となる。}
+\label{fig:drag}
+\end{figure}
+
+\proofstep{一回の交叉とシート}
+図\ref{fig:drag}の左では $-1$ を中心に半径 $1$ の円上で $b$ を正に回す。
+$b$ の少し外までは同じ回転をし、半径 $2$ に達する前に零まで
+単調に落とした底の同位を使う。
+これは二つの臨界値を固定する。正則部分では底の同位を束の接続で持ち上げ、
+臨界点近くでは二次式の回転を使える。
+特に右の臨界点の近くは恒等である。
+この移送により右の thimble の路を動かす。
+
+係数を測るため、各臨界値から外側の円周へ向かう逆向きの半直線の
+thimble を各シートで取る。これらは $M$ を避け、
+境界を底の外周上に持つ。相対サイクルとの交点数は良定義である。
+外周の少し内側に相対サイクルを押せばよい。
+元の基底との交点は同じ端点を持つ組だけにあり、
+局所二次式の二つの実半径方向が与える実三平面の横断交点一つである。
+したがって向きを合わせて双対基底になる。
+
+動いた右の路は右の検査路と元の端点だけで交わる。
+左の検査路とは半径が $1$ より大きい場所で一度だけ交わる。
+右端から辿ると、動いた路はこの交点までは上半平面を通るから、
+交点の偏角は $\pi$ である。従ってこのとき交わる左の検査路は
+最初の持ち上げだけであり、他の $\sigma^k$ 平行移動の係数はない。
+$j$ を回すときには図の右のように左端から下半平面を経るため、
+交点での偏角は $2\pi$ であり、今度は $t e_j$ の係数だけが現れる。
+
+残る整数係数は $M$ 上の境界を取れば決まる。
+$v_j$ は $v_j+(v_i\cdot v_j)v_i$ に移り、
+$v_i$ は無限位数だから、前者の係数は $v_i\cdot v_j$ である。
+逆の場合も同様である。従って
+\[
+          g_i e_j=e_j+(v_i\cdot v_j)e_i,\qquad
+          g_j e_i=e_i+t(v_i\cdot v_j)e_j .
+\]
+この議論では $v_i,v_j$ の一次独立性は不要である。
+
+\proofstep{積と開制限}
+$y=g_1(t)\cdots g_l(t)x$ では、右から順に第 $i$ 行を変更するため
+\[
+             y_i+\sum_{j>i} A_{ij}y_j
+                     =-t\Big(x_i+\sum_{j<i} A_{ji}x_j\Big).
+\]
+従って $Ay=-t A^{\mathsf T}x$ である。
+$C=-A^{-1}A^{\mathsf T}$ とおく。
+$t=1$ のとき、境界写像 $e_i\mapsto v_i$ は各変換を反射に移す。
+反射の全積は絶対ホモロジー上で恒等だから、
+$\im(C-I)$ はこの境界写像の核に入る。
+一方、$A+A^{\mathsf T}$ は負の交点行列だから核上で零である。
+$C-I=-A^{-1}(A+A^{\mathsf T})$ より $(C-I)^2=0$ である。
+ゆえに $\det B(t)=\det(I-tC)=(1-t)^l$ となる。
+
+式\eqref{eq:unfill}の第一の同型は Thom 完全列、
+第二の同型は対の完全列による。
+$M$ 上の作用と法線の向きへの作用が自明だから、
+$\zeta\ne1$ ではどちらも端の項が消える。
+\end{proof}
+
+\subsection{二つの自由群の表現の核}
+
+$\FF_2=\langle a,b\rangle$ とし、$D_n$ を $a^n,b^n$ の正規閉包とする。
+$D_\infty=1$ とおく。$n\ge2$ で $\FF_2/D_n$ は
+二つの位数 $n$ の巡回群の自由積である。
+\[
+        n(\zeta)=
+          \begin{cases}
+           \operatorname{ord}(-\zeta) & \zeta\ne-1,\\
+           \infty & \zeta=-1
+          \end{cases}
+\]
+と定める。特に $n(1)=2$ である。
+
+\begin{theorem}\label{th:kernel}
+定理\ref{th:free}の直積の $H_3(X^{(h)};\kk)_\zeta$ 上の作用の核は、
+全ての $\zeta^h=1$ について
+\begin{equation}\label{eq:kernel}
+                         D_{n(\zeta)}\times D_{n(\zeta)}
+\end{equation}
+である。特に全整数ホモロジー上の核は奇数次なら
+$D_{2h}\times D_{2h}$、偶数次なら自明である。
+\end{theorem}
+\begin{proof}
+\proofstep{上からの関係式}
+$\zeta\ne1,-1$ なら、式\eqref{eq:row}は
+$(g_i-I)(g_i+\zeta I)=0$ を満たすので
+$g_i^{n(\zeta)}=I$ である。反対の端では $\zeta$ が逆数になるが
+$n(\zeta)$ は変わらない。$\zeta=1$ の固有部分には被覆の移送により
+$h=1$ の表現が入っており、それで尽くされる。
+定理\ref{th:parity}から小周回の二乗は恒等である。
+従って式\eqref{eq:kernel}の部分群は核に入る。
+
+\proofstep{各端での二次元表現}
+一方の端の二点を含む円板を用い、二本の路に
+$v_1\cdot v_2=-2$ となる向きを付ける。
+$\zeta\ne1$ では式\eqref{eq:unfill}により、
+この部分円板の $\zeta$ 固有部分は全体に単射で入る。
+実際、二本の相対 thimble の持ち上げは全基底の一部に延びる。
+ここに反対の群は自明に作用する。
+反対の端を動かす円板はこの部分円板と交わらず、
+後者の上での被覆はパラメータの円板全体に延びるからである。
+$\zeta=1$ では、元の頁の二球面の類を法円と掛けたものを使う。
+$M$ はアフィン曲面であり、$U_1$ はアフィン三様体である。
+従って $H_4(U_1)=0$ であり、Thom 完全列で
+$H_2(M)\to H_3(X)$ は単射となる。
+$v_1,v_2$ は独立である。実際、二つは負定値商で一致し、
+その差は補題\ref{lem:twopairs}で零でない。
+従って法円の上の二反射で二次元部分表現が得られる。
+この場合も他方の群は自明に作用する。
+
+どの場合にも、選んだ端の二生成元の行列は
+\begin{equation}\label{eq:plane}
+     R_1=\begin{pmatrix}-\zeta&-2\\0&1\end{pmatrix},
+       \qquad R_2=\begin{pmatrix}1&0\\-2\zeta&-\zeta\end{pmatrix}
+\end{equation}
+である。反対の端を選んだときは逆の被覆指標を使う。
+
+\proofstep{絶対値二による分離}
+$n=n(\zeta)<\infty$ なら、円分体の埋め込みを取り直して
+$-\zeta=\exp(2\pi\sqrt{-1}/n)$ とできる。
+これは行列の間の関係を変えない。
+それぞれの行列の $n$ で割り切れない $k$ 乗において、
+非零な非対角成分の絶対値は
+\[
+                     2\,\frac{|\sin(k\pi/n)|}{\sin(\pi/n)}\ \ge 2
+\]
+となる。$n=\infty$ では非零冪について $2|k|$ である。
+対角成分はいずれも絶対値一である。
+従って第一のこのような冪は $|x|<|y|$ を $|x|>|y|$ に送り、
+第二の冪は逆向きに送る。これで二巡回群の自由積が忠実に作用する。
+例えば交互に現れる被約語で、最初と最後の因子が異なるときは、
+その語を最初の因子の零でない元で共役して両端を揃えられる
+（その巡回群の位数が三以上のとき）。
+位数二の場合には
+\[
+                      R_1R_2=\zeta\begin{pmatrix}3&2\\-2&-1\end{pmatrix}
+\]
+が射影的にも無限位数であることを使う。
+二つの端の部分表現をそれぞれ使えば、式\eqref{eq:kernel}の逆包含が従う。
+
+\proofstep{整数係数}
+奇数 $h$ では原始 $h$ 乗根を使うと $n(\zeta)=2h$ であり、
+この一つの成分で直積の商を検出する。
+定理\ref{th:parity}により整数ホモロジーの全次数に
+$D_{2h}\times D_{2h}$ が自明に作用するので核はこれに等しい。
+偶数 $h$ では $\zeta=-1$ を使えばよい。
+\end{proof}
+
+\begin{corollary}\label{cor:odd}
+奇数の被覆次数だけを使っても、定理\ref{th:free}の直積の任意の非自明な元は、
+十分大きい全ての次数の三次ホモロジーで検出される。
+一方、奇数の各 $h$ を固定すると、
+整数ホモロジーを固定する部分群は可算無限階数の自由群二つの直積である。
+\end{corollary}
+\begin{proof}
+各因子の語を $a,b$ の交互の冪で既約に書き、$2h$ を全ての指数の
+絶対値より大きくすれば、二巡回群の自由積でも非空の被約語は非空のままである。
+$D_{2h}$ は二円のブーケの対応する被覆グラフの基本群である。
+これは二巡回群の自由積の有向 Cayley グラフで、逆向きの有向辺も
+ラベルが同じ正の生成元なら別の辺として数える。
+第一生成元による長さ $2h$ の円が、その巡回部分群の左剰余類ごとに
+互いに素に現れる。剰余類は無限にあり、グラフには二胞体がない。
+従って一次ホモロジーの階数は可算無限であり、結論を得る。
+\end{proof}

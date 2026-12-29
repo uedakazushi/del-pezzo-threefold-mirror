@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.95　研究中
+2026-12-29 / v0.96　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.50](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -85,7 +85,11 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 ## 鉛筆の作用と三トーラス
 
-[鉛筆の作用稿 v0.1](papers/pencil-actions.tex) の定理 1.1 は、全九型と全ての巻数の巡回被覆で、二つの自由群の直積 $\mathrm F_2\times\mathrm F_2$ を完備化のシンプレクティック写像類群と wrapped 深谷圏のシフトを除いた自己同値群に埋め込む証明案である。[二つの端の積](papers/sections/paends.tex) と [消滅球面の二組](papers/sections/pafree.tex) には三様体の HMS を使わない。[定理 4.1](papers/sections/paparity.tex) では同じ四つの小周回について、被覆次数 $h$ が奇数なら各生成元の整数ホモロジーへの作用の位数は $2h$、偶数なら有理三次ホモロジーへの表現は忠実である。コンパクト台の写像類は主張しない。
+[鉛筆の作用稿 v0.2](papers/pencil-actions.tex) の定理 1.1 は、全九型と全ての巻数の巡回被覆で、二つの自由群の直積 $\mathrm F_2\times\mathrm F_2$ を完備化のシンプレクティック写像類群と wrapped 深谷圏のシフトを除いた自己同値群に埋め込む証明案である。[二つの端の積](papers/sections/paends.tex) と [消滅球面の二組](papers/sections/pafree.tex) には三様体の HMS を使わない。[定理 4.1](papers/sections/paparity.tex) では同じ四つの小周回について、被覆次数 $h$ が奇数なら各生成元の整数ホモロジーへの作用の位数は $2h$、偶数なら有理三次ホモロジーへの表現は忠実である。コンパクト台の写像類は主張しない。
+
+[定理 5.1、5.2](papers/sections/pacharacter.tex) では、停止付き円板の Euler 行列 $A$ と被覆変換 $t$ を使い、各作用を $I-e_i(A+tA^{\mathsf T})_{i,*}$ で記述する。奇数次では上の直積の作用の核は各生成元の $2h$ 乗で正規生成される。[定理 6.3](papers/sections/pazariski.tex) では一方の端を動かす全ての小周回を取り、自明な被覆指標を除いた実 Zariski 閉包の単位成分を求める。$l$ を臨界点数とすると、$-1$ 固有部分には $\operatorname{Sp}_l(\mathbb R)$、残る逆数対ごとに $\operatorname{SU}(l/2,l/2)$ が現れ、これらの直積となる。
+
+[定理 7.1](papers/sections/pakgroup.tex) は、直和因子を加える前の wrapped 深谷圏の $K_0$ でも同じ核と単位成分を与える。以上に三様体の HMS は使わない。**系 7.2** は HMS と K 理論稿のもとで、ミラーの完全複体の圏に中心を固定する自己同値を与える。
 
 [定理 1.2](papers/sections/patori.tex) は主稿の HMS とチャートの同定を使う。一方が単項式である任意の対を固定して、二枚の補集合で Hamilton 同位でなく、一枚を戻すと Hamilton 同位となる閉完全三トーラスを無限個得る。一般の指標での対象は同型でも、ある指標で球面捻りにより点の層の台が曲線に広がる。
 

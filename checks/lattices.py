@@ -222,6 +222,21 @@ def check_axes(Q, V, A, inv, K, piv, free, tubes, h):
     assert quotient*corrected == h*quotient*boundary_lift*tubes
 
 
+def resolution_basis(Q, h=1):
+    """Component weights, blowup order, length map, and Euler form."""
+    n = Q.rows
+    v, = Q.nullspace()
+    delta = v/min(v)
+    assert integral(delta)
+    order = [j for j, m in enumerate(delta) for _ in range(int(m))]
+    cols = [eye(n)[:, j].col_join(Matrix([e])) for j in order for e in (0, 1)]
+    V = Matrix.hstack(*(cols*h))
+    B = -V[:-1, :].T*Q*V[:-1, :]
+    A = Matrix(B.rows, B.cols, lambda i, j: B[i,j] if i < j else int(i == j))
+    assert A+A.T == B
+    return delta, order, V, A
+
+
 def check_disk(d, rho, h, N):
     """The ordered resolution pairs give a basis of the same disk lattice.
 
@@ -230,16 +245,9 @@ def check_disk(d, rho, h, N):
     """
     Q, _ = intersections(d, rho)
     n = Q.rows
-    v, = Q.nullspace()
-    delta = v/min(v)
-    assert integral(delta)
-    order = [j for j, m in enumerate(delta) for _ in range(int(m))]
-    cols = [eye(n)[:, j].col_join(Matrix([e])) for j in order for e in (0, 1)]
-    V = Matrix.hstack(*(cols*h))
+    delta, order, V, A = resolution_basis(Q, h)
     assert V.cols == N*h
-    B = -V[:-1, :].T*Q*V[:-1, :]
-    A = Matrix(B.rows, B.cols, lambda i, j: B[i,j] if i < j else int(i == j))
-    assert A+A.T == B
+    B = A+A.T
     block = zeros(n+1)
     block[:n, n], block[n, :n] = h*delta, -h*delta.T
     inv = A.inv()

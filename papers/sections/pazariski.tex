@@ -1,0 +1,229 @@
+% !TeX root = ../pencil-actions.tex
+\section{一方の端の全モノドロミー}\label{sec:zariski}
+
+ここでは一方を固定し、他方の正則値を全ての臨界値の周りで動かす。
+第\ref{sec:free}節で選んだ二つの小周回を含む全ての小周回を使う。
+アフィン座標 $q$ と $u^h=q-b$ を固定し、
+その全ての小周回の作用を $\Gamma$ とする。
+
+\subsection{中間畳み込みとの比較}
+
+\begin{proposition}\label{prop:mc}
+$V=H_2(M;\kk)$ 上の反射列 $r_i(x)=x+(x\cdot v_i)v_i$ に対し、
+$\zeta\ne1,\ \zeta^h=1$ とする。
+区別路を \cite[定義2.1]{DRp} と逆の添字順に合わせると、
+$H_3(X^{(h)};\kk)_\zeta$ 上の表現は、この列のパラメータ $\zeta$ による
+乗法的な中間畳み込みである。
+\end{proposition}
+\begin{proof}
+同文献の $V^l$ の上の定義で、順序をこちらに合わせる。
+第 $i$ の作用は第 $i$ 成分だけを
+\[
+      \zeta r_i x_i
+          +\zeta\sum_{j<i}(r_j-I)x_j+\sum_{j>i}(r_j-I)x_j
+\]
+に変える。まず $\bigoplus_i\ker(r_i-I)$ を割る。
+写像 $x_i\mapsto x_i\cdot v_i$ はこの商の第 $i$ 成分を $\kk$ に同定し、
+作用はちょうど式\eqref{eq:row}になる。
+もう一つ割るべき部分は各作用の共通の固定空間である。
+その像は $\ker B(\zeta)$ に含まれ、式\eqref{eq:totalrow}から零である。
+従って商はこれで尽くされる。
+\end{proof}
+
+一般の局所系については \cite[定理4.4]{DRmc} が中間畳み込みを
+Kummer 局所系を用いて実現する。ここでは相対 thimble と実際の被覆を
+使ったので、$\zeta=1$ を含む整数群環上の行列も得ている。
+$\zeta=1$ では式\eqref{eq:unfill}を使えない。
+
+\subsection{非自明な指標の交点形式}
+
+$\zeta\ne1$ に対して式\eqref{eq:unfill}で $E_\zeta e_i$ に対応する
+絶対類を $a_i(\zeta)$ と書く。
+
+\begin{proposition}\label{prop:herm}
+$X^{(h)}$ の三次の交点形式を双線形に延長すると
+\begin{equation}\label{eq:pairing}
+   \left(\overline{a_i(\zeta)}\cdot a_j(\zeta)\right)_{ij}
+                   =\frac{A+\zeta A^{\mathsf T}}{h(1-\zeta)} .
+\end{equation}
+従ってこの成分の交点形式は非退化であり、
+$\sqrt{-1}$ 倍して得る Hermite 形式の符号数は $(l/2,l/2)$ である。
+\end{proposition}
+\begin{proof}
+\proofstep{交点グラフ}
+$v_i\cdot v_j\ne0$ のときに辺で結ぶ $l$ 頂点のグラフは連結である。
+使うのは \cite[表1、定理11.11の証明の上段]{DPXpage} の
+位相的な部分である。すなわち $S$ での $v_i$ の像は
+\[
+                   \Xi=\ker(H_2(S;\ZZ)\to H_2(Z;\ZZ))
+\]
+を整数上で生成する。実際、$U_1$ は $M$ に thimble を付けたものであり、
+$H_2(U_1)\to H_2(Z)$ は $H_1(T)=0$ から単射である。
+$\Xi$ は $[E]$ に直交するので $M$ から持ち上がる。
+$\Xi$ は次数順に $E_8,E_7,E_6,D_5,A_4,A_2,A_1,A_1,A_1$ の負の根格子である。
+いずれも既約であり、グラフが二つ以上に分かれれば
+互いに直交する非零の格子の直和になる。
+実際、長さの二乗が二の元は偶格子の直交直和の一因子にしか属さないため、
+単純根の連結性に反する。
+
+\proofstep{不変な形式の一意性}
+行を $b_i=B(\zeta)_{i,*}$ と書く。
+式\eqref{eq:totalrow}によりこれらの行は双対空間の基底をなす。
+非零の不変部分空間を取ると、ある $g_i-I$ を施して $e_i$ が得られ、
+グラフの連結性で全基底が得られる。従って表現は既約である。
+$B=B(\zeta)$ とすれば $B^*=\zeta^{-1}B$、
+$Be_i=\zeta b_i^*$、$b_i e_i=1+\zeta$ だから、
+$(I-e_i b_i)^*B(I-e_i b_i)=B$ である。
+Schur の補題により左辺の交点行列は $B$ のスカラー倍である。
+
+\proofstep{二本の整合路}
+そのスカラーを決める。交点は $U_h$ に移しても変わらない。
+$M$ において境界が同じ二つの thimble を貼り、
+$m_i$ を $e_i-t e_i$ に対応する $U_h$ の三次類とする。
+$H_3(M)=0$ により持ち上げは一意である。
+底では $i$ 番の最初の臨界点から原点を通り、隣の持ち上げへ向かう。
+原点の小円板で正則な積にし、二本の半径を直線分でつなぎ直せる。
+向きは臨界点から原点へ向かう道に続いて $v_i$ の向きを取る。
+こうすれば最初の thimble の境界は $v_i$ となる。
+
+$i<j$ で $v_i\cdot v_j\ne0$ を取る。
+円上で $j$ の端点、$i$ の端点、それらを一つずつ進めた端点の順になる。
+従って $m_i$ の路に対し $m_j$ の路は負に一回、
+$\sigma m_j$ の路は正に一回交わり、他は交わらない。
+$h=2$ では二番目の路は一番目の逆向きである。
+底の交点符号に頁の交点数を掛けると
+\[
+          m_i\cdot m_j=A_{ij},\qquad
+          m_i\cdot\sigma m_j=-A_{ij}
+\]
+を得る。頁が実四次元で、二球面の次元も偶数だから
+積の順序の交換による追加符号はない。よって
+\[
+    \overline{E_\zeta m_i}\cdot E_\zeta m_j
+         =m_i\cdot E_\zeta m_j=h^{-1}(1-\zeta^{-1})A_{ij}.
+\]
+$E_\zeta m_i=(1-\zeta)a_i(\zeta)$ と比較して式\eqref{eq:pairing}を得る。
+
+最後に、$\zeta$ を単位円から $1$ を除いた弧上で連続に動かす。
+右辺の $\sqrt{-1}$ 倍は全域で非退化 Hermite 行列である。
+$\zeta=-1$ のとき実交代行列の $\sqrt{-1}$ 倍であり、
+正と負の固有値が対になる。従って全域で符号数は等しい。
+\end{proof}
+
+\subsection{同時の Zariski 閉包}
+
+$h\ge2$ とする。$I_h$ を $\zeta^h=1,\ \zeta\ne\pm1$ の逆数による対から
+一つずつ選んだ集合とする。実ホモロジーから自明な固有部分を除いた空間を
+$H_{\ne1}$ と書く。$\operatorname{Sp}_l$ の添字は標準表現の次元である。
+
+\begin{theorem}\label{th:dense}
+$\Gamma$ の $H_{\ne1}$ 上の実 Zariski 閉包の単位成分は
+\begin{equation}\label{eq:density}
+      \left\{\begin{array}{ll}
+          \operatorname{Sp}_l(\RR) & 2\mid h,\\
+          1 & 2\nmid h
+        \end{array}\right\}
+         \ \times\prod_{\zeta\in I_h}\operatorname{SU}(l/2,l/2)
+\end{equation}
+である。最初の因子は存在するとき $-1$ 固有部分に、
+各特殊ユニタリ群は式\eqref{eq:pairing}で与えた形式に関して作用する。
+成分群は $( -\zeta )_{\zeta\in I_h}$ で生成される有限巡回群である。
+\end{theorem}
+
+\begin{proof}
+\proofstep{上界}
+被覆変換と交点形式が保存されるため、単位成分は
+実シンプレクティック群とユニタリ群の積に入る。
+各 $g_i$ は $\zeta$ 成分で行列式 $-\zeta$ を持つ。
+従って単位成分では特殊ユニタリ群に入る。
+
+\proofstep{$-1$ 固有部分}
+$B=B(-1)$ は非退化交代行列である。
+各 $g_i$ は $I-e_i b_i$、$b_i=B_{i,*}$ であり、
+$(e_i b_i)^2=0$ となる。任意の整数冪を取って Zariski 閉包に移ると、
+Lie 代数に $e_i b_i$ が入る。
+グラフの辺ではこれら二元の交換子により
+$e_i b_j+e_j b_i$ も得られる。実際、
+\[
+       [e_i b_i,e_j b_j]=B_{ij}(e_i b_j+e_j b_i).
+\]
+更に最短路の末尾を $j,k$ として
+\[
+ [e_i b_j+e_j b_i,e_k b_k]
+  =B_{jk}(e_i b_k+e_k b_i)+B_{ik}(e_j b_k+e_k b_j)
+\]
+を使えば、全ての対でこれらの元が入る。
+非退化交代形式による同定で対称二次テンソル全体になるため、
+この射影の Lie 代数は $\mathfrak{sp}_l$ である。
+
+\proofstep{他の一つの固有部分}
+$\zeta\ne\pm1$ を固定し、この成分への像の複素 Zariski 閉包の
+Lie 代数を $\mathfrak g\subseteq\mathfrak{sl}_l(\kk)$ とする。
+$\mathfrak g\ne0$ である。
+実際、補題\ref{lem:twopairs}の一対で式\eqref{eq:plane}の二行列の積は
+スカラーと非自明なユニポテントの積である。
+区別路の変更は同じ基点の全ての小周回が生成する群を変えない。
+従ってこの成分への像は無限である。
+
+$\alpha=-\zeta,\ P_i=e_i b_i/(1+\zeta)$ とすると
+$P_i^2=P_i$、$g_i=I+(\alpha-1)P_i$ である。
+$\mathfrak g$ は $\operatorname{Ad}(g_i)$ で不変であり、
+\[
+             \operatorname{ad}(P_i)
+               =\frac{\operatorname{Ad}(g_i)-\operatorname{Ad}(g_i^{-1})}
+                            {\alpha-\alpha^{-1}}
+\]
+でも不変である。この式は $P_i$ の像と核に関する四ブロックで直ちに分かる。
+
+$P_i$ が生成する Lie 代数は $\mathfrak{gl}_l(\kk)$ である。
+実際、$[P_i,P_j]$ と
+\[
+        [P_i,[P_i,P_j]]=P_iP_j+P_jP_i-2P_iP_jP_i
+\]
+を使い、$P_iP_jP_i$ が $P_i$ の定数倍であることから
+$P_iP_j$ を得る。従って辺の両向きに
+$E_{ij}'=e_i b_j/(1+\zeta)$ を得る。
+$[E_{ij}',E_{jk}']$ は $E_{ik}'$ と $P_j$ の定数倍の和であり、
+連結性から全ての $E_{ik}'$ を得る。$B(\zeta)$ が可逆だから
+これらは全行列を張る。
+従って $\mathfrak g$ は全行列 Lie 代数の非零イデアルであり、
+トレース零だから $\mathfrak{sl}_l(\kk)$ に等しい。
+実形では既に特殊ユニタリ群に入っており、
+その複素化の次元に達しているので射影は全体となる。
+
+\proofstep{異なる指標間の独立性}
+単位成分の Lie 代数を複素化する。既に各単純因子への射影は全射である。
+このような部分 Lie 代数は、単純因子のいくつかを同型のグラフで
+まとめた直和になる。実際、可解根基の各射影は可解イデアルだから零であり、
+残る単純イデアルは各因子へ零または同型で移る。
+各因子へ非零に移るイデアルは、異なるイデアルが可換なことから一つだけである。
+
+$l\ge4$ なので、$\mathfrak{sp}_l$ と $\mathfrak{sl}_l$ は次元が異なる。
+異なる $\zeta,\eta\in I_h$ の二因子が同じイデアルで結ばれたとする。
+単位成分は正規なので、全体の各元の随伴作用がこのグラフを保つ。
+従って一つの $g_i$ の両随伴作用は同じ固有値を持つ。
+$\zeta$ 成分の $1$ 以外の固有値は $-\zeta,-\zeta^{-1}$ である。
+$\eta$ と比較すれば $I_h$ の選び方に反する。
+よって Lie 代数は全ての因子の直和である。
+式\eqref{eq:density}の各群は連結なので単位成分が定まる。
+全群のこの積による商は行列式で検出され、初めの計算が成分群を与える。
+\end{proof}
+
+\begin{corollary}\label{cor:kernelgrow}
+$h\ge2$ とする。被覆前の全整数ホモロジーに自明に作用する
+一方の端の小周回の語だけでも、$H_{\ne1}$ 上の実 Zariski 閉包は
+式\eqref{eq:density}の群を含む。
+\end{corollary}
+\begin{proof}
+それらの語は正規部分群をなし、全ての小周回の二乗を含む。
+$-1$ 固有部分ではこれらの二乗は非自明なユニポテントである。
+他の各指標では一つの二乗が射影的に非自明である。
+各単純 Lie 代数因子に対し対応する正規部分群の閉包の射影が
+零次元なら、連結群はその有限群を共役で固定するはずである。
+自然表現上の可換子はスカラーだけなので矛盾する。
+従って正規部分群の閉包の Lie 代数は全単純因子への射影が非零な
+イデアルであり、全体に等しい。
+\end{proof}
+
+ここで使ったのは実 Zariski 閉包である。
+通常の位相での稠密性も、整数点の群での有限指数性もこの結論からは従わない。
