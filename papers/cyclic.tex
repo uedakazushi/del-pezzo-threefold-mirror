@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.3}
+\newcommand{\PaperVersion}{0.4}
 \newcommand{\HHm}{\mathrm{HC}^-}
 \newcommand{\HP}{\mathrm{HP}}
 \newcommand{\BB}{\mathsf B}
@@ -40,6 +40,9 @@ Hochschild ホモロジーからのスペクトル系列の全ての微分を計
 Connes 作用素の像を消すことである。
 また、負の周期作用の錐から固有対象と全体の Hochschild コホモロジーを比較し、
 非自明な被覆で一枚を戻す部分領域への閉弦の移送を求める。
+最後に二形式による重みを用いて、三形式の Getzler 接続と定数軌道を比較する。
+この比較と形式変形のミラー同値を使うと、
+次数七の二重被覆でのみ semi-dilation の次数が真に小さくなる。
 \end{abstract}
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -193,8 +196,30 @@ $t=0$ での最初の $h-1$ 係数による判定に帰着する
 混合複体だけの計算に含まれない。
 第\ref{sec:cycgm}節では \cite[定理1.4、系12.4]{DPDefcyc} の形式変形に対して
 体積形式の Getzler 接続の値を求める。
-これを定数軌道と比較する式\eqref{eq:cycGMcondition}のもとでは、
-次数七で $h>1$ のとき $\mathrm{SD}=1$ は $h=2$ と同値になる。
+第\ref{sec:cycinc}節では、二形式で重み付けした開閉写像を使い
+式\eqref{eq:cycGMcondition}を示す。この比較を含む帰結を述べる。
+
+\begin{theorem}\label{th:cycsemiintro}
+定理\ref{th:dilation}の入力を用い、さらに次数七で $h>1$ では
+定理\ref{th:cycVintro}の入力および
+\cite[定理1.2--1.4、系12.4]{DPDefcyc} の変形と三形式の規格化を用いる。
+このとき
+\[
+ \mathrm{SD}(X^{(h)})=\infty,\qquad
+ \mathrm{SD}(X_{1,h})=
+ \begin{cases}
+       1 & (d,h)=(7,2),\\
+       D(X_{1,h}) &\text{それ以外}.
+ \end{cases}
+\]
+\end{theorem}
+$\mathrm{SD}$ は式\eqref{eq:truncation}で単位に定数軌道からの
+$u$ の負冪の項を加えてよいとした最小次数である。
+ミラー同値およびその変形への依存に加え、
+第\ref{sec:cycinc}節の開閉写像の比較も本稿の証明案に属する。
+この部分では Pomerleano--Seidel \cite[第5.3f、6.3節]{QFL} の
+内部入力を持つ領域の分解を用いる。
+同文献の Maurer--Cartan 変形を二形式の変形と仮定で同定することはしない。
 
 \input{sections/cycmodel}
 \input{sections/cycformal}
@@ -204,6 +229,7 @@ $t=0$ での最初の $h-1$ 係数による判定に帰着する
 \input{sections/cycresidue}
 \input{sections/cyctransfer}
 \input{sections/cycconnection}
+\input{sections/cycincidence}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

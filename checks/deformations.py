@@ -169,3 +169,27 @@ assert sp.cancel(p7 - 2*(t+15)/(10-7*t)**2) == 0
 assert [p7.diff(t,i).subs(t,0)/sp.factorial(i) for i in range(3)] == [
     sp.Rational(3,10), sp.Rational(11,25), sp.Rational(469,1000)]
 print("Degree seven: derivative of the volume form, checked at finite s and infinity; jets 3/10, 11/25.")
+
+# A single incidence on the angle-decorated cylinder (cyclic.tex, Section 10).
+# In parameter order (theta,tau), the two edges of the type B triangle
+# run in opposite theta directions. The third edge is a full turn.
+triangle = [(0, 0), (1, 1), (0, 1)]
+assert sp.Matrix([[1, *x] for x in triangle]).det() == 1
+edges = list(zip(triangle, triangle[1:] + triangle[:1]))
+assert [b[0]-a[0] for a, b in edges] == [1, -1, 0]
+assert edges[-1] == ((0, 1), (0, 0))
+# (outward normal, height, angular position) in (tau, ell, theta) order.
+assert sp.Matrix([[0, 0, 1], [0, 1, 0], [-1, 0, 0]]).det() == 1
+S, T, rho, zeta = sp.symbols("S T rho zeta", real=True)
+for anchor in [zeta, 1]:
+    inverse = sp.Matrix([rho*S, anchor + rho*T])
+    assert inverse.jacobian([S, T]).det() == rho**2
+    assert sp.cancel((inverse[1] - anchor)/rho - T) == 0
+assert sp.Matrix([rho*S, -rho*T]).jacobian([S, T]).det() == -rho**2
+for order in range(2, 40):
+    jet = (2*(t+15) * sum((i+1)*(7*t)**i / sp.Integer(10)**(i+2)
+                          for i in range(order-1)))
+    res = sp.rem(jet, t**(order-1), t)
+    assert sp.rem(res*(10-7*t)**2 - 2*(t+15), t**(order-1), t) == 0
+    assert (sp.degree(res, t) == 0) == (order == 2)
+print("Incidence coordinates and degree-seven residues at cover orders 2 through 39 checked.")
