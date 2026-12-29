@@ -1,8 +1,8 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.88　研究中
+2026-12-29 / v0.89　研究中
 
-[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.45](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
+[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.46](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
 滑らかな複素射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、$-K_Z\sim 2H$ とする。$S,T\in\lvert H\rvert$ を互いに横断的な滑らかな二元とする。$S\cap T$ は楕円曲線で、$X=Z\setminus(S\cup T)$ はアフィンな対数 Calabi–Yau 三様体である。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の例を、半反標準系の鉛筆から一様に扱う。
 
@@ -73,6 +73,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 - **閉三様体との比較**　[二座標の和と量子周期](papers/sections/potential.tex) では同じミラーを既存の Laurent 多項式と比較する。[K3 ファイバー](papers/sections/lattice.tex) では楕円曲面の二重被覆により、Picard 格子とモノドロミーの固定格子の違いを求めた。
 - **二つの生成元の同定**　[対数 PSS と完全トーラス](papers/sections/normalization.tex) で、各面の単位元の像を $x,\varepsilon_d y$ に合わせる証明案を記した。$\varepsilon_d$ は次数 4 以下で $1$、それ以外で $-1$。完全かつ次数付きの任意の三トーラスの円板ポテンシャルを、対数体積形式を符号まで保つ双有理変換によって上の Laurent 多項式に移す。原始部分に対する積の作用を [直線の二点不変量](papers/sections/lines.tex) からも直接求めた。
 - **トーラスチャートの分類**　[ミラーのチャート](papers/sections/toruscharts.tex) は有理楕円曲面の開トーラスと Laurent 多項式の分解で記述できる。変異での連結性と双対多面体の格子点数を得た。圏同値と円板の比較を使うと、上記トーラスのポテンシャルも同じ変異類に属し、その非零項の指数は一次ホモロジー全体を生成する。次数 8 では、この二切断で得るチャートに現れないトーリック特殊化もある。
+- **正則な頁と点の層**　[主稿の定理 35.11 と系 35.15](papers/sections/pagecharts.tex) では、正則な頁と $Y$ の同値を一つ選び、$Y$ の全トーラスチャートを二トーラス上の局所系で同時に実現する証明案を与えた。閉点の層を一つの閉埋め込みと局所系で表せるのは、次数 8 の符号対合の四固定点を除く全ての点である。必要な階数は点の次数に等しい。三次元の各解消での同時実現は別の問題である。
 - **完全トーラスの構成**　[成分の選択と円板](papers/sections/realization.tex) で、標準の Laurent 多項式の順序付き分解を九型で計 53 通り、追加の二型で計 6 通り実現する証明案を記した。特異値の内外の選択、最大値原理、量子周期を用いる。HMS の証明案には依存しない。この数は同位類の数を表さない。
 - **同じポテンシャルを持つ無限列**　[基底の円の捻り](papers/sections/twisting.tex) で、九型と三次元二次曲面のそれぞれに、二つのポテンシャルがともに同じ完全トーラスの列を構成した。補集合内ではラグランジュ同位、一成分を戻すと Hamilton 同位である。補集合の圏で局所系の族を比較し、弧の上の対象との Floer 階数 $4(2n+1)$ から補集合内の Hamilton 同位類を区別する証明案を与えた。HMS の証明案を使わない。
 - **元の三次型との関係**　[比例する二成分](papers/sections/proportional.tex) まで広げると $\mathbb P^3$ の三次曲面と平面、三次元二次曲面の二次切断と超平面が加わる。連結有限被覆も含めて分類し、ミラーのチャートを二つの付値で記述した。二次曲面二枚では完全かつ次数付きにならない Pascaleff–Tonkonog のトーラスは三次曲面と平面では実現できる。

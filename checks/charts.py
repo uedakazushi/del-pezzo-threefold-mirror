@@ -11,6 +11,7 @@ import sympy as sp
 from sympy.matrices.normalforms import hermite_normal_form
 
 from fibres import OTHERS, intersections
+from ktheory import boundary
 from numerics import table
 from pencils import x, y
 from periods import torus
@@ -67,8 +68,63 @@ def potential_splits(p):
                [(a+shift[0], b+shift[1], -1) for a, b in lower.monoms()])
 
 
+def check_page(d, p):
+    """Test the substitutions at all horizontal boundary curves on the page."""
+    rays = boundary(p)
+    assert sum(q for q, m in rays.values()) == 12-d
+    u = sp.Symbol('u')
+
+    def laurent(f):
+        num, den = sp.fraction(sp.cancel(f))
+        assert len(sp.Poly(den, x, y).terms()) == 1
+        return sp.Poly(num, x, y).as_expr()/den
+
+    count = 0
+    for (a, b), (q, m) in sorted(rays.items()):
+        # v=(a,b) is the valuation of the boundary divisor to be blown up.
+        # Complete it to a basis (v,w), with w another active ray if needed.
+        choices = [(c, e) for c, e in sorted(rays) if abs(a*e-b*c) == 1]
+        if not choices:
+            assert d == 8
+            choices = [(1, 0)]
+        c, e = choices[0]
+        g = sum(t*x**(i*a+j*b)*y**(i*c+j*e) for (i, j), t in p.items())
+        # On each exceptional component x/(1+y)^r is a coordinate.
+        h = g
+        for r in range(1, q+1):
+            previous = h
+            h = laurent(previous.subs(x, x*(1+y)))
+            value = sp.cancel(h.subs(y, -1))
+            if r < q:
+                assert value == 0
+            else:
+                assert sp.diff(value, x) != 0
+            count += 1
+            if d == 8:
+                assert q == 1 and (a+b) % 2 == 0 and (c+e) % 2
+                assert sp.cancel(g.subs(y, -1)) == 0
+                assert sp.cancel(g.subs(x, -x) + g) == 0
+                continue
+            # Change w before the r-th step. The rays (1,0),(0,1)
+            # still form a basis, with the latter still active.
+            first = laurent(previous.subs(y, y*(1+x)))
+            second = laurent(first.subs(x, x*(1+y)))
+            # Verify the exceptional chart formula by testing both
+            # coordinates of the inverse, then its value at the endpoint.
+            xx = (1+x)/(1+u)
+            yy = (u*x-1)/(1+x)
+            assert sp.cancel(xx*(1+yy)-x) == 0
+            assert sp.cancel(yy*(1+xx*(1+yy))-(u*x-1)) == 0
+            assert (xx.subs({x: 0, u: 0}), yy.subs({x: 0, u: 0})) == (1, -1)
+            assert sp.cancel(second.subs({x: 1, y: -1})
+                             - laurent(previous.subs(y, u*x-1).subs(u, 0)).subs(x, 0)) == 0
+            count += 1
+    return 1+count
+
+
 def check(d, rho):
     p = torus(d, rho)
+    atlas = check_page(d, p)
     bound = correction_bound(d, rho)
     vertices = dual_vertices(p)
     # Count the integral slices of k Delta^* for all k up to 16.
@@ -90,7 +146,7 @@ def check(d, rho):
         assert period == (4 if d == 8 else 2)
         splits += 1
     print((d, rho), 'max finite correction =', bound,
-          'ordered splittings =', splits, 'period =', period)
+          'ordered splittings =', splits, 'period =', period, 'page charts =', atlas)
     return bound, splits
 
 

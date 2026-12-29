@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.45}
+\newcommand{\PaperVersion}{0.46}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -380,6 +380,14 @@ Lutz \cite[付録、定理8.4]{HK} の曲面上の分解と、楕円曲面上の
 その指数の生成する格子が全格子であることを導く。
 ここで対象とするのは二切断の補集合で完全かつ次数付きのトーラスであり、
 $Z$ のすべての単調トーラスについての主張ではない。
+正則な頁では、定理\ref{th:pageatlas}で一つの曲面の同値を固定し、
+ミラー曲面の全チャートについて二トーラスの局所系を点の層に同時に移す。
+Hacking--Keating \cite[第3.4.8、6.1節]{HK} の区別路の変換を
+停止付き圏で追い、角の爆発に対応する安定化の前後で同値を合わせる。
+有限個のチャートが覆うのは、次数八の対合の四固定点を除いた全体である。
+系\ref{cor:pagepoints}では単独の閉埋め込みで表される点の層を決める。
+次数八ではその一次自己射への作用が四固定点で障害を与える。
+余接束への制限関手から変異を調べる \cite[第4節]{GL} との関係も述べる。
 
 第\ref{sec:proportional}節では $S,T$ を数値的に比例する豊富因子として、
 追加の二例とその有限被覆も含めて分類する。$\PP^3$ の二つの二次曲面と、
@@ -454,6 +462,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/normalization}
 \input{sections/toruscharts}
 \input{sections/chartflops}
+\input{sections/pagecharts}
 \input{sections/proportional}
 \input{sections/realization}
 \input{sections/twisting}
