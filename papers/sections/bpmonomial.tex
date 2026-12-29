@@ -1,0 +1,167 @@
+% !TeX root = ../brieskorn.tex
+\section{恒等成分を一変数の列に帰着する}\label{sec:bpmono}
+
+\subsection{最大形式次数の関係}
+$m+1$ 個の変数のうち $y$ を区別する。
+式\eqref{eq:bphkr}で恒等成分の微分を
+$\dd V\wedge-+u\dd$ として計算する。
+$u$ を $-u$ に替え全微分に負号を付けたもので、
+式\eqref{eq:rho}の消滅条件は変わらない。
+$R_k=\kk[u]/(u^{k+1})$ とおく。
+最高次形式 $f\Omega$ を消すための条件は
+\begin{equation}\label{eq:operators}
+   f\in D_y(R\otimes R_k)+\sum_i D_i(R\otimes R_k),\qquad
+   D_y=-X+u\partial_y,\quad D_i=a_i x_i^{a_i-1}-y X/x_i+u\partial_{x_i}
+\end{equation}
+である。実際、次数 $m$ の形式の微分だけが最高次に寄与する。
+$G$ 不変なときは原始形式も平均してよい。
+式\eqref{eq:operators}の右辺は $R_k$ 部分加群であり、
+一般には $R$ イデアルではない。このため以下の置換では
+微分を施す前の単項式を毎回指定する。
+
+$j\ge0$ について
+\begin{gather*}
+ c_i(j)=\left\lfloor j/a_i\right\rfloor,\qquad
+ r_i(j)=j-a_i c_i(j),\qquad P_i=x_i^{a_i},\\
+ g_j=y^j\prod_i x_i^{r_i(j)},\qquad
+ M(j,\nv)=g_j\prod_i P_i^{v_i}\quad(\nv\in\ZZ_{\ge0}^m).
+\end{gather*}
+$G$ は独立に $x_i$ を回し、その積の逆で $y$ を回すので
+$M(j,\nv)$ が不変単項式の全てである。
+$g_j$ の重みは $w_j\chi$ である。
+正整数 $j$ に対し
+\[
+       I_j=\{i:a_i\mid j\},\qquad d_j=|I_j|,\qquad
+       C_j=\prod_{i\in I_j} c_i(j)
+\]
+とおく。空積を一とする。
+\begin{proposition}\label{prop:relations}
+最高次で式\eqref{eq:operators}による商の $G$ 不変部分は、
+記号 $g_j$（$j\ge0$）を生成元として、
+次の関係だけを課した $R_k$ 加群である。
+\begin{equation}\label{eq:chainrel}
+       \begin{cases}
+           g_j=j u g_{j-1} & d_j=0,\\[1mm]
+           jg_{j-1}=C_j u^{d_j-1}g_j & d_j\ge1 .
+       \end{cases}
+\end{equation}
+この表示において
+\begin{equation}\label{eq:fall}
+     M(j,\nv)=u^{|\nv|}\prod_i (c_i(j))_{v_i}\ g_j,\qquad
+        (a)_b=a(a-1)\cdots(a-b+1),\quad(a)_0=1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\proofstep{同じ $y$ 次数の中での消去}
+$z=y,x_i$ について、$D_z$ の入力が $z$ の倍数で、
+出力が不変になる単項式を考える。入力は $zM(j,\nv)$ である。
+$M=M(j,\nv)$ と略記すると
+\[
+ D_i(x_i M)-D_y(yM)=
+         a_i M(j,\nv+\ev_i)-a_i(c_i(j)-v_i)u M .
+\]
+ここで $\ev_i$ は第 $i$ 単位ベクトルである。
+これらの差による商は各 $j$ ごとに一つの生成元 $g_j$ を持つ自由加群である。
+実際、式\eqref{eq:fall}の右辺に送る写像は全ての差を消し、
+どの順序で $\nv$ を減らしても同じ式となるので逆を与える。
+
+\proofstep{$y$ の微分}
+$j\ge1$ に対する $D_y(y M(j-1,\nv))$ では、$yX$ 倍により
+添字は $j$ になり、$I_j$ の各位置で $v_i$ が一つ増える。
+式\eqref{eq:fall}と
+\[
+ (c_i(j))_{v_i+1}=c_i(j)(c_i(j-1))_{v_i}\qquad (i\in I_j)
+\]
+により、得られる関係は
+\begin{equation}\label{eq:bpy}
+                      j u g_{j-1}= C_j u^{d_j}g_j
+\end{equation}
+の $u^{|\nv|}\prod_i(c_i(j-1))_{v_i}$ 倍になる。
+$\nv=0$ でこの式自身が出る。
+入力に $y$ を含まない不変出力の項は
+$D_y(\prod_i x_i^{a_i-1}P_i^{v_i})$ であり、消去後は零である。
+実際、各 $c_i(0)=0$ である。
+
+\proofstep{$x_i$ を含まない入力}
+残っている $D_i$ の入力に $x_i$ が現れないとする。
+不変性の条件から、ある $j\ge1$ で $i\in I_j$ となり、入力は
+\[
+         y^{j-1}\prod_{l\ne i}x_l^{r_l(j-1)} P_l^{v_l}
+\]
+の形である。微分の項は零である。式\eqref{eq:fall}での像は
+\[
+          a_i g_{j-1}-\frac{C_j}{c_i(j)}u^{d_j-1}g_j
+\]
+の $u^{\sum_{l\ne i} v_l}\prod_{l\ne i}(c_l(j-1))_{v_l}$ 倍となる。
+$c_i(j)=j/a_i$ を使えば、これが式\eqref{eq:chainrel}の第二行を与える。
+これは式\eqref{eq:bpy}から形式的に $u$ を消去して得たものではない。
+むしろこの関係があるので、$d_j\ge1$ のとき
+式\eqref{eq:bpy}を除くことができる。
+
+各 $D_z$ が単項式の指標を一定の分だけ変えるので、
+不変出力を持つ全ての関係はこれらの線形結合である。
+従って表示は完全である。
+\end{proof}
+
+\subsection{消滅と非消滅}
+\begin{lemma}\label{lem:upperbp}
+$\nu>1$ なら、式\eqref{eq:chainrel}で $k=K$ とした商では
+$u^K g_j=0$ が全ての $j\ge0$ で成り立つ。
+\end{lemma}
+\begin{proof}
+$j$ を固定する。$\ell\ge0$ に対して
+\[
+            e_\ell=K+w_j-w_{j+\ell}
+\]
+とすれば、劣加法性より $e_\ell\ge K-w_\ell\ge0$ である。
+$e_0=K$ であり、$e_\ell$ はやがて $K$ を超える。
+隣接する二項 $u^{e_{\ell-1}}g_{j+\ell-1}, u^{e_\ell}g_{j+\ell}$ は
+式\eqref{eq:chainrel}で非零の定数倍を除き等しい。
+実際、$d_{j+\ell}=0$ であれば $e_{\ell-1}=e_\ell+1$、
+他の場合は $e_\ell=e_{\ell-1}+d_{j+\ell}-1$ である。
+$e_\ell>K$ に至ったときその項は零である。
+\end{proof}
+
+\begin{lemma}\label{lem:lowerbp}
+$\nu>1$ とし、$f\in R^G$ は $f(0)\ne0$ を満たすとする。
+$0\le k<K$ のとき、$u^kf\Omega$ は式\eqref{eq:operators}の商で非零である。
+\end{lemma}
+\begin{proof}
+$w_L=k+1$ となる最初の添字 $L$ を取る。
+一回の増分は高々一なので存在する。
+$0<j<L$ では $1\le w_j\le k$ である。
+もし $w_j\le0$ なら $w_L\le w_j+w_{L-j}\le k$ となるからである。
+$\lambda_0=1$ とし、$1\le j<L$ では
+$\lambda_j=j\lambda_{j-1}/C_j$ とする。
+$R_k$ 上自由な表示の生成元の冪倍に対して
+\[
+        \Lambda(u^e g_j)=
+        \begin{cases}
+          \lambda_j & j<L,\quad e+w_j=k,\\
+          0 & \text{その他}
+        \end{cases}
+        \qquad(0\le e\le k)
+\]
+とおく。これは $\kk$ 線形汎関数である。
+$j<L$ での関係の両側は $u$ の指数と $w$ の和が同じで、
+$\lambda_j$ の定義により任意の $u$ 倍を含め同じ値を持つ。
+$u^{k+1}$ 以上の項では $w_j\ge0$ なので値は自動的に零である。
+$j=L$ では $d_L=0$ であり、$w_{L-1}=k$ の項に少なくとも一つ
+$u$ が掛かる。それより先は両辺とも零に送る。
+従って $\Lambda$ は商で定義される。
+
+式\eqref{eq:fall}で $u^k M(j,\nv)$ は $|\nv|>0$ のとき零であり、
+$u^kg_j$ のうち値が零でないのは $j=0$ だけである。
+よって $\Lambda(u^kf)=f(0)\ne0$ を得る。
+\end{proof}
+
+\begin{example}
+$(3,3,4,12,12)$ では $w_0$ から $w_{12}$ は
+\[
+                 0,1,2,1,1,2,1,2,2,1,2,3,-1 .
+\]
+$u^2g_0$ に対する検出は $L=11$ で切る。
+一方 $u^3g_0$ は途中で $u$ の負冪を使わずに
+$u^4g_{12}$ の定数倍に移り、$u^4=0$ の商で消える。
+\end{example}

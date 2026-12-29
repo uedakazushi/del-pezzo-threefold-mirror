@@ -1,0 +1,186 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\av}{\mathbf a}
+\newcommand{\nv}{\mathbf v}
+\newcommand{\ev}{\mathbf e}
+\newcommand{\Oc}{\mathrm{OC}}
+\newcommand{\Co}{\mathrm{CO}}
+\newcommand{\MF}{\operatorname{MF}}
+\newcommand{\SD}{\operatorname{SD}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\teps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Brieskorn--Pham ファイバーの dilation と\\全周期での指数の最小値}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+指数 $a_i\ge2$ の逆数和が一を超えるとき、
+$w_j=j-\sum_i\lfloor j/a_i\rfloor$ の最大値を $K$ とする。
+Lekili--Ueda のミラーの次数付き行列因子分解圏で、
+体積形式が円周のホモトピー軌道の有限段階で消える最小の段階は
+$K$ であることを示す。同じ下界が Hochschild ホモロジーの
+任意の生成元について成り立つ。証明では有限群同変の
+ねじれた de Rham 模型において単項式の関係を一本の列に帰着し、
+その最初の項を Hochschild コホモロジーの作用で検出する。
+整数次数付きの wrapped ホモロジー的ミラー対称性のもとで、
+これが Milnor ファイバーの dilation と semi-dilation の次数を与える。
+最短周期の指数が同じであっても、次数の差がいくらでも大きくなる例を得る。
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{序論}
+\subsection{問題と公式}
+$m=n+1,\ n\ge2$ とし、$\av=(a_1,\ldots,a_m)$ は $a_i\ge2$ の整数列とする。
+複素数体 $\kk$ 上で
+\[
+         P(x)=\sum_{i=1}^m x_i^{a_i},\qquad
+         M_{\av}=\{P(x)=1\}\subset\AAf^m
+\]
+を考える。これは標準の完全シンプレクティック構造を持つ Milnor ファイバーである。
+留数形式による整数次数と零の背景類を使う。
+$n$ は複素次元である。次の量を定める。
+\begin{equation}\label{eq:bpK}
+ \nu=\sum_{i=1}^m\frac1{a_i},\qquad
+ w_j=j-\sum_{i=1}^m\left\lfloor\frac j{a_i}\right\rfloor\quad(j\ge0),
+ \qquad K=\max_{j\ge0} w_j\quad(\nu>1).
+\end{equation}
+$w_0=0,\ w_1=1$ であり、$\nu>1$ なら $w_j\to-\infty$ なので最大値は有限である。
+$w_{j+l}\le w_j+w_l$ により、正の添字で最初に $w_j\le0$ となったところで
+最大値の探索を止められる。さらに
+\[
+     w_j=j(1-\nu)+\sum_i\{j/a_i\}
+                 \le j(1-\nu)+m-\nu<n
+\]
+である。従って有限な場合の $1\le K\le n-1$ は
+\cite[予想5.12]{ZhouKD} の次元による上界を満たす。
+
+$D$ は Zhou \cite[定義2.4、3.4、3.11]{ZhouKD} の dilation の次数を
+$\kk$ 係数で取ったものとする。すなわち円周作用付きのシンプレクティックコチェイン
+$(SC^*,\delta_i)$ を用い、$|u|=2$ として
+\begin{equation}\label{eq:positive}
+ \left(\bigoplus_{j=0}^k u^{-j}SC^*,\
+              \sum_{j\ge0}u^j\delta_j \bmod u SC^*[[u]]\right)
+\end{equation}
+で単位が消える最小の $k$ を取る。消えなければ $\infty$ とする。
+$\SD$ は消す類を定数軌道から来る
+$1+\sum_{j=1}^k u^{-j}b_j,\ b_j\in H^{2j}(M;\kk)$ に替えたものである。
+\cite[定義2、注意3]{LiCyc} の cyclic dilation の存在は $D<\infty$ と同値である。
+
+ミラーの入力を正確に指定する。変数 $y$ を加え、$X=\prod_i x_i$ とおく。
+\begin{align}
+ V&=P-yX,\qquad R=\kk[y,x_1,\ldots,x_m],\label{eq:potential}\\
+ \Gamma&=\left\{(\lambda_0,\ldots,\lambda_m)\in(\kk^*)^{m+1}
+  \ \middle|\ \lambda_i^{a_i}=\prod_{r=0}^m\lambda_r\quad (1\le i\le m)\right\}.
+ \label{eq:group}
+\end{align}
+$\chi$ を共通の指標とし、$\cA_{\av}=\MF_{\Gamma,\chi}(V)$ は
+$\Gamma$ に関する次数付き行列因子分解の圏とし、直和因子で閉じる。
+以下の依存関係を明示する。
+\begin{equation}\tag{H}\label{eq:mirror}
+             \Perf\cW(M_{\av};\kk)\simeq \cA_{\av}
+          \quad\text{（整数次数付き Morita 同値）}.
+\end{equation}
+
+\begin{theorem}\label{th:bp}
+$\nu>1$ とし、式\eqref{eq:mirror}を用いると
+\[
+                D(M_{\av})=\SD(M_{\av})=K .
+\]
+式\eqref{eq:positive}で単位を $\SH^0$ の任意の可逆元に替えても、
+$k<K$ では消えない。一方 $\nu\le1$ ではミラーを用いずに
+$D(M_{\av})=\SD(M_{\av})=\infty$ である。
+\end{theorem}
+
+式\eqref{eq:mirror}は Lekili--Ueda \cite[予想3.2、定理4.1]{LUR} の
+Brieskorn--Pham 型に対する同値である。そこでの $x_0$ を $y$ と書いた。
+定理の主張は非 Calabi--Yau 型全体を対象とする。
+ただし引用した版では命題4.3の直前に $p_i>2$ の指定があり、
+同じ版の第5.17節では二を含む場合にも用いられる。
+本稿のうち指数二を含む一般の場合のシンプレクティック側の結論は
+式\eqref{eq:mirror}を仮定した形で述べる。指数二を含む場合にも、
+単純特異点の標準方程式では \cite[式(1.1)、定理1.2]{LUADE} が、
+$(2,3,6,l),(2,4,4,l),(3,3,3,l)$ の各系列では
+別稿 \cite[定理23.1]{DPXcyc} の証明案が同値を与える。
+代数側の定理\ref{th:bpalg}には指数二についての留保はない。
+
+\subsection{最短周期と全周期}
+この公式が予想のどこに関係するか述べる。
+\cite[式(5.12)]{ZhouKD} の規約で、規格化した周期 $T$ の族を
+Morse 摂動したときの最小 Conley--Zehnder 指数は
+\begin{equation}\label{eq:mu}
+ \mu(T)=2\sum_i\left\lfloor\frac{T-1}{a_i}\right\rfloor+m+2-2T
+                    =n+1-2w_{T-1}.
+\end{equation}
+ここで $T$ は少なくとも二つの添字について $a_i\mid T$ である正整数で、
+指数が重複するときも添字を数える。
+実際、$a_i\mid T$ の項は $T/a_i-1$ となり同文献の補正を含む。
+$w_j-w_{j-1}=1-\#\{i:a_i\mid j\}$ なので、
+最大値の最後の出現の直後は必ず周期である。
+従って定理\ref{th:bp}の有限な値は
+\[
+                      K=\frac{n+1-\min_T\mu(T)}2
+\]
+と書ける。最短周期が最小指数を与えることは仮定しない。
+
+\begin{example}\label{ex:counter}
+$s\ge3$ とし、二つの指数列
+\[
+ \av_s=(3,3,\underbrace{3s,\ldots,3s}_{s+1}),\qquad
+ \mathbf b_s=(3,3,\underbrace{6,\ldots,6}_{s+1})
+\]
+を取る。いずれも $n=s+2$、最短周期は $3$ であり、
+その族は初めの二変数だけから来て $\mu(3)=n-3$ である。
+一方で $K(\av_s)=s+1,\ K(\mathbf b_s)=3$ となる。
+実際、$c=s$ または $2$ として
+\[
+ w_j=j-2\lfloor j/3\rfloor-(s+1)\lfloor j/(3c)\rfloor
+\]
+は $j=3c-1$ で $c+1$ に達し、$w_{3c}=c-s-1<0$ である。
+最初の $3c$ 項を三項ずつ読めば $c+1$ が最大である。
+全ての指数は二より大きい。従って \cite[定理4.1]{LUR} を用いると、
+最短周期の指数と次元だけからの判定を妨げる例となる。
+\end{example}
+
+\subsection{先行研究と証明の要点}
+Seidel--Solomon \cite[定義4.1、例6.4、命題7.3]{SeiSol} は
+BV 作用素で単位を得る dilation と Lefschetz 束への移行を導入し、
+Seidel \cite[例2.7]{SeiDil} は三次以上の通常の斉次型で障害を与えた。
+Li \cite[定理7、注意8]{LiCYexact} は $(3,3,3,3)$ について
+通常の quasi-dilation を持たず、cyclic dilation を持つことを示した。
+Zhou \cite[定理5.4]{ZhouKD} は等指数 $a\le n$ で $D=\SD=a-1$ を得た。
+この場合、式\eqref{eq:bpK}でも $w_{a-1}=a-1,\ w_a<0$ で一致する。
+同文献の命題5.14は有限性と最短周期における最小指数を仮定して次数を求める。
+予想5.17は逆数和による存在判定と最小主周期での指数による次数の記述を述べる。
+本稿は前者を式\eqref{eq:mirror}から導く。
+後者を最短周期の最小指数だけで決まるという意味に読むと、
+例\ref{ex:counter}では全周期を調べることが必要になる。
+特に $n=4$ でも、$(3,3,4,12,12)$ では $\mu(3)=1$ に対し
+$\mu(12)=-1$ である。最短周期で最小指数に達するという
+\cite[予想5.17直前の考察]{ZhouKD} へのこの反例は
+式\eqref{eq:mirror}の成否に依存しない。
+同文献の命題5.14の仮定を満たす場合には両者は一致する。
+
+本研究での出発点は del Pezzo 三様体の一枚の切断の補集合である。
+次数一から三の指数列で $l$ が初めの三つの指数の最小公倍数の倍数のとき、
+\cite[定理1.1]{DPcycBP} は楕円曲面の形式近傍を用いて $D=2$ を得る。
+本稿では同じ単位の問題を有限群同変の混合複体の計算に移す。
+主な点は二つある。第一に、微分の像を一般の多項式について調べる代わりに、
+$y$ の冪ごとに一つの単項式を残す。第二に、開閉同型での単位の像を
+特定せずに済むよう、全ての生成元の先頭の係数を検出する。
+後者にはねじれた成分と Hochschild コホモロジーの作用が関係する。
+
+\input{sections/bpgraded}
+\input{sections/bpmonomial}
+\input{sections/bpcap}
+\input{sections/bpsymp}
+\input{sections/bpcompare}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

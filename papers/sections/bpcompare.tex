@@ -1,0 +1,106 @@
+% !TeX root = ../brieskorn.tex
+\section{通常の dilation と楕円曲面の計算との比較}\label{sec:bpcompare}
+
+\subsection{三指数の判定}
+\begin{corollary}\label{cor:bpspherical}
+$a_1\le\cdots\le a_m$ とする。$\nu>1$ なら
+\[
+       K=1\quad\Longleftrightarrow\quad
+                     1/a_1+1/a_2+1/a_3>1 .
+\]
+右辺のとき $M_{\av}$ は通常の dilation を持つ。
+この方向は高次元での式\eqref{eq:mirror}を使わずに結論できる。
+右辺を満たさないとき、式\eqref{eq:mirror}のもとでは
+通常の quasi-dilation もない。
+\end{corollary}
+\begin{proof}
+逆数和が一を超える最初の三項だけで計算すると、次元の上界により $K=1$ である。
+指数を追加しても各 $w_j$ は増加せず、$w_1=1$ は変わらない。
+逆に三項の和が一以下とする。$a_1\ge3$ なら $w_2=2$、
+$a_1=2,\ a_2\ge4$ なら $w_3=2$、
+$a_1=2,\ a_2=3$ なら $a_3\ge6$ より $w_5=2$ となる。
+残る $a_1=a_2=2$ は起こらない。
+
+右辺が成り立つ三指数は $(2,2,r)$ と $(2,3,r)$（$r=3,4,5$）である。
+$(2,2,r)$ と $(2,3,5)$ は \cite[式(1.1)、定理1.2]{LUADE} の
+$A_{r-1}$ と $E_8$ の式そのものである。
+従って式\eqref{eq:mirror}と定理\ref{th:bp}により通常の dilation を得る。
+$(2,3,3),(2,3,4)$ の Milnor ファイバーは
+$(2,3,5)$ のものの完全な部分領域となる \cite[命題5.14直前]{ZhouKD}。
+従って移送でこれらにも dilation を得る。
+変数を増やすときは正則ファイバーを一つ前の Milnor ファイバーとする
+Lefschetz 束を用いて \cite[命題7.3]{SeiSol} を適用する。
+座標射影はそのままでは退化し得る。
+初めの変数群の冪和を小さい一般の一次式で摂動して臨界点を分離し、
+最後の座標 $s$ で $s^l=1-c$（$c$ は摂動した臨界値）となる各値を使えば、
+$s\ne0$ なので複素 Morse 特異点を持つ束になる。
+大きい円板で切断する際は、前節の横断性をファイバー側で
+$|1-s^l|$ の有界な全域に一様に適用し、ファイバーの襟を積にする。
+これは \cite[第5.2節、式(5.12)の後]{ZhouKD} の変数を加える操作である。
+一方、非存在の主張は定理\ref{th:bp}の可逆元に対する下界である。
+\end{proof}
+
+\subsection{三次の内訳を二つの方法で計算する}
+$(p,q,r)$ を系\ref{cor:bptriple}の三組とし、$\av=(p,q,r,rh)$、$h\ge1$ とする。
+$\ell=9,8,7$ を順に対応させる。
+これは del Pezzo 三様体から得る楕円曲面の
+$\mathrm{II}^*,\mathrm{III}^*,\mathrm{IV}^*$ の成分数である。
+
+\begin{proposition}\label{prop:bptrace}
+$\HH_3(\cA_{\av})$ は次の三項に分解する。
+\begin{equation}\label{eq:bpcompare}
+ \begin{array}{c|c|c}
+ \text{成分}&\text{次元}&\text{作用}\\\hline
+  g=1 & h &\BB\text{ で消え、}\rho_1\text{ は単射}\\
+  g\ne1,\ \dd y\text{ なし} & 2h-2 &\BB\text{ は単射}\\
+  g\ne1,\ \dd y\text{ あり} & \ell-1 &\BB\text{ の像}
+ \end{array}
+\end{equation}
+特に次元は $3h+\ell-3$、$\ker\BB/\im\BB$ の次元は $h$ となる。
+\end{proposition}
+
+\begin{proof}
+\proofstep{恒等成分}
+$k=0$ とした式\eqref{eq:chainrel}により、
+$j>0$ で $d_j=0$ なら $g_j$ は消え、$d_j=1$ なら直前の項の定数倍である。
+$d_j\ge2$ となるのは $r\mid j$ の場合だけである。
+$r\mid j$ なら $d_{j+1}=0$ なので、この新しい生成元に関係はない。
+$w_{ar}=-\lfloor a/h\rfloor$ であるから、式\eqref{eq:bpdeg}で
+三次にあるのは $g_{ar}\Omega=y^{ar}x_4^{ar}\Omega$（$0\le a<h$）だけである。
+$k=1$ のときも、$d_j\ge3$ となる各 $r$ の倍数の関係において、
+右辺の $u^{d_j-1}$ は零である。従ってそれらの位置で列が分かれる。
+対象とする各区間 $0\le a<h$ で $w_{ar+i}=w_i$（$0\le i<r$）であり、
+$1\le i<r$ では $w_i\ge1$、$w_{r-1}=2$ である。
+補題\ref{lem:lowerbp}の検出を区間ごとに使えば、$\rho_1$ の単射性を得る。
+具体的には $\lambda_{ar}=1$ から始め、最初に $w=2$ となる位置より前だけで
+$\lambda_j=j\lambda_{j-1}/C_j$ を使う。
+
+\proofstep{他の成分}
+補題\ref{lem:fixedbp}で $y$ が固定される場合を考える。
+$y$ の冪を $j-\epsilon$、$\dd y$ の有無を $\epsilon=1,0$ とし、
+$j\ge1$ とする。$G$ 不変となるためには、動く変数の添字は
+ちょうど $I_j$ でなければならない。実際、固定される各 $x_i$ について、
+$x_i^{e_i}\dd x_i$ の指数は $e_i+1\equiv j\bmod a_i$ であり、
+$1\le e_i+1<a_i$ だからである。逆にこの条件で単項式は一つに定まる。
+重みは $w_j\chi$ であり、式\eqref{eq:bpdeg}は
+\[
+                         2w_j=1-d_j+\epsilon
+\]
+となる。さらに動く変数の固有値の積が一なので、$d_j\ge2$ である。
+従って $r\mid j$ である。
+
+$\epsilon=0$ なら $d_j=3$ で $w_j=-1$、従って
+$j=(h+1)r,\ldots,(2h-1)r$ の $r$ の倍数である。
+初めの三つの根がどれも一でなく積が一となる組は二つある。
+実際、最初の二つを選ぶと第三は一意で、二つの積が一になる組を除けば
+$(p-1)(q-1)-(\gcd(p,q)-1)=2$ となる。
+$\epsilon=1$ なら $d_j=4$ で $j=rh$ に限る。
+初めの三つの根がどれも一でなく積が一でない組は
+$(p-1)(q-1)(r-1)-2=\ell-1$ 個あり、
+第四は一意である。外微分の主張は $y$ の多項式の微分から従う。
+\end{proof}
+
+この計算は \cite[定理4.1]{DPcycBP} の三次の行を、
+楕円曲面の形式近傍もフーリエ向井変換も用いずに与える。
+特に一変数の列で $r$ ごとに現れる生成元と、
+重複ファイバーでの二段目の微分の階数が同じ $h$ になる。
