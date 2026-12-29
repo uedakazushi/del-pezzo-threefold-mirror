@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.100　研究中
+2026-12-29 / v0.101　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.50](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -119,7 +119,8 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 - **低次数から一般の指数列へ**　[Brieskorn–Pham 稿 v0.1](papers/brieskorn.tex) は一枚を戻した次数 1〜3 の [三次の計算](papers/sections/bpcompare.tex) を行列因子分解側から再現する。さらに $\sum_i1/a_i>1$ のとき、整数次数付き HMS (H) のもとで $D=\mathrm{SD}=\max_{j\ge0}(j-\sum_i\lfloor j/a_i\rfloor)$ となる証明案を与える。最短周期とその指数を固定しても全周期での最小指数は変わり得る。指数 2 を含む一般の (H) については [適用範囲](01_research_notes.md#brieskornpham-型と最小指数) に留意する。
 - **被覆への拡張**　[単元の根と巻数](papers/sections/covers.tex) では $t=s^h$ に対して $xy=f_d^h$ の解消を取り、次数 8 の基本群の捩れから来る被覆も扱う。[中心の一般点](papers/sections/torelli.tex) の楕円曲線と二つの付値によって、連結有限被覆を含めた圏の同値類と自己同値の中心への像を記述した。
 - **余芯で測る整数の群**　[代数的 K 理論稿の定理 7.4、7.10](papers/sections/kviterbo.tex) は、三様体の HMS を使わず、九型の全ての連結有限被覆 $V$ と標数零の体 $k$ について $H^3(V;\mathbb Z)\simeq K_0(\operatorname{Tw}\mathcal W(V;k))$ を得る証明案。巻数の被覆では、円板と正則円環への二つの Viterbo 制限がこの群を直和に分ける。次数 8 の位数 2 の元は後者で検出する。これは圏の直和分解を意味しない。
-- **直和因子を加える前の同値**　[代数的 K 理論稿 v0.9](papers/k-theory.tex) は上の対応の下で $\operatorname{Tw}\mathcal W(X;k)\simeq\operatorname{Perf}(\widetilde W_d)$ を得る証明案。標数零の任意の体で [全連結有限被覆の商スタック表示](papers/sections/kdeck.tex) を与え、[次数 8 の二系列](papers/sections/kextra.tex) も含めて $K_0$ を整数の $H^3$ と同定する。[余芯の持ち上げ](papers/sections/ksheets.tex) を使い、全有限被覆で同時に [引き戻しと移送](papers/sections/kdescent.tex) を保ち、[余芯の写像を実現する比較](papers/sections/kmark.tex) をスペクトルの上で選べる。[ミラーの計算](papers/sections/kblow.tex) と [補集合・被覆のホモトピー型](papers/sections/kcoch.tex) は HMS を仮定しない。
+- **トーラスと正則円環への制限**　[定理 7.11](papers/sections/kchart.tex) では、閉完全次数付きトーラスの余接束への Viterbo 制限は、普遍局所系への射の Laurent 環上の双対となる。三様体の HMS の下で [定理 7.13、系 7.15](papers/sections/kannopen.tex) は同じ一つの圏同値を使い、両端の正則円環への制限を $x\ne0$ と $y\ne0$ への開制限に移す。原点上の共通核を除いた圏を $xy=f_d^h$ で貼り戻す。いずれも複素係数での証明案。
+- **直和因子を加える前の同値**　[代数的 K 理論稿 v0.10](papers/k-theory.tex) は上の対応の下で $\operatorname{Tw}\mathcal W(X;k)\simeq\operatorname{Perf}(\widetilde W_d)$ を得る証明案。標数零の任意の体で [全連結有限被覆の商スタック表示](papers/sections/kdeck.tex) を与え、[次数 8 の二系列](papers/sections/kextra.tex) も含めて $K_0$ を整数の $H^3$ と同定する。[余芯の持ち上げ](papers/sections/ksheets.tex) を使い、全有限被覆で同時に [引き戻しと移送](papers/sections/kdescent.tex) を保ち、[余芯の写像を実現する比較](papers/sections/kmark.tex) をスペクトルの上で選べる。[ミラーの計算](papers/sections/kblow.tex) と [補集合・被覆のホモトピー型](papers/sections/kcoch.tex) は HMS を仮定しない。
 - **固有対象の包含**　[閉埋め込みの基本類と Euler 数](papers/sections/keuler.tex) から、三重積と次数 7 では複素係数で巻数の全被覆について、全ての閉完全次数付きラグランジュと有限階数局所系から固有対象を生成するには直和因子が必要だと分かる。[交点形式](papers/sections/kpair.tex) でその偶奇の障害が wrapped 圏の $K_0$ に残るのは偶数次のときである。[次数 8 の別系列](papers/sections/kaxes.tex) では、同じホモトピー型でも三次交点形式の階数が異なる例を得る。いずれも上の対応に基づく証明案である。
 
 - **固有対象の三角生成**　標数零の体 $k$ で、閉埋め込みと全ての有限階数局所系の類で固有対象の $K_0$ を割る。[K 理論稿の定理 16.1](papers/sections/karithmetic.tex) はこの商を与え、そこで零となることが直和因子を加えずに生成できるための必要十分条件であるとする証明案である。三重積と次数 7 では順に $\Delta=-3,5$ と置く。
