@@ -1,4 +1,4 @@
-"""Tests for factorizations.tex, §§2–3.  Run with Python 3 and SymPy."""
+"""Tests for factorizations.tex, §§2–5 and 11.  Run with Python 3 and SymPy."""
 
 from random import Random
 from fractions import Fraction
@@ -109,7 +109,128 @@ def mixed_invariants():
     print(f"Degree six: {len(ann)} pairs up to winding 64 separated by both tests")
 
 
+
+def lines_and_roots(d):
+    """Solve the integral equations, with no Weyl-orbit assumptions."""
+    from collections import Counter
+    from math import isqrt
+
+    def tuples(n, target, norm):
+        if not n:
+            if target == norm == 0:
+                yield ()
+            return
+        if n*norm < target*target:
+            return
+        bound = isqrt(norm)
+        for b in range(-bound, bound+1):
+            for tail in tuples(n-1, target-b, norm-b*b):
+                yield (b,) + tail
+
+    r = 9-d
+    # (3t - a)^2 <= r (t^2 + b), for (-K).C = a and C^2 = -b.
+    def solve(a, b):
+        m = (3*a+isqrt(r*(a*a+d*b)))//d
+        return {(t,) + tail for t in range(-m, m+1)
+                for tail in tuples(r, 3*t-a, t*t+b)}
+
+    lines, roots = solve(1, 1), solve(0, 2)
+    assert len(lines) == [0, 240, 56, 27, 16, 10, 6, 3][d]
+    disjoint = [(e, f) for e in lines for f in lines
+                if e[0]*f[0] == sum(i*j for i, j in zip(e[1:], f[1:]))]
+    pairs = Counter(tuple(i-j for i, j in zip(e, f)) for e, f in disjoint)
+    assert set(pairs) == roots
+    # Test the possible collisions after the simultaneous resolution:
+    # the nonnegative representatives coincide only for the two opposite roots.
+    def form(x, y):
+        return x[0]*y[0] - sum(i*j for i, j in zip(x[1:], y[1:]))
+
+    def positive(x, a):
+        b = min(form(x, a), 0)
+        return tuple(i+b*j for i, j in zip(x, a))
+
+    for a in roots:
+        reps = {e: positive(e, a) for e in lines}
+        assert set(reps.values()) == {e for e in lines if form(e, a) >= 0}
+        matches = [(e, f) for e, f in disjoint if reps[e] == reps[f]]
+        assert len(matches) == 2*pairs[a]
+        for e, f in matches:
+            sign = -form(e, a)
+            assert abs(sign) == 1
+            assert tuple(i-j for i, j in zip(e, f)) == tuple(sign*j for j in a)
+    assert len(set(pairs.values())) == (2 if d == 6 else 1)
+    return roots, pairs
+
+
+def polygon_check(d, rho, length):
+    """Build the finite root set by reflections. Sum signed areas independently."""
+    from fibres import intersections
+    from collections import Counter
+
+    Q, _ = intersections(d, rho)
+    n = Q.rows
+    delta, = Q.nullspace()
+    mult = list(map(int, delta/min(delta)))
+    j = mult.index(1)
+    B = -Q.minor_submatrix(j, j)
+    simple = [tuple(map(int, col)) for col in sp.eye(n-1).columnspace()]
+    rem = mult[:j]+mult[j+1:]
+    lifts = simple[:j]+[tuple(-m for m in rem)]+simple[j:]
+    factors = [(a, (int(i == j), c)) for i, a in enumerate(lifts)
+               for _ in range(mult[i]) for c in (0, 1)]
+    assert len(factors) == length
+    duals = {a: tuple(map(int, B*sp.Matrix(a))) for a in lifts}
+
+    def step(x, a):
+        m = sum(i*j for i, j in zip(x, duals[a]))
+        return tuple(i-m*j for i, j in zip(x, a)), -m
+
+    roots = set(simple)
+    pending = list(simple)
+    while pending:
+        x = pending.pop()
+        for a in simple:
+            v, _ = step(x, a)
+            if v not in roots:
+                pending.append(v)
+                roots.add(v)
+    assert 2*len(roots) == (n-1)*length
+    Z = sp.Matrix(list(roots))
+    assert Z.T*Z*B == length*sp.eye(n-1)
+    for h in [1, 2, 3]:
+        twice = 0
+        for root in roots:
+            x = root
+            u = v = 0
+            for a, (r, s) in factors*h:
+                x, m = step(x, a)
+                twice -= m*(u*s-v*r)
+                u, v = u+m*r, v+m*s
+            assert x == root and u == v == 0
+        assert twice == 2*h*length
+        if n == 2:
+            parities = Counter((u % 2, v % 2) for a, (u, v) in factors*h)
+            assert set(parities.values()) == {h} and len(parities) == 4
+    return len(roots)
+
+
+def geometric_check():
+    from numerics import table
+    from collections import Counter
+
+    count = Counter()
+    for d, rho, _a, _k, _r, N in table():
+        count[d] += polygon_check(d, rho, N)
+    for d in range(1, 8):
+        roots, pairs = lines_and_roots(d)
+        assert count[d] == len(roots)
+        print(f"d={d}: {len(roots)} roots, multiplicities {dict(Counter(pairs.values()))}")
+    assert count[8] == 2
+    print("All nine root systems: reflection polygons, areas and rank-one parities OK")
+
+
 def main():
+    geometric_check()
     for a in range(-4, 5):
         check_block(a)
     mixed_invariants()

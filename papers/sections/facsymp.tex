@@ -3,6 +3,7 @@
 
 \subsection{曲面の対応と捻り}
 
+この節は $5\le d\le8$ を扱う。
 $M$ は必要に応じてコンパクトな切断 $M_0$ とその完備化を使い分け、
 $B=\partial M_0$ とする。$\delta$ は法円を境界近くで一回、
 内側で零回だけ回す捻りである。向きは法線座標の偏角が
@@ -165,27 +166,15 @@ $\chi(\bar Q,\bar V_i)=\chi(\bar V_i,\bar Q)$ である。
 式\eqref{eq:facunit}、\eqref{eq:facvar}と値 $1$ の組により結論が従う。
 \end{proof}
 
-\begin{proof}[定理\ref{th:facpositive}の証明]
-正の分解では式\eqref{eq:facparts}により $m_F\ge0$ である。
-定理\ref{th:facsum}と式\eqref{eq:facfibres}から長さの必要条件が従う。
-実現には、次数五では $V_5$、六では $(\PP^1)^3$ と旗多様体、
-七では $\Bl_p\PP^3$、八では二次埋め込みの $\PP^3$ の一般の超平面鉛筆を取る。
-これらは射影的 Lefschetz 鉛筆で、正則頁での偏極は反標準束である。
-\cite[定理A.1]{ObaMCG} よりその消滅二球面に沿う正の捻りの積は $\delta$ である。
-臨界点数は式\eqref{eq:facfibres}の右欄である
-\cite[第2節、第10節]{DPX}。同じ次数、同じ曲面型の滑らかな反標準対は
-変形で結ばれる。法円の捻りはこの変形で運べる。
-実際、曲線への制限形式を Moser 同位で合わせ、法線束の円作用を保つ
-近傍を取ると、その補集合の切断の同定は襟で円作用と両立するように取れる
-\cite[命題4.3と定理1.1の証明]{ObaMCG}。
-これらの列を連結する。とくに次数六では $4$ 個の列を $h-j$ 回、
-$6$ 個の列を $j$ 回用いればよい。
-\end{proof}
+式\eqref{eq:facparts}と定理\ref{th:facsum}は次数五以上で
+定理\ref{th:facpositive}の必要条件に対するミラー側の別証を与える。
+ここでは $I_n$ のみに限るという仮定はミラー曲面の有限な可約ファイバーに関する。
+次数六では長さと $h$ から二つの個数が一意に決まるので、
+$A_1,A_2$ による符号付き個数と $I_2,I_3$ による符号付き個数が順に一致する。
 
 \begin{corollary}\label{cor:facabel}
-$\Gamma\subset\pi_0\Symp_c(M)$ を二球面の Dehn 捻りで生成される群とする。
-次数五、七、八ではすべての正の捻りを $1$ に送る全射
-$\Gamma\to\ZZ$ がある。次数六ではファイバー別の符号付き個数により全射
+系\ref{cor:facgeolength}の次数六の $\Gamma$ について、
+ミラーのファイバー別の符号付き個数により全射
 \[
             \Gamma\longrightarrow
             \ZZ^2/\langle(4,-6)\rangle\simeq\ZZ\oplus\ZZ/2
