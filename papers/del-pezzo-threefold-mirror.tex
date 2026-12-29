@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.37}
+\newcommand{\PaperVersion}{0.38}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -17,11 +17,13 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 さらに、この行列を閉三様体の直線の二点不変量から求める。
 九つの型について、有理楕円曲面を二変数の積で引き戻して得られる
 三様体のクレパント解消を用いた圏同値の証明案を与える。
-球面関手から Cartier 因子を取り出し、中心への作用の延長で基底の一次性を、
-節点での射の周期性で貼り合わせの一意性を示す。
+球面関手から Cartier 因子を取り出し、中心への作用の延長と
+境界の一周による交点数の計算の二通りで基底の一次性を示す。
+節点では射の周期性から貼り合わせの一意性を導く。
+消滅球面が生成する部分圏は、選んだファイバーに台を持つ完全複体全体となる。
 低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
 また、円板への挿入を有限位数の余捻りと楕円曲線の良い還元から復元する別証も与える。
-また、鎖上の例外列の変異によって、全型で停止付き円板と挿入を同定する。
+鎖上の例外列の変異によって、全型で停止付き円板と挿入を同定する。
 一方の超平面を戻す操作をミラーの一座標の関数で実現し、
 その超平面に沿う巡回分岐被覆と Rabinowitz 深谷圏に拡張する。
 二枚のミラーの解消について相対特異点圏を取ると、一枚を戻した圏になる。
@@ -176,6 +178,20 @@ Katzarkov--Pandit--Spaide \cite[定理1.18、1.19]{SC} もある。
 一意性である。第\ref{sec:resolution}節で同じ特徴付けを満たす幾何学的な模型を構成し、
 第\ref{sec:high}節で曲面の HMS と \cite{PR} の特異ファイバー表を用いて
 三様体ごとの方程式を決める。
+
+定理\ref{th:variation}は、同じ零因子の一次性を挿入後の Euler 形式から導く。
+三様体の中心の計算を用いず、両端を埋めた束の水平境界の法束を使う。
+基底の $h$ 重被覆では、二つの余芯の整数結合を外部から挿入すると
+Euler 形式は楕円曲線 $E$ の交点形式の $h$ 倍を与える。
+定理\ref{th:integralvan}でこの計算に現れる消滅格子を整数上で
+$G_0(F_d)$ に同定する。
+Hacking--Keating \cite[命題5.2、第7.2、7.3節]{HKsym} による球面と
+交点形式の記述に対し、本稿では与えた超平面束から来る生成系を決定する。
+特に系\ref{cor:kecore}は、Keating \cite[第7.3節、式(7.6)]{Ke} が予想した
+芯での包含について、三つの単純楕円型で直和因子を加えた同値を与える。
+ここでは一つの区別基底の厚い包に関する主張である。
+さらに定理\ref{th:middlepair}で、分岐後の三次交点形式の余核と
+完備化前の特異点圏の Grothendieck 群を同じ二つの部分群による商として比較する。
 
 次数四では二次式の平方根の被覆を二段に分ける。
 第\ref{sec:transport}、\ref{sec:four}節では、
@@ -354,6 +370,8 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/pencil}
 \input{sections/high}
 \input{sections/transport}
+\input{sections/variation}
+\input{sections/vanlattice}
 \input{sections/degree-four}
 \input{sections/tubular}
 \input{sections/milnor}

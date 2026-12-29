@@ -1,7 +1,8 @@
-"""Integral discriminant forms in the K3 computation. Requires SymPy."""
+"""Integral discriminant forms of the K3 and stopped-disk lattices. Requires SymPy."""
 from math import prod
 
-from sympy import Matrix, diag, eye, ones, zeros
+from sympy import Matrix, ZZ, diag, eye, ones, zeros
+from sympy.matrices.normalforms import smith_normal_form
 
 from fibres import OTHERS, intersections
 from numerics import table
@@ -84,9 +85,71 @@ def check_forms(d, rho):
                 [[2], [1], [0]], [[4]])
 
 
+def plane_factors(C):
+    """Exact simultaneous row and column reduction for these skew matrices.
+
+    Split off any pair with pairing 1 up to sign. Large block Smith reduction
+    can create extremely large intermediate integers. Compute Smith form
+    only on the remaining small block.
+    """
+    B = [[int(x) for x in row] for row in C.tolist()]
+    factors = []
+    while B:
+        unit = next(((i, j) for i, row in enumerate(B)
+                     for j, e in enumerate(row) if abs(e) == 1), None)
+        if unit is None:
+            rest = smith_normal_form(Matrix(B), domain=ZZ)
+            factors.extend(abs(int(x)) for x in rest.diagonal() if x)
+            break
+        i, j = unit
+        s = B[i][j]
+        rem = [a for a in range(len(B)) if a not in (i, j)]
+        B = [[B[a][b] + s*(B[a][i]*B[j][b]-B[a][j]*B[i][b])
+              for b in rem] for a in rem]
+        factors += [1, 1]
+    return [0]*(C.rows-len(factors))+factors
+
+
+def check_disk(d, rho, h, N):
+    """The ordered resolution pairs give a basis of the same disk lattice.
+
+    V is the map to the component lengths and Euler characteristic on hF.
+    Its kernel is computed with a unimodular minor, before taking Smith form.
+    """
+    Q, _ = intersections(d, rho)
+    n = Q.rows
+    v, = Q.nullspace()
+    delta = v/min(v)
+    assert integral(delta)
+    order = [j for j, m in enumerate(delta) for _ in range(int(m))]
+    cols = [eye(n)[:, j].col_join(Matrix([e])) for j in order for e in (0, 1)]
+    V = Matrix.hstack(*(cols*h))
+    assert V.cols == N*h
+    B = -V[:-1, :].T*Q*V[:-1, :]
+    A = Matrix(B.rows, B.cols, lambda i, j: B[i,j] if i < j else int(i == j))
+    assert A+A.T == B
+    block = zeros(n+1)
+    block[:n, n], block[n, :n] = h*delta, -h*delta.T
+    assert V*A.inv().T*V.T == block
+
+    piv = [2*order.index(j) for j in range(n)]+[1]
+    free = [j for j in range(V.cols) if j not in piv]
+    U = V[:, piv]
+    assert abs(U.det()) == 1
+    K = eye(V.cols)[:, free]-eye(V.cols)[:, piv]*U.inv()*V[:, free]
+    assert (V*K).is_zero_matrix
+    C = K.T*A*K
+    assert C == -C.T
+    factors = plane_factors(C)
+    k = n-1
+    ell = N*h-2*k-2
+    assert factors == [0]*k + ([1]*ell if h == 1 else [1]*(ell-2)+[h]*2)
+    return ell
+
+
 if __name__ == "__main__":
     print("d rho rankNS detNS rankL detL")
-    for d, rho, *_ in table():
+    for d, rho, a, k, r, N in table():
         R, others = roots(d, rho), OTHERS[d, rho]
         mw = 8-(d-1)-R.rows-sum(i-1 for i in others)
         mc = (2 if d <= 4 else 1)+len(others)
@@ -98,4 +161,6 @@ if __name__ == "__main__":
         assert rank == 20-rho and mw == int(d == 7)
         assert fixed == ({(6, 3): 16, (7, 2): 8, (8, 1): 4}.get((d, rho), 2*d))
         check_forms(d, rho)
+        for h in (1, 2, 3):
+            assert check_disk(d, rho, h, N) == r+(h-1)*N
         print(f"{d} {rho:3} {ns:6} {det:5} {rank:5} {fixed:4}")
