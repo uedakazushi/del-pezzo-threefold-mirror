@@ -1,0 +1,214 @@
+% !TeX root = ../pencil-actions.tex
+\section{組紐の各糸を成分の列に置き換える}\label{sec:cable}
+
+\subsection{一枚を単位とした左変異}
+
+$\cD$ と $R$ は下の一枚の円板とその右随伴とし、
+$\cD_h$ を $\Delta$ の一停止付きの圏とする。
+$\widehat R=R_h^{\,\mathrm{disc}}$ と書く。
+入力に使う \cite[命題9.3、補題11.3、定理19.4、24.2]{DPXpage}
+の同定を明記する。半直交分解と充満忠実な関手
+\[
+     \cD_h=\langle\cD_1',\ldots,\cD_h'\rangle,\qquad
+     e_i\colon\cD\xrightarrow{\sim}\cD_i'\hookrightarrow\cD_h
+\]
+があり、$\widehat R e_i\simeq R$、異なる二枚の間では
+\begin{equation}\label{eq:framecross}
+    \RHom_{\cD_h}(e_i A,e_j B)
+           \xrightarrow[\widehat R]{\sim}\RHom_Y(RA,RB)\qquad(i<j)
+\end{equation}
+である。実際、各小円板への区別路を同じように並べ、
+全体の旗を小円板の境で切ればよい。
+小円板の中の同定には一枚目のものを繰り返して使う。
+各標識の移送は補円板から引いた同じ自明化で行う。
+この記述で $\cD_i'$ の中の標準旗は
+小円板への路のまとまりから来る内向きの thimble である。
+
+一方、一枚の圏 $\cD$ に
+\[
+       \cD=\langle\mathcal V_1,\ldots,\mathcal V_b\rangle,\qquad
+       \mathcal V_a\simeq\Perf(C_a),\qquad
+              \mathbf c=(C_1,\ldots,C_b)
+\]
+という分解がある。$F$ の重複度を込めた成分の列であり、
+$R$ の各部分への制限は $C_a\to Y$ の押し出しである。
+$\cD_h$ にはこの列を $h$ 回繰り返した分解を使う。
+特に、幾何的な一つ一つの thimble がどの $\mathcal V_a$ に
+属するかを指定する必要はない。
+
+$\mathsf L_\mathcal U B$ は部分圏 $\mathcal U$ からの
+射影の余単位の錐による左変異とする。
+$\mathbb S$ は一枚の $\cD$ の Serre 関手とする。
+
+\begin{lemma}\label{lem:cablemodel}
+隣り合う二枚 $i,i+1$ の交換に対して
+\begin{equation}\label{eq:frameL}
+     (e_i,e_{i+1})\longmapsto
+       (\mathsf L_{\cD_i'}e_{i+1},\,e_i)
+\end{equation}
+を、一枚 $i$ の回転に対して
+\begin{equation}\label{eq:frameZ}
+                     e_i\longmapsto e_i\mathbb S[-1]
+\end{equation}
+を考える。他の枚はそのままとする。
+これらは $\widehat R$ を保つ $\cD_h$ の自己同値を定める。
+各小円板に対して成分の列 $\mathbf c$ を使ったとき、
+\cite[定理19.7の証明、式(19.9)]{DPLaxis} で
+二列を正の交差だけで交換する関手と、
+一列の中で正の全捻りをする関手にそれぞれ同型である。
+\end{lemma}
+\begin{proof}
+\proofstep{二枚の間の変異}
+$J\dashv R$ と $J^L=R[-1]$ より $R\dashv J[-1]$ である。
+式\eqref{eq:framecross}から $e_i^R e_{i+1}\simeq J[-1]R$ となる。
+従って
+\[
+ \widehat R\,\mathsf L_{\cD_i'} e_{i+1}
+   \simeq \Cone(RJ[-1]R\longrightarrow R)\simeq R .
+\]
+実際、第一射は $R\dashv J[-1]$ の余単位であり、
+その余錐は $J$ の逆余捻りを $R$ に施したものである。
+$J$ の余捻りは恒等である。
+
+左変異の列では順向きの射の比較も保たれる。
+内部の標準旗を一項ずつ交差させれば
+\cite[補題19.1]{DPXpage} による。
+同じ列の全項を越えて左変異することは
+その列の包で左変異することに等しい。
+これは変異後の対象が包への右直交にあり、
+元の対象からの射のファイバーが包に入ることから分かる。
+従って各係数圏の間で式\eqref{eq:framecross}と同じ比較が使える。
+このデータから旗の表示によって $\widehat R$ を保つ同値を得る。
+具体的には、各係数を記録し、$\widehat R$ の値には
+これらの係数の $R$ による像を逆順の逐次商とするろ過を入れる。
+入力の分解と変異後の分解の双方で同じ旗の圏となる。
+
+\proofstep{一枚の中の変異}
+補題\ref{lem:merout}の証明の双対性から
+$R\mathbb S[-1]\simeq R$ である。よってこの場合も同じ旗を用いられる。
+末尾の部分圏を他の全項を越えて左に出すと、
+その部分圏の像は Serre 関手による像である。
+実際 $\cD=\langle\mathcal U,\mathcal V\rangle$ なら、
+$\mathsf L_\mathcal U\mathcal V=\mathcal U^\perp
+=\mathbb S({}^\perp\mathcal U)=\mathbb S\mathcal V$ となる。
+この移動を項数だけ繰り返すと、全ての項が一度ずつ
+同じ $\mathbb S$ で移る。
+
+\proofstep{成分の列での比較}
+同文献 \cite[式(19.9)]{DPLaxis} の一つの交差は
+$(\mathcal V,\mathcal V')$ の位置を
+$(\mathsf L_{\mathcal V}\mathcal V',\mathcal V)$ に変える。
+二枚の交換でこれを全ての成分の対に使うと、
+一枚目の列をそのまま右に送り、二枚目の各項を
+一枚目全体で左変異する。従って各部分圏の像は
+式\eqref{eq:frameL}に一致する。一枚の正の全捻りでは、
+直前の Serre 関手の計算で式\eqref{eq:frameZ}と同じ部分圏の列になる。
+
+$\widehat R$ を保ち各部分圏の像が一致する二つの比較は
+\cite[定理19.7の証明]{DPLaxis} により同型である。
+ここで必要なのは\emph{成分ごと}の一意性である。
+実際、$k\colon C_a\hookrightarrow Y$ の押し出しを保つ
+$\Perf(C_a)$ の自己同値は、$\OO(-1),\OO$ と二本の矢を保つ。
+従って恒等に同型である。$k_*$ の自己同型はスカラーだけなので
+比較を合わせられ、異なる成分の間では順向きの射を用いて旗へ延ばせる。
+一枚の $\cD$ 全体について $R$ を保つ自己同値が
+恒等だとすることはできない。実際、式\eqref{eq:frameZ}がその例である。
+\end{proof}
+
+\subsection{標準旗による幾何的作用の検査}
+
+\begin{proposition}\label{prop:cablemark}
+補題\ref{lem:framegeom}の自己同値が一停止付きの $\cD_h$ に与える作用は、
+$\widehat R$ との比較を合わせて、$\beta_i$ では式\eqref{eq:frameL}、
+$\tau_i$ では式\eqref{eq:frameZ}である。
+\end{proposition}
+\begin{proof}
+$\Delta$ の根から時計回りに数えた内向きの区別路を用いる。
+各 $\Delta_i$ の中で路の先端を横に並べ、
+外では各群の路を平行にして根へ戻す。
+枠を平行に保つ交換は、臨界値の組紐では異なる二群の
+各二点が一度ずつ交差する組紐である。
+同じ群の点どうしは交差しない。これは二群を小さくした後、
+水平軸に射影し、異なる二点の交差時刻を少しずつずらせばよい。
+全て右の点が下を通って左へ移る。
+このとき右の点への路は左の点への元の路と同位になり、
+もう一本はその外を回って右の点に達する。
+従って \cite[補題35.12]{DPXpage} の第二項を前に残す操作の逆、
+すなわち
+\[
+                        (D,D')\longmapsto(\mathsf L_D D',D)
+\]
+である。シフトはここでは省いた。逐次適用すると標準旗の各項について
+式\eqref{eq:frameL}の対象を得る。
+
+一枚だけの時計回りの回転は、その中の点の正の全捻りである。
+各標準旗を一項として補題\ref{lem:cablemodel}の
+末尾の左変異の計算を適用すると、式\eqref{eq:frameZ}と
+シフトを除いて一致する。
+いずれの比較でも両関手は $\widehat R$ を保ち、標準旗の像は
+非零有界な球面対象である。よって各項のシフトは一意に決まる。
+
+最後に対象の比較を関手の比較にする。
+二つの同値の比を $P$ とすれば $\widehat R P\simeq\widehat R$ であり、
+$P$ は各標準旗を同型に移す。
+$\widehat R$ による自己射の比較は各頂点で一次以下の同型、
+異なる頂点の間の順向きの射では全次数の同型である。
+従って補題\ref{lem:merbar}の正規化した bar 分解の証明がそのまま使え、
+$\widehat R P\simeq\widehat R$ は $P\simeq\id$ に持ち上がる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:framed}の証明]
+\proofstep{貼り合わせた圏}
+補題\ref{lem:framegeom}が最初の準同型を与える。
+幾何的な作用は $I_\gamma$ を固定する。
+各糸を $\mathbf c$ に置き換えた組紐の自己同値も
+\cite[定理19.7]{DPLaxis} によって $I_\gamma$ を固定する。
+この二つは命題\ref{prop:cablemark}と補題\ref{lem:cablemodel}から
+一停止円板の上で $\widehat R$ と整合して同型である。
+よって左随伴 $J_h$ にも整合し、正則円環上の恒等との
+貼り合わせが一致する。
+別の確認として、$J_h$ の像で割った圏の上で同じ自己同値を与えるから、
+\cite[定理19.4]{DPLaxis} の単射性も使える。
+ここで交換の表示は、異なる成分では Atiyah フロップの
+共通の爆発への引き戻しと押し出し、
+同じ成分ではその間の射影直線束の逆球面捻りである。
+
+\proofstep{一本ずつ残す}
+$F$ の二成分 $C,C'$ の交点を一つ取る。九型の各々にこのような点がある。
+\cite[定理1.1、命題5.2]{DPBframe} により、
+この点に対応する座標は、$C,C'$ の二色だけを残した混合組紐である。
+各小円板で $C$ の一つの出現を固定し、
+その位置の各一糸だけを残すと、枠を忘れたもとの $h$ 本の組紐を得る。
+実際、位置の小さいずれは中心に戻せる。置き換えた組紐の置換は
+指定した位置どうしを対応させるので、この操作は可能である。
+従って自己同値が恒等なら、もとの元は $\prod\tau_i^{a_i}$ に限られる。
+ここで各一枚から $C,C'$ を一本ずつ残すと、
+この二糸の差の時計回りの巻数が $a_i$ である。
+よって全ての $a_i$ は零となる。全体のシフトである場合も
+$I_\gamma$ の像に零でない有界な対象があるのでシフトは零である。
+これが式\eqref{eq:framedhom}の単射性を示す。
+
+\proofstep{全捻り}
+$\Omega_h$ で各糸を置き換えると、全ての糸を時計回りに同時に
+一周させるから、$\mathbf c^h$ の正の全捻りである。
+\cite[定理19.7]{DPLaxis} により対応する関手は $H_\gamma$ である。
+$h$ 枚を正多角形に置き、全配置を枠ごと時計回りに $2\pi/h$ 回す。
+始点の枠は回転で次の枠に移るように指定し、
+元の配置からの道とその逆で挟む。$h$ 乗は $\Omega_h$ である。
+全回転は配置までの道を変えても同じである。
+実際、道の各点を回転させた二変数の正方形が共役の同一視を与える。
+$h/q'$ 乗を取れば所要の冪根を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:frameroot}
+定理\ref{th:framed}の像の中で $H_\gamma$ の $q'$ 乗根があるのは
+$q'\mid h$ の場合に限る。
+\end{corollary}
+\begin{proof}
+全ての枠の回転数の和は $\mathrm{FB}_h$ から $\ZZ$ への準同型であり、
+$\Omega_h$ における値は $h$ である。単射性から主張を得る。
+\end{proof}
+
+従って $d\le4$ で $h$ が奇数なら、
+\cite[系7.2]{DPBframe} の平方根はこの枠付き組紐の像には入らない。
+他の幾何的な構成による実現の可能性について、この検査は結論しない。

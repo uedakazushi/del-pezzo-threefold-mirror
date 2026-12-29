@@ -1,0 +1,190 @@
+% !TeX root = ../pencil-actions.tex
+\section{枠付き組紐のホモロジーへの作用の核}\label{sec:framelattice}
+
+$\mathrm P_h\subset\mathrm B_h$ は純組紐群とする。
+これを全ての枠の回転数が零の部分群として $\mathrm{FB}_h$ に入れる。
+枠を含む純組紐群は $\ZZ^h\times\mathrm P_h$ である。
+前節の幾何的な単射性と対照をなす次の結論では、
+三様体の HMS を使う部分を分ける。
+
+\begin{theorem}\label{th:framekernel}
+枠付き組紐群から整数ホモロジー全体への作用の核と、
+直和因子を加える前の wrapped 深谷圏の $K_0$ への作用の核は
+いずれも
+\begin{equation}\label{eq:framekernel}
+              \langle\Omega_h\rangle\times
+                                  [\mathrm P_h,\mathrm P_h]
+\end{equation}
+である。この二つの計算は三様体の HMS を仮定しない。
+さらに \cite[定理1.2]{DPKa} のもとで、直和因子を加えた後の
+$K_0$ についても同じである。
+特に $h\ge3$ なら定理\ref{th:forgetend}の写像類群の中で、
+整数ホモロジーと両方の $K_0$ を固定する元は、
+可算無限階数の自由群と無限巡回群の直積を含む。
+\end{theorem}
+
+\subsection{小円板を一つの単位とした変換}
+
+$\Delta$ の上の全空間を $D_{\mathrm{tot}}$、付着する正則頁を $M$ と書く。
+一枚に対して式\eqref{eq:seifert}の行列 $A$ を取り、
+\begin{equation}\label{eq:frameN}
+      L=\ZZ^l,\qquad N=-A^{-1}(A+A^{\mathsf T}),\qquad
+                         d_0\colon L\longrightarrow H_2(M;\ZZ)
+\end{equation}
+と置く。$d_0$ は各基底ベクトルをその消滅球面の類に送る。
+$A+A^{\mathsf T}$ は $d_0$ による負の交点形式の引き戻しで、
+式\eqref{eq:totalrow}の証明より
+\begin{equation}\label{eq:framekill}
+          N\ne0,\qquad N|_{\ker d_0}=0,\qquad d_0N=0,\qquad N^2=0.
+\end{equation}
+特に $N$ の各列は非零である。
+$H_3(D_{\mathrm{tot}},M;\ZZ)$ は各小円板の thimble によって $L^h$ であり、
+$j$ 番目への包含を $u_j$ と書く。境界は $d_0\sum_j$ である。
+各小円板に入るまで補円板の標識を使う。
+
+\begin{lemma}\label{lem:framematrix}
+$L^h$ の上で、$\tau_j$ は $j$ 番目に $I+N$ を作用させ、
+$\beta_j$ は $j,j+1$ 番目に
+\begin{equation}\label{eq:frameswap}
+                       \begin{pmatrix}N&I\\ I&0\end{pmatrix}
+\end{equation}
+を作用させる。他の成分は固定する。
+\end{lemma}
+\begin{proof}
+$\tau_j$ による一枚の変化は、定理\ref{th:framedtotal}の
+$h=1$ の底での計算と同じである。
+すなわち根から臨界点に向かう弧に、その小円板だけを
+時計回りに囲む一周を先頭に加える。
+式\eqref{eq:totalrow}を $t=1$ として
+$-A^{-1}A^{\mathsf T}=I+N$ を得る。
+ここで $h=1$ の相対群で正則な根から小円板までの道を延縮しても
+同じである。補正に使う Moser 移送は底の外周近くを固定する
+微分同相の同位である。
+
+$\beta_j$ が右の一枚に属する路を移したものは左の一枚の同じ路である。
+左の一枚の路を移すと、右の一枚の同じ路の前に、
+左の一枚を時計回りに囲む一周が入る。
+向きは右から下を通って左へ移す規約で、
+左からの路は元の左の点の左側から上を回り右へ達する。
+外側は $M$ との積であるから、この一周を付けたことによる相対類の差は、
+左の一枚の同じ路に $\tau_j$ で一周を付けた差に等しい。
+詳しくは両方とも、外の一周と $d_0$ による球面の積を
+同じ向きで加えたものである。二枚の間では内部を下への射影で合わせたので
+符号も一致する。従って $u_j a$ は $u_{j+1}a+u_jNa$ になり、
+式\eqref{eq:frameswap}を得る。
+\end{proof}
+
+枠を含む純組紐 $b$ に対して対称整数行列 $D(b)$ を次で定める。
+対角は枠の回転数、非対角は二つの中心の差の巻数であり、
+ともに時計回りを正とする。
+
+\begin{proposition}\label{prop:framepure}
+枠を含む純組紐の相対群への作用は
+\begin{equation}\label{eq:framepure}
+                          I+D(b)\otimes N
+\end{equation}
+である。従って相対群への作用の核は
+$[\mathrm P_h,\mathrm P_h]$ である。
+\end{proposition}
+\begin{proof}
+$\beta_j^2$ は該当する二成分の非対角だけに $N$ を持つ行列を
+恒等に加える。$N^2=0$ だから、これらの変化分と
+$\tau_i$ の変化分は互いに積が零である。
+共役では二つの添字を置換するだけになる。
+純組紐群はこのような二点を一周させる元で生成され、
+そのアーベル化は $\binom h2$ 個の巻数で与えられる。
+実際、順序付き配置で最後の点を忘れると、
+局所的に残りの点を互いに素な小円板で動かして自明化できる。
+ファイバーの基本群は最後の点を他の各一点の周りで回す元で生成される。
+残りの点での同じ生成元は最後の点を遠くに置いて持ち上げられる。
+帰納的に各対に一個ずつの生成元で足り、巻数はそれらに標準基底を与える。
+これで式\eqref{eq:framepure}が従う。
+一般の枠付き組紐の置換は $(L/\im N)^h$ 上で読める。
+$N\ne0$ なので、純組紐のときは $D(b)=0$ が必要十分である。
+\end{proof}
+
+\begin{remark}
+式\eqref{eq:frameN}の符号は式\eqref{eq:frameZ}とも比較できる。
+$K_0(\cD)$ では左変異一回は
+$(u,v)\mapsto(v-\chi(u,v)u,u)$ である。
+末尾を先頭に送る操作を $l$ 回繰り返しただけなら
+$\mathbb S$ の行列 $A^{-1}A^{\mathsf T}$ を得る。
+$\widehat R$ を保つ次数では $[-1]$ が加わるから、
+初めて $I+N$ となる。実際 $(A+A^{\mathsf T})(I+N)=A+A^{\mathsf T}$
+である。これに対し二枚の交換では、式\eqref{eq:framecross}で
+二枚の間の Euler 行列は $A+A^{\mathsf T}$ だから、
+左変異の射影の係数は $A^{-1}(A+A^{\mathsf T})$ となり、
+式\eqref{eq:frameswap}に余分な符号はない。
+\end{remark}
+
+\subsection{絶対群とコホモロジー}
+
+\begin{proof}[定理\ref{th:framekernel}の証明]
+\proofstep{絶対ホモロジー}
+$M$ は Weinstein 曲面で $H_3(M)=0$ だから
+\[
+        H_3(D_{\mathrm{tot}};\ZZ)
+       =\{(a_j)\in L^h\mid d_0(\textstyle\sum_j a_j)=0\}.
+\]
+円環との貼り合わせは $M$ を共通部分として
+$D_{\mathrm{tot}}$ と $M\times S^1$ をつないだものである。
+$H_*(M)\to H_*(M\times S^1)$ は分裂単射なので、
+Mayer--Vietoris で $H_*(D_{\mathrm{tot}})$ は全空間に単射で入る。
+また他の成分は $M\times S^1$ から来て作用が自明である。
+相対群が三次しかないので、$D_{\mathrm{tot}}$ の他の次数でも作用は自明である。
+
+$h>1$ で $i\ne j$ とする。全ての $a\in L$ に対し
+$(u_i-u_j)a$ は絶対類である。$L/\im N$ に移したこれらの差から
+恒等作用なら置換は恒等と分かる。
+実際、$\im N$ は有理数上でも真部分空間であり、
+置換は係数和零の部分空間に忠実に作用する。
+次に式\eqref{eq:framepure}がこの差を保つことは、
+$D(b)$ の第 $i,j$ 列が一致することに等しい。
+全ての対についてこれが成り立てば、対称性から $D(b)$ は全成分が等しい。
+逆にこのとき、$N$ は $\ker d_0$ 上で零なので絶対群を固定する。
+$h=1$ でも同じ判定が成り立つ。
+$D(\Omega_h)$ は全ての成分が一だから、
+命題\ref{prop:framepure}から式\eqref{eq:framekernel}を得る。
+
+\proofstep{コホモロジーの捩れ}
+$H^2(M\times S^1)\to H^2(M)$ は全射で $H^3(M)=0$ なので、
+全空間の三次コホモロジーは二つの領域での群の直和である。
+さらに
+\[
+ H^3(D_{\mathrm{tot}};\ZZ)
+   = (L^\vee)^h /\{(d_0^*\lambda,\ldots,d_0^*\lambda)
+                                      \mid\lambda\in H^2(M;\ZZ)\}.
+\]
+ここで $d_0^*$ は評価による双対である。
+$N^{\mathsf T}=-(A+A^{\mathsf T})A^{-\mathsf T}$ の像は
+$d_0^* H^2(M;\ZZ)$ に入る。交点形式との対は
+整数値準同型であり、普遍係数定理で二次コホモロジーから得られる。
+従って $D(b)$ の全成分が等しければ、コホモロジーの変化分は
+表示の分母に入る。これは捩れを含めた計算である。
+定理\ref{th:actionK}と同じ Lazarev の全射によって、
+式\eqref{eq:framekernel}の元は直和因子を加える前の $K_0$ を固定する。
+
+\proofstep{$K_0$ による逆向きの検査}
+$h>1$ とする。二枚の対応する臨界点を、外の積の自明化で
+同じ消滅球面を使って結ぶ整合三球面を取る。
+二本の区別路の根の近くを少し丸めて結べば、
+定理\ref{th:actionK}の証明と同じく
+$(u_i-u_j)a$ を各基底ベクトル $a$ について実現できる。
+この閉対象を第二変数に取る Euler 数を、Lazarev の全射で引き戻すと
+その基本類への評価になる。$K_0$ への作用が恒等なら
+従ってこの全ての差が有理ホモロジー上で固定される。
+第一段の置換と列の差の判定は有理数上でも同じであり、
+逆包含が従う。$h=1$ では第一段の核が全群である。
+直和因子完備化後の結論は \cite[定理1.2]{DPKa} による。
+
+\proofstep{無限階数}
+$\mathrm P_3$ は $\ZZ\times\FF_2$ に同型である。
+実際、開円板を複素平面とし、順序付きの相異なる三点を
+第一点、第二点と第一点との差、第三点と第一点の差を
+その差で割ったものに移すと
+$\kk\times\kk^\times\times(\kk\setminus\{0,1\})$ となる。
+$\FF_2$ の交換子群は二円の楔和の普遍アーベル被覆、
+すなわち正方格子のグラフの基本群だから可算無限階数の自由群である。
+三点だけを小円板内で動かす埋め込みは、他の点を忘れて検出できる。
+従って $h\ge3$ での主張が従う。
+\end{proof}

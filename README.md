@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.97　研究中
+2026-12-29 / v0.98　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.50](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -49,7 +49,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 低次数のもう一つの計算と一般の指数列 | [Brieskorn–Pham 稿](papers/brieskorn.tex) |
 | 直和因子、余芯、被覆の移送、三角生成の整数障害 | [代数的 K 理論稿](papers/k-theory.tex) |
 | ラグランジュ部分多様体の存在、基本類、位相 | [閉完全ラグランジュ稿](papers/lagrangians.tex)、[素分解稿](papers/essential.tex) |
-| 二つの超平面を動かす写像類、小周回の球面関手、同じポテンシャルの三トーラス | [鉛筆の作用稿](papers/pencil-actions.tex) |
+| 二つの超平面を動かす写像類、小周回の球面関手、枠付き組紐、同じポテンシャルの三トーラス | [鉛筆の作用稿](papers/pencil-actions.tex) |
 | 切れ目の回転と自己同値 | [組紐稿](papers/braids.tex) |
 | 接触境界、捻りの長さと充填 | [境界稿](papers/boundary.tex)、[境界捻り稿](papers/factorizations.tex) |
 | 三次に固有の二経路 | [Koszul 双対性稿](papers/cubic-koszul.tex)、[停止解除稿](papers/cubic-stop.tex) |
@@ -85,13 +85,15 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 ## 鉛筆の作用と三トーラス
 
-[鉛筆の作用稿 v0.3](papers/pencil-actions.tex) の定理 1.1 は、全九型と全ての巻数の巡回被覆で、二つの自由群の直積 $\mathrm F_2\times\mathrm F_2$ を完備化のシンプレクティック写像類群と wrapped 深谷圏のシフトを除いた自己同値群に埋め込む証明案である。[二つの端の積](papers/sections/paends.tex) と [消滅球面の二組](papers/sections/pafree.tex) には三様体の HMS を使わない。[定理 4.1](papers/sections/paparity.tex) では同じ四つの小周回について、被覆次数 $h$ が奇数なら各生成元の整数ホモロジーへの作用の位数は $2h$、偶数なら有理三次ホモロジーへの表現は忠実である。コンパクト台の写像類は主張しない。
+[鉛筆の作用稿 v0.4](papers/pencil-actions.tex) の定理 1.1 は、全九型と全ての巻数の巡回被覆で、二つの自由群の直積 $\mathrm F_2\times\mathrm F_2$ を完備化のシンプレクティック写像類群と wrapped 深谷圏のシフトを除いた自己同値群に埋め込む証明案である。[二つの端の積](papers/sections/paends.tex) と [消滅球面の二組](papers/sections/pafree.tex) には三様体の HMS を使わない。[定理 4.1](papers/sections/paparity.tex) では同じ四つの小周回について、被覆次数 $h$ が奇数なら各生成元の整数ホモロジーへの作用の位数は $2h$、偶数なら有理三次ホモロジーへの表現は忠実である。コンパクト台の写像類は主張しない。
 
 [定理 5.1、5.2](papers/sections/pacharacter.tex) では、停止付き円板の Euler 行列 $A$ と被覆変換 $t$ を使い、各作用を $I-e_i(A+tA^{\mathsf T})_{i,*}$ で記述する。奇数次では上の直積の作用の核は各生成元の $2h$ 乗で正規生成される。[定理 6.3](papers/sections/pazariski.tex) では一方の端を動かす全ての小周回を取り、自明な被覆指標を除いた実 Zariski 閉包の単位成分を求める。$l$ を臨界点数とすると、$-1$ 固有部分には $\operatorname{Sp}_l(\mathbb R)$、残る逆数対ごとに $\operatorname{SU}(l/2,l/2)$ が現れ、これらの直積となる。
 
 [定理 7.1](papers/sections/pakgroup.tex) は、直和因子を加える前の wrapped 深谷圏の $K_0$ でも同じ核と単位成分を与える。以上に三様体の HMS は使わない。**系 7.2、7.3** は HMS と K 理論稿のもとで、ミラーの完全複体の圏に中心上の線形自己同値を与える。
 
 [定理 9.1](papers/sections/paaxis.tex) は、その自己同値を記述する証明案である。$S$ を一つの臨界値の周りに正に動かすと、$S$ へ向かう thimble $A_\delta$ による $\operatorname{Perf}(\mathbb C[x])$ からの球面関手の捻りが作用する。$xy=f$ の解消で $A_\delta$ の台は $y=0$ に含まれる。[三停止の三角](papers/sections/pabands.tex) で評価射を求め、[円板の双対例外列](papers/sections/pareconstruct.tex) から $x=y=0$ の上まで同定する。巡回被覆では $x$ にも作用する同変化を取る。$T$ を動かすときは軸を交換する。
+
+[定理 12.1](papers/sections/paframe.tex) と [定理 15.1](papers/sections/paproper.tex) は、被覆の各一枚で全臨界値を含む円板を動かし、枠付き組紐群 $\mathbb Z^h\rtimes\mathrm B_h$ を圏の自己同値群と完備化の写像類群に埋め込む証明案である。忠実性には主稿、閉完全ラグランジュ稿と組紐稿を使う。[定理 14.1](papers/sections/patotal.tex) では $S$ 側の小周回の積から被覆変換を除くと、一枚ずつの自転の積になる。$h>1$ では全体の回転 $\Omega_h$ と異なる。[定理 16.1](papers/sections/paframelattice.tex) は整数ホモロジーと直和因子を加える前の $K_0$ への作用の核を $\langle\Omega_h\rangle\times[\mathrm P_h,\mathrm P_h]$ とする。$\mathrm P_h$ は純組紐群である。写像類の積の公式とこの核の計算には三様体の HMS を使わない。
 
 [定理 1.2](papers/sections/patori.tex) は主稿の HMS とチャートの同定を使う。一方が単項式である任意の対を固定して、二枚の補集合で Hamilton 同位でなく、一枚を戻すと Hamilton 同位となる閉完全三トーラスを無限個得る。一般の指標での対象は同型でも、ある指標で球面捻りにより点の層の台が曲線に広がる。
 
@@ -141,7 +143,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 [組紐と相対自己同値の別稿 v0.1](papers/braids.tex) は、任意の滑らかな準射影曲面上で零因子の被約台が連結な単純正規交叉である $xy=g$ を扱う。[横断面での復元](papers/sections/liftbraid.tex) と [貼り合わせ](papers/sections/globalbraid.tex) により、特異模型からの引き戻しとその上での台を保つ同値を、交点と成分に付けた組紐で分類する証明を記した。交点で他の色を消すと成分の組紐が残る。重複成分が $(-2)$ 曲線なら [台を仮定しない群の中心](papers/sections/centerbraid.tex) も計算できる。
 
-[9 型での応用](papers/sections/mirrorbraid.tex) は主稿と閉完全ラグランジュ稿の対応に基づく。次数 1〜4 または被覆次数 $h\ge2$ なら、正則円環からの関手を保つ群の中心は円板の回転が生成する無限巡回群である。台を保つ部分群で回転の $q$ 乗根（$q\ge2$）が存在するのは $q\mid h$ のときと、次数 1〜4 で $q=2$ のときに限る。圏の冪根の幾何的実現は別問題である。
+[9 型での応用](papers/sections/mirrorbraid.tex) は主稿と閉完全ラグランジュ稿の対応に基づく。次数 1〜4 または被覆次数 $h\ge2$ なら、正則円環からの関手を保つ群の中心は円板の回転が生成する無限巡回群である。台を保つ部分群で回転の $q$ 乗根（$q\ge2$）が存在するのは $q\mid h$ のときと、次数 1〜4 で $q=2$ のときに限る。[鉛筆の作用稿の系 13.3](papers/sections/pacable.tex) では枠付き組紐の像での存在条件が $q\mid h$ となり、これらの次数の根を幾何的に実現する。
 
 ## 閉完全ラグランジュと係数体
 

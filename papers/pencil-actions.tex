@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.3}
+\newcommand{\PaperVersion}{0.4}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\FF}{\mathrm F}
@@ -35,6 +35,12 @@
 その関手は、動く境界の端に向かう一本の thimble から定まる。
 開集合上の比較を、反対の端に向かう例外列を使って
 解消の例外部分を含む圏全体に延ばす。
+
+被覆上で全臨界値の組を一枚ずつ動かすと、
+枠付き組紐群が作用する。ミラーの成分の列による記述と
+閉対象による生成を用い、端の条件を外したシンプレクティック
+写像類群への単射性を示す。整数ホモロジーと Grothendieck 群への
+作用の核は、全回転と純組紐群の交換子群からなる。
 
 さらに正則な頁の任意のトーラスチャートに対して、
 片方の円板ポテンシャルが単項式となる指定された対を持つ
@@ -123,6 +129,18 @@ $S$ に向かう thimble を $A_\delta$、対応する対数 PSS 類を $x$ と�
 $A_\delta$ は $y=0$ に台を持つ。二つの開集合 $x\ne0,\ y\ne0$ では
 それぞれ頁の球面捻り、恒等になる。式は $x=y=0$ の上を含めて成り立つ。
 巡回被覆では、同じ式を軸の座標も動かして同変化する。
+
+被覆で初めて見える運動もある。定理\ref{th:framed}では
+全臨界値を含む一枚の円板を $h$ 枚持ち上げ、
+$\mathrm{FB}_h=\ZZ^h\rtimes\mathrm B_h$ を作用させる。
+各糸は解消で一枚分の成分の列に置き換わる。
+定理\ref{th:framedtotal}で全小周回の積と各一枚の回転の積を比較する。
+定理\ref{th:forgetend}は閉対象の作用から全圏の作用を検出し、
+$\mathrm{FB}_h$ が $\pi_0\Symp(\widehat X^{(h)})$ に入ることを示す。
+一方、定理\ref{th:framekernel}で求める整数ホモロジーへの作用の核は
+$\ZZ\times[\mathrm P_h,\mathrm P_h]$ である。
+従って被覆次数が偶数のときにも、最初に作った二つの自由群の
+直積の外で、ホモロジーに見えない作用が生じる。
 
 以下のトーラスへの応用には \cite{DPXpage} のミラー対称性の証明案を用いる。
 同稿の表 1、定理 1.2 と第 18 節の開有理楕円曲面を
@@ -230,6 +248,20 @@ Anno--Logvinenko \cite[定理5.1]{al} の球面関手の判定を
 次いで円板の有向な射と挿入への射の制限を使い、
 貼り合わせ上の自然同型を得る。
 
+Massuyeau--Oancea--Salamon \cite[定理A]{MOSframe} は、
+Lefschetz 束の区別路の枠付き組紐に対し、群環に値を持つ
+交点行列の変換則と、元を区別するコサイクルを与えた。
+Khovanov--Seidel \cite[定理1.3、系1.4]{KhSeFrame} は
+$A$ 型 Milnor ファイバーで、弧の交点を Floer コホモロジーの
+次元から読み取り、境界を固定する写像類群への組紐群の単射を得た。
+ここで動かす一つの糸は、同一の鉛筆の全消滅サイクルを含む。
+ミラーの局所方程式 $xy=s^a t^b$ では
+Donovan--Segal \cite[定理A]{DSbr} による混合組紐の忠実な作用がある。
+\cite[定理1.1、命題5.2、系7.2]{DPBframe} はこうした組紐を
+成分と交点の上で貼り、全捻りの冪根についても判定を与えた。
+本稿ではその中の枠付き組紐の部分を幾何的に実現し、
+被覆次数を割る次数の冪根を得る。
+
 \input{sections/paends}
 \input{sections/pafree}
 \input{sections/paparity}
@@ -240,6 +272,11 @@ Anno--Logvinenko \cite[定理5.1]{al} の球面関手の判定を
 \input{sections/paaxis}
 \input{sections/pabands}
 \input{sections/pareconstruct}
+\input{sections/paframe}
+\input{sections/pacable}
+\input{sections/patotal}
+\input{sections/paproper}
+\input{sections/paframelattice}
 
 \bibliographystyle{alpha}
 \bibliography{references}
