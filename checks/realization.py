@@ -133,8 +133,103 @@ def check_twists():
     print('Common characters for 10 rows and crossing order for 1..256 twists checked.')
 
 
+def mutation(f, v):
+    """Substitute x=x'(1+y); divide negative slices without fractions."""
+    i, j = v
+    c, d = -j, i
+    parts = {}
+    for p in f:
+        h = i*p[0]+j*p[1]
+        parts.setdefault(h, []).append(p)
+    result = {}
+    for h, points in parts.items():
+        a, b = min(points, key=lambda p: c*p[0]+d*p[1])
+        row = {}
+        for x, y in points:
+            k = (x-a)//c if c else (y-b)//d
+            assert k >= 0 and (x, y) == (a+k*c, b+k*d)
+            row[k] = f[x, y]
+        values = [row.get(k, 0) for k in range(max(row)+1)]
+        for _ in range(abs(h)):
+            if h < 0:
+                for k in range(1, len(values)):
+                    values[k] -= values[k-1]
+                assert values.pop() == 0 and values
+            else:
+                values = [a0+b0 for a0, b0 in zip([0]+values, values+[0])]
+        for k, coeff in enumerate(values):
+            if coeff:
+                result[a+k*c, b+k*d] = coeff
+    return result
+
+
+def check_lifted_mutations():
+    """Check the two lattices, both factors and the pulled-back valuations."""
+    for m, v, w, vertices, alpha, basis in [
+        (3, (-1, -1), (2, -1), [S, T, (-1, -1)], (-1, -1), [(2, 1), (1, 2)]),
+        (2, (1, -1), (1, 1), [S, T, (-1, 0), (0, -1)], (-1, 0), [(1, 1), (1, -1)]),
+    ]:
+        def det(p, r):
+            return p[0]*r[1]-p[1]*r[0]
+
+        def project(p):
+            a, b = basis
+            den = det(a, b)
+            assert abs(den) == m and sum(p) % m == 0
+            x, y = det(p, b)//den, det(a, p)//den
+            assert (x*a[0]+y*b[0], x*a[1]+y*b[1]) == p
+            return x, y
+
+        def power(f, n):
+            q = {O: 1}
+            for _ in range(n):
+                q = multiply(q, f)
+            return q
+
+        dirs = [v, w, tuple(-x for x in v), tuple(-x for x in w)] * 32
+        a = [0, 1]
+        q = dict.fromkeys(vertices, 1)
+        heights = []
+        for k, direction in enumerate(dirs):
+            a.append(m*a[-1]-a[-2])
+            u = direction
+            for r in reversed(dirs[:k]):
+                coef = min(0, det(r, u))
+                u = tuple(x+coef*y for x, y in zip(u, r))
+            if k >= 2:
+                assert u == tuple(-a[k-1]*x-a[k-2]*y for x, y in zip(v, w))
+            h = -min(u[0]*x+u[1]*y for x, y in vertices)
+            heights.append(h)
+            # Literal polynomial checks before the support becomes large.
+            if k >= (6 if m == 3 else 13):
+                continue
+            lengths = Counter()
+            for p in q:
+                lengths[direction[0]*p[0]+direction[1]*p[1]] += 1
+            assert -min(lengths) == h and lengths[-h] >= h+1
+            assert all((x+y) % m == 1 for x, y in q)
+            g = {project((x-alpha[0], y-alpha[1])): c for (x, y), c in q.items()}
+            assert len(g) == len(q) and len(g) > 2
+            ga, gb = list(g)[:2]
+            assert any(det((x-ga[0], y-ga[1]), (gb[0]-ga[0], gb[1]-ga[1]))
+                       for x, y in g)
+            if k < 4:
+                unit = {project((m*alpha[0], m*alpha[1])): 1}
+                phi = {project(p): c for p, c in power(q, m).items()}
+                for ell in range(1, m):
+                    lower = multiply(unit, power(g, m-ell))
+                    assert multiply(power(g, ell), lower) == phi
+                if k == 0:
+                    assert phi == torus(6-m, 1)
+            q = mutation(q, direction)
+        assert all(h > prev for h, prev in zip(heights[3:], heights[2:]))
+        print('Lattice index', m, 'first pole orders', heights[:8],
+              'checked 128 tropical directions.')
+
+
 if __name__ == "__main__":
     counts = [check(*row) for row in data]
     assert sum(counts[:9]) == 53 and sum(counts[9:]) == 6
     check_cones()
     check_twists()
+    check_lifted_mutations()

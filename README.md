@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.109　研究中
+2026-12-29 / v0.110　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.52](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -41,7 +41,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 |---|---|
 | 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
 | 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 9.4〜命題 9.6](papers/sections/bandswap.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[系 17.6](papers/sections/order.tex) |
-| 消滅路の対、三次元の平面と最小生成系、解消ごとの点の判定 | [消滅路稿](papers/thimbles.tex) |
+| 消滅路の対、平面と最小生成系、解消ごとの点の判定、部分移送で戻るトーラス | [消滅路稿](papers/thimbles.tex) |
 | 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
 | 固有対象からの復元と生成の段数、Viterbo 関手 | [反射性稿](papers/reflexivity.tex) |
 | 一枚を戻す操作、分岐被覆、係数体 | [相対特異点圏](papers/sections/excision.tex)、[重複ファイバー稿](papers/multiple.tex) |
@@ -72,7 +72,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 ### 消滅路と生成する平面
 
-[消滅路稿 v0.3](papers/thimbles.tex) は主稿の頁と円板の同定を用いる。[定理 1.1 の証明](papers/sections/thsplit.tex) では、全九型と巻数被覆について区別路を選び、消滅球面を $hF$ の各成分で隣り合う次数の二つの直線束に移す。各成分の対の個数は重複度であり、対の順序と最初の次数を指定できる。従って、主稿定理 37.16 の二条件のうち、二円板の列に関する条件 (a) は、分割ごとに円を選んで満たせる。
+[消滅路稿 v0.4](papers/thimbles.tex) は主稿の頁と円板の同定を用いる。[定理 1.1 の証明](papers/sections/thsplit.tex) では、全九型と巻数被覆について区別路を選び、消滅球面を $hF$ の各成分で隣り合う次数の二つの直線束に移す。各成分の対の個数は重複度であり、対の順序と最初の次数を指定できる。従って、主稿定理 37.16 の二条件のうち、二円板の列に関する条件 (a) は、分割ごとに円を選んで満たせる。
 
 次数 5 以上では [種数一の曲面の弧](papers/sections/thnode.tex) を用いる。二節点の場合、変異の軌道は無限個あるが、[定理 8.2](papers/sections/thsymmetry.tex) ではそのうち零番が幾何から来る。節点を交換する作用は三重積と次数 7 で係数の自己同型、次数 8 で符号局所系のテンソルである。[定理 7.1](papers/sections/thlinks.tex) では、補助曲面の境界の弧は、三様体の小解消で例外曲線上の次数 $-1$ の直線束に移り、頁では消える。
 
@@ -103,6 +103,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 - **両端の点と一つの同値**　[主稿定理 37.11、系 37.15](papers/sections/globalpage.tex) は、一つの大域的な圏同値で、二つの正則円環から作った三トーラスの普遍局所系をミラーの点の層の族に同時に移す証明案である。二つの端で同じ対象を与える条件は、頁の点 $p$ の一致と円周の指標の関係 $zz'=\varepsilon_d f(p)\ne0$。巻数の $h$ 重被覆では右辺が $h$ 乗になる。中心の原点上の点はこの構成の外にある。
 - **二つの円板の間のトーラス**　[主稿定理 37.16](papers/sections/middle.tex) は、両因子が同時に消える場合にも使える十分条件を与える。[消滅路稿系 6.1](papers/sections/thsplit.tex) で零因子 $F_A,F_B$ に合わせて臨界値を二組に分けられる。さらに間の円の移送が頁のトーラスを Hamilton 同位まで保つと仮定する。ミラー側では線束 $\mathcal O_Y(-F_A)$ の零切断を除いた開集合が現れる。$F_A$ 側の成分を先に吹く解消で、局所系はこの開集合の点の層に移り、二つのポテンシャルは $zA,B/z$ となる。
 - **因子の重複度と移送の障害**　[主稿定理 37.20](papers/sections/partial.tex) では、ポテンシャルを求めるには、点の層の族を表す頁のトーラスが Hamilton 同位まで戻れば十分である。二つの円板で対の列への変異を要求せず、例外列の Euler 行列と各曲線の一般点の交代長を使う。系 37.25 は、次数 1〜4 で $\ell$ 枚分の回転がチャート内の全ての点の層を保つ条件を、チャートが会う各腕での $p_i\mid\ell$ と決める。幾何的に戻るための必要条件である。
+- **次数 3, 4 で実際に戻るトーラス**　[消滅路稿定理 1.6](papers/sections/thdescent.tex) は、この二型で上の条件を満たす全てのチャートについて、指定した一群の移送で Hamilton 同位まで戻る代表を与える。被覆次数を $m=3,2$ と書くと、条件は零因子が $m$ で割り切れること。平面三次曲線の補集合と二次曲面上の反標準曲線の補集合からトーラスを持ち上げる。[定理 1.7](papers/sections/thsuspend.tex) は商スタックで二円板を貼り、両方のポテンシャルが零のときも解消上の点を指定する。各 $1\le\ell<m$ に対し、両因子の Newton 多角形がともに二次元で、閉三様体の中で互いに移り合わない [無限族](papers/sections/thinfinite.tex) が得られる。
 - **同じポテンシャルを持つ無限列**　[基底の円の捻り](papers/sections/twisting.tex) で、九型と三次元二次曲面のそれぞれに、二つのポテンシャルがともに同じ完全トーラスの列を構成した。補集合内ではラグランジュ同位、一成分を戻すと Hamilton 同位である。補集合の圏で局所系の族を比較し、弧の上の対象との Floer 階数 $4(2n+1)$ から補集合内の Hamilton 同位類を区別する証明案を与えた。HMS の証明案を使わない。
 - **元の三次型との関係**　[比例する二成分](papers/sections/proportional.tex) まで広げると $\mathbb P^3$ の三次曲面と平面、三次元二次曲面の二次切断と超平面が加わる。連結有限被覆も含めて分類し、ミラーのチャートを二つの付値で記述した。二次曲面二枚では完全かつ次数付きにならない Pascaleff–Tonkonog のトーラスは三次曲面と平面では実現できる。
 

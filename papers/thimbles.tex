@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.3}
+\newcommand{\PaperVersion}{0.4}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -8,12 +8,13 @@
 \newcommand{\cG}{\mathcal G}
 \newcommand{\cH}{\mathcal H}
 \newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
 \newcommand{\cV}{\mathcal V}
 \newcommand{\bbB}{\mathrm B}
 \newcommand{\Mod}{\operatorname{Mod}}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\Tw}{\operatorname{Tw}}
-\title{del Pezzo 三様体の超平面束の消滅路と\\ミラーの直線束を表すラグランジュ平面}
+\title{del Pezzo 三様体の超平面束の消滅路と\\ミラーの直線束および点の層}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
 \begin{document}
@@ -44,6 +45,12 @@
 平面からの射で点の層を判定できる。
 二節点では、どの圏同値を選んでもそのような平面の族はない。
 この場合には、自然な一つの同値のもとで平面で表される直線束を決定する。
+
+三次型と二つの二次式の型では、臨界値の一群を回ったときに
+Hamilton 同位まで戻る二トーラスで表せるチャートを決定する。
+懸垂で得る三トーラスは、二つの円板ポテンシャルがともに零になるときも
+ミラーの点を区別する。両多項式が二次元の Newton 多角形を持ち、
+閉三様体内でも互いに移り合わない無限族を得る。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -208,6 +215,68 @@ $z$ から $z'$ への局所列の変更に関して式\eqref{eq:defect}を満�
 どの解消にも四つ以下の判定対象がある \cite[系35.24]{DPXflags}。
 ここでの障害は、平面から錐を取ってそのような対象を作ることを妨げない。
 
+\subsection{一群の正則な頁への作用と三トーラス}
+
+$h=1$ とし、$d=3,4$ に限る。第\ref{sec:low}節で使う代表では、
+下の一群の臨界値を基底の $m$ 乗で引き戻す。
+$m$ はそれぞれ三、二である。
+$\psi$ をその一群を正に回る頁の移送とする。
+$Y$ 上で零ファイバーの重複度 $m$ の成分を中央成分、それ以外を腕と呼び、
+腕を全て除いた開集合を $Y^\circ$ とする。
+チャートは二次元代数トーラスの開埋め込みを指し、
+そのパラメータの取り替えは許す。
+
+\begin{theorem}\label{th:ret}
+第\ref{sec:low}節の頁の同値を固定する。
+$1\le l<m$ とし、$j\colon\GG_m^2\hookrightarrow Y$ を任意のチャートとする。
+次の三条件は同値である。
+\begin{enumerate}
+\item $j$ による点の層の族を表す閉完全次数付き二トーラス $K\subset M$ で、
+$\psi^l K$ が $K$ に Hamilton 同位となるものが存在する。
+\item $j$ の像は $Y^\circ$ に含まれる。
+\item $j^*F$ は $m$ で割り切れる。
+\end{enumerate}
+これらが成り立てば、同じ $K$ を全ての $l$ に使える。
+さらに第二条件のチャートの全体は、三次型では次数九、二次二式型では
+次数八の楕円曲面の開部分 $Y^+$ のチャート全体に一対一対応する。
+対応は式\eqref{eq:yfree}の有限被覆による全逆像である。
+\end{theorem}
+
+ここで「点の層の族を表す」とは、
+階数一の普遍局所系を付けた対象の像が、
+指標トーラスの同型とシフトを除いて $j$ のグラフの構造層になることである。
+$Z$ の二つの切断 $S,T$ に対する円板ポテンシャルを $P_S,P_T$ と書く。
+これは閉完全トーラスに対し、一方の切断と交点数一、
+もう一方と交点数零の Maslov 指数二の円板をホロノミーで重み付けしたものとする。
+規格化と向きは \cite[第34節]{DPXflags} に従う。
+
+\begin{theorem}\label{th:midpoint}
+定理\ref{th:ret}の三条件を満たすチャートの座標を
+\cite[第37節]{DPXflags} のように取る。
+$\varphi_j=j^*f=AB$ を、$A,B$ は整数 Laurent 多項式、
+$\operatorname{div}(A)=(l/m)j^*F$ として分ける。
+次が成り立つ。
+\begin{enumerate}
+\item $X$ に閉完全次数付きの埋め込まれた三トーラスがあり、
+スピンとホロノミー座標を選ぶと
+\begin{equation}\label{eq:bothbig}
+                  P_S=zA(s,t),\qquad P_T=B(s,t)/z
+\end{equation}
+となる。$l$ を固定するとき、
+補題\ref{lem:stackback}の解消 $U$ と一つの同値
+$\Cat(X)\simeq\Perf(U)$ で、全てのこのチャートについて
+普遍局所系をグラフの構造層にできる。
+その点は $Y$ 上で $j(s,t)$ に射影され、
+式\eqref{eq:stackopen}の枠を選ぶと $u=z$ である。
+従って $A=B=0$ のときにも点は区別される。
+\item 各型の各 $l$ で、$A,B$ の Newton 多角形がともに二次元で、
+$Z$ の単調ラグランジュとして互いにシンプレクティック同型で
+移り合わないものを無限個得る。
+三次型では、上のチャートごとに、$l=1,2$ とすると
+単元の取り替えを除く全ての非自明な因子分解となる。
+\end{enumerate}
+\end{theorem}
+
 \subsection{先行結果と論点}
 
 挿入の右随伴を
@@ -292,6 +361,20 @@ Casnati \cite[定理1.1]{Casnati} の Ulrich 束を用いる。
 原点上の部分圏の $K_0$ での対称性と比較する。
 このため、被覆での誘導と忘却の記述 \cite[第6節]{DPKflags} を使う。
 
+最後の問題では、\cite[系37.25]{DPXflags} が腕の位数による
+帰還の必要条件を与えた。第\ref{sec:return}節以下で、
+自由な被覆を持つ二型について、一つの代表でこれが十分であることを示す。
+次数九で用いる補助的な結果は命題\ref{prop:nine}である。
+第\ref{sec:suspend}節で有限群の作用を残して懸垂の点を求め、
+Bridgeland--King--Reid \cite{BKR}、Kawamata \cite{Kawamata-flops}、
+Chen \cite{Chen} を適用する際に、既に決まった点を保つ。
+Diogo--Tonkonog--Vianna--Wu \cite[定理A、B]{DTVW} の
+開弦の量子 Lefschetz 公式の応用や、
+\cite[系37.8]{DPXflags} の片方が単項式の構成では、
+閉三様体内で無限個の単調トーラスを区別する。
+第\ref{sec:infinite}節では両方の面に対して二次元の多項式を指定して
+同じ問題を扱う。
+
 \input{sections/thsurface}
 \input{sections/thnode}
 \input{sections/thtwo}
@@ -307,6 +390,11 @@ Casnati \cite[定理1.1]{Casnati} の Ulrich 束を用いる。
 \input{sections/thdefect}
 \input{sections/thedge}
 \input{sections/thobstruction}
+\input{sections/threturn}
+\input{sections/thnine}
+\input{sections/thdescent}
+\input{sections/thsuspend}
+\input{sections/thinfinite}
 
 \bibliographystyle{alpha}
 \bibliography{references}
