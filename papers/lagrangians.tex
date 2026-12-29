@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.7}
+\newcommand{\PaperVersion}{0.8}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -39,8 +39,12 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 中心の原点上を扱う。次数五以上の二枚の補集合では、円板の境界の
 次数付き回転を用い、一つの三トーラスと階数一局所系から
 原点上の全体を厚く生成する。その結果、二枚の補集合と
-切断の比の任意の巡回被覆の全九型で、閉完全次数付きラグランジュと
-階数一局所系により全固有対象を厚く生成する証明案を得る。
+切断の比の任意の巡回被覆の全九型で、閉完全次数付き三トーラスの
+有限個の組とその上の階数一局所系により全固有対象を厚く生成する
+証明案を得る。この生成は任意の連結有限被覆にも移る。
+逆に、閉完全整数次数付きラグランジュのある有限被覆が三トーラスへ
+非零次数で写るなら、もとの部分多様体が三トーラスである。
+従って全ての閉完全整数次数付きラグランジュの単体体積は零である。
 原点上の三球面による三角生成については、二節点の分裂が
 かえって生成の障害となる二つの型を与える。
 \end{abstract}
@@ -150,6 +154,18 @@ thimble との交点数を用いる。逆に消滅路を一周させて二倍を
 原点上の全体を厚く生成する。この出発点に二つの円板ポテンシャルの
 共通零点を使うことで、系\ref{cor:allcompact}で全九型とその全被覆について
 コンパクトな深谷圏と全固有対象との一致を得る。
+定理\ref{th:torialone}では個々の球面での Dehn 捻りも用い、
+有限個の三トーラスとその階数一局所系による厚い生成を導く。
+
+定理\ref{th:virtualcup}では逆に三トーラスを特徴付ける。
+ある有限被覆での一次類の三重積の非消滅だけで十分である。
+有限被覆から降ろした局所系の変形をミラーの Serre トレースで測ると、
+各既約直和因子が一般の楕円曲線に台を持つ。
+その上での階数と次数の原始性が有限商の可換性を強制する。
+この議論は \cite[定理24.2]{DPX} の複素係数の圏同値に依存するが、
+閉開写像における二つの定数の規格化を用いない。
+単体体積については Sun \cite[定理1.2]{SunDom} の仮想支配を
+三トーラスを標的として使う（系\ref{cor:volume}）。
 
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
@@ -193,6 +209,15 @@ Sylvan \cite[定理1.3、第4.2節]{Sy} が調べている。
 押し出しの保存を比較することで、幾何的な回転から
 一つずつの節点の球面対象を取り出す。
 
+Li \cite[命題4、系11]{LiCyc} は cyclic dilation を持つ
+Liouville 多様体における非球面的な閉完全ラグランジュの非存在と、
+実六次元における閉有向素ラグランジュの位相型への制約を与えた。
+本稿の二超平面補集合には完全三トーラスがあるため、
+同論文の命題4によれば cyclic dilation の仮定が成立しない。
+定理\ref{th:virtualcup}では素性を仮定せず、完全性と整数次数を使う。
+例えば $S^1\times\Sigma_g$ では $g\ge2$ の場合が除かれる。
+ここで $\Sigma_g$ は種数 $g$ の閉有向曲面である。
+
 \input{sections/augmentation}
 \input{sections/galois}
 \input{sections/closedlag}
@@ -212,6 +237,8 @@ Sylvan \cite[定理1.3、第4.2節]{Sy} が調べている。
 \input{sections/triangles}
 \input{sections/rotation}
 \input{sections/torusgen}
+\input{sections/torialone}
+\input{sections/cuptrace}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
