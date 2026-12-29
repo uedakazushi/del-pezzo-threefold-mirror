@@ -1,0 +1,256 @@
+% !TeX root = ../lagrangians.tex
+\section{原点上の代数的 \texorpdfstring{$K$}{K} 理論}\label{sec:origink}
+
+再び標数零の体 $k$ を用い、\cite[定理26.1]{DPX} の同値を使う。
+$U,W,Y_d$ および $F=hF_d$ も $k$ 上のものとし、
+$\mathcal C_{o,k}$ を第\ref{sec:origin}節の原点上の圏とする。
+第\ref{sec:propkt}節と同じく $\Sigma$ は $F_{\mathrm{red}}$ の節点スキーム、
+$n$ は成分数である。$G(F)=K(\Db(F))$ と書く。
+円板からの関手 $G$ にはここでは添字を付けて $G_h$ とする。
+
+\begin{theorem}\label{th:originK}
+スペクトルの分裂
+\begin{equation}\label{eq:originK}
+             K(\mathcal C_{o,k})
+                \simeq K(\mathcal K_{h,k})\oplus G(F)
+\end{equation}
+がある。第一項からの包含は切れ目 $\gamma_0$ の核から来て、
+第二項への射影は $Rr_*$ と台を持つ層の dévissage である。
+とくに $\delta=0$（$d\le4$）、$\delta=1$（$d\ge5$）とおくと、
+全ての節点が $k$ 有理なら
+\[
+              K(\mathcal C_{o,k})\simeq
+                        K(k)^{Nh+\delta}\oplus (K(k)[1])^\delta .
+\]
+$K(k)[1]$ はスペクトルの懸垂とする。
+全ての場合に
+\[
+ K_0(\mathcal C_{o,k})\simeq
+ \begin{cases}
+      \ZZ^{Nh+\delta} & \text{全節点が }k\text{ 有理の場合},\\
+      \ZZ^{Nh}\oplus\ZZ/2 &
+                \text{二つの節点が共役な場合}
+ \end{cases}
+\]
+となる。後者は型 $\sixp$ の $-3$ または型 $7$ の $5$ が
+$k$ で平方でないときに限る。
+\end{theorem}
+
+\subsection{一つの軸に台を持つ圏}
+
+$\mathcal C_x=\Perf_{\{x=0\}}(U)$ とする。
+$U$ の構成で最後の狭義変換を取り除く前の空間を $\widehat B$ と書く。
+\[
+   a\colon\widehat B\to B=Y_d\times\AAf^1_x,\qquad
+   d_0\colon Y_d\hookrightarrow \widehat B,\qquad b\colon Y_d\hookrightarrow B
+\]
+は順に逐次爆発、零切断の最後の狭義変換、零切断である。
+
+\begin{lemma}\label{lem:axisK}
+円板からの関手 $\cD_h\to\Perf(U)$ は $\mathcal C_x$ を経由し、
+$K(\cD_h)\simeq K(\mathcal C_x)$ を誘導する。
+\end{lemma}
+\begin{proof}
+\cite[第8節、定理19.4、24.2の証明]{DPX} の半直交分解
+\[
+                \Perf(\widehat B)=
+                       \langle a^*\Perf(B),\cD_h\rangle
+\]
+を用いる。右の全例外項は $x=0$ に台を持つ。
+$x\ne0$ で $a$ は同型だから、$x=0$ に台を持つ部分でも
+左項を $a^*\Perf_{bY_d}(B)$ に制限した分解が成り立つ。
+閉埋め込み $b,d_0$ による押し出しで、それぞれの像に台を持つ圏の
+$K$ 理論は $K(Y_d)$ になる。これは両空間が滑らかなので
+第\ref{sec:propkt}節と同じ dévissage が使えるためである。
+
+台を持つ局所化により、$K(\mathcal C_x)$ は
+\[
+ K(Y_d)\xrightarrow{\,d_{0*}\,}K(Y_d)\oplus K(\cD_h)
+\]
+の余錐である。台での局所化は、$\widehat B$ と $U$ から
+同じ開集合 $x\ne0$ への二つの局所化を比べればよい。
+$\OO_{Y_d}(-F)$ によるテンソルを省くと、上の射の第一成分は恒等である。
+実際、$\OO_{Y_d}(-F)$ は自明であり、
+\cite[定理8.1の証明、定理24.2の証明]{DPX} の構造射の三角
+\[
+           d_{0*}(P(-F))\longrightarrow a^*b_*P\longrightarrow J_h P
+\]
+で右端が $\cD_h$ に入る。従って余錐へは第二項 $K(\cD_h)$ からの
+射が同値を与える。圏そのものの同値はここでは用いない。
+\end{proof}
+
+\begin{proof}[定理\ref{th:originK}の証明]
+\proofstep{台を持つ局所化の比較}
+$D^b_Z(W)$ で $Z$ に集合論的に台を持つ有界連接複体を表す。
+$Rr_*$ と $y\ne0$ への制限を使い、各行がファイバー列の図
+\[
+\begin{array}{ccccc}
+ K(\mathcal C_{o,k})&\longrightarrow& K(\mathcal C_x)
+          &\longrightarrow& G(F\times\GG_m)\\
+ \downarrow&&\downarrow&&\Vert\\
+ K(D^b_{jF}(W)) &\longrightarrow&
+             K(D^b_{\{x=0\}}(W))&\longrightarrow& G(F\times\GG_m)
+\end{array}
+\]
+を得る。実際、$x=0$ は $W$ で $F\times\AAf^1_y$、
+$y\ne0$ では $r$ は同型である。
+非被約な $F$ の場合も、埋め込みによる押し出しは層で充満忠実で、
+イデアルの冪によるろ過を使える。
+従って下の行は
+\[
+                  G(F)\xrightarrow{\,0_*\,} G(F\times\AAf^1_y)
+                          \longrightarrow G(F\times\GG_m)
+\]
+である。ここで $0_*$ は零切断による押し出しである。
+
+$\pr^*\colon G(F)\to G(F\times\AAf^1_y)$ は同値である。
+これを見るには $F\times\PP^1$ の $\OO(-1),\OO$ の二つの項による
+半直交分解を使う。層の有界導来圏でも、$\PP^1$ の対角の二項分解を
+$F$ と直積すれば生成が分かり、充満忠実性は射影公式による。
+無限遠からの押し出しは二つの項の差になるので、局所化後に
+$\OO$ の項からの射が同値となる。
+また $0_*$ は零にホモトピックである。実際、$A\in\Db(F)$ に対して
+$\pr^*A$ 上の $y$ 倍の余錐であるから $K$ 理論の加法性で従う。
+
+\proofstep{中列}
+補題\ref{lem:axisK}により中央の縦射を
+$K(\cD_h)\to G(F\times\AAf^1)$ として読む。
+\cite[定理25.1の証明]{DPX} では、円板の例外部分を
+$U$ に制限してから $W$ に押す関手は
+\[
+       D\longmapsto \iota_*\pr^*G_hD,\qquad
+        \iota\colon F\times\AAf^1_y=\{x=0\}\hookrightarrow W
+\]
+となる。従って中列の縦射は $\pr^*K(G_h)$ で、
+そのファイバーは定理\ref{th:propk}で使った $K(\mathcal K_{h,k})$ である。
+上の図の左の四角は引き戻しで、左下から右下への射が零にホモトピックだから
+式\eqref{eq:originK}の分裂を得る。
+第一項の包含は、$\ker G_h$ の対象を停止付き円板から送る関手である。
+実際、この対象の押し出しは零であり、中央の縦射のファイバー上の
+比較は $K(\ker G_h)$ の恒等になる。
+
+\proofstep{正規化の二つの場合}
+全節点が有理な場合、式\eqref{eq:Gcurve}の $\partial$ は各成分の
+点の類に対応する $K(k)$ への、双対グラフの接続行列になる。
+実際、射影直線の任意の有理点からの押し出しは
+$\OO$ と $\OO(-1)$ の差である。
+木の $n-1$ 本の辺による行列は直和因子への包含であり、
+一つ輪があるときだけ始域に余分な $K(k)$ が残る。
+従って
+\[
+       G(F)\simeq K(k)^{n+1}\oplus(K(k)[1])^\delta .
+\]
+これと定理\ref{th:propk}から主張のスペクトルを得る。
+
+残る場合は $n=2$ で、二節点は一つの二次閉点である。
+$K_0$ 上で $\partial$ は一つの $\ZZ$ から、二本の曲線の
+点の類に沿う二成分へ $(2,-2)$ である。
+よって $G_0(F)\simeq\ZZ^3\oplus\ZZ/2$ であり、
+定理\ref{th:propk}の第一項は $K_0$ で階数 $Nh-3$ の自由群である。
+節点の判別は第\ref{sec:galois}節で求めた。
+\end{proof}
+
+\subsection{円周を閉じる一組の関係}
+
+$h\ge2$ とする。定理\ref{th:origin}の $hN$ 個の三球面は、
+隣り合う二枚の同じ消滅路を結ぶものを巡回的に全て用いた組である。
+この組は $k$ 係数でも定義できる。
+$\mathcal T_o$ をそれらで三角生成した充満部分圏とする。
+同型な対象とシフト、有限直和、錐を許す。
+$k$ 有理な閉点として数えるのではなく、
+$\#|\Sigma|$ は剰余体の次数を掛けない閉点数とする。
+
+\begin{theorem}\label{th:origintri}
+九型すべて、標数零の体 $k$ と $h\ge2$ で
+$\mathcal T_o$ は $\mathcal C_{o,k}$ に稠密である。また
+\begin{equation}\label{eq:origintri}
+      K_0(\mathcal C_{o,k})\big/\im K_0(\mathcal T_o)
+                    \simeq \ZZ^{N-2n+\#|\Sigma|}.
+\end{equation}
+特に、所定の $hN$ 個の三球面から全体を得るには
+どの場合も直和因子を取る操作が要る。
+対象が $\mathcal T_o$ に入る必要十分条件は、その類が商群で零となることである。
+\end{theorem}
+
+\begin{proof}
+\proofstep{一枚を入力とする関手}
+一枚の円板の圏を $\cD$、挿入の右随伴を $R_1$ とする。
+$\gamma_0$ の後に一枚目から $h$ 枚目までが並ぶ向きを取る。
+旗での順序と例外列での順序が逆になることに注意する。
+内側の $h-1$ 組では、式\eqref{eq:connect}の関手を
+$\mathcal K_{\gamma_0}$ に持ち上げる。
+その $K_0$ 上の像の和を $L$ とする。
+系\ref{cor:direct}の証明により、
+$L$ は $K_0(\mathcal K_{h,k})$ の階数 $(h-1)N$ の直和因子である。
+
+一枚目の直後で切ると、$h$ 枚目と一枚目が隣接する。
+この二枚に対して式\eqref{eq:connect}を使い、その切れ目の核に持ち上げる。
+これを
+\[
+                       M_\circ\colon\cD\to\mathcal C_{o,k}
+\]
+と書く。旗の向きを上記のように取れば、一枚目から $h$ 枚目への
+恒等射の錐を使う。
+定理\ref{th:adjacent}の証明で、各組の $N$ 個の球面は、
+$\cD$ の一つの充満例外列の像にシフトを除き一致する。
+従って $\im K_0(\mathcal T_o)=L+\im K_0(M_\circ)$ である。
+
+\proofstep{押し出しでの全射性}
+切れ目の比較で用いた式\eqref{eq:cyclea}は
+\cite[定理26.1とその証明]{DPX} により $k$ 上でも使える。
+一枚の $A\in\cD$ に対して $B_{\gamma_0}M_\circ(A)=R_1 A$
+となるようにシフトを揃える。
+実際、$h$ 枚目の旗の末尾は $R_1A$ で、そこから一枚目での
+同じ対象との同一視により全体の末尾が零になる。
+式\eqref{eq:cyclea}でこの中間の値が $B_{\gamma_0}$ である。
+
+第\ref{sec:pairkernel}節で使った一枚の爆発の例外対を全て取る。
+各項 $A$ では $G_1 A$ は一成分の線束の押し出しで、
+$R_1 A$ は二次元球面対象である。
+補題\ref{lem:affineunique}の証明は $\End^0=k$ で同じなので、
+$Rr_* M_\circ(A)$ は対応する線束を $W$ へ押し出したものに等しい。
+一様シフトが残れば $M_\circ$ に吸収する。
+従って $Rr_*\circ M_\circ$ は $K_0$ 上で
+\[
+          K_0(\cD)\xrightarrow{(G_1)_*}G_0(F_d)
+                         \xrightarrow{\sim}G_0(F)
+\]
+に一致する。例外列の全項で比較したからである。
+この射は全射である。実際、式\eqref{eq:Gcurve}で
+$K_{-1}(k_p)=0$ であり、各成分の例外対から全てを得る。
+層の圏そのものでも各成分へのろ過が使えるから、
+命題\ref{prop:origincrit}の証明により $\mathcal T_o$ の稠密性を得る。
+ここでは内側の組が厚い包で $\mathcal K_{\gamma_0}$ を生成することを使った。
+
+\proofstep{余分な関係が生じないこと}
+式\eqref{eq:originK}で第二成分が零になる
+$K_0(M_\circ)$ の像は全て $L$ に入る。
+実際、$(G_1)_*$ の核は $K_0(\ker R_1)$ の像である。
+$A\in\ker R_1$ とすると $M_\circ(A)$ を定める射は零である。
+二つのコピーへの分裂は、$\gamma_0$ で切っても同じである。
+一枚分の旗は零から始まって零で終わるので、
+その前後の値を零で延ばした図式が、どちらの切れ目でも同じコピーを表す。
+各帯での次数は最初に全て揃えておき、一周のシフトは零である。
+従って $[M_\circ(A)]$ は最初と最後の二コピーの類の差に等しく、
+この差は内側の $h-1$ 個の差の和を符号変更したものである。
+これで主張が従う。
+
+結局、第二成分を $M_\circ$ の像で消してから第一成分を $L$ で割ると、
+その結果は選択によらない。この商は系\ref{cor:direct}の商と同型であり
+式\eqref{eq:origintri}を得る。最後の判定は同じく
+Thomason の分類による。
+\end{proof}
+
+\begin{example}
+型 $\sixp,7$ で $h=2$ とすると、八つの三球面が原点上の圏を厚く生成する。
+複素係数なら $K_0$ は階数九で、この組の張る部分群の階数は七である。
+有理数係数では $K_0$ は $\ZZ^8\oplus\ZZ/2$ であり、
+この組の張る部分群は階数七で捩れも含む。
+また、複素係数で全ての埋め込み三球面を使っても
+$\mathcal C_{o,\kk}$ を直和因子なしでは生成できない。
+実際、原点の定義は有理数上のもので、式\eqref{eq:originK}の
+第一項は係数拡大と可換な単射で入る。
+その中で二節点が交換される一方、全ての三球面の類は
+係数自己同型で固定される（系\ref{cor:nospheretri}の証明）。
+この最後の障害は両型で任意の $h\ge2$ に通用する。
+\end{example}

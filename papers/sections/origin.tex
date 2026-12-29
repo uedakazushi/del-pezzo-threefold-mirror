@@ -1,0 +1,455 @@
+% !TeX root = ../lagrangians.tex
+\section{異なる切れ目による原点上の生成}\label{sec:origin}
+
+記号は第\ref{sec:annulargen}節のままとする。
+$F=hF_d$、$W=W_{d,h}$、$U=U_{d,h}$ と書く。
+$p\colon U\to B_h$ の原点上で集合論的に台を持つ圏を
+\[
+                       \mathcal C_o=\Perf_{p^{-1}(0)}(U)
+\]
+とする。これは中心の極大イデアルの各元が冪零に作用する固有対象の圏である。
+この条件は $x$ と $y$ の冪零性だけでもよい。
+実際、一方の含意はコホモロジー層への作用を見れば分かり、
+他方は有限個の切断三角に沿って消去する冪を増やせばよい。
+
+\begin{theorem}\label{th:origin}
+九型のいずれでも、任意の $h\ge1$ に対し次が成り立つ。
+\begin{enumerate}
+\item 基底の切れ目を変えて得る定理\ref{th:exceptional}の
+押し出しの核を、有限個合わせると $\mathcal C_o$ を厚く生成する。
+各核は同じ圏 $\Cat(X_{1,h})_{\mathrm{prop}}$ の、異なる完全忠実な像である。
+\item $h\ge2$、または $h=1$ で次数一から四なら、二つの切れ目で十分である。
+$h=1$、$d\ge5$ なら $1+N$ 個以下の切れ目でよく、
+$\mathcal C_o$ は $3n$ 個以下の三次元球面対象で厚く生成される
+（$n=N/2$）。
+\item $h\ge2$ なら $hN$ 個の埋め込まれた閉完全ラグランジュ三球面で
+$\mathcal C_o$ を厚く生成できる。$h=1$ でも型 $1,2,3,4,5,\sixf$ なら
+有限個のそのような三球面、型 $8$ なら有限個の
+$\RR\PP^3$ と階数一局所系で厚く生成できる。
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:compactX}
+$h\ge2$ の九型と、$h=1$ の七型 $1,2,3,4,5,\sixf,8$ で
+\[
+             \mathcal F(X^{(h)})=\Cat(X^{(h)})_{\mathrm{prop}}
+                                      \simeq\Perf_{\mathrm{prop}}(U_{d,h}).
+\]
+原点上には定理\ref{th:origin}の第三項を使い、
+他には定理\ref{th:annulargen}の積と局所系を使えばよい。
+\end{corollary}
+\begin{proof}
+中心の閉点による直交直和分解に二つの定理を適用する。
+\end{proof}
+
+$h=1$、型 $\sixp,7$ の場合、定理\ref{th:origin}第二項の
+球面対象は埋め込まれた閉完全三球面ではない。
+実際、系\ref{cor:winding}に反する。
+このとき局所系を付けた他の位相型の部分多様体から
+原点上の対象を生成する問題は残る。
+
+\subsection{切れ目での値}
+
+$s$ 平面の円環を使う。切れ目 $\gamma$ は正則な内周から外周へ
+臨界値を避けて抜ける弧とする。これを一つ固定し、
+命題\ref{prop:cuthandle}のように全臨界値を含む円板の外の
+正則円環に入れる。$\cP=\Perf(Y_d)$ とし、弧と交わる正則ファイバーの
+同定を選ぶ。弧の細い帯からの挿入とその右随伴を
+\[
+   P_\gamma\colon\cP\longrightarrow\Cat(X^{(h)}),\qquad
+   B_\gamma\colon\Ind\Cat(X^{(h)})\longrightarrow\Ind\cP
+\]
+と書く。右随伴は余極限を保つ延長に対して取った。
+$P_\gamma$ は安定化の後の包含である。
+従って $B_\gamma$ は、$P_\gamma$ で送った正則ファイバーの対象からの
+射を調べる右加群である。シフトの一様な変更を許す。
+
+\begin{lemma}\label{lem:radialvalue}
+$\rho\colon W\to Y_d$ を射影とする。
+$\gamma$ を用いた \cite[定理24.2、25.1]{DPX} の同値のもとで、
+\begin{equation}\label{eq:radialvalue}
+     B_\gamma(K)\simeq R\rho_* Rr_*K
+                     \qquad\text{（一様なシフトを除く）}
+\end{equation}
+である。従って $\mathcal K_\gamma=\ker B_\gamma\cap\Cat(X^{(h)})$
+は $\ker Rr_*$ である。$\mathcal K_\gamma\subset\mathcal C_o$ であり、
+切れ目を変えても元の中心でのこの包含は保たれる。
+\end{lemma}
+\begin{proof}
+\cite[命題9.3の証明]{DPX} で用いる、一停止円環を切って得た長方形で
+$\gamma$ を上下に同一視する二辺に取る。
+内周の停止を外した後、二つの帯の値は可逆な矢で同定される。
+残るデータは $\Ind\cP$ での自己射 $A\to A$ であり、
+$\gamma$ での値はその $A$ である。
+$\OO_{Y_d}[x]$ 加群として読むと、これは $x$ の作用を忘れる操作である。
+全空間への円環側の関手は $U\to Y_d\times\AAf^1_x$ による引き戻し
+\cite[定理24.2の証明]{DPX} なので、右随伴を合成すれば
+式\eqref{eq:radialvalue}になる。$\rho$ はアフィン射であり
+$\rho_*$ は保守的である。
+
+$r$ は $x\ne0$ または $y\ne0$ で同型だから、
+$Rr_*$ が消える対象は原点上に台を持つ。
+切れ目の変更で比較する二つの同値は、どちらも巻数による作用を
+$x,y$ の重み $1,-1$ の作用に移す \cite[命題24.3]{DPX}。
+$B_h$ のこの作用の固定閉点は原点ただ一つである。
+従って異なる同定での原点上の部分圏は同じである。
+\end{proof}
+
+\begin{remark}
+ここで異なる切れ目の核を一つの圏に入れるとき、
+$Rr_*$ 自体が変わることが重要である。$r$ のモデルだけを
+フロップで取り替え、$W$ への押し出しを保つ操作では
+新たな台は得られない。
+\end{remark}
+
+\subsection{一周する矢の図式}
+
+切れ目 $\gamma_0$ から、内側の正則円環の周りに
+各臨界値を一つずつ切り出した枝を並べる。枝は $m=hN$ 本である。
+番号は次の矢の順に $1,\ldots,m$ とする。
+隣り合う枝の間に $\gamma_1,\ldots,\gamma_{m-1}$ を取り、
+$\gamma_m=\gamma_0$ とする。区別路は内側の正則域まで延ばし、
+この正則域で消滅球面を同じファイバーに運ぶ。得られる曲面上の
+対象を $V_a$ とする。旗の商の順に書くので、例外列とは逆順である。
+一停止円板の単独の係数を持つ標準対象を $E_a$ とし、
+$R E_a=V_a$ とする。$R$ は円板の外部挿入の右随伴である。
+
+\begin{lemma}\label{lem:cyclea}
+$\Ind\Cat(X^{(h)})$ の対象は
+\begin{equation}\label{eq:cyclea}
+ B_0\xrightarrow{g_1}B_1\xrightarrow{g_2}\cdots
+     \xrightarrow{g_{m-1}}B_{m-1}\xrightarrow{g_m}B_0,\qquad
+             \Cone(g_a)\simeq V_a\otimes A_a
+\end{equation}
+というデータで表せる。
+$B_a$ は $\Ind\cP$ の対象で、各切れ目での $B_{\gamma_a}$ の値である。
+$A_a$ はベクトル空間の複体であり、余錐の同定もデータに含める。
+$V_a$ と $B_a$ には固定されたシフトを許す。
+
+一つの $B_a$ を零と置くと、そこを始点・終点とする旗の圏のうち、
+末尾評価が零の部分になる。小さい圏でのこの部分は
+その切れ目の一停止円板での $\ker R$ であり、停止解除で
+$\Cat(X_{1,h})_{\mathrm{prop}}$ に同値となる。
+\end{lemma}
+
+\begin{proof}
+\proofstep{正則な長方形}
+内側の正則円環に $m$ 個の付着帯を置く。切れ目の間ごとに一つの帯が来る。
+正則な各長方形の外に、一つの臨界値を持つ一停止円板を付ける。
+内端には一旦停止を入れ、長方形の外側と内側を対角線で分ける。
+基底の動径を右、偏角を上向きとし、左下から反時計回りに
+頂点を $P,Q,R',S'$ とする。外側では辺を
+$R'P,PQ,QR'$、内側では $PR',R'S',S'P$ の順に $0,1,2$ とする。
+
+\cite[命題9.3の証明]{DPX} の三角形では辺 $1$ の値から辺 $0$ の値への
+矢の余錐が辺 $2$ の値になる。従って外側は下辺から対角線への矢、
+内側は上辺から対角線への矢となる。
+内端の停止解除で後者は可逆になる。これは
+\cite[定理1.20、1.28]{GPS} でリンク円板を殺す条件を
+右加群の引き戻しで課したものである。
+外側の辺 $2$ へ一臨界点の円板を貼ると、余錐が
+$V_a\otimes A_a$ に同定される \cite[補題11.1]{DPX}。
+これが下の切れ目から上の切れ目への矢である。
+
+正則域は穴を戻すと正則な円板であり、そこで取った自明化を使う。
+三角形の回転や安定化の枠によるシフトは隣の値に順に吸収できる。
+一周後の残りのシフトは零である。実際、外の全ての停止も解除した
+正則円環では各矢が可逆になるから、残りが $b$ なら回りの合成は
+$B_0[b]\simeq B_0$ となる。
+この場合、二周の合成で図式ごと $[2b]$ と同型になる。
+一方、消滅球面と円周との積は自己射が有界で非零だから $b=0$ である。
+切れ目での値は、セクター降下の右随伴による引き戻しの成分そのものである。
+以上は矢に可換性のホモトピーを含めた図式の圏の同定である。
+
+\proofstep{切れ目を一つ零にする}
+例えば $B_0=0$ なら残るのは $0$ から $0$ への旗である。
+これが同じ切れ目での円板の計算と両立することを確認する。
+内側の円環から一つの付着帯だけを出し、その外を枝分かれさせて
+一停止円板を貼ると、残るデータは
+$B_0\to B_0$ と、その余錐で終わる旗である。
+この一つの矢を各段に分解するには、末尾へ至る各部分旗の値と
+$B_0$ の終域とのホモトピー引き戻しを取ればよい。
+逆に $B_0\to B_a$ の余錐を並べれば旗を得る。
+切れ目を固定して正則な多角形の中で対角線を変更したときの同定も、
+この計算になる。実際、二つの隣接する矢の合成の余錐は
+第一の余錐から第二の余錐への拡大の中項であり、
+第一の余錐から中項への射と合成の終域から中項への射の引き戻しが
+二つの矢の間の値を復元する。
+各外側の辺での同定を含むこの操作は完全三角の押し出しと
+引き戻しの普遍性による。特に $B_0=0$ の場合は余錐の旗が
+そのまま $B_a$ の旗となる。
+
+一帯での表示で、$R D=0$ となる円板の対象 $D$ からの像は
+$(0,D)$ である。実際、この組から任意の組への射は
+円板の成分だけで計算できるから、成分への制限の左随伴の値である。
+従って $D$ が小さい圏に入れば $(0,D)$ も入る。
+逆に全空間の小さい圏の対象が $B_0=0$ を満たすときは
+補題\ref{lem:radialvalue}より固有である。
+各枝の生成元からの射 $A_a$ は従って有界かつ総次元有限である。
+旗の逐次商を使えば対応する $D$ は小さい圏に入る。
+式\eqref{eq:properdisk}によって停止解除はこの核と
+$\Cat(X_{1,h})_{\mathrm{prop}}$ の同値を与える。
+どの切れ目を始点にしても同じ計算である。
+実際、穴を戻すとどの切れ目でも同じ臨界値を含む円板に正則な襟が付く。
+次数はその円板上で $s$ の対数を取れば揃う。
+\end{proof}
+
+\begin{remark}\label{rem:othercuts}
+新しい切れ目に対しても定理\ref{th:actual}、\ref{th:adjacent}による
+固有対象の生成を持ち上げられる。
+命題\ref{prop:cuthandle}で、コンパクトな対象を停止を入れる前に
+円板の内部へ収めれば $R$ の値は零である。
+同じ対象は円板からの包含で $(0,D)$ に移る。
+従ってこの持ち上げは、補題\ref{lem:cyclea}の核の同値の逆を
+各生成元について実現する。有限個の異なる切れ目を考える際、
+全てで同時に同じ Liouville 原始形式を使って切る必要はない。
+積の帯の座標と正の基底面積項の選択を保つ変形では
+\cite[命題2.10、補題2.15]{Sy} の同定を使い、コンパクトな対象は
+完備化の完全同型で戻す。切れ目の値を同時に比較する部分では、
+互いに素な帯を選び、共通の分割で上記の右随伴を用いる。
+\end{remark}
+
+\subsection{押し出しで残る対象}
+
+$\gamma_0$ に対する円板を $\cD_h$ とし、
+\[
+           i\colon F\hookrightarrow Y_d,\qquad
+           j\colon F=\{x=y=0\}\hookrightarrow W
+\]
+とする。$\rho j=i$ である。$G\colon\cD_h\to\Db(F)$ は
+$R=i_*G$ を満たす \cite[命題5.2、20.3、補題21.2]{DPX} の関手とする。
+$R E_a=V_a$ なので $i_*G E_a=V_a$ である。
+
+\begin{lemma}\label{lem:affineunique}
+$V$ を $Y_d$ 上の完全複体で、負次数の自己射がなく
+$\End^0(V)=\kk$ となるものとする。
+$H,H'\in\Db(W)$ は $x=y=0$ に集合論的に台を持ち、
+$R\rho_*H\simeq V\simeq R\rho_*H'$ とする。
+このとき $H\simeq H'$ である。
+\end{lemma}
+\begin{proof}
+$\rho$ はアフィン射であり、
+$\mathcal A=\OO_{Y_d}[x,y]/(xy-f_d^h)$ の加群で考える。
+$\mathcal A$ は $\OO_{Y_d}$ 上 $1,x^b,y^b$（$b>0$）を基底に持つ。
+両対象で $x,y$ の作用は冪零で、しかもスカラーなので零である。
+従って $Y_d$ 上の上記の同型は導来圏で各単項式の作用と可換である。
+
+作用との可換性の高次の整合性を確認する。
+自由加群による bar 分解で、$H$ から $H'$ への射空間は
+\[
+   [a]\longmapsto
+     \operatorname{Map}_{Y_d}
+        \big(\mathcal A^{\otimes a}\otimes R\rho_*H,R\rho_*H'\big)
+\]
+の全体化である。
+ここで $\operatorname{Map}$ は射スペクトルの零空間を意味する。
+各項は $\operatorname{Map}_{Y_d}(V,V)$ の直積であり、
+負次数の消滅から離散的である。従って全体化は通常の等化子でよく、
+作用と可換な同型は $\mathcal A$ 加群の射に持ち上がる。
+忘却で同型だから元でも同型である。
+\end{proof}
+
+\begin{proposition}\label{prop:origincrit}
+$\mathcal H$ を $\mathcal C_o$ の厚い部分圏で、
+$\mathcal K_{\gamma_0}$ を含むものとする。
+各 $V_a$ に対し、ある $K_a\in\mathcal H$ が
+$B_{\gamma_0}K_a\simeq V_a$ をシフトを除いて満たせば
+$\mathcal H=\mathcal C_o$ である。
+\end{proposition}
+\begin{proof}
+各 $V_a$ は二次元球面対象である。
+補題\ref{lem:radialvalue}と補題\ref{lem:affineunique}を
+$Rr_*K_a$ と $j_*G E_a$ に適用するとシフトを除き
+\[
+                       Rr_*K_a\simeq j_*G E_a
+\]
+となる。$\cD_h$ は $E_a$ で生成され、$G$ は直和因子を許した局所化である。
+従って $\thick(Rr_*\mathcal H)$ は $j_*\Db(F)$ を含む。
+任意の $x=y=0$ に台を持つ連接層は $(x,y)$ の冪でろ過され、
+各商は $F$ 上の層の押し出しである。
+コホモロジー層への切断を用いると、
+$\mathcal C_o$ の全ての対象の押し出しが $\thick(Rr_*\mathcal H)$ に入る。
+
+$Rr_*$ は $\mathcal K_{\gamma_0}$ による局所化である
+\cite[定理25.1]{DPX}。従って $\Perf(U)$ から
+$(\Perf(U)/\mathcal H)^\natural$ への関手は $Rr_*$ を経由し、
+この関手で $\mathcal C_o$ の全対象が零になる。
+$\mathcal H$ は厚いので結論を得る。
+\end{proof}
+
+\subsection{同じ列が繰り返される場合}
+
+\begin{proof}[定理\ref{th:origin}の証明、繰り返しのある場合]
+$m=eb$ とし、式\eqref{eq:cyclea}の球面の列がシフトを除き
+\[
+                   V_1,\ldots,V_b
+\]
+の $e\ge2$ 回の繰り返しである場合を考える。
+$\gamma_0$ と $\gamma_b$ の二つの切れ目を使う。
+
+$1\le l\le b$ について、次の対象 $K_l$ を取る。
+最後の群の第 $l$ 矢から始めて最初の群の第 $l$ 矢の直前まで、
+各矢の終点に $V_l$ を置く。そのほかの頂点は零とする。
+$V_l$ を並べたところの間の矢を恒等、他を零とする。
+すなわち、添字を $0,\ldots,m-1$ で書けば
+\[
+        B_i=
+        \begin{cases}
+          V_l & m-b+l\le i<m\ \text{または}\ 0\le i<l,\\
+          0 &\text{その他}.
+        \end{cases}
+\]
+端の余錐は $V_l$ と $V_l[1]$ であり、該当する係数はシフトした一次元に取れる。
+一つの例を図\ref{fig:slitcycle}に示す。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.88]
+\begin{scope}[xshift=-3.7cm]
+ \fill[teal!5,even odd rule] (0,0) circle (2.3) (0,0) circle (.69);
+ \draw (0,0) circle (2.3) (0,0) circle (.69);
+ \foreach \a in {0,...,11}{
+  \draw[gray!48,densely dotted] (30*\a:.69)--(30*\a:2.3);
+  \fill[gray!80!black] ({15+30*\a}:1.72) circle (.044);
+ }
+ \draw[blue!60!black,very thick] (0:.69)--(0:2.3) node[right] {$\gamma_0$};
+ \draw[teal!80!black,very thick] (120:.69)--(120:2.3) node[above] {$\gamma_4$};
+ \draw[gray] (240:.69)--(240:2.3);
+ \foreach \a in {45,285}{
+  \fill[red!65!black] (\a:1.72) circle (.085);
+  \draw[red!65!black,very thick] (\a:1.72)--(\a:1.12);
+ }
+ \draw[red!65!black,very thick] (285:1.12) arc (285:405:1.12);
+ \node at (0,0) {$0$};
+ \node at (0,-2.93) {三枚の切断};
+\end{scope}
+\begin{scope}[xshift=3.5cm]
+ \foreach \a in {0,...,11}{
+   \draw[gray!85!black,->] ({30*\a+4}:1.72)
+                  arc ({30*\a+4}:{30*\a+26}:1.72);
+   \fill[gray!80!black] (30*\a:1.72) circle (.047);
+   \node[font=\small] at (30*\a:2.14) {$\a$};
+ }
+ \foreach \a in {10,11,0,1}{
+   \fill[red!65!black] (30*\a:1.72) circle (.087);
+   \node[red!65!black,font=\small] at (30*\a:1.26) {$V_2$};
+ }
+ \foreach \a in {9,1}{
+   \draw[red!65!black,very thick,->] ({30*\a+4}:1.72)
+                    arc ({30*\a+4}:{30*\a+26}:1.72);
+ }
+ \draw[blue!60!black,very thick] (0:1.72) circle (.164);
+ \draw[teal!80!black,very thick] (120:1.72) circle (.164);
+ \node at (0,-2.93) {切れ目での値 $B_i$};
+\end{scope}
+\end{tikzpicture}
+\caption{$e=3,b=4,l=2$ の場合。左では臨界値を小点で示す。
+右の頂点の番号は切れ目の添字である。$10,11,0,1$ で $V_2$、
+他では零となり、余錐が非零なのは $g_{10}$ と $g_2$ だけである。}
+\label{fig:slitcycle}
+\end{figure}
+$B_b=0$ で、$\gamma_b$ で切った旗は二項の完全な係数しか持たない。
+従って補題\ref{lem:cyclea}により $K_l\in\mathcal K_{\gamma_b}$ である。
+しかも $B_0=V_l$ だから、命題\ref{prop:origincrit}により
+\begin{equation}\label{eq:twocutgen}
+ \mathcal C_o=\thick(\mathcal K_{\gamma_0},K_1,\dots,K_b)
+             =\thick(\mathcal K_{\gamma_0},\mathcal K_{\gamma_b}).
+\end{equation}
+
+$h\ge2$ では $e=h,\ b=N$ とし、一つの臨界値円板の
+持ち上げを $h$ 個並べる。定理\ref{th:adjacent}の証明で用いた
+正則域の自明化により同じ球面が現れる。
+$\gamma_0$ の核には同定理の $(h-1)N$ 個の三球面を使う。
+さらに、$\gamma_b$ で切った旗では $K_l$ は、元の最後の群と
+最初の群の同じ番号を結ぶ式\eqref{eq:connect}の錐である。
+実際、二つの係数の間にある射は末尾評価で同型になり、
+$\End^0(V_l)=\kk$ によりシフトを除いてこの錐に限られる。
+この二群は今の円板で隣り合う持ち上げである。
+従って定理\ref{th:adjacent}の証明と注意\ref{rem:othercuts}により、
+$K_l$ も三球面で実現される。これで $hN$ 個となる。
+
+$h=1$、次数一、二、三では、\cite[第14節、系11.9の証明]{DPX} の
+$P_{\mathrm{pert}}(a)+1=t^e$ の模型を使う。
+$(e,b)$ はそれぞれ $(6,10),(4,9),(3,8)$ である。
+$t^e$ 平面の一区別路系の持ち上げを、正則な原点の上で同定すればよい。
+次数四では \cite[第12節]{DPX} の二段の二重被覆で
+$Q_\infty=1$ の上で $Q_0=t^2$ とする。
+$Q_0$ の四つの臨界値の上に各二個の Morse 点があるので
+$(e,b)=(2,8)$ となる。対ごとに離れた Morse 小球で値を分けてから
+二枚に持ち上げれば同じ繰り返しになる。
+いずれも式\eqref{eq:twocutgen}が適用でき、
+両方の核に定理\ref{th:actual}を用いれば第三項を得る。
+\end{proof}
+
+\subsection{節点で一次元を取り出す場合}
+
+\begin{proof}[定理\ref{th:origin}の証明、$h=1$、$d\ge5$ の場合]
+$F=F_d$ は $n$ 本の有理曲線の輪である。
+$\gamma_0$ は固定する。$V_a$ の一つを選ぶ。
+この球面を変えず、式\eqref{eq:cyclea}の最後の矢に来るように枝を取り直す。
+この選択は $a$ ごとに行う。
+
+\proofstep{弧の選択}
+$\gamma_0$ の片側、すなわち最後の矢の入る側で、
+内側の正則域の一点から選んだ臨界値へ区別路を一本取る。
+元の道は、正則な内円板の中だけで始点を変更すればそのまま使える。
+具体的には $\gamma_0$ で開いた内円環で、選んだ道の根元まで
+内周に沿って進んでから元の道へ合流する。
+$\gamma_0$ に沿う帯にこの道の細い近傍と臨界値の小円板を加える。
+この和の他方の縁を平滑化して新しい切れ目 $\delta_a$ を得る。
+$\delta_a$ と $\gamma_0$ の間には選んだ臨界値だけがある。
+残りの円板で他の臨界値への区別路を取り直す。
+選んだ球面は変わらない。内側を正則に埋めた自明化を使うためである。
+また $\gamma_0$ 上の正則ファイバーの同定は固定したままであり、
+補題\ref{lem:radialvalue}の $B_{\gamma_0}$ を変えない。
+
+\proofstep{新しい円板の初項}
+$\delta_a$ で切ると、選んだ矢は旗の最初の矢である。
+新しい円板の圏を $\cD'$、その外部挿入の右随伴を $R'$、
+初項だけに係数 $\kk$ を置いた標準旗を $E'$ とする。
+この旗は $V_a$ で始まり、以後は恒等を並べる。
+$\cD'$ の任意の対象 $K$ の初項の係数複体を $A(K)$ とすると
+\begin{equation}\label{eq:firstterm}
+                 \RHom_{\cD'}(E',K)\simeq A(K).
+\end{equation}
+実際、初項の値 $B_1'$ はちょうど $V_a\otimes A(K)$ なので、
+\cite[命題9.3の証明]{DPX} の旗の射の引き戻しで
+$\RHom(V_a,B_1')\to\RHom(V_a,V_a\otimes A(K))$ は同型である。
+$K\in\ker R'$ を $\mathcal K_{\delta_a}$ の対象と見れば
+\[
+                     B_{\gamma_0}K\simeq V_a\otimes A(K)
+\]
+である。初項の直後が元の切れ目だからである。
+
+\proofstep{節点ごとの計算}
+$\cD'$ の停止解除を $Q'\colon\cD'\to\cQ'$ と書く。
+円板を取り直しても、内端を埋めた後に全臨界値を含むので、
+一停止付きの円板であって長さ $N=2n$ の旗を持つ。
+従って \cite[定理7.1とその証明、系7.4]{DPX} が適用できる。
+具体的には $\Lambda=\kk[\beta]$、$|\beta|=-2$ として
+\[
+  \cQ'\simeq\prod_{p\in\Sigma}\Perf(\Lambda),\qquad
+  Q'E'\simeq\Lambda_p[u]\oplus\Lambda_q[v],\qquad p\ne q .
+\]
+ここで $\Sigma$ は節点集合、添字は成分、$u,v$ は整数である。
+二節点でそれぞれ階数一となることは、
+曲面での自己射の二次元性と特異点圏での周期化から従う。
+上の式は $E'$ が例外列の標準旗の一つであることを使う。
+任意の生成元の像に対する式ではない。
+
+$\ker R'$ の中で $Q'K$ が第 $p$ 成分の $\Lambda/(\beta)$ になる
+対象 $K$ を選ぶ。停止解除はこの核を固有対象に同値に写し、
+核の対象へ向かう全ての射を保つ。
+よって式\eqref{eq:firstterm}により
+\[
+              A(K)\simeq\RHom_{\cQ'}(Q'E',Q'K)\simeq\kk[-u].
+\]
+この $K$ を $K_a$ とする。$\mathcal K_{\delta_a}$ への持ち上げは
+完全忠実であり、$K_a$ は三次元球面対象である。
+$B_{\gamma_0}K_a$ がシフトを除いて元の $V_a$ であるので
+命題\ref{prop:origincrit}が使える。
+
+元の核の $n$ 個と、新しく選んだ $N$ 個の球面対象で計 $3n$ 個となる。
+$5,\sixf,8$ については、定理\ref{th:actual}の $h=1$ での対象が
+各成分の $\Lambda/(\beta)$ をシフトを除き全て与えるので、
+注意\ref{rem:othercuts}により幾何的実現も従う。
+\end{proof}

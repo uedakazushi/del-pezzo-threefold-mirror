@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.5}
+\newcommand{\PaperVersion}{0.6}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -35,8 +35,13 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 一つの球面で表せる類の集合も決定する。
 さらに超平面束の正則ファイバーでは、消滅球面に二方向の
 閉完全二トーラスと局所系を加えると固有対象を厚く生成する。
-これを正則円環上で用いて、二枚の補集合では中心の原点以外に
-台を持つ固有対象を閉完全部分多様体から得る。
+これを正則円環上で使い、さらに基底での異なる切れ目を組み合わせて
+中心の原点上を扱う。その結果、二枚の補集合の七型と、
+切断の比の二次以上の任意の巡回被覆の九型で、
+閉完全次数付きラグランジュと局所系により
+全固有対象を厚く生成する証明案を得る。
+原点上の三球面による三角生成については、二節点の分裂が
+かえって生成の障害となる二つの型を与える。
 \end{abstract}
 \tableofcontents
 
@@ -122,7 +127,20 @@ thimble との交点数を用いる。逆に消滅路を一周させて二倍を
 定理\ref{th:annulargen}はこれを二つの端で使い、
 二枚の補集合の中心の原点を除く全ての閉点の上で
 コンパクトな深谷圏と固有対象の圏を比較する。
-原点上での全体の生成は本稿では未解決である。
+原点上では、切れ目によって異なる部分圏が現れることを利用する。
+二つの切れ目での値の差を円環の矢の余錐で記述すると、
+一方で消える対象が他方では元の消滅二球面まで復元することがある。
+定理\ref{th:origin}でこの現象を用いて、有限個の切れ目から
+原点上の全体を厚く生成する。
+とくに系\ref{cor:compactX}で、二枚の七型と、巻数による被覆の次数が
+二以上なら全九型で、コンパクトな深谷圏と全固有対象との一致を得る。
+$h=1$ の型 $\sixp,7$ での一致は未解決である。
+さらに原点上の代数的 $K$ 理論を分裂させ（定理\ref{th:originK}）、
+一周分の $hN$ 個の三球面による生成の際に、直和因子を取る必要性を
+全型で定量化する（定理\ref{th:origintri}）。
+生成系を増やすとこの障害が消える場合を定理\ref{th:trianX}で決める。
+型 $\sixp,7$ の $h\ge2$ では、全ての三球面を使って
+三角生成できることと、係数体上で二節点が共役であることが同値になる。
 
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
@@ -173,6 +191,9 @@ Coates--Corti--Galkin--Kasprzyk \cite{CCGK} の二つの周期係数により、
 \input{sections/extraspheres}
 \input{sections/surfacecompact}
 \input{sections/annulargen}
+\input{sections/origin}
+\input{sections/origink}
+\input{sections/triangles}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

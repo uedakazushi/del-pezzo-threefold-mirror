@@ -126,7 +126,45 @@ def node_pushforward(d, rho, n, count):
     assert count - 2*n + push.cols > 0
     if nonsplit:
         assert count == 4 and push.applyfunc(lambda a: a % 2).is_zero_matrix
+    origin_presentations(d, n, count, push, nonsplit)
     return edges, push.cols
+
+
+def origin_presentations(d, n, count, boundary, nonsplit):
+    """Presentation checks after removing the adjacent-sheet summand.
+
+    K0 of a P1 has coordinates (rank, Euler characteristic).  Every block
+    contributes O(-1), O.  Incidence identifies weighted point classes.
+    The cyclic matchings map onto the remaining curve summand.
+    """
+    normal = zeros(2*n, count)
+    for j in range(count//2):
+        i = j % n
+        normal[i, 2*j] = normal[i, 2*j+1] = normal[n+i, 2*j+1] = 1
+    assert abs(normal[:, :2*n].det()) == 1
+    relations = zeros(n, boundary.cols).col_join(boundary)
+    disk_rel = normal[:, :2*n].inv()*relations
+    assert normal[:, :2*n]*disk_rel == relations
+    residual = count - 2*n + boundary.cols
+    assert residual > 0
+    for h in (1, 2, 3, 4):
+        sheet = (h-1)*count
+        fixed = residual + sheet
+        rank = 2*n + fixed - relations.rank()
+        assert rank == h*count + int(d >= 5) - int(nonsplit)
+        if h >= 2:
+            assert rank - (sheet + normal.rows - relations.rank()) == residual
+            if nonsplit:
+                assert rank == 4*h and residual == 1
+    # For each l check the two jumps and the cut values of the last matching.
+    for h in (2, 3, 4, 6):
+        for l in range(1, count+1):
+            values = [int(i < l or i >= (h-1)*count+l) for i in range(h*count)]
+            jumps = [(i, values[i % len(values)]-values[i-1])
+                     for i in range(1, len(values)+1)
+                     if values[i % len(values)] != values[i-1]]
+            assert values[0] == 1 and values[count] == 0
+            assert jumps == [(l, -1), ((h-1)*count+l, 1)]
 
 
 def sheet_coordinates(h):
@@ -208,5 +246,5 @@ if __name__ == "__main__":
             if h in (1, 2):
                 print(f"{d} {rho:3} {h} " + " ".join(f"{x:4}" for x in values))
     print("All nine types, 1 <= h <= 64, Pham links, seven Lefschetz counts, "
-          "K0 lattices and degrees of nodes passed.")
+          "K0 lattices, origin presentations, cyclic cuts and degrees of nodes passed.")
     check_weight_orbits()
