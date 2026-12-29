@@ -1,0 +1,167 @@
+% !TeX root = ../cyclic.tex
+\section{二枚を除く場合の全ての重み}\label{sec:open}
+
+$A_0=\kk[t]$、$\mathcal H_i=\HH_i(\Perf Y)$ とする。
+$x,y$ にそれぞれ重み $1,-1$ を与えて、$U$ 上の
+$\GG_m$ 作用を取る。重みを右下に付ける。
+以下、$\HH_*(U)$ は $\Perf U$ の不変量を表し、負巡回、周期巡回についても同じとする。
+
+\subsection{大域の入力}
+$V_p^q=H^q(Y,\Omega^p_Y)$ は
+\begin{equation}\label{eq:openV}
+ \begin{array}{c|ccc}
+ q\backslash p&0&1&2\\\hline
+ 0&A_0&A_0\,\dd t&A_0\omega\\
+ 1&A_0\eta&A_0 e\oplus T_0\oplus T'&A_0\tau
+ \end{array}
+\end{equation}
+である。$T'$ は $t\ne0$ に台を持ち次元は $a$、
+他の記号は式\eqref{eq:formalV}と共通で、大域の生成元を用いる。
+$D:V_0^1\to V_1^1$ を外微分とし、$W=\ker D$ とおく。
+\cite[補題30.2、定理30.9、30.10とその証明]{DPXcyc} より
+\begin{equation}\label{eq:openD}
+   \im D\subset T',\qquad \rank D=\sigma,\qquad
+   P_Y=d_2^{0,1}:W\hookrightarrow A_0\omega,\qquad
+   \dim\coker P_Y=1+\sigma .
+\end{equation}
+簡単に理由を述べる。外微分の値は一般ファイバー上の次数が零で、
+各有理成分の上でも零になる。成分への制限で検出できない捩れは
+次数七の $t=10/7$ にある Kodaira--Spencer 類の零点から来る。
+ここで余接束列が分裂し、$\dd((t-10/7)\eta)$ が制限後に非零となる。
+他の二つの非自明な外微分は $A_0\to A_0\,\dd t$ と
+$A_0e\to A_0\tau$ で、共に係数の微分である。
+そこで通常の Hodge から de Rham への系列を取ると、
+$H^1_{\db}(Y)=0$ より二段目 $P_Y$ は単射である。
+$H^2_{\db}(Y)$ の次元は $11-d$、
+$E_\infty^{1,1}$ の次元は $n+a-\sigma=10-d-\sigma$ であり、
+残りが $P_Y$ の余核となる。
+ここで $\mathcal H_i=\bigoplus_{p-q=i}V_p^q$ である。
+
+\begin{theorem}\label{th:open}
+$m=bh$ とする。次は $\kk$ 上の次数付き完備 $\ResX$ 加群の同型である。
+各 $j\ne0$ に対し
+\begin{equation}\label{eq:nonzero}
+             \HHm_*(U)_j=
+        \bigoplus_{i=-1}^2 \ResX_1\langle i+1\rangle\otimes_\kk\mathcal H_i .
+\end{equation}
+重み零では
+\begin{equation}\label{eq:zero}
+\begin{aligned}
+ \HHm_*(U)_0\simeq{}&
+ \ResX\langle0\rangle^{2m+a-\sigma}\oplus
+ \ResX\langle1\rangle^{a-\sigma}\oplus
+ \big(\ResX\langle2\rangle\oplus\ResX\langle3\rangle\big)^{1+\sigma}\\
+ &{}\oplus\ResX_1\langle0\rangle^\sigma
+ \oplus\big(\ResX_1\langle1\rangle\otimes_\kk(A_0^2\oplus\kk^\sigma)\big)
+ \oplus\big(\ResX_1\langle2\rangle\otimes_\kk A_0^2\big)\\
+ &{}\oplus\big((\ResX_2\langle2\rangle\oplus\ResX_2\langle3\rangle)
+                             \otimes_\kk W\big) .
+\end{aligned}
+\end{equation}
+全体は重みによる完備直和である。特に $\HP$ の偶数次と奇数次の次元は
+それぞれ $2m+a+1,\ a+1$ である。
+\end{theorem}
+
+\begin{proof}
+\proofstep{非零の重み}
+$j>0$ では $x\ne0$、$j<0$ では $y\ne0$ に制限する。
+\cite[補題30.3]{DPXcyc} の爆発の計算を、重複を含めた長さ $m$ のリストに用いる。
+$z$ をそれぞれ $x,y$ とし、$l=|j|$ とすれば制限が同型
+\[
+   \HH_i(U)_j\xrightarrow{\ \sim\ }
+          z^l\big(\mathcal H_i\oplus\dd\log z\wedge\mathcal H_{i-1}\big)
+\]
+を与える。$\BB$ は対 $(v,w)$ を $(\dd v,lv-\dd w)$ に送る。
+これを $\dd\log z$ 方向の縮約の $1/l$ 倍が可縮にする。
+その像は第二座標から第一座標への $\dd/l$ のグラフであり、
+ベクトル空間として $\mathcal H_i$ に同型である。
+よって補題\ref{lem:normal}より式\eqref{eq:nonzero}となる。
+
+\proofstep{重み零の制限}
+$U_y=Y\times\GG_{m,y}$ への制限を使い、$\lambda=\dd\log y$ とする。
+重複を含めた中心 $C_i$ のリストへの制限を $r_p^q$ と書けば、
+\cite[補題30.3]{DPXcyc} より
+\begin{equation}\label{eq:openrestr}
+ H^q(U,\Omega_U^p)_0\longrightarrow
+                V_p^q\oplus\lambda\wedge V_{p-1}^q
+\end{equation}
+の像は $V_p^q\oplus\lambda\wedge\ker r_{p-1}^q$ である。
+実際、$\lambda$ の係数に関する主張が同補題の完全列で、
+水平の項は全て引き戻せる。核は $\coker r_{p-1}^{q-1}$ と同型である。
+これは、完全列での $V_p^q$ が引き戻しの項で、第一座標に同型に写るためである。
+$r_0^0$ は定数項の対角写像、$r_1^1$ は各成分での次数で、
+それぞれの核は $tA_0,\ tA_0 e\oplus T'$ である。
+残りは全て零写像である。従って式\eqref{eq:openrestr}の核は
+$p=q=1,2$ の場合だけあり、次元は順に $m-1,m-n$ である。
+
+これらの核は合わせて $2m-n-1$ 次元で、全て Chern 指標の線形結合である。
+実際、$\widehat B$ の例外ブロックの指標は $U$ で
+$\coker r_0^0,\coker r_1^1$ に全射する
+\cite[定理30.7の証明]{DPXcyc}。$U_y$ に制限したとき水平の成分が残れば、
+$y=1$ でその指標を $Y$ に戻し、引き戻して引けばよい。
+従ってこの核からの微分は全て零である。$Y$ 上の指標の引き戻しも同様である。
+
+\proofstep{第一の微分}
+$V_p^q$ の外微分は $Y$ からの引き戻しで計算し、
+$\lambda$ を含む部分では式\eqref{eq:openrestr}で検査する。
+このとき標的に制限の核があるのは $\HH_{-1}$ から出る場合だけであり、
+その場合の始域は全て $Y$ からの引き戻しである。
+$\lambda$ の係数に関しては、$V_0^1$ からは $-D$ が、
+$tA_0,\ tA_0e$ からは係数の微分の符号を替えたものが出る。
+後の二つは全単射である。このため、重み零での
+$d_1$ の像とホモロジー $E_2$ は次の通りになる。
+表の像は次数 $i$ から\emph{出る}写像の像である。
+\begin{equation}\label{eq:openpage}
+\begin{array}{c|cc}
+ i &\im d_1 & E_{2,i} \\\hline
+ -1&\kk^\sigma&W\\
+ 0&A_0^2\oplus\kk^\sigma&\kk^{2m+a-\sigma}\oplus W\\
+ 1&A_0^2&T'/\im D\\
+ 2&0&A_0\omega\\
+ 3&0&\lambda\wedge A_0\omega
+\end{array}
+\end{equation}
+零次の有限次元の直和因子は指標から来る。
+実際、水平の閉じた項 $\kk\oplus\kk e\oplus T_0\oplus T'$ は
+\cite[式(30.12)]{DPXcyc} により指標で張られ、前述の核と合わせた
+$2m+a$ 次元から $\im D$ の分だけ差し引けばよい。
+
+\proofstep{第二の微分}
+次数 $-1$ と零の $W$ から次数二と三へ、符号を除いてそれぞれ
+$P_Y,\lambda\wedge P_Y$ が働く。実際、標的とその $U_y$ への制限には
+$d_1$ による境界がなく、制限は単射である。
+$U_y$ 上では閉じた $\lambda$ を外して $Y$ 上の二段目を取ればよい。
+次数 $-1$ から三までしかないため $r\ge3$ の微分はない。
+式\eqref{eq:openD}と補題\ref{lem:normal}で式\eqref{eq:zero}を得る。
+各 $u$ 進切断では重みの直和を取り、極限ではその完備化を取る。
+実際、有限アフィン被覆から得る微分形式の複体を同変なものに取れる。
+$Y$ で各成分が主になる被覆を取り、その上で爆発の不変アフィンチャートを使えばよい。
+$\HP$ は $u$ を逆にすれば従う。
+\end{proof}
+
+\begin{lemma}\label{lem:volume}
+$\HH_3(U)$ は $\HH^0(U)=R_h=\kk[x,y,t]/(xy-t^h)$ 上自由な階数一の加群である。
+そのどの生成元も $\HH_3(U)\to H_3(K^+)$ で消えない。
+\end{lemma}
+\begin{proof}
+$\HH_3(U)$ に寄与するのは大域三形式だけである。
+非消滅な体積形式 $\Omega=\omega\wedge\dd\log y$ が基底を与える。
+これは $x,y$ を交換すると符号を替える。
+解消がクレパントなので稠密開集合での表示は大域的に正則であり、
+関数環は $R_h$ である \cite[第18節、補題30.3]{DPXcyc}。
+滑らかなスキーム上で次数零の Hochschild コホモロジーは関数で、
+その作用は係数の乗法である。$x,y,t$ に正の次数 $h,h,2$ を与えた
+整域なので、単元はスカラーに限られる。
+
+表\eqref{eq:openpage}から、$\Omega$ が消えるためには
+$\omega\in\im P_Y$ が必要である。
+$\omega$ は無限遠の $I_d$ に単純極を持ち他に零極を持たない。
+これは $K_{\bar Y}\sim-I_d$ と $Y$ の単元が定数であることから従う。
+無限遠の節点一つを選び、局所座標 $z,w$ で
+$\omega=f\,\dd\log z\wedge\dd\log w$ とすれば $f(0,0)\ne0$ である。
+$d=1$ のときも同じ節点の二つの局所分枝を使う。
+小さいトーラス $|z|=|w|=\varepsilon$ 上の積分は
+$(2\pi\sqrt{-1})^2 f(0,0)$ であり、零でない。
+従って $\omega$ の de Rham 類は非零である \cite[定理1$'$]{GrothDR}。
+$\im P_Y$ はその類が消える二形式からなるので、主張は注意\ref{rem:grade}より従う。
+\end{proof}

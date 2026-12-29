@@ -1,0 +1,164 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\HHm}{\mathrm{HC}^-}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\db}{\mathrm{dR}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ResX}{\mathfrak R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\suppF}{\widehat Y}
+\newcommand{\cuprod}{\widehat{\bigoplus}}
+\newcommand{\bal}{\mathcal B}
+\newcommand{\sixp}{6_{\mathrm p}}
+\newcommand{\sixf}{6_{\mathrm f}}
+\title{del Pezzo 三様体の超平面補集合の\\円周作用と dilation の次数}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+del Pezzo 三様体から二つの滑らかな横断的超平面を除き、
+その比の巻数の被覆を取る。一方の超平面を分岐を許して戻す。
+これら二つの空間のミラーについて、負巡回ホモロジーと
+Hochschild ホモロジーからのスペクトル系列の全ての微分を計算する。
+ミラーの楕円曲面で選んだファイバーに沿う形式近傍では、
+一変数の二階以下の微分作用素が現れる。その像の付値は
+成分の双対グラフが木か輪かによって決まる。
+二つのミラーでは三段目以降の微分が消える。
+ホモロジー的ミラー対称性の証明案を用いると、
+一枚を戻した空間はいずれも cyclic dilation を持つ。
+通常の dilation が存在するのは被覆が自明で三様体の次数が五以上の場合に限る。
+鍵は、重複成分の滑らかな開集合への制限が
+Connes 作用素の像を消すことである。
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{序論}
+\subsection{補集合と被覆}
+滑らかな複素射影三様体 $Z$、豊富な Cartier 因子 $H$ と
+滑らかな二元 $S,T\in |H|$ について
+\[
+              -K_Z\sim 2H,\qquad S\pitchfork T
+\]
+とする。「超平面」をこの偏極の切断の意味で用いる。
+$X=Z\setminus(S\cup T)$、$X_1=Z\setminus T$ とし、
+$t_Z=s_S/s_T$ を切断の比とする。
+整数 $h\ge1$ について
+\[
+ X_{1,h}=\{(z,s)\in X_1\times\AAf^1\mid t_Z(z)=s^h\},
+ \qquad X^{(h)}= X_{1,h}\setminus\{s=0\}
+\]
+とおく。どちらも滑らかなアフィン三様体である。
+各空間にはアフィン多様体の標準の完備な完全シンプレクティック構造を用いる。
+$X^{(h)}$ では極が $S+T$ の対数体積形式を引き戻す。
+$X_{1,h}$ では極が $2T$ の三形式の引き戻しを $s^{h-1}$ で割る。
+こちらも非消滅である。これらが定める整数次数を使う。
+背景類は零、係数は $\kk$ とする。
+
+\subsection{二種類の dilation}
+$M$ をこのような Liouville 多様体とし、
+円周作用を持つシンプレクティックコチェインを $(SC^*(M),\delta_i)_{i\ge0}$ と書く。
+$\deg u=2$ として、単位の像が
+\begin{equation}\label{eq:truncation}
+ \left(\bigoplus_{j=0}^k u^{-j}SC^*(M),\
+           \sum_{i\ge0}u^i\delta_i \bmod u SC^*(M)[[u]]\right)
+\end{equation}
+のコホモロジーで消える最小の $k$ を $D(M)$ と書く。消えなければ $\infty$ とする。
+これは Zhou \cite[第1.1節、定義2.4、命題3.5、3.8、定義3.11]{ZhouKD} の
+係数を指定した dilation の次数である。
+$k=0$ で消えることは $\SH^*(M)=0$ と同値である。
+$\SH^*(M)\ne0$ なら、$D(M)=1$ は Seidel--Solomon
+\cite[定義4.1]{SeiSol} の dilation、すなわち
+$\Delta b=1$ となる $b\in\SH^1(M)$ の存在と同値である。
+$\Delta$ は BV 作用素である。
+ここでは Li \cite[定義2、注意3]{LiCyc} に従い、
+円周のホモトピー軌道に対する marking 写像が単位を像に含むとき
+cyclic dilation があると言う。これは $D(M)<\infty$ と同値である。
+単位を任意の可逆元に替えたものはそれぞれ quasi-dilation、
+cyclic quasi-dilation と呼ぶ。
+
+\begin{theorem}\label{th:dilation}
+\cite[補題21.2、定理24.2、25.1]{DPXcyc} のミラー同値を用いると、
+$d=H^3$ として
+\begin{equation}\label{eq:dilation}
+ D(X^{(h)})=\infty,\qquad
+ D(X_{1,h})=
+ \begin{cases}
+       1 & h=1,\ d\ge5,\\
+       2 & h>1\ \text{または}\ d\le4 .
+ \end{cases}
+\end{equation}
+$D=2$ の場合には quasi-dilation もない。
+$X^{(h)}$ には cyclic quasi-dilation もない。
+\end{theorem}
+ここで用いるミラー同値は研究段階の証明案である。
+以下の負巡回ホモロジーの計算と重複成分への局所化の議論は、
+その同値の成否とは独立な代数幾何学の主張である。
+追加の定数軌道を許す Zhou の $\mathrm{SD}$ については
+命題\ref{prop:semi}と注意\ref{rem:seven}で扱う。
+$D(X^{(h)})=\infty$ 自体は
+\cite[系3.29]{ZhouKD} によっても分かる。
+実際、$\Bl_{S\cap T} Z$ 上の鉛筆の底を $s\mapsto s^h$ で変換すると、
+二つの分岐値で束が滑らかであるため滑らかなコンパクト化を得る。
+零と無限遠のファイバーと水平の例外因子を被約境界として、
+対数標準束は引き戻しにより自明である。
+
+\begin{corollary}\label{cor:applications}
+定理\ref{th:dilation}の仮定のもとで、$X_{1,h}$ は
+閉完全ラグランジュ部分多様体で $K(\pi,1)$ であるものを含まない。
+また $D=2$ の行の領域を $D=1$ の行に完全な部分領域として埋め込むことはできない。
+\end{corollary}
+\begin{proof}
+最初の主張は \cite[系40]{LiCYexact} または \cite[例3.10]{ZhouKD} による。
+後半は \cite[命題3.9]{ZhouKD} の移送の単調性である。
+ここで領域は各完備化を与える Liouville 領域を指す。
+\end{proof}
+
+\subsection{先行する計算との関係}
+三次では Fermat 三次三様体の一つの座標を零とする超平面を取ると、
+$X_1$ は四つの三乗の和が一となる Milnor ファイバーである。
+Seidel \cite[例2.7]{SeiDil} が dilation の非存在を論じ、
+Li \cite[定理7、注意8]{LiCYexact} が cyclic dilation の存在と
+quasi-dilation の非存在を扱い、Zhou \cite[定理5.4、注意5.5]{ZhouKD} が
+同じ指数の Brieskorn 多様体の計算で次数二を得た。
+従って式\eqref{eq:dilation}のこの行は既知の結果と一致する。
+本稿では指数が等しいという仮定を用いない。
+次数一から三ではさらに
+\[
+      (6,3,2,6h),\quad(4,4,2,4h),\quad(3,3,3,3h)
+\]
+を指数とする四変数の Brieskorn--Pham 型を含む。
+実際、重み一の二座標 $U,V$ と表\ref{tab:data}に対応する
+三変数の冪和 $P$ で $P+U^m=V^m$ と書き、$V=1,\ U=s^h$ を代入すればよい。
+ここで $m$ はそれぞれ $6,4,3$ である。
+$P$ の三指数の逆数和は一であり、四指数では一より大きい。
+\cite[命題5.14、予想5.17]{ZhouKD} の指数と周期による判定との比較例となる。
+任意の指数の組についての主張はしない。
+
+代数側では、Keller \cite[定理5.2]{Kel} の混合複体の局所化と、
+導来 Hochschild--Kostant--Rosenberg 同型の円周作用との両立性
+\cite[定理1.6、系7.8]{FPS} を用いる。
+特異多様体の完備化した導来 de Rham 複体と形式近傍の比較については
+Bhatt \cite[系4.27、注意4.29]{BhattComp} を参照されたい。
+本稿では随伴次数の同定も要るので、主 Cartier 因子について直接示す。
+シンプレクティック側への移行は Ganatra
+\cite[定理1、系1]{GanSOne} の円周同変な開閉写像による。
+前稿 \cite[定理22.1、30.10、30.11]{DPXcyc} は円周作用を忘れた
+一枚の計算と、零次で負巡回ホモロジーに持ち上がる像を与えている。
+ここでは両方の空間で全次数の $u$ の作用を計算する。
+特に、単位の判定には零次の像に加えて三次での局所化が要る。
+
+\input{sections/cycmodel}
+\input{sections/cycformal}
+\input{sections/cycquot}
+\input{sections/cycopen}
+\input{sections/cycdilation}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

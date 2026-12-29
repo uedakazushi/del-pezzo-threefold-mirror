@@ -1,0 +1,175 @@
+% !TeX root = ../cyclic.tex
+\section{単位と可逆元の検出}\label{sec:dilation}
+
+\subsection{局所化に対する加群構造}
+次の事実を使うのは、開閉同型で単位の像を具体的に指定する必要をなくすためである。
+
+\begin{lemma}\label{lem:cap}
+小さい増強付き圏の直和因子完備化までの Verdier 局所化を
+$f:\mathcal E\to\mathcal L$ とする。
+$\HH_*(f)$ は自然な環準同型 $\HH^0(\mathcal E)\to\HH^0(\mathcal L)$
+に関して線形である。従って $\HH_i(f)$ が零でなければ、
+$\HH^0(\mathcal E)$ 上 $\HH_i(\mathcal E)$ を一つで生成する元は
+全て非零に写る。
+\end{lemma}
+
+\begin{proof}
+対角両側加群を圏と同じ文字で書き、テンソル積は全て導来化する。
+局所化による加群の制限は充満忠実である。
+実際、完全加群の圏から複体への完全関手で、
+局所化の核を零に送るものが商を通るという普遍性である。
+従って余単位が同型であり、
+$\mathcal L\otimes_{\mathcal E}\mathcal L\simeq\mathcal L$ となる。
+両側の係数拡大
+\[
+     f_!P=\mathcal L\otimes_{\mathcal E}P\otimes_{\mathcal E}\mathcal L
+\]
+は対角を対角に送り、その自己射に環準同型を誘導する。
+また両側加群のトレースには $P$ に関して自然な射
+\[
+ \Tr_{\mathcal E}(P)\longrightarrow
+ \Tr_{\mathcal E}(f^*f_!P)\longrightarrow\Tr_{\mathcal L}(f_!P)
+\]
+がある。第一の矢は単位から、第二の矢は巡回 bar 複体で
+係数以外の全ての射に $f$ を施すことから来る。
+$P=\mathcal E$ でこれは通常の Hochschild 鎖の写像であり、
+対角の自己射が誘導する作用との両立性が自然性から従う。
+\end{proof}
+
+\subsection{開閉同型の使い方}
+$M=X^{(h)},X_{1,h}$、対応するミラー圏を
+$\mathcal E=\Perf U,Q$ とする。
+ここからは \cite[補題21.2、定理24.2、25.1]{DPXcyc} の
+整数次数付き Morita 同値を用いる。
+滑らかなアフィン多様体 $M$ は有限型 Weinstein 多様体の変形型を持つ。
+そのため \cite[定理1.4]{CDRGGcubic}、\cite[定理1.1]{ganwrap} より
+\begin{equation}\label{eq:oc}
+       \HH_i(\mathcal E)\xrightarrow{\ \mathrm{OC}\ }\SH^{3-i}(M),
+       \qquad
+       \SH^0(M)\xrightarrow{\ \mathrm{CO}\ }\HH^0(\mathcal E)
+\end{equation}
+は同型である。後者は環同型であり、前者は後者を通じた加群同型である。
+特に $\SH^0$ の任意の可逆元に対応する類は
+$\HH_3(\mathcal E)$ の生成元である。
+
+Ganatra \cite[定理1、系1、第3.3、4.1.1、4.3、4.4節]{GanSOne} により、
+第一の射は円周作用に関して同変に取れる。
+ここで用いるのは停止を外した後の完全な Liouville 多様体で、
+端で原始関数が零の円錐状のブレイン、二次増大の Hamilton 関数を使い、
+同論文の注意35、36に従って再尺度化を入れる。
+ホモトピー軌道には同論文の注意41の規約を用いる。
+特に $\BB$ は次数変換の符号を除き $\Delta$ に対応し、$\Delta 1=0$ である。
+最後の等式は内部の定数軌道に対する作用の自明性からも分かる。
+
+この比較は各 $k$ での式\eqref{eq:truncation}を保つ。
+実際、円周複体の射は各成分を $u^j$ に掛けて足したフィルター付き射を誘導し、
+$u^{-k}K^-/uK^-$ の各随伴商では通常の射となる。
+従って有限ろ過の比較で擬同型を得る。混合複体の模型の変更と
+Morita 同値でも同様である。特に定数項の写像も保たれる。
+$k$ を増やす直極限は $K^+$ であり、Gysin 列での erasing 写像が
+定数項の写像である。従ってその核は marking 写像の像に等しい。
+
+\begin{proof}[定理\ref{th:dilation}の証明]
+$X^{(h)}$ では式\eqref{eq:oc}と補題\ref{lem:volume}より
+どの可逆元もホモトピー軌道で消えない。
+$X_{1,h}$ では表\eqref{eq:Q}より $\HH_3(Q)\ne0$ なので $D\ne0$ である。
+単位に対応する類を $c$ とする。$\BB c=0$ であり、
+\[
+       \dim\frac{\ker(\BB:\HH_3(Q)\to\HH_4(Q))}
+                     {\BB\HH_2(Q)}=h-\delta.
+\]
+この商は $d_2$ による次数零からの像に等しい。
+実際、$d_2$ の階数が同じで、ここから出る $d_2$ は零である。
+従って注意\ref{rem:grade}より $D\le2$ で、
+$h=\delta=1$ なら $D=1$ である。
+
+残りの場合は $C$ に重複成分がある。
+補題\ref{lem:local}と\ref{lem:cap}により、$\HH_3(Q)$ のどの生成元も
+$\BB\HH_2(Q)$ に入らない。よって可逆元を目標にしても
+$\Delta$ の像には入らず、$D=2$ である。
+\end{proof}
+
+\begin{corollary}
+同じ仮定で、$X_{1,h}$ の第一 Gutt--Hutchings 容量は有限、
+$X^{(h)}$ のものは無限である。ここでは各完備化を与える
+Liouville 領域について有限性を述べている。
+\end{corollary}
+\begin{proof}
+\cite[命題5]{LiCyc} と定理\ref{th:dilation}による。
+有理数係数での有限性を問う場合にも同じ結論になる。
+実際、定数項の消滅は有限段階で検出され、シンプレクティックコチェインの
+有理数から複素数への係数拡大で反映される。
+\end{proof}
+
+\subsection{定数軌道の高次の項を許す場合}
+Zhou \cite[定義2.4、3.4、3.11]{ZhouKD} の
+$k$-semi-dilation は、定数軌道から式\eqref{eq:truncation}に送る類を
+\[
+            1+u^{-1}a_1+\cdots+u^{-k}a_k,\qquad
+                               a_j\in H^{2j}(M;\kk)
+\]
+に替えて消滅を問う。実際、正部分の完全列を用い、整数次数のうち
+全次数零の成分を取ればよい。最小の $k$ を $\mathrm{SD}(M)$ と書く。
+可逆元を問題とする quasi-dilation とは異なる条件である。
+
+\begin{proposition}\label{prop:semi}
+$\mathrm{SD}(X^{(h)})=\infty$ である。
+定理\ref{th:dilation}の仮定のもとで、
+$d=7,\ h>1$ の場合を除いて
+$\mathrm{SD}(X_{1,h})=D(X_{1,h})$ である。
+\end{proposition}
+\begin{proof}
+一つ目は \cite[系3.29]{ZhouKD} と序論の対数標準束の計算による。
+$M=X_{1,h}$ では $D=1$ なら $\SH^0\ne0$ から主張が従う。
+$D=2$ のとき $k=1$ が可能か調べればよい。
+このとき追加できるのは $u^{-1}a_1$ だけである。
+引き戻しで
+\begin{equation}\label{eq:H2}
+      H^2(Z;\kk)/\kk[H]\xrightarrow{\ \sim\ }H^2(X_{1,h};\kk)
+\end{equation}
+となる。実際 $h=1$ では $H^1(T)=0$ と Gysin 列を使う。
+一般には有限固有写像 $X_{1,h}\to X_1$ の引き戻しが
+次数 $h$ の跡によって単射である。両辺が同じ次元 $a$ であることは
+\cite[第22節、式(22.5)の後の通常のコホモロジーの計算]{DPXcyc} による。
+従って $a=0$ の場合が従う。
+
+次数六で三重積の場合は三つの因子の置換を、
+旗多様体の場合は点と直線を交換する双対性を用いる。
+いずれも式\eqref{eq:H2}の左辺の不変部分は零である。
+これらの変換は選んだ二元を保つ必要がない。
+実際、各変換で二切断を移し、滑らかで横断的な二切断の組の開集合の中で
+元に戻す道を取る。この開集合は既約な複素ベクトル空間の
+空でない Zariski 開集合であり、道連結である。
+\cite[補題21.2の証明]{DPXcyc} の端の評価により、
+これは次数付きの Liouville 変形を与える。
+コホモロジーの移送では $Z$ からの類が族全体で定義されているので、
+道による部分は式\eqref{eq:H2}の座標で恒等である。
+また定数軌道を含めた有限段階への写像は変形に関して自然である
+\cite[第3.1節、命題3.6、3.7]{ZhouKD}。
+従って $1+u^{-1}a_1$ が消えるならば、
+上の各変換を $a_1$ に施したものについても消える。
+有限群上で平均すると単位自身が消えることになる。これは $D=2$ に反する。
+\end{proof}
+
+\begin{remark}\label{rem:seven}
+残る次数七の $h>1$ について、必要な写像を一つに絞れる。
+$M=X_{1,h}$ とし、$c_0$ で定数軌道の包含を表す。
+式\eqref{eq:Q}で $\BB:\HH_1(Q)\to\HH_2(Q)$ は単射なので、
+$\Delta$ が零である定数軌道からの $H^2(M)\to\SH^2(M)$ は零である。
+そこで Morse コサイクル $a$ の像に対し $\delta_0 b=c_0(a)$ と解き、
+\[
+ \kappa:H^2(M;\kk)\longrightarrow
+       \frac{\ker(\Delta:\SH^0(M)\to\SH^{-1}(M))}{\Delta\SH^1(M)},
+       \qquad [a]\longmapsto [\delta_1 b]
+\]
+とおく。定数軌道で $\delta_j=0$（$j>0$）なので、
+$\delta_0\delta_1+\delta_1\delta_0=0$ と
+$\delta_1^2=-\delta_0\delta_2-\delta_2\delta_0$ から
+標的に入る。代表の変更は定数軌道から $b$ を補正でき、
+他の解との差は $\Delta\SH^1(M)$ に入る。
+$u^{-1}b$ の微分を引くと分かるように、
+$\mathrm{SD}(M)=1$ は $[1]\in\im\kappa$ と同値である。
+始域は一次元、標的は $h-1$ 次元で $[1]\ne0$ である。
+例えば $h=2$ では $\kappa$ の非消滅が必要十分である。
+本稿の混合複体の計算だけでは定数軌道の包含までは決まらない。
+\end{remark}

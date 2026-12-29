@@ -1,0 +1,278 @@
+% !TeX root = ../cyclic.tex
+\section{厚みを持つ楕円ファイバーの形式近傍}\label{sec:formal}
+
+\subsection{Hodge フィルターの模型}
+$A=\kk[[t]]$ とする。零ファイバーに沿う $Y$ の形式完備化を $\suppF$ とし、
+$\widehat\Omega^i$ で周囲の $i$ 形式の完備化を表す。
+次の複体とその包含を使う。
+\begin{equation}\label{eq:formfil}
+ K_p=R\Gamma\big(\suppF,F^p\widehat\Omega^\bullet\big),\qquad
+ F^p\widehat\Omega^i=t^{h\max(p-i,0)}\widehat\Omega^i,
+ \qquad K_{p+1}\longrightarrow K_p .
+\end{equation}
+ここで $\dd$ は係数の $t$ も微分する。
+$G_p=\operatorname{cof}(K_{p+1}\to K_p)$ とおく。
+
+\begin{lemma}\label{lem:filtered}
+ホモロジー次数を $i$ とすると
+\begin{equation}\label{eq:cycdeRham}
+ \HH_i(\Perf C)=\bigoplus_{p\ge0} H^{2p-i}(G_p),\qquad
+ \HHm_i(\Perf C)=\prod_{p\in\ZZ} H^{2p-i}(K_p).
+\end{equation}
+負巡回ホモロジーでの $u$ 倍は $K_p\to K_{p-1}$ である。
+$G_p$ の全次数 $l$ から出る $d_r$ は、式\eqref{eq:formfil}の
+スペクトル系列で全次数を一、添字を $r$ 増やす微分である。
+\end{lemma}
+\begin{proof}
+導来 HKR 同型 \cite[定理1.6、5.4、系7.8]{FPS} と
+\cite[定理5.2]{Kel} により、形式次数 $p$ の項は
+$R\Gamma(C,\bigwedge^p L_C)[p]$ で、混合微分は導来 de Rham 微分となる。
+ここで $L_C$ は余接複体である。$u^j$ の係数で形式次数 $r$ の項を
+$r-j=p$ が一定のまま集める。$j\ge0$ なので $r\ge\max(p,0)$ であり、
+内部コホモロジー次数 $q$ の元のホモロジー次数は
+$r-q-2j=2p-(q+r)$ となる。
+従って必要なのは形式次数を $\max(p,0)$ から始めた
+Hodge 完備な導来 de Rham 複体である。
+この分解は $u$ の有限切断から極限を取っても成り立つ。
+実際、各形式次数の随伴商は $L_C=[\OO_C\to\Omega_Y^1|_C]$ から来て
+全次数 $q+r$ が零から三の範囲に限られるので、
+$u$ の各係数では一つのホモロジー次数に有限個の項しかない。
+
+比較写像を具体的に書く。$C$ の Koszul 模型に次数 $-1$ の変数 $\xi$ を入れ、
+内部微分を $\xi\mapsto t^h$ とする。
+de Rham 変数 $v=\dd\xi$ は全次数零で、全微分は
+$\xi\mapsto t^h+v,\ v\mapsto-\dd(t^h)$ である。
+$\xi\mapsto0,\ v\mapsto-t^h$ として式\eqref{eq:formfil}への
+フィルター付き射を得る。これは Hodge 完備化から $t$ 進完備化への射である。
+随伴次数 $p$ では、$0\le i\le\min(2,p)$ の項は
+$\Omega_Y^i|_C\,v^{p-i}$ である。
+その像は符号を除き $t^{h(p-i)}\widehat\Omega^i$ の
+$t^h$ 倍による商で、両方の微分には係数 $p-i$ が付く。
+より正確には、$\xi$ を残した内部微分の対が
+$\Omega_Y^i|_C$ を解消するため、ここでの記述は随伴商での擬同型である。
+任意の有限個の随伴商で挟んだ区間で擬同型となり、完備性により極限でも成り立つ。
+$u$ 倍と障害の方程式をこの表示で読めば残りも従う。
+\end{proof}
+
+\subsection{全体のコホモロジーと微分作用素}
+
+\begin{lemma}\label{lem:formalbetti}
+$H^*(K_0)\simeq H^*(|C|,\kk)$ である。
+$H^1(K_0)$ は $H^1(C,\OO_C)$ に単射で移る。
+その像を $H^1(F,\OO_F)$ まで制限しても単射である。
+\end{lemma}
+\begin{proof}
+ここでは下付きの零はフィルターの添字である。
+形式 de Rham 比較をこの場合に確認する。
+複体 $\widehat\Omega^\bullet/F^p$ は各項が有限の厚みの上の連接層である。
+解析化との比較は、射影曲面 $\bar Y$ 上の各項に
+\cite[第12節、定理1]{GAGASerre} を用い、形式次数のフィルターを取って従う。
+外微分は $\OO$ 線形ではないが、解析化への自然な写像と可換である。
+
+解析的には各点で $t^h$ は単元を除いて $z^\alpha w^\gamma$ の形であり、
+$\alpha\ge1,\ \gamma\ge0$ である。
+球状の小近傍上で二変数の同時縮小を使う。
+正の全斉次次数で Euler 場への縮約をその次数で割るホモトピーは、
+$F^{p+1}$ の $i$ 形式を $F^p$ の $i-1$ 形式へ送る。
+実際、両方で必要な単項式の指数が同じであり、
+級数の各単項式は縮約で可除性を失わない。
+従って $\widehat\Omega^\bullet/F^{p+1}$ から
+$\widehat\Omega^\bullet/F^p$ への射は、各点でのコホモロジー層上、
+定数を除いて零となる。ここでは有限の商を解析的な正則形式の商と見た。
+定数層からの射の錐を取り、層のコホモロジーからの有界なスペクトル系列を使うと、
+その超コホモロジーの遷移写像は一様に有限回の合成で零になる。
+従って導来逆極限を取れば定数層からの同型を得る。
+最後の主張は $\delta=0$ なら明らかである。
+$\delta=1$ では $F$ は射影直線の輪であり、正規化列により定数の差が
+$H^1(F,\OO_F)$ の生成元になる。
+\end{proof}
+
+$\omega$ を $Y$ の非消滅二形式、$e$ を切断の類とする。
+$\widehat V_i^q=H^q(\suppF,\widehat\Omega^i)$ は次の表で与えられる。
+ここで $\eta$ は $\widehat V_0^1$ の生成元、$T_0$ は
+$F$ の成分の類が張る部分、$\tau=\dd t\wedge e$ とした。
+\begin{equation}\label{eq:formalV}
+ \begin{array}{c|ccc}
+ q\backslash i&0&1&2\\\hline
+ 0&A&A\,\dd t&A\omega\\
+ 1&A\eta&A e\oplus T_0&A\tau
+ \end{array}\qquad
+             T_0=(A/tA)^{n-1}.
+\end{equation}
+これは \cite[補題30.2]{DPXcyc} を完備化したものである。
+実際、周囲の形式のコホモロジーを $t^r$ で割る項のほか、
+一次高い群の $t^r$ に消される部分が出るが、
+後者の遷移写像は $t$ 倍であり極限では消える。
+各有限段階の群は有限次元なので導来逆極限からの追加項もない。
+$\widehat V_0^1$ の外微分と $\dd t$ 倍はいずれも零である。
+前者は $e$ 成分への射影が一般ファイバーでの微分で消え、
+後者は $\dd t$ との外積で消える。残る $T_0$ への成分は
+各射影直線への制限で検査できるが、そこでは $H^1(\OO)=0$ である。
+前稿の大域計算で次数七に現れた $t=10/7$ の寄与はこの完備化にはない。
+
+\begin{proposition}\label{prop:operator}
+$K_0$ の通常の形式次数によるスペクトル系列の二段目を
+\[
+            A\eta\longrightarrow A\omega,\qquad g\eta\longmapsto P(g)\omega
+\]
+と書く。$P$ は全射で、核の次元は $\delta$ である。
+全ての $j\ge1$ に対し
+\begin{equation}\label{eq:orders}
+             P:t^j A\xrightarrow{\ \sim\ }t^{j-\delta}A
+\end{equation}
+はベクトル空間の同型である。
+\end{proposition}
+
+\begin{proof}
+\proofstep{階数と定数項}
+式\eqref{eq:formalV}で $A\to A\,\dd t$ と $Ae\to A\tau$ は
+係数の微分であり、どちらも全射である。$T_0$ は閉じた類からなる。
+従って全次数一には $\ker P$、二には $\coker P$ と
+$\kk e\oplus T_0$ が残る。補題\ref{lem:formalbetti}と
+$\dim H^2(|C|)=n$ より全射性と核の次元が従う。
+また $\delta=1$ なら核の生成元は法 $t$ で非零である。
+実際、$F$ 上の構造層への射は形式次数零への射影と法 $t$ の合成である。
+
+\proofstep{付値が下がる範囲}
+$\eta$ を Čech 一コサイクルで表し、
+$\dd\eta$ と $\dd t\,\eta$ をそれぞれ局所一形式 $\alpha,\gamma$ の差に書く。
+$\dd(g\eta)$ の持ち上げは $g\alpha+g'\gamma$ で与えられる。
+これを微分して貼ると
+\[
+               P(g)=a_2g''+a_1g'+a_0g,\qquad a_i\in A
+\]
+となる。各係数は $1,t,t^2$ の像を順に使っても取り出せる。
+$\dd t\wedge\gamma=a_2\omega$ は大域的である。
+零ファイバーの節点では $\dd t=0$ なので $a_2\in tA$ である。
+従って $P(t^jA)\subset t^{j-1}A$ である。
+
+\proofstep{二種類のグラフ}
+輪ならば、$P$ は $tA$ に制限しても全射であり、そこでは単射である。
+各有限商 $tA/t^jA\to A/t^{j-1}A$ も全射で同次元なので同型である。
+よって式\eqref{eq:orders}を得る。
+木ならば、$P(t^j)$ の $t^{j-1}$ の係数は
+$j(j-1)a_2'(0)+ja_1(0)$ である。
+この多項式が零でないと仮定すれば、十分大きな $j$ から先では消えない。
+全射 $A/t^{j+1}A\to A/t^j A$ の核は一次元であり、
+これらの核の遷移写像は十分先から同型である。
+実際、最後の係数だけからなる元は上の係数により核に入り得ない。
+極限で $P$ の非零な核ができるので矛盾する。
+従って $P$ は各 $t^j A$ を保ち、$A/t^j A$ 上に全射、従って同型を誘導する。
+これで木の場合も示された。
+\end{proof}
+
+\subsection{フィルターの各段階}
+
+\begin{proposition}\label{prop:filtered}
+$p\ge1$ では $H^l(K_p)$ の次元は次の通りである。
+\begin{equation}\label{eq:filterdim}
+\begin{array}{c|rrrr}
+  &l=0&l=1&l=2&l=3\\\hline
+ p=1&0&h-1&h-\delta+n&0\\
+ p\ge2&0&h-1&2h-\delta+n-1&h-1
+\end{array}
+\end{equation}
+他の次数では零である。$p\ge0$ に対し
+$H^l(K_{p+1})\to H^l(K_p)$ の階数は
+\[
+ \begin{cases}
+ n & l=2,\ p=0,\\
+ h-\delta & l=2,\ p\ge1,\\
+ 0 & l\ne2 .
+ \end{cases}
+\]
+$H^l(K_{p+2})\to H^l(K_p)$ は $p\ge0$ で常に零である。
+\end{proposition}
+
+\begin{proof}
+\proofstep{二次以外の群}
+$p\ge1$ とする。式\eqref{eq:formalV}の三列に
+$t^{hp},t^{h(p-1)},t^{h\max(p-2,0)}$ を掛けた表で計算する。
+ここで各列はその冪で生成された層そのもののコホモロジーを表す。
+例えば第二列の捩れは $t^{h(p-1)}\widehat\Omega^1$ の群の中で取り、
+$\widehat\Omega^1$ の群の中の像とは区別する。
+第一列の下段からの外微分は零である。
+実際、$\dd(t^{hp}\eta)$ の局所的な原始形式は
+$t^{hp}\alpha+hp\,t^{hp-1}\gamma$ で第二列の条件を満たす。
+一般の係数でも同様であり、二段目は $P$ の $t^{hp}A$ への制限である。
+従ってこの二段目は単射である。
+第一列の上段では微分は単射で、余核は
+$t^{h(p-1)}A/t^{hp-1}A$ に $\dd t$ を掛けたものである。
+これが $H^1$ を与え、前の段で零に移る。
+第二列の下段の自由部分からの微分も係数の微分で、
+$p\ge2$ のとき余核は $t^{h(p-2)}A/t^{h(p-1)-1}A$ に $\tau$ を掛けたもの、
+$p=1$ では零である。この $H^3$ の遷移も零である。
+捩れからの微分は、成分の対数微分で代表を取れば
+$\dd t$ との外積がコホモロジーで消えるため零である。
+
+\proofstep{二次の群}
+全次数二では
+\begin{equation}\label{eq:formW}
+ 0\longrightarrow W_p\longrightarrow H^2(K_p)\longrightarrow T_p\longrightarrow0,
+ \qquad
+ W_p=\frac{t^{h\max(p-2,0)}A}{t^{hp-\delta}A}\,\omega
+\end{equation}
+を得る。分母には命題\ref{prop:operator}を用いた。
+$T_1=\kk e\oplus T_0$、$p\ge2$ で $T_p$ は第二列の捩れのコピーだけである。
+この式から次元の表が従う。$p=1$ から $K_0$ への射は
+$W_1$ を消し、$T_1$ で同型である。
+$p\ge1$ のとき $W_{p+1}\to W_p$ は分子の包含が誘導する写像であり、
+階数は $h-\delta$、二回の合成は零である。
+
+\proofstep{捩れからの持ち上げ}
+最後に $p\ge1$ とする。$T_{p+1}$ の各生成元に対し、
+$H^2(K_{p+1})$ での持ち上げで $K_p$ で消えるものを与える。
+$C_i$ の局所方程式を $g_i$ とする。局所一形式
+\[
+                    t^{hp}\,\dd\log g_i
+\]
+は正則で $t^{h(p-1)}$ の倍数なので $K_p$ で使える。
+この形式の Čech と de Rham を合わせた全微分を取る。
+差の成分は $t^{hp}$ 倍の $C_i$ の一次 Chern 類の代表である。
+二形式の成分は
+\[
+                 hp\,t^{hp-1}\dd t\wedge\dd\log g_i
+\]
+で、$\dd t\wedge\dd\log g_i$ は正則である。
+これは $t=g_i^{m_i} f$ を微分すれば分かる。
+ゆえに全微分は $K_{p+1}$ の条件を満たす。
+これが所望の持ち上げであり、前の段で消える。
+従って二次の射の像は $W$ での計算に尽きる。
+\end{proof}
+
+\subsection{Connes 作用素と二段目}
+\begin{theorem}\label{th:curve}
+$\HH_i(\Perf C)$ からの微分は次の階数を持つ。$r\ge3$ では $d_r=0$ である。
+\begin{equation}\label{eq:curve}
+\begin{array}{c|rrr}
+i&\dim\HH_i&\rank d_1&\rank d_2\\\hline
+-1&h&0&h-\delta\\
+0&2h+n-1&2h-2&0\\
+i\ge1\text{ 奇数}&3h+n-3&n-1+\delta&h-\delta\\
+i\ge2\text{ 偶数}&3h+n-3&2h-2&0
+\end{array}
+\end{equation}
+$i<-1$ では全て零である。
+\end{theorem}
+\begin{proof}
+$m_l(p,r)$ を $H^l(K_{p+r})\to H^l(K_p)$ の階数とし、
+$r=0$ では次元を意味するものとする。
+$H^{l-1}(G_p)$ から出る $d_r$ の階数は
+\begin{equation}\label{eq:couple}
+ m_l(p+1,r-1)-m_l(p,r)-m_l(p+1,r)+m_l(p,r+1)
+\end{equation}
+である。実際、接続射の像は
+$\ker(H^l(K_{p+1})\to H^l(K_p))$ である。
+そのうち $K_{p+r}$ まで持ち上がるものは初めの二項の差の次元を持つ。
+障害を $G_{p+r}$ で取ると、前段までの境界を除いた後に消えることは
+さらに $K_{p+r+1}$ まで持ち上がることと同値である。
+後の二項はこの部分を引いている。
+
+命題\ref{prop:filtered}を代入する。$d_1$ は全次数零からは常に階数 $h-1$、
+全次数一、二からは $p=0$ で零、$p\ge1$ でそれぞれ $n-1+\delta,h-1$ である。
+$d_2$ は全次数一からだけ階数 $h-\delta$ となる。
+また $H^l(G_p)$ の次元は
+$m_l(p,0)-m_l(p,1)+m_{l+1}(p+1,0)-m_{l+1}(p,1)$ である。
+全次数を $l$ とすればホモロジー次数は $2p-l$ なので、合計して表を得る。
+特に次元は \cite[補題22.2]{DPXcyc} の独立な計算と一致する。
+\end{proof}

@@ -1,0 +1,127 @@
+% !TeX root = ../cyclic.tex
+\section{二つのミラーと巡回複体}\label{sec:models}
+
+\subsection{楕円曲面と二つの圏}
+以降の入力を明記する。$\bar Y\to\PP^1$ は切断を持つ有理楕円曲面、
+$Y$ は無限遠の $I_d$ を除いた曲面とする。
+$t:Y\to\AAf^1$ の零ファイバーを $F=\sum_{i=1}^n m_i C_i$ と書き、
+$b=\sum m_i$ とする。$\delta$ は被約台の双対グラフの第一 Betti 数、
+$a=\rho(Z)-1$、$\sigma$ は次数七なら一、その他では零とする。
+$\sixf$ は旗多様体、$\sixp$ は三本の射影直線の積を表す。
+用いる楕円曲面は \cite[第10、13、18節]{DPXcyc} で指定され、
+零ファイバーは表\ref{tab:data}の通りである。特に $C_i$ は射影直線で、
+交点は二本ずつ横断的である。$\delta=1$ と $F$ が被約であることは同値である。
+
+\begin{table}[htbp]\centering
+\caption{ファイバーと整数。$D_1,D_{>1}$ は定理\ref{th:dilation}の
+$X_{1,h}$ での値。}\label{tab:data}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$d$&$F$&$n$&$b$&$\delta$&$a$&$\sigma$&$D_1$&$D_{>1}$\\
+\midrule
+$1$&$\mathrm{II}^*$&9&30&0&0&0&2&2\\
+$2$&$\mathrm{III}^*$&8&18&0&0&0&2&2\\
+$3$&$\mathrm{IV}^*$&7&12&0&0&0&2&2\\
+$4$&$I_1^*$&6&8&0&0&0&2&2\\
+$5$&$I_5$&5&5&1&0&0&1&2\\
+$\sixf$&$I_3$&3&3&1&1&0&1&2\\
+$\sixp$&$I_2$&2&2&1&2&0&1&2\\
+$7$&$I_2$&2&2&1&1&1&1&2\\
+$8$&$I_2$&2&2&1&0&0&1&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$C=hF=(t^h=0)$ とする。$Y\times\AAf^1_x$ の零切断の狭義変換の中で
+成分 $C_i$ を各々 $hm_i$ 回、全順序を一つ取って吹く。
+$\widehat B$ を最終の爆発、$j:Y\to\widehat B$ を零切断の最後の狭義変換とする。
+各例外因子の全変換の和を $L'$ とする。
+\begin{enumerate}
+\item $U=\widehat B\setminus jY$ は $Y\times\AAf^2$ 内の
+$xy=t^h$ のクレパント解消である。
+\item $\cD\subset\Perf(\widehat B)$ は各段での例外因子に
+中心の完全複体を引き戻して押し出し、残る段階で引き戻した対象で生成する。
+各段の二つの線束 $\OO_{C_i}(-1),\OO_{C_i}$ により長さ $2bh$ の
+充満例外列を得る。$L'\to C$ への引き戻しと $\widehat B$ への押し出しは
+充満忠実関手 $\Phi:\Perf C\to\cD$ を与える。
+\[
+                     Q=(\cD/\Phi\Perf C)^\natural
+\]
+とおく。上付きの $\natural$ は直和因子完備化である。
+\end{enumerate}
+これらは \cite[補題18.2、21.2、22.3、定理25.1の証明]{DPXcyc} の
+代数的構成である。後で次の可換図を用いる。
+\begin{equation}\label{eq:diskdiag}
+\begin{array}{ccccc}
+ \Perf C &\xrightarrow{\Phi}&\cD&\longrightarrow& Q\\
+ \Vert&&\downarrow{\scriptstyle G}&&\downarrow{\scriptstyle q}\\
+ \Perf C &\longrightarrow&\Db(C)&\longrightarrow&\Dsg(C)^\natural .
+\end{array}
+\end{equation}
+$G$ は $\Phi$ の右随伴を準連接複体で取ったものの制限である。
+例外対では成分に台を持つ線束の押し出しであり、$\Db(C)$ に値を取る。
+$q$ は局所化である \cite[補題21.2、定理25.1]{DPXcyc}。
+
+\subsection{次数と形式変数}
+ホモロジー次数で $|u|=-2$ とし、混合複体 $(K,b_0,\BB)$ に対し
+\[
+ K^-= (K[[u]],b_0+u\BB),\qquad
+ K^+=\big(K((u))/uK[[u]],b_0+u\BB\big)
+\]
+と書く。第一はホモトピー固定点、第二はホモトピー軌道の模型である。
+圏 $\mathcal A$ について $K$ を Hochschild 鎖複体に取るとき、
+$K^-$ のホモロジーを $\HHm_*(\mathcal A)$ とする。
+以下 $\ResX=\kk[[u]]$、$\ResX_r=\ResX/(u^r)$ とし、
+$\langle j\rangle$ は生成元をホモロジー次数 $j$ に置くことを表す。
+直和の完備化は $u$ 進の意味で行う。各次数のホモロジーには、
+表示に現れる斉次部分だけを取る。
+$\BB$ はホモロジー次数を一増やす。
+$u$ 進フィルターによる微分を、先頭の $u$ の冪を省いて
+$d_r:\HH_i\dashrightarrow\HH_{i+2r-1}$ と書く。
+$r\ge2$ では先の微分によるホモロジー上の写像である。
+先頭を表す鎖を $z_0$ として
+\[
+ b_0z_0=0,\qquad b_0z_j=-\BB z_{j-1}\quad(1\le j<r)
+\]
+と解いたとき $d_r$ は $\BB z_{r-1}$ で与えられる。
+
+\begin{lemma}\label{lem:normal}
+上の微分がある段階から全て消えるとする。
+体上で、$K^-$ は以下の型の複体の完備直和と鎖ホモトピー同値である。
+\begin{enumerate}
+\item 最後まで残る次数 $i$ の各基底に、次数 $i$ の自由な一生成元を置く。
+\item $d_r$ によって次数 $i$ から $i+2r-1$ へ移る一対の基底に、
+\[
+        |a|=i,\qquad |b|=i+2r-1,\qquad
+        \dd a=u^r b,\qquad \dd b=0
+\]
+を置く。これはホモロジーに $\ResX_r\langle i+2r-1\rangle$ を与える。
+\end{enumerate}
+同じ分解で $K^+$ とその有限段階も計算できる。
+\end{lemma}
+\begin{proof}
+まず $u$ を法として、微分の像の基底、その持ち上げ、
+ホモロジーの代表を取る。持ち上げとその実際の微分、ホモロジーの代表が
+完備自由加群の座標を与える。これは $u$ を法として同型であることと
+逐次近似から従う。最初の二つの成分は可縮な部分複体なので取り除ける。
+実際、商への次数付き分裂の微分とのずれは可縮項に値を取り、
+縮約を合成したものを引けば分裂は鎖写像となる。
+残った微分は $u$ で割れる。
+
+一般に残りの微分が $u^r D$ なら $D^2=0$ である。
+$D$ の次数は $2r-1$ であり、上と同じ分裂を $D$ に用いる。
+$D$ の可縮対はもとの微分で第二項の対になり、
+残りは $u^{r+1}$ で割れる。$D\bmod u$ が先の定義の $d_r$ であることは
+持ち上げの方程式から分かる。全ての残る微分が零であれば、
+残りの複体の微分は任意の冪で割れ、従って零である。
+各変換は連続で $u$ と可換である。$K^+$ の有限段階は
+$u^{-k} K^-/uK^-$ なので同じ分解が使える。
+\end{proof}
+
+\begin{remark}\label{rem:grade}
+式\eqref{eq:truncation}のように上限 $k$ を固定すると、
+$H_*(K,b_0)$ の類が定数項として消えるのは、補題\ref{lem:normal}で
+$r\le k$ の対の終点が張る部分に入るときに限る。
+実際、終点 $b$ は $u^{-r}a$ の微分である。
+この判定では作用を持たない複体の同型だけでは足りない。
+\end{remark}
