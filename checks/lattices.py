@@ -130,7 +130,22 @@ def check_disk(d, rho, h, N):
     assert A+A.T == B
     block = zeros(n+1)
     block[:n, n], block[n, :n] = h*delta, -h*delta.T
-    assert V*A.inv().T*V.T == block
+    inv = A.inv()
+    assert V*inv.T*V.T == block
+    # In section 11 use (rank, fibre degree) and normal circle first.
+    # chi(P,C_j(-1)) = -degree_j(P), chi(P,pt) = rank(P).
+    j = list(delta).index(1)
+    r = eye(n+1)[:, n]
+    e = -eye(n+1)[:, j]
+    test = Matrix.hstack(r, e)
+    z = -V.T*test
+    J = -inv.T*z
+    variation = inv*z
+    tubes = Matrix.hstack(delta.col_join(Matrix([0])), r)
+    assert V*variation == V*J == h*tubes
+    assert J.T*A*J == variation.T*z == h*Matrix([[0, 1], [-1, 0]])
+    # The total boundary twist is trivial on absolute cycles.
+    assert (V*inv*B).is_zero_matrix
 
     piv = [2*order.index(j) for j in range(n)]+[1]
     free = [j for j in range(V.cols) if j not in piv]

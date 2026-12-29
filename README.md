@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.55　研究中
+2026-12-29 / v0.56　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -17,6 +17,7 @@
 | 零ファイバー | $\mathrm{II}^*$ | $\mathrm{III}^*$ | $\mathrm{IV}^*$ | $I_1^*$ | $I_5$ | $I_3$ | $I_2$ | $I_2$ | $I_2$ |
 
 - **圏同値の証明案**　$\operatorname{Perf}\mathcal W(X)\simeq\operatorname{Perf}(\widetilde W_d)$ を目標に、[次数 5〜8](papers/sections/high.tex) で節点の剛性、[次数 4](papers/sections/degree-four.tex) で二つの対合、[次数 1〜3](papers/sections/order.tex) で重み付き超曲面の有限群商を使う。圏の貼り合わせ、完全シンプレクティック構造と標識の独立検証、新規性確認を残す。
+- **超平面束の切断**　[切断帯からの包含と挿入](papers/sections/pencil.tex) を同じ関手に移し、円環と円板を貼る。図 1 に基づいて例外列の順を指定する。正の法円を先に置くと、[円板の Euler 形式](papers/sections/variation.tex) は巻数 $h$ の被覆で交線の交点形式の $-h$ 倍である。交線の一次格子は、ミラー楕円曲線の階数と次数の格子に行列式 $-1$ で移る。
 - **中心からの復元**　[球面関手のモナド](papers/sections/cartier.tex) で現れる関数 $f$ について、[零切断で消える作用](papers/sections/linear.tex) を円板側に延長する。中心が一意分解整域なら $f$ は一次式となる。ここでは射の有限生成性は要らない。
 - **境界からの復元**　[一周の移送と挿入の Euler 形式](papers/sections/variation.tex) からも一次性を得る。全型で [消滅格子](papers/sections/vanlattice.tex) を $G_0(F_d)$ に同定し、消滅球面の生成する部分圏を求めた。三つの単純楕円型では Keating の式 (7.6) の直和因子完備化後の同値を与える証明案である。[分岐後の三次交点形式](papers/sections/fieldk.tex) の余核は完備化前の特異点圏の $K_0$ となる。
 - **次数 1〜3 の別証案**　[頁の芯](papers/sections/rootdisk.tex) を三つの有限集合の結合に同定する。挿入を決めるには、両端の圏のほかに球面性、像による厚い生成、余捻りの $m$ 乗の自明性だけで足りる。[余捻りからの自然変換](papers/sections/unfold.tex) が $q^m=w$ を与える。[完備局所環上での楕円曲線](papers/sections/goodmodel.tex) の復元と [一般点の同値の延長](papers/sections/diskglue.tex) により、個々の球面の標識と三様体の中心の計算を経ずに挿入を復元する。
