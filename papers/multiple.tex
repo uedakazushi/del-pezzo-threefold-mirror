@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\kb}{\bar k}
 \newcommand{\Ga}{\Gamma_k}
@@ -24,6 +24,8 @@
 この線束の平方根のなす二点を、重複ファイバーの特異点圏から検出する。
 標数零で、重複度が四以上の偶数なら、圏同値はこの二点の平方類を保つ。
 重複度二で節点が共役の場合にも同じ結論を得る。
+これに対し、重複度二で二節点が分裂するときは、
+平方類が符号を除いて等しいことが圏同値の必要十分条件である。
 奇数の重複度では、一の冪根を加えた体で判別する。
 
 証明では、底の座標の冪に同次数の冪根を添加した曲面を使う。
@@ -87,9 +89,20 @@ $\Delta(F)=\Delta(F')$ である。さらに次が成り立つ。
 二曲面はともに二節点が分裂する。しかし $a$ はそれぞれ $1,-1$ であり、
 $h\ge3$ なら特異点圏は同値にならない（第\ref{sec:mulapp}節）。
 $h=1$ ではもとの被約曲線自体が同型である。
-二節点が分裂する $h=2$ の場合と、奇数の項で
-$k(\mu_h)$ への拡大により平方類の差が消える場合については
+奇数の項で $k(\mu_h)$ への拡大により平方類の差が消える場合については
 この判定から結論を出さない。
+
+\subsection{分裂する二重ファイバーの例外}
+$h=2$ で二節点が分裂するときの結論は
+\begin{equation}\label{eq:mulintro2}
+      \SG(2F)\simeq\SG(2F')
+    \quad\Longleftrightarrow\quad
+             a(Y)/a(Y')\in\{1,[-1]\}\subset k^\times/k^{\times2}
+\end{equation}
+である（定理\ref{th:mulflip}）。十分性の同値は、
+整数次数を持つ商スタックの特異点圏の間にも構成できる。
+従って上の $\QQ(\sqrt{-3})$ の例で二つの wrapped 深谷圏は
+$h=1,2$ で同値だが、$h=3$ から先で異なる。
 
 \subsection{考え方と先行研究}
 二つの節点での長さの差を用いて、$\SG(hF_{\kb})$ の数値格子を
@@ -120,6 +133,15 @@ Preygel \cite[定理4.1.3]{PreyTS} の行列因子化の Thom--Sebastiani 定理
 通常の $K$ 理論について、有限な貼り合わせの正方形が常に
 ホモトピー引き戻しであるとは仮定しない。
 
+式\eqref{eq:mulintro2}にはシフトの貼り合わせを使う。
+Pascaleff--Sibilla \cite[命題3.3、43頁]{PSsurf} は穿孔曲面のミラーに
+行列因子化の降下を用い、特異点圏を使うときの問題にも言及した。
+Segal \cite[注意2.21--2.23]{SegLine} は三つ又の模型で、
+開集合への制限に続く同値がシフトだけ異なり得ることを述べている。
+ここでは非被約な二重ファイバーと整数次数を持つ商スタックについて
+二開集合による降下を確認する。共通部分に現れる奇数次数の多項式変数を用い、
+シフトと指標の捻りの合成が平滑化係数の符号を変えることを示す。
+
 主結果は代数的な証明案である。最後の wrapped 深谷圏への応用では
 \cite[定理26.1、系27.6、第28節]{DPXmul} のミラー対応の証明案を用いる。
 独立の査読と新規性の確定は未了である。
@@ -128,6 +150,8 @@ Preygel \cite[定理4.1.3]{PreyTS} の行列因子化の Thom--Sebastiani 定理
 \input{sections/mulroots}
 \input{sections/mulbranches}
 \input{sections/mulsquare}
+\input{sections/mulopen}
+\input{sections/mulglue}
 \input{sections/mulapp}
 
 \bibliographystyle{alpha}

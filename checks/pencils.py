@@ -38,6 +38,7 @@ def invariants(g):
 
 
 def check_nodes():
+    smooth = {}
     # Recover the reduced two-point intersection over Q in each I_2.
     for d, lam, delta, leading in [(6, 3, -3, sp.Rational(1, 81)),
                                    (7, 1, 5, -sp.Rational(1, 625)),
@@ -70,8 +71,19 @@ def check_nodes():
         assert denominator != 0
         product = numerator / denominator
         assert product * leading == 1
+        smooth[d] = sp.rem(num * sp.invert(den, minimal.as_expr(), x),
+                           minimal.as_expr(), x)
         print("I2: d =", d, "incidence =", list(basis), "disc =", delta,
               "smoothing product =", product, "leading 1/j =", leading)
+
+    # Split diagrams of the two double fibres over Q(sqrt(-3)).
+    assert smooth[6] == -9*x and smooth[8] == -16*x
+    b = (-1 + sp.sqrt(-3))/2
+    c_p = b * smooth[8].subs(x, 1)/smooth[6].subs(x, b)
+    c_q = smooth[8].subs(x, -1)/(b * smooth[6].subs(x, 1/b))
+    assert sp.simplify(c_p) == sp.Rational(16, 9)
+    assert sp.simplify(c_q) == -sp.Rational(16, 9)
+    print("Split h=2: opposite changes of parameter at the two nodes verified.")
 
 
 def main():
