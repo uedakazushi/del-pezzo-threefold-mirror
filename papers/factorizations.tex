@@ -1,0 +1,143 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sixf}{6_{\mathrm f}}
+\newcommand{\sixp}{6_{\mathrm p}}
+\DeclareMathOperator{\Symp}{Symp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\ord}{ord}
+\title{楕円曲面上の球面捻りの長さと\\del Pezzo 曲面の境界捻りの分解}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+楕円曲面の $I_n$ 型ファイバーの各成分上の線束を
+曲面に押し出し、これらに沿う球面捻りを考える。
+捻りとその逆の積がこのファイバー上の因子による
+テンソルになったとき、符号付き長さは因子の係数の和の二倍である。
+証明では曲線の輪を無限列に開く。二次元トーラスの指標を一つだけ
+単位元に特殊化したときの置換と、その特殊化での微分を使う。
+その際に現れる補正を、曲面の Riemann--Roch で求める。
+
+これを、滑らかな反標準曲線を除いた次数五から八の del Pezzo 曲面に適用する。
+曲面のミラー対応と幾何学的捻りの比較を用いると、
+境界のファイバー捻りの $h$ 乗を正の Dehn 捻りに分解するとき、
+次数六で許される長さは $4h,4h+2,\ldots,6h$ となる。
+各長さは Oba の二つの列を連結して得られる。
+次数五では $10h$、七と八では $4h$ に限られる。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+\subsection{線束になる積}
+体は $\kk=\mathbb C$ とする。$\bar Y$ は滑らかな射影曲面で、
+曲線への射の一つのスキーム論的ファイバーが
+$F=\sum_{i\in\ZZ/n} C_i$、$n\ge2$ であるとする。
+底はその点で滑らかとし、$F$ は $I_n$ 型とする。
+すなわち $C_i$ は滑らかな有理曲線で、隣り合う二本の交点は横断的、
+双対グラフは輪である。$n=2$ なら二成分が二点で交わる。
+各 $C_i$ の自己交点は $-2$ である。
+$E_{i,a}=\OO_{C_i}(a)$ を押し出したものも同じ記号で書く。
+その球面捻りを
+\[
+    T_{i,a}(P)=\Cone\big(\RHom(E_{i,a},P)\otimes E_{i,a}\longrightarrow P\big)
+\]
+とする。これは $\Perf(\bar Y)$ の自己同値である
+\cite[定理1.2、命題2.10]{STell}。
+積は右から作用させる。圏と関手の同値には増強を保つものを用いる。
+
+\begin{theorem}\label{th:faclength}
+$\varepsilon_\nu=\pm1$ とし、ある $D=\sum d_i C_i$ に対し
+\begin{equation}\label{eq:facword}
+     T_{i_1,a_1}^{\varepsilon_1}\cdots T_{i_b,a_b}^{\varepsilon_b}
+                         \simeq(-)\otimes\OO_{\bar Y}(D)
+\end{equation}
+が成り立つなら
+\begin{equation}\label{eq:faclength}
+                      \sum_{\nu=1}^b\varepsilon_\nu=2\sum_i d_i .
+\end{equation}
+各因子として $T_{i,a}$ のこの群の中での共役を許してもよい。
+特に、この群で符号付き長さは整数値の準同型である。
+\end{theorem}
+
+射影性を使っているのは、数値計算と、
+$F$ の外で指定された自明化を持つ線束の因子の一意性である。
+例えば開曲面で $\OO(F)$ が自明になると、
+素の自己同値だけからは整数の長さを読み取れない。
+この場合には、コンパクト化上に各因子を延長することと、
+シンプレクティック側の相対ホモロジーを合わせて用いる。
+
+\subsection{境界捻りの正分解}
+$S$ を次数 $d$ の滑らかな del Pezzo 曲面、$E$ を滑らかな反標準曲線とする。
+$d=8$ の場合は $S=\PP^1\times\PP^1$ とする。
+$M=S\setminus E$ の標準 Liouville 領域を取り、端で法円の
+正のファイバー捻り $\delta$ を考える。正負の規約は
+Lefschetz 束の正の大周回である \cite[第2.5節]{ObaMCG}。
+$\pi_0\Symp_c(M)$ は内部にコンパクトな台を持つ写像類群を表す。
+この場合 $H^1(M;\RR)=0$ で端は連結なので、コンパクト台での
+原始形式の差はコンパクト台の完全形式となる。
+$L$ を内部のラグランジュ二球面として、その正の Dehn 捻りを $\tau_L$ とする。
+二球面で完全性、整数次数、スピン構造に障害はない。
+
+\begin{theorem}\label{th:facpositive}
+第\ref{sec:facsymp}節に記す曲面のミラー対応と捻りの同定の下で、
+$h\ge1$、$\delta^h=\tau_{L_1}\cdots\tau_{L_b}$ となる
+長さ $b$ の集合は次の通りである。
+\begin{equation}\label{eq:faclist}
+ \begin{array}{c|c}
+        d & b\\ \hline
+        5 & 10h\\
+        6 & 4h+2j,\quad j=0,\ldots,h\\
+        7,8 & 4h
+ \end{array}
+\end{equation}
+次数六では、二つの異なるファイバー $I_2,I_3$ 上の球面対象が
+それぞれ $4(h-j)$ 個と $6j$ 個となる。
+球面の順序と個々の同位類は指定していない。
+\end{theorem}
+
+\subsection{先行結果と本稿の方法}
+Uehara \cite[命題4.4]{Ueh16} は、楕円曲面における $I_n$ ファイバーに
+台を持つ球面対象を、球面捻りで一成分の線束のシフトに移す。
+有理楕円曲面のここでの適用には
+Hacking--Keating \cite[補題2.1]{HKsym} の記述を用いる。
+Arai \cite[命題5.20、定理5.21]{AraiHalf} は、
+各成分上の捻りのファイバーへの制限と、穴のある二トーラスの半捻りを比較した。
+そこでの射の核は、ファイバー全体によるテンソルで生成される。
+式\eqref{eq:faclength}で扱うのは、そのような核の元も含めて、
+一つのファイバーでの積から線束の係数と符号付き長さの関係を求める問題である。
+
+Oba \cite[定理1.1、命題4.3、4.6]{ObaMCG} は、
+次数六で四個と六個の正の捻りの積が一致する関係を示し、
+その冪を用いて互いに異なる Euler 標数の充填を構成した。
+式\eqref{eq:faclist}の次数六での実現はまさにその分解である。
+本稿で問題にするのは、任意のラグランジュ二球面を許したときに
+他の長さが生じるかどうかである。
+三様体の二超平面補集合に対する \cite[第10、11節]{DPX} からは、
+二つの既知の列が一つのミラー曲面の異なるファイバーに載ることが分かる。
+
+定理\ref{th:faclength}はシンプレクティックな対応に依存しない。
+定理\ref{th:facpositive}で用いる一つの球面の捻りの比較、
+余芯と消滅球面との交点符号については、
+\cite[第9、11節]{DPX} と \cite[補題21.3]{DPLaxis} の
+研究原稿に記した証明案を使う。独立の査読と新規性確認は未了である。
+
+\input{sections/faccover}
+\input{sections/factrace}
+\input{sections/facsymp}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

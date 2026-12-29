@@ -1,0 +1,202 @@
+% !TeX root = ../factorizations.tex
+\section{ラグランジュ二球面と相対変化}\label{sec:facsymp}
+
+\subsection{曲面の対応と捻り}
+
+$M$ は必要に応じてコンパクトな切断 $M_0$ とその完備化を使い分け、
+$B=\partial M_0$ とする。$\delta$ は法円を境界近くで一回、
+内側で零回だけ回す捻りである。向きは法線座標の偏角が
+内側から境界に向かって $2\pi$ 増すものとする
+\cite[定理11.7の証明]{DPX}。
+用いる曲面の対応を以下のように明記する。
+
+\begin{enumerate}
+\item \cite[定理4.9、命題6.4]{HK} の同値を、
+\cite[定理10.1の証明]{DPX} の有理楕円曲面で取る。
+増強付きの同値
+\[
+                   \Phi\colon\Perf\cW(M)\simeq\Perf(Y)
+\]
+を固定する。ここで $Y=\bar Y\setminus F_\infty$、
+$w\colon\bar Y\to\PP^1$、$F_\infty$ は $I_d$ 型である。
+係数は $\kk$、背景類は零、次数は対数体積形式による整数次数である。
+可約な有限ファイバーの一覧は
+\cite[表2、第5節]{PR} と \cite[第10節]{DPX} による。
+\begin{equation}\label{eq:facfibres}
+\begin{array}{c|c|c}
+ d & (w(F),\,n_F)\quad (F\text{ は }I_{n_F}\text{ 型}) &
+          \delta\text{ の既知の正分解の長さ}\\ \hline
+ 5 &(3,5)&10\\
+ 6 &(3,2),\ (2,3)&4,\ 6\\
+ 7 &(1,2)&4\\
+ 8 &(0,2)&4
+\end{array}
+\end{equation}
+\item $\tau_L$ の関手は一様シフトを除き $T_{\Phi(L)}$ に対応する。
+ここには \cite[補題21.3]{DPLaxis} の比較を用いる。
+一臨界点の完全 Lefschetz 束 \cite[命題1.11、補題1.12、命題1.15]{SePL}
+を取り、\cite[定理1.3]{Sy} の停止の周回と
+\cite[補題11.1]{DPX} の評価三角を合わせる議論である。
+$H^1(M;\ZZ)=0$ で各持ち上げの差は一様シフトである。
+\item 相対二次類を余芯の整数結合で表す。
+その像の $K$ 類の階数と一般ファイバーへの次数による
+行列式を用いる。必要な式は \cite[定理11.7]{DPX} の $h=1$ の場合で、
+以下の式\eqref{eq:facunit}に記す。
+\end{enumerate}
+
+$L$ の像 $V$ は $\Hom^*(V,V)=H^*(S^2;\kk)$ を満たす。
+$w$ の作用は零次の自己射なのでスカラーであり、$V$ は一つの有限ファイバーに
+台を持つ。従って $\bar Y$ にそのまま延長できる。延長を $\bar V$ と書く。
+固有台での射は変わらず、標準束は $Y$ 上自明なので、これは二次元球面対象である。
+既約ファイバーに台を持てば $\bar V$ は階数零かつ一次 Chern 類の自乗が零で、
+$\chi(\bar V,\bar V)=2$ と矛盾する。よって式\eqref{eq:facfibres}の
+いずれかの $F$ に台を持つ。これを $F(L)$ とする。
+\cite[補題2.1]{HKsym} はこの $F$ が反標準境界 $F_\infty$ と異なる輪である場合に適用できる。
+従って $T_{\bar V}$ はその $F$ の成分上の線束に沿う捻りの、
+同じ成分群の捻りによる共役である。対象のシフトは捻りに影響しない。
+
+\subsection{射影曲面で分離する整数}
+
+\begin{proposition}\label{prop:facsplit}
+$h\in\ZZ$ とし、コンパクト台の写像類の等式
+\begin{equation}\label{eq:facrel}
+                 \tau_{L_1}^{\varepsilon_1}\cdots
+                 \tau_{L_b}^{\varepsilon_b}=\delta^h
+\end{equation}
+が成り立つとする。$F(L_\nu)=F$ の項を順序を保って取り出し、
+$\bar Y$ での捻りの積を $W_F$ とする。
+このとき整数 $m_F$ があって
+\begin{align}
+ W_F&\simeq (-)\otimes\OO_{\bar Y}(m_F F),
+   &\sum_{\nu:F(L_\nu)=F}\varepsilon_\nu&=2n_Fm_F .
+     \label{eq:facparts}
+\end{align}
+\end{proposition}
+\begin{proof}
+境界を点ごとに固定する条件を外すと、$\delta$ は完全同位で恒等になる。
+襟での法円の回転角を零から増やし、その間は端全体で一定の回転を許せばよい。
+従って \cite[命題2.10]{Sy} と捻りの比較から、$Y$ での関手の積は
+一様シフトを除き恒等である。台の外の点の層では各因子が恒等なのでシフトは零である。
+
+射影曲面上で、各捻りとその逆の核は、対応する $F\times F$ の外で
+対角の構造層である。これは評価三角とその随伴から分かる。
+積の核も対角と各 $F\times F$ の和集合に台を持ち、
+異なるファイバーに属する因子は直交して可換である。
+全積の核を $Y\times Y$ に制限すると、$Y$ 上で同じ捻りを行う核である。
+畳み込みの中間点は、端点が $Y$ にあれば $Y$ にあるためである。
+この制限は対角の構造層と同型である。実際、完全複体での関手の同値を
+余極限を保つ関手に延長し、核の記述 \cite[定理8.9]{ToenMorita} を使う。
+
+$Y$ から他の可約ファイバーを除いた開集合を $U_F$ とする。
+$W_F$ の核は $U_F\times U_F$ 上でこの全積の核に等しく、
+$(\bar Y\setminus F)^2$ 上でも対角の構造層である。
+これらの二開集合は対角を覆い、対角以外の台はない。
+従って核は一つの層で、対角のイデアルで殺され、対角上の線束となる。
+$\bar Y\setminus F$ での自明化によりこの線束は
+$F$ に台を持つ因子で書ける。$U_F$ でも自明なので、全成分との交点が零である。
+交点行列の核から因子は $m_F F$ となる。
+定理\ref{th:faclength}を共役を許す形で適用すれば第二式を得る。
+\end{proof}
+
+\subsection{整数の和を境界で測る}
+
+\begin{theorem}\label{th:facsum}
+式\eqref{eq:facrel}の下で
+\begin{equation}\label{eq:facsum}
+                              \sum_F m_F=h .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\alpha,\beta\in H_2(M_0,B;\ZZ)$ に対し、境界を固定する写像 $\psi$ の
+相対鎖の変化を $\Var_\psi(\alpha)=[\psi a-a]\in H_2(M_0;\ZZ)$ とする。
+ここで $a$ は $\alpha$ を表す鎖である。
+$\alpha,\beta$ を次数付きの余芯の整数結合で表し、
+$\Phi$ で移した同じ結合の $K_0(Y)$ での値を $P,Q$ とする。
+$\deg$ を一般ファイバーでの次数として
+\begin{equation}\label{eq:facunit}
+   \Var_\delta(\alpha)\cdot\beta
+       =\rank(P)\deg Q-\rank(Q)\deg P
+\end{equation}
+であり、この値として $1$ が得られる
+\cite[定理11.7とその証明]{DPX}。
+実際、法円束の射影を $p\colon B\to E$ とすると、左辺は
+$-(p_*\partial\alpha\cdot p_*\partial\beta)_E$ である。
+右辺との比較は一つの超平面鉛筆を固定してその挿入の Euler 数を計算したものである。
+いま調べる語がその鉛筆の消滅球面であるという仮定はない。
+$\delta$ は絶対ホモロジーで恒等なので、$\delta^h$ についての左辺はその $h$ 倍である。
+
+$L_i$ を次数から来る向きで取り、$z_i(\alpha)=\alpha\cdot[L_i]$ とする。
+$A$ を上三角、対角 $1$、$i<j$ では
+\[
+           A_{ij}=-[L_i]\cdot[L_j]=\chi(\bar V_i,\bar V_j)
+\]
+とする。ここで $V_i=\Phi(L_i)$ である。
+交点の負号は実二次元での Floer の Euler 対による。
+コンパクトな球面との交点では無限遠の包み込みを外で行うことができ、
+自己交点は $-2$ で Euler 自己対は $2$ となる。
+同じ理由で $\chi(V_i,P)=-z_i(\alpha)$ となる。
+
+一つの正の捻りでの変化は $z_i(\alpha)[L_i]$ である。
+実際、台の余接円板束の相対二次群は零切断との交点数で測れ、
+零切断自身が負に移ることから係数が決まる。
+逆の捻りでも $\Var_{\tau^{-1}}=-\tau_*^{-1}\Var_\tau$ と
+$\tau_*[L_i]=-[L_i]$ から同じ式になる。
+従って式\eqref{eq:facrel}の左辺を $\psi$ として
+\begin{equation}\label{eq:facvar}
+              \Var_\psi(\alpha)\cdot\beta=z(\beta)^t A^{-1} z(\alpha).
+\end{equation}
+右から作用させ、すでに加えた項の係数を $t_j$ とすれば、
+次に加える係数は $z_i(\alpha)-\sum_{j>i}A_{ij}t_j$ だからである。
+
+$P,Q$ の持ち上げ $\bar P,\bar Q\in K_0(\bar Y)$ を取る。
+これは滑らかな曲面の連接層の局所化から可能である。
+固有台の $V_i$ との Euler 数は変わらず、
+$\chi(\bar Q,\bar V_i)=\chi(\bar V_i,\bar Q)$ である。
+従って式\eqref{eq:facaction}と命題\ref{prop:facsplit}から
+\begin{align*}
+ z(\beta)^t A^{-1}z(\alpha)
+    &=\chi(\bar Q,\bar P)
+       -\chi\big(\bar Q,\bar P\big(\textstyle\sum_F m_F F\big)\big)\\
+    &=\Big(\sum_F m_F\Big)
+                \big(\rank(P)\deg Q-\rank(Q)\deg P\big).
+\end{align*}
+最後はすべてのファイバーが線型同値であり、滑らかな種数一のファイバーに
+一つずつ制限して Riemann--Roch を使ったものである。
+式\eqref{eq:facunit}、\eqref{eq:facvar}と値 $1$ の組により結論が従う。
+\end{proof}
+
+\begin{proof}[定理\ref{th:facpositive}の証明]
+正の分解では式\eqref{eq:facparts}により $m_F\ge0$ である。
+定理\ref{th:facsum}と式\eqref{eq:facfibres}から長さの必要条件が従う。
+実現には、次数五では $V_5$、六では $(\PP^1)^3$ と旗多様体、
+七では $\Bl_p\PP^3$、八では二次埋め込みの $\PP^3$ の一般の超平面鉛筆を取る。
+これらは射影的 Lefschetz 鉛筆で、正則頁での偏極は反標準束である。
+\cite[定理A.1]{ObaMCG} よりその消滅二球面に沿う正の捻りの積は $\delta$ である。
+臨界点数は式\eqref{eq:facfibres}の右欄である
+\cite[第2節、第10節]{DPX}。同じ次数、同じ曲面型の滑らかな反標準対は
+変形で結ばれる。法円の捻りはこの変形で運べる。
+実際、曲線への制限形式を Moser 同位で合わせ、法線束の円作用を保つ
+近傍を取ると、その補集合の切断の同定は襟で円作用と両立するように取れる
+\cite[命題4.3と定理1.1の証明]{ObaMCG}。
+これらの列を連結する。とくに次数六では $4$ 個の列を $h-j$ 回、
+$6$ 個の列を $j$ 回用いればよい。
+\end{proof}
+
+\begin{corollary}\label{cor:facabel}
+$\Gamma\subset\pi_0\Symp_c(M)$ を二球面の Dehn 捻りで生成される群とする。
+次数五、七、八ではすべての正の捻りを $1$ に送る全射
+$\Gamma\to\ZZ$ がある。次数六ではファイバー別の符号付き個数により全射
+\[
+            \Gamma\longrightarrow
+            \ZZ^2/\langle(4,-6)\rangle\simeq\ZZ\oplus\ZZ/2
+\]
+がある。二つの個数に関する関係の部分群はちょうど $\ZZ(4,-6)$ である。
+\end{corollary}
+\begin{proof}
+恒等関係に命題\ref{prop:facsplit}と定理\ref{th:facsum}を適用すればよい。
+次数六で $(4,-6)$ は実際に二つの正の分解の差から得られ、
+それぞれの列に現れる一因子から標準基底の像が得られる。
+\end{proof}
+
+この系は $\Gamma$ のアーベル化全体の決定を含まない。
+また、長さの決定だけでは、個々の充填の同型や正分解の Hurwitz 同値は従わない。

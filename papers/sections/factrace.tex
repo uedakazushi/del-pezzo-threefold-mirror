@@ -1,0 +1,182 @@
+% !TeX root = ../factorizations.tex
+\section{同変な積の微分と数値的補正}\label{sec:factrace}
+\subsection{一つの捻り}
+被覆の有限個の全成分に台を持つトーラス同変な複体の $K_0$ を
+表現環から $\QQ(u,q)$ に係数拡大する。
+この空間は節点の層の類 $p_j=[\OO_{o_j}]$ を基底に持つ。
+実際、台のイデアルの冪によるろ過と、各成分のイデアルを順次掛けるろ過により
+各 $\PP^1$ 上の層に帰着できる。
+各成分から二つの固定点を除くと一つの軌道である。
+その上の同変層は安定化部分群の表現で、軌道の非自明な座標指標を掛けても変わらず、
+体への係数拡大でその類は零となる。従って局所化完全列から生成が従う。
+独立性は $o_j$ への導来制限が $p_j$ において
+\[
+                  B_j=(1-u^{-1}q^{-j})(1-u q^{j-1})
+\]
+で、他の基底元において零であることから従う。
+ここで制限は周囲の滑らかな曲面で取った。
+各 $B_j$ は $\QQ(u)$ 上 $q=1$ でも非零である。
+
+$E=\widetilde E_{i,a}$ の導来制限を $x_l(E)$ と書く。
+台のある二点 $o_i,o_{i+1}$ のほかでこれは零である。
+同変 Euler 指標を $\chi_T$、指標の逆を取る対合を $\dual$ で表すと、
+\begin{equation}\label{eq:facmatrix}
+  [E]=\sum_l \frac{x_l(E)}{B_l}p_l,\quad
+  \chi_T(E,p_l)=x_l(E)^\vee,\qquad
+  p_l\longmapsto p_l-x_l(E)^\vee[E]
+\end{equation}
+が捻りの行列である。二点の部分の行列式は
+$1-\chi_T(E,E)=-q$ となる。
+実際、$\Ext^2(E,E)$ は一次元で指標 $q$ を持つ。
+隣接図式で $dx_i\wedge dy_i$ は一致し、標準束の指標が $q^{-1}$ であるので
+同変 Serre 双対性で分かる。
+
+$q=1$ で $E$ の左端のファイバーの指標を $1$ とすれば、
+右端の指標は $u^{-a}$ である。法方向を含めると
+\[
+         x_i(E)=1-u,\qquad x_{i+1}(E)=u^{-a}(1-u^{-1}).
+\]
+従って式\eqref{eq:facmatrix}は
+\begin{equation}\label{eq:facswap}
+               p_i\longmapsto u^{-a-1}p_{i+1},\qquad
+               p_{i+1}\longmapsto u^{a+1}p_i
+\end{equation}
+となる。添字はまだ整数である。
+
+\subsection{置換に沿った対数微分}
+持ち上げた同時捻りの有限な積の行列を $M$ とする。
+各列の非零行は列番号から一様有界な距離にあり、
+\begin{equation}\label{eq:facshift}
+      M_{l+n,j+n}(u,q)=M_{l,j}(uq^n,q)
+\end{equation}
+である。これは一つの同時捻りに対して式\eqref{eq:factorus}と
+線型化の選び方によらないことから従い、積で保たれる。
+$q=1$ では
+\[
+   Mp_j=u^{s_j(M)}p_{\sigma_M(j)},\qquad
+   \Delta_j(M)=\sigma_M(j)-j
+\]
+と書け、$s_j,\Delta_j$ は周期 $n$、$\sigma_M$ は整数の置換である。
+$P_M$ をこの置換の剰余類上の行列とする。
+次の量は $u$ の有理関数として定義する。
+\begin{align}
+      \ell_j(M)&=\left.
+      \frac{q\,\partial_q M_{\sigma_M(j),j}}{M_{\sigma_M(j),j}}
+          \right|_{q=1},&
+      \ell(M)&=\sum_{j\bmod n}\big(\ell_j(M)-j s_j(M)\big).
+       \label{eq:facell}
+\end{align}
+式\eqref{eq:facshift}から $\ell_{j+n}=\ell_j+n s_j$ であるため、
+この和はどの代表元でも同じである。
+
+\begin{lemma}\label{lem:facprod}
+$s,\Delta$ を列ベクトルで書くと
+\begin{align*}
+ s(AB)&=s(B)+P_B^t s(A),&
+ \Delta(AB)&=\Delta(B)+P_B^t\Delta(A),\\
+ \ell(AB)&=\ell(A)+\ell(B)+s(A)^tP_B\Delta(B).
+\end{align*}
+\end{lemma}
+\begin{proof}
+初めの二式は置換と係数の合成である。
+行 $\sigma_A\sigma_B(j)$、列 $j$ の積の微分では、中間添字が
+$\sigma_B(j)$ 以外の項は二つの因子がともに $q=1$ で零である。
+従って $\ell_j(AB)=\ell_j(B)+\ell_{\sigma_B(j)}(A)$ となる。
+式\eqref{eq:facell}で後者から引くべき $\sigma_B(j)s_{\sigma_B(j)}(A)$ と
+実際に引く $j s_{\sigma_B(j)}(A)$ の差を加えれば最後の式を得る。
+\end{proof}
+
+正の積 $M=M_1\cdots M_b$ の第 $\nu$ 因子の曲線を
+$C_{i_\nu}$、次数を $a_\nu$ とする。
+$\ZZ^n$ の標準基底を $e_i$ とし、
+\[
+     w_\nu=e_{i_\nu}-e_{i_\nu+1},\qquad
+     c_\nu=a_\nu+1,\qquad P_\nu=I-w_\nu w_\nu^t
+\]
+と置く。添字の剰余類は曲線の左端の節点で付ける。
+式\eqref{eq:facswap}より
+$P_{M_\nu}=P_\nu$、$\Delta(M_\nu)=w_\nu$、$s(M_\nu)=-c_\nu w_\nu$ である。
+特に $n=2$ でも、二種類の交換の整数上の移動量は互いに逆である。
+代表元として交換される隣接した二整数を取れば、その二点での
+$\ell_j(M_\nu)$ の和は行列式 $-q$ の対数微分なので $1$ である。
+対角二項の積は $q=1$ で二重に消えることを使った。
+添字の補正により $\ell(M_\nu)=1-c_\nu$ となる。
+
+\begin{proposition}\label{prop:factrace}
+$A$ を対角が $1$、上三角部分が $A_{\mu\nu}=w_\mu^t w_\nu$（$\mu<\nu$）の
+上三角行列とする。$c=(c_\nu)$、$\mathbf 1=(1,\ldots,1)^t$ とすると
+\begin{equation}\label{eq:factrace}
+                      \ell(M)=b-c^t A^{-1}\mathbf 1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+補題\ref{lem:facprod}を順に用いると、
+$\mu<\nu$ の二因子から来る補正は
+\[
+  (-c_\mu w_\mu)^t P_{\mu+1}\cdots P_\nu w_\nu
+      =c_\mu w_\mu^t P_{\mu+1}\cdots P_{\nu-1} w_\nu
+\]
+となる。実際、右の積の移動量にある第 $\nu$ 項を置換で押し進めると、
+$\nu$ より右の置換とその逆が消える。
+一方、$A^{-1}=\sum_{k=0}^{b-1}(-1)^k(A-I)^k$ の各項は
+狭義単調な添字の列で記述できる。中間添字を取るか取らないかで展開すれば
+\[
+        (A^{-1})_{\mu\nu}=-w_\mu^t P_{\mu+1}\cdots P_{\nu-1}w_\nu
+             \qquad(\mu<\nu)
+\]
+である。各因子の $1-c_\nu$ に上の補正を加えて結論を得る。
+\end{proof}
+
+\subsection{同じ行列の曲面上での意味}
+$E_\nu=E_{i_\nu,a_\nu}$ と書く。非同変な Euler 指標を $\chi$ とすると
+\[
+        \chi(E_\mu,E_\nu)=-C_{i_\mu}\cdot C_{i_\nu}=w_\mu^t w_\nu,\qquad
+        \chi(\OO_{\bar Y},E_\nu)=c_\nu .
+\]
+初めの等式は曲面の Riemann--Roch による。
+$n=2$ では異なる二成分の交点は二つである。
+任意の $P$ に対し $v(P)_\nu=\chi(E_\nu,P)$ とすると、
+積 $W$ は通常の $K_0$ 上で
+\begin{equation}\label{eq:facaction}
+        [WP]=[P]-\sum_\nu (A^{-1}v(P))_\nu [E_\nu]
+\end{equation}
+と作用する。右から各因子を施すと、第 $\mu$ 因子で引く係数は
+$v(P)_\mu$ からすでに引いた各係数の $A_{\mu\nu}$ 倍を引いたものである。
+これが上三角の連立方程式である。
+この証明は一般の二次元球面対象でも同じであり、
+各反射の自乗は恒等なので負の捻りでも式は変わらない。
+
+\begin{lemma}\label{lem:facrr}
+正の積 $W$ が $(-)\otimes\OO(D)$ に同値なら
+\begin{equation}\label{eq:facrr}
+                        c^t A^{-1}\mathbf 1=\sum_i d_i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+線束 $P$ に対して $v(P)_\nu=c_\nu-c_1(P)\cdot C_{i_\nu}$ である。
+これは $E_\nu\otimes\omega_{\bar Y}=E_\nu$ と Serre 双対性による。
+式\eqref{eq:facaction}で $P$ の場合から $\OO$ の場合を引き、
+$\chi(\OO,-)$ を取る。左辺の変化から右辺第一項の変化を引くと
+Riemann--Roch により
+\begin{equation}\label{eq:facpolar}
+       c_1(P)\cdot D=c^t A^{-1}
+                    \big(c_1(P)\cdot C_{i_\nu}\big)_\nu
+\end{equation}
+となる。これは有理因子にも線型に延びる。
+すべての成分との交点が $1$ となる有理因子がある。
+実際、豊富因子を $F$ との交点が $n$ になるように有理倍し、
+残る和が零の誤差を、交点行列の像が定数ベクトルの直交補空間であることを使って
+$C_i$ の有理結合で補えばよい。これを代入する。
+\end{proof}
+
+\begin{proof}[定理\ref{th:faclength}の証明]
+補題\ref{lem:facpair}により正の場合でよい。補題\ref{lem:facfat}によれば
+$\sigma_M=\id$ で
+\[
+    s_j=d_{j-1}-d_j,\qquad
+    \ell_j=j d_{j-1}+(1-j)d_j,\qquad \ell(M)=\sum_i d_i .
+\]
+命題\ref{prop:factrace}と補題\ref{lem:facrr}より
+$\sum_i d_i=b-\sum_i d_i$ である。これで式\eqref{eq:faclength}が従う。
+恒等関手に等しい語では $D=0$ と取れるから、符号付き長さは群上で定義される。
+\end{proof}
