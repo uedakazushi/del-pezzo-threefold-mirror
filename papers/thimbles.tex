@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.9}
+\newcommand{\PaperVersion}{0.10}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -66,8 +66,10 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 さらに次数六以上では、臨界値の二群を繰り返し交換して得る三トーラスの
 最小交点数が一往復の差につき十六であることを示す。
 次数五では、切断帯を保つ移送から頁の全ての自己同値を得る。
-この作用により、五つの節点での点の実現を、
-一つの節点に直像される一つの局所系の存在に帰着する。
+特異な頁の二頂点を平滑化し、この作用で移送すると、
+被覆前には五節点の全てで点の実現が決まる。
+五つの標準チャートから得られる四十個の三トーラスのうち、
+一つの同値で全指標を点の層に移せる最大個数は三十である。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -465,7 +467,18 @@ $h=1$ では二つの円板ポテンシャルが個別に等しい。
 二つの中心座標 $x,y$ が零になるものを一つ取る。
 すると全ての固有解消で、一つずつの同値を固定して
 $U^\diamond$ の全ての点を実現できる（定理\ref{th:onepent}）。
-ここでの帰着には、そのような一例の存在は含めていない。
+
+第\ref{sec:pentmodel}節でその一例を構成する。
+特殊な鉛筆の頁には二つの $A_1$ 特異点がある。
+各々の平滑化で得る二つの安定円板が、
+平行な二本の余法線に付くことを確かめる。
+これにより、円板ポテンシャルを計算したトーラスの
+帯への制限を、指定した頁のトーラスに同定する。
+従って $h=1$ の次数五でも定理\ref{th:allpts}第一項が成り立つ。
+さらに、各節点に一つずつの標準チャート上で、
+三つの既約因子を二つの側に配る八通りを実現する。
+四十通りを一つの解消へのちょうど二つの同値で覆える
+（定理\ref{th:forty}）。
 
 \subsection{先行結果と論点}
 
@@ -645,6 +658,8 @@ $I_n$ 型のときの自己同値群を記述した。
 \input{sections/thmanytwists}
 \input{sections/thpentagon}
 \input{sections/thpentshift}
+\input{sections/thpentmodel}
+\input{sections/thpentcharts}
 
 \bibliographystyle{alpha}
 \bibliography{references}

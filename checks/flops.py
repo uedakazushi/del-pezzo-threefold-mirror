@@ -249,6 +249,49 @@ def toric_pages():
     assert quad.det() == u**2*v**2
 
 
+def pentagonal_page():
+    """Plücker slices, lattice normals and the local choices for degree five."""
+    from ktheory import boundary
+    from sympy import symbols
+    a, b, c, e, g, v, r, s, t, h = symbols('a b c e g v r s t h')
+    p = dict(zip(combinations(range(5), 2),
+                 [r*v, a, b, s*v, -h*b, c, e, t*v, g, -h*a]))
+    rel = [p[i, j]*p[k, l]-p[i, k]*p[j, l]+p[i, l]*p[j, k]
+           for i, j, k, l in combinations(range(5), 4)]
+    assert rel == [r*t*v**2-a*c-h*b**2, r*v*g-a*e-h*b*s*v,
+                   -r*v*h*a-b*e+s*v*c, -h*a**2-b*g+s*t*v**2,
+                   h**2*a*b-c*g+e*t*v]
+    for chart, coords, eq in [
+        ({a: 1, c: r*t*v**2-h*b**2, e: r*v*g-h*b*s*v},
+         (b, g), b*g-t*s*v**2+h),
+        ({b: 1, g: t*s*v**2-h*a**2, e: s*v*c-h*a*r*v},
+         (a, c), a*c-t*r*v**2+h)
+    ]:
+        ideal = groebner([eq], *coords, v, h, r, s, t)
+        assert all(ideal.reduce(f.xreplace(chart))[1] == 0 for f in rel)
+        assert any((f.xreplace(chart)+eq).expand() == 0 for f in rel)
+    vertices = [(1, 0), (0, 1), (-1, 0), (-1, -1), (0, -1)]
+    corners = {}
+    for i, point in enumerate(vertices):
+        u = Matrix(vertices[i-1])-Matrix(point)
+        w = Matrix(vertices[(i+1) % 5])-Matrix(point)
+        length = abs(u.row_join(w).det())
+        assert u+w == -length*Matrix(point)
+        corners[point] = (int(length), 1)
+    assert corners == boundary(torus(5, 1))
+    assert sum(n for n, _ in corners.values()) == 7
+
+    choices = list(product(range(5), product((0, 1), repeat=3)))
+    def admitted(order):
+        return {(j, v) for j, v in choices if v[:2] != (1-order[j], order[j])}
+    for order in product((0, 1), repeat=5):
+        family = admitted(order)
+        other = admitted(tuple(1-k for k in order))
+        assert len(family) == 30 and len(family & other) == 20
+        assert family | other == set(choices)
+    print('Degree 5: Plücker charts, seven attachments, 40 choices in 32 orders.')
+
+
 def common_prefix(h):
     """A reduced path to every word through each prescribed initial set.
     Group targets by that set. Disjoint inversions certify all pairs at once.
@@ -393,6 +436,7 @@ if __name__ == "__main__":
     counts = [flop_defects(h) for h in range(1, 5)]
     print("Flop transport (ordered pairs, edges tested):", counts)
     toric_pages()
+    pentagonal_page()
     signed_crossings()
     print("Signed crossings, layers through 128 and intersection counts through 64 turns.")
     print("Prefix comparisons, h<=5:", sum(common_prefix(h) for h in range(1, 6)))
