@@ -1,4 +1,5 @@
 """Counts and local chart tests for xy=f_d^h.  Run with python3 checks/flops.py."""
+from collections import Counter
 from functools import lru_cache
 from itertools import combinations, product
 from math import comb, factorial, prod
@@ -317,6 +318,30 @@ def point_charts(h, n):
     return total, simultaneous
 
 
+def signed_crossings(limit=128):
+    """Thimbles §§30--31. Check the graded dimensions from the layers.
+    Pair the result with an independent count of the two perturbed branches.
+    """
+    layers = {0: 1, -1: 1}
+    for d in range(1, limit+1):
+        ranks = Counter()
+        for i, multiplicity in layers.items():
+            for j in range(3):
+                ranks[i+j+1] += multiplicity*comb(2, j)
+        expected = Counter(j-v for j in range(4) for v in range(d)
+                           for _ in range(comb(3, j)))
+        assert ranks == expected and sum(ranks.values()) == 8*d
+        assert min(ranks) == 1-d and max(ranks) == 3
+        if d % 2 == 0:
+            # Angles in eighths of a turn, vertical lines each half-turn.
+            u = d//2
+            counts = [sum(k % 4 == 0 for k in range(a+1, b))
+                      for a, b in [(1, 8*u-1), (3, 8*u+5)]]
+            assert counts == [2*u-1, 2*u+1]
+            assert 4*sum(counts) == sum(ranks.values())
+        layers = {0: 1, -1: 2, **{i-1: m for i, m in layers.items() if i < 0}}
+
+
 def check_charts(d, rho):
     v, edges = visible(d, rho)
     if d <= 3:
@@ -368,6 +393,8 @@ if __name__ == "__main__":
     counts = [flop_defects(h) for h in range(1, 5)]
     print("Flop transport (ordered pairs, edges tested):", counts)
     toric_pages()
+    signed_crossings()
+    print("Signed crossings, layers through 128 and intersection counts through 64 turns.")
     print("Prefix comparisons, h<=5:", sum(common_prefix(h) for h in range(1, 6)))
     for n, stop in [(2, 5), (3, 3)]:
         print("Independent vs. global orders at", n, "nodes:",
