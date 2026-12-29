@@ -49,16 +49,69 @@ def markings():
         assert sp.simplify(p*sp.diff(q, k)) == 0
     assert sp.simplify(a.subs(y, 1-y)-(1-a)) == 0
 
+    # Disk collar. The coordinate p0 is fixed while the boundary graph shrinks.
+    x, p0 = sp.symbols("x p0", real=True)
+    q = sp.exp(-x)
+    p = sp.exp(2*x)*p0
+    for w in (x, p0):
+        assert sp.simplify(2*p*sp.diff(q, w) + q*sp.diff(p, w)
+                           - sp.exp(x)*sp.diff(p0, w)) == 0
+    q0, eta, ell_delta = sp.symbols("q0 eta ell_delta", positive=True)
+    v = sp.symbols("v", real=True)
+    eps = eta*q0**2/ell_delta
+    side, front = -(1-v)*eps, v*sp.pi
+    gap = sp.expand(front - side)
+    assert sp.diff(gap, v, 2) == 0
+    assert gap.subs(v, 0) == eps and gap.subs(v, 1) == sp.pi
+    assert (side.subs(v, 1), front.subs(v, 1)) == (0, sp.pi)
+
     # Half turn on the base of the cubic, deck transformation on return.
     r = (1 + sp.I*sp.sqrt(3))/2
     zeta = (-1 + sp.I*sp.sqrt(3))/2
     assert sp.expand(r**3) == -1 and sp.expand(r*r) == zeta
     assert sp.expand(zeta**3) == 1
+    # Lift the squared phase along a path rather than reading its end value.
+    phase = (sp.exp(sp.pi*sp.I*v/3)**3)**2
+    winding = sp.integrate(sp.simplify(sp.diff(phase, v)/phase), (v, 0, 2))/(2*sp.pi*sp.I)
+    assert winding == 2
+    s, t = sp.symbols("s t")
+    assert sp.solve([s+t+winding, t-s], (s, t)) == {s: -1, t: -1}
     # If 2R = shift b and 3R = shift (sum a_i - 1), take the difference.
     a0, a1, a2, shift, power = sp.symbols("a0 a1 a2 shift power")
     T = [s - power for s in (a0, a1, a2)]
     assert sp.expand((sum(T)-1)+(2*power-shift)
                      - (a0+a1+a2-1-shift-power)) == 0
+
+
+def triangle():
+    # Test the order and signs in the arrow model over one point.
+    # Matrices Y -> X for J0, J1, J2 after choosing the triangle shifts.
+    arrows = [sp.zeros(1, 0), sp.eye(1), sp.zeros(0, 1)]
+
+    def hom_degrees(phi, psi):
+        # Hom in degrees 0 and 1 is the kernel and cokernel of
+        # (f,g) -> f*phi - psi*g, using column-major vectorization.
+        def kron(a, b):
+            rows, cols = a.rows*b.rows, a.cols*b.cols
+            if rows == 0 or cols == 0:
+                return sp.zeros(rows, cols)
+            return sp.kronecker_product(a, b)
+
+        f_part = kron(phi.T, sp.eye(psi.rows))
+        g_part = kron(sp.eye(phi.cols), psi)
+        diff = f_part.row_join(-g_part)
+        rank = diff.rank()
+        return diff.cols-rank, diff.rows-rank
+
+    dims = [[hom_degrees(a, b) for b in arrows] for a in arrows]
+    H, E, Z = (1, 0), (0, 1), (0, 0)
+    assert dims == [[H, H, Z], [Z, H, H], [E, Z, H]]
+    # Forgetting the third stop is evaluation at X in this model.
+    # The canonical J0 -> J1 on X is the identity, thus its fiberwise
+    # cokernel has Y=k and X=0, the marked third object.
+    f, g = sp.eye(1), sp.zeros(1, 0)
+    assert f*arrows[0] == arrows[1]*g
+    assert (f.rows-f.rank(), g.rows-g.rank()) == arrows[2].shape
 
 
 def strip():
@@ -102,5 +155,6 @@ def strip():
 if __name__ == "__main__":
     compression()
     markings()
+    triangle()
     strip()
-    print("Cubic stop: compression, markings, rotation, relative Moser identities and cutoff checked.")
+    print("Cubic stop: compression, markings, graded rotation, arrow model, relative Moser identities and cutoff checked.")
