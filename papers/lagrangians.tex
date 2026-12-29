@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.4}
+\newcommand{\PaperVersion}{0.5}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -33,6 +33,10 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 また二枚の補集合と巻数による被覆の三次ホモロジーにおいて、
 球面の基本類が生成する部分群を決定する。次数五と旗多様体では
 一つの球面で表せる類の集合も決定する。
+さらに超平面束の正則ファイバーでは、消滅球面に二方向の
+閉完全二トーラスと局所系を加えると固有対象を厚く生成する。
+これを正則円環上で用いて、二枚の補集合では中心の原点以外に
+台を持つ固有対象を閉完全部分多様体から得る。
 \end{abstract}
 \tableofcontents
 
@@ -95,7 +99,7 @@ Burklund--Levy \cite[定理1.3]{BuL} によって核の代数的 $K$ 理論を
 とくに型 $\sixp,7$ の非自明な巡回分岐被覆では、
 全てのラグランジュ三球面を使っても直和因子が要る（系\ref{cor:nospheretri}）。
 
-最後に整数係数の基本類を扱う。
+次に整数係数の基本類を扱う。
 定理\ref{th:sphclasses}では $h\ge2$ の分岐被覆での球面の類を計算する。
 型 $\sixp,7,8$ では、押し出しの偶数性から指数二の部分群となる。
 型 $\sixp,7$ での上からの制約には、有理数上の閉点の次数と
@@ -108,8 +112,17 @@ thimble との交点数を用いる。逆に消滅路を一周させて二倍を
 一つの球面の類を、二通りの押し出しを用いて決める。
 必要性には複素数上の一枚の圏を用いる。十分性では一つの消滅根の
 異なる持ち上げに沿う二反射の積により、二重の法円束を足す。
-最後の定理\ref{th:extraclasses}は次数八での捩れを含む
+定理\ref{th:extraclasses}は次数八での捩れを含む
 残りの有限被覆と、二成分が比例する二つの追加例を扱う。
+
+最後に一枚の補集合から来る固有対象とは異なる部分を調べる。
+定理\ref{th:surfacecompact}は、正則ファイバーで全固有対象の
+幾何的な生成を与える。消滅球面と組み合わせるトーラスに対しては、
+基本類に関する必要十分条件を得る（定理\ref{th:slopes}）。
+定理\ref{th:annulargen}はこれを二つの端で使い、
+二枚の補集合の中心の原点を除く全ての閉点の上で
+コンパクトな深谷圏と固有対象の圏を比較する。
+原点上での全体の生成は本稿では未解決である。
 
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
@@ -135,6 +148,17 @@ $A$ 型 Milnor ファイバーのラグランジュ有理ホモロジー球面�
 正八面体の例 \cite[補題3.9]{SmithPlat} は最小 Maslov 数が二であり、
 上記の補集合での結論とは両立する。
 
+正則ファイバーでの問題は Keating \cite[第7.2、7.3節]{Ke} の
+単純楕円型の Milnor ファイバーにおけるミラー予想と関係する。
+消滅球面の生成する圏を曲面の可約な楕円ファイバーへの
+台で記述する部分には \cite[定理11.8、系11.9]{DPX} を使う。
+Hacking--Keating \cite[第7.3、7.4節]{HKsym} のモノドロミーと
+トーラスの議論に加え、本稿では Tonkonog \cite{Ton,Tdesc} と
+Coates--Corti--Galkin--Kasprzyk \cite{CCGK} の二つの周期係数により、
+トーラスの局所系が既約特異ファイバーにも届くことを示す。
+一つの格子上でその階数と次数を測り、二つの独立な類が
+既約ファイバー上で十分であることを導く。
+
 \input{sections/augmentation}
 \input{sections/galois}
 \input{sections/closedlag}
@@ -147,6 +171,8 @@ $A$ 型 Milnor ファイバーのラグランジュ有理ホモロジー球面�
 \input{sections/slits}
 \input{sections/weightspheres}
 \input{sections/extraspheres}
+\input{sections/surfacecompact}
+\input{sections/annulargen}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
