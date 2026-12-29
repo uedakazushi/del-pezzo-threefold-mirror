@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.52　研究中
+2026-12-29 / v0.53　研究中
 
 滑らかな複素三様体 $Z$、豊富な $H$、$-K_Z=2H$ と、滑らかで横断的な $S,T\in|H|$ に対し、$Z\setminus(S\cup T)$ の整数次数付き wrapped 深谷圏を調べる。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の拡張である。
 
@@ -56,6 +56,8 @@ $h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](pape
 
 [有限個の三トーラス](papers/sections/torialone.tex) とその上の階数一局所系だけで厚く生成できる。これは全ての連結有限被覆にも移る。さらに[有限被覆での三重積](papers/sections/cuptrace.tex) を使い、二枚の補集合と巻数の巡回被覆では、連結な閉完全整数次数付きラグランジュのある有限被覆から三トーラスへ非零次数の写像があれば、もとの部分多様体自身が三トーラスであるという証明案を得た。Sun の仮想支配により、単体体積は二枚の補集合の任意の連結有限被覆、一枚を戻した空間とその巡回分岐被覆で常に零となる。
 
+[閉完全ラグランジュの素分解に関する別稿 v0.1](papers/essential.tex) は群環係数を使う。滑らかな三次元 Calabi–Yau ミラーがアフィン基底上固有な場合、連結な閉完全整数次数付きラグランジュは球面空間形と $S^1\times S^2$ の連結和か、平坦多様体に限るという証明案を得た。九型と比例する追加二型の全連結有限被覆、および可約な切断の 16 組では、各 HMS の証明案を用いると平坦な場合は三トーラスに限る。一枚を戻して分岐させたときは連結和の場合だけが残る。各連結和の存在は主張しない。
+
 二枚の補集合と巻数の巡回被覆では、[三トーラスの基本類](papers/sections/torusclasses.tex) は交線の $H_1$ の原始元に二重の法円束を取ったものに一致する。二つのトーラスの幾何的交点数の下界は、元の二類の交点数の絶対値の 4 倍である。[三トーラスでの三角生成](papers/sections/torustri.tex) では原点上で $K_0$ の階数 2 の直和因子だけが得られる。[原点の外に台を持てる場合](papers/sections/away.tex) は、捩れ Alexander 多項式を使うと、連結な閉完全整数次数付きのものは $T^3$ と $S^1\times S^2$ に限られる。この二種類で原点の外の固有対象を三角生成する。
 
 [原点上の代数的 $K$ 理論](papers/sections/origink.tex) は一枚の固有対象の $K$ 理論と曲線の $G$ 理論の直和になる。$h\ge2$ でシートを巡回的に結ぶ $hN$ 個の三球面は原点上を厚く生成するが、錐だけでは足りない。[三角生成](papers/sections/triangles.tex) には七型で一枚の生成系を加えればよい。残る積型と次数 7 で全ての三球面から三角生成できる条件は、二節点が係数体上で共役なことである。例えば有理数上では三角生成でき、複素数上では $K_0$ の商が $\mathbb Z$ 一つ残る。
@@ -82,6 +84,7 @@ $h\ge2$ なら **9 型の全て** で、[隣り合う二枚を結ぶ球面](pape
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/del-pezzo-threefold-mirror.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reducible.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/lagrangians.tex"
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/essential.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-koszul.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/cubic-stop.tex"
 python3 checks/numerics.py
