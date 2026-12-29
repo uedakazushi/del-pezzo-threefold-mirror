@@ -1,0 +1,109 @@
+% !TeX root = ../deformations.tex
+\section{低次数の持ち上げと普遍性}\label{sec:dfmc}
+
+\subsection{コチェインによる変形}
+小さい dg 模型 $\cA$ を使い、$\fg=\CC^*(\cA)[1]$ とする。
+全長の積を取り、長さ零を含め、単位を入力する正の長さの成分を零にする。
+括弧は Gerstenhaber 括弧、微分は元の構造 $\mu$ との括弧である。
+従って $H^j(\fg)=\HH^{j+1}(\cA)$ である。
+$B$ の極大イデアルを $\fm_B$ と書く。
+変形は
+\[
+ \alpha\in \fg^1\otimes\fm_B,\qquad
+ \dd\alpha+\tfrac12[\alpha,\alpha]=0
+\]
+を満たすものとし、$\exp(\fg^0\otimes\fm_B)$ による
+$\mu+\alpha$ の共役で割る。冪零性により各入力で和は有限である。
+$\dd_\alpha=\dd+[\alpha,-]$ として
+$\HH^i_B(\cA_B)=H^{i-1}(\fg\otimes B,\dd_\alpha)$ と定義する。
+長さ零を許すので、曲率の消滅や、特定の対象の接続を固定する条件は課さない。
+これはデータとして全ての対象の非曲率変形を選ぶ問題とは異なる。
+完備局所環の場合は Artin 商の系を取る。
+
+これらの規約は dg Morita 同値によって運べる。
+実際 \cite[第4.4--4.6節]{KellDF} の両側加群による三角行列圏の二つの充満部分圏への
+制限は、Morita 同値の場合はともにコチェインの擬同型となる。
+これは正規化バー分解でも同じで、括弧を保つ。
+擬同型はゲージ類の全単射を誘導し
+\cite[定理2.1]{VersDF}、捩った複体でも $\fm_B$ の冪のろ過で擬同型となる。
+従って\eqref{eq:lifts}が保存される。
+以下でも、全単射はゲージ類についてのもので、自己同型群を捨てた後の主張である。
+
+\begin{definition}
+$\fg$ に対して
+\[
+ L(\fg)=\{v\in H^1(\fg)\mid
+                [v,H^{-1}(\fg)]=[v,H^0(\fg)]=0\}
+\]
+と置く。
+\end{definition}
+$B=\kk[\eps]/(\eps^2)$ なら、$\alpha=\eps v$ に対する
+各 $u$ の持ち上げの方程式は $\dd u_1=-[v,u]$ である。
+従って $L(\fg)$ はちょうど $\Def_{\le1}$ の接空間となる。
+
+\begin{lemma}\label{lem:dflift}
+$\alpha$ が\eqref{eq:lifts}を満たすとする。
+$j=-1,0$ について、任意の商 $B\to B_0$ 上の
+$\dd_{\alpha_0}$ 閉な次数 $j$ のコチェインは、$B$ 上の閉なコチェインに持ち上がる。
+係数を $\fm_{B_0}$ に取ったものは $\fm_B$ 係数に持ち上がる。
+\end{lemma}
+\begin{proof}
+まず特殊ファイバーの閉なコチェインを持ち上げる。
+コホモロジーの持ち上げを取り、代表の差である境界を
+$\dd_\alpha$ の像を足して調整する。
+一般には $\fm_{B_0}^l$ 係数の残差を
+$\fm_{B_0}^{l+1}$ を法として書くと、各係数は特殊ファイバーで閉じる。
+この各々を先の手順で持ち上げ、対応する係数を $\fm_B^l$ に持ち上げて掛け、
+残差から引く。$l$ を一つずつ上げれば終わる。
+\end{proof}
+
+\begin{proposition}\label{prop:dfuniv}
+$D=\kk[[z_1,\ldots,z_a]]$ 上の変形 $\beta$ が各有限段階で
+\eqref{eq:lifts}を満たし、
+$\KS_\beta:(\fm_D/\fm_D^2)\dual\to L(\fg)$ が同型ならば、
+各 $B$ について引き戻しは自然な全単射
+\[
+       \Hom_{\mathrm{loc}}(D,B)\xrightarrow{\sim}\Def_{\le1}(\cA)(B)
+\]
+を与える。
+\end{proposition}
+\begin{proof}
+引き戻しでも\eqref{eq:lifts}が成り立つ。$\fm_B I=0$ となる
+$0\ne I\subset\fm_B$ を取り、$B_0=B/I$ について主張を仮定する。
+
+\proofstep{存在}
+与えられた変形 $\alpha$ に対して、$B_0$ 上の写像を任意に $B$ 上に持ち上げ、
+$\beta$ の引き戻しを $\beta'$ とする。
+ゲージの対数は任意に持ち上がるので、$\alpha_0=\beta'_0$ としてよい。
+このとき $v=\alpha-\beta'\in\fg^1\otimes I$ は閉じる。
+$u$ を次数 $-1,0$ の閉なコチェインとして $\alpha$ に沿う持ち上げ
+$u_\alpha$ を取る。その $B_0$ への像を、補題\ref{lem:dflift}を使い
+$\beta'$ に沿って $u_{\beta'}$ に持ち上げ直す。
+二つの閉性の式の差は
+\[
+             \dd(u_\alpha-u_{\beta'})+[v,u]=0
+\]
+となる。よって $[v]\in L(\fg)\otimes I$ である。
+変数の持ち上げを $I$ の元だけ変えれば、
+$\beta'$ の変化は一次項 $\KS_\beta$ で与えられる。
+そこで $[v]$ を零にでき、残る境界は $I$ 係数のゲージで消える。
+
+\proofstep{一意性}
+二写像の引き戻しがゲージ $g$ で同値なら、
+帰納法により写像は $B_0$ 上で一致する。
+$g_0$ は共通の変形の自己同型である。
+従って $\log g_0$ はその捩った微分で閉じる。
+実際、$\exp(\ad \xi)-1$ は $\ad\xi$ と定数項一の可逆な級数との積である。
+補題\ref{lem:dflift}で $\log g_0$ を一方の変形に沿って持ち上げ、
+指数を取って打ち消す。残るゲージは $I$ 係数であり、
+二つの変形の差は境界となる。従って変数の像の差は
+$\KS_\beta\otimes I$ の核にあり、零となる。
+\end{proof}
+
+\begin{remark}\label{rem:dfmarker}
+存在に限れば、比較する側 $\alpha$ で持ち上げるのは
+$L(\fg)$ を定める括弧の一部でよい。
+実際、同じ核を与える元だけについて $u_\alpha$ を取れば証明は変わらない。
+$\beta$ の側では補題\ref{lem:dflift}に使った全射性を保持する。
+この観察を第\ref{sec:dfwrap}節で用いる。
+\end{remark}

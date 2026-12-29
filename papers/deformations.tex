@@ -1,0 +1,166 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\sixp}{6_{\mathrm p}}
+\newcommand{\sixf}{6_{\mathrm f}}
+\newcommand{\Def}{\operatorname{Def}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Spf}{\operatorname{Spf}}
+\newcommand{\KS}{\operatorname{KS}}
+\title{del Pezzo 三様体の二超平面補集合の\\ミラーの形式変形}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+開有理楕円曲面から作る九型の非固有な Calabi--Yau 三様体について、
+中心と一次の Hochschild コホモロジーの全ての元が持ち上がる圏の変形を調べる。
+曲率を許し、特殊ファイバー上で恒等となるゲージで割る。
+この変形関手は形式円板で表される。
+次元は次数六の三重積で二、旗多様体と次数七で一、残る六型で零である。
+普遍族は三つの Laurent 多項式の係数を動かして得られる。
+証明では、低次数の持ち上げから小拡大上での差に交換関係を課す。
+零次だけを用いると接空間は無限次元になる。
+二超平面補集合のホモロジー的ミラー対称性の証明案を用いると、
+形式円板の接空間は、定数軌道から閉開写像を経た
+通常の二次コホモロジーと一致する。
+これらは全ての巻数の有限巡回被覆で成り立つ。
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{序論}
+\subsection{変形問題}
+滑らかな複素射影三様体 $Z$ と豊富な Cartier 因子 $H$ が
+$-K_Z\sim 2H$ を満たすとする。滑らかで横断的な二元 $S,T\in |H|$ を取り、
+\[
+   X=Z\setminus(S\cup T),\qquad
+   X^{(h)}=\{(z,s)\in X\times\GG_m\mid s^h=s_S/s_T\},\qquad h\ge1
+\]
+と書く。$s_S,s_T$ は定義切断である。
+$d=H^3$ とし、二つある次数六を旗多様体 $\sixf$、三重積 $(\PP^1)^3$ を $\sixp$ と記す。
+指数四の $Z=\PP^3$ も $d=8$ として含める。
+
+$\kk=\mathbb C$ とする。巻数の被覆も含めたミラー候補は次の通りである。
+切断を持つ有理楕円曲面から無限遠の $I_d$ を除いて $t:Y\to\AAf^1$ を得る。
+曲面と座標は \cite[第10、13、18節、定理24.2]{DPXcyc} の $Y_d,f_d$ を用いる。
+$F=\sum m_i C_i$ を零ファイバーとし、
+$Y\times\AAf^1_x$ の零切断の狭義変換の中で
+$C_i$ を各々 $h m_i$ 回、順序を固定して吹く。
+最後の零切断の狭義変換を除くとクレパント解消
+\begin{equation}\label{eq:dfmodel}
+     U=U_{d,h}\longrightarrow\{xy=t^h\}\subset Y\times\AAf^2
+\end{equation}
+となる。用いるデータは表\ref{tab:df}の通りである。
+$a=\rho(Z)-1$、$A_0=\kk[t]$ と書く。
+$T'$ は $H^1(Y,\Omega_Y^1)$ のうち零ファイバー以外に台を持つ捩れ部分である。
+\begin{table}[htbp]\centering
+\caption{零ファイバーと変形の台}\label{tab:df}
+\begin{tabular}{@{}cccc@{}}\toprule
+$d$ & $F$ & $a$ & $T'$\\\midrule
+$1,2,3,4$ & $\mathrm{II}^*,\mathrm{III}^*,\mathrm{IV}^*,I_1^*$ & $0$ & $0$\\
+$5,8$ & $I_5,I_2$ & $0$ & $0$\\
+$\sixf$ & $I_3$ & $1$ & $A_0/(t-1)$\\
+$\sixp$ & $I_2$ & $2$ & $(A_0/(t+1))^{\oplus 2}$\\
+$7$ & $I_2$ & $1$ & $A_0/(t-10/7)$\\\bottomrule
+\end{tabular}
+\end{table}
+
+増強付き圏 $\cA=\Perf U$ の Hochschild コチェインを一つずらした
+dg Lie 代数を用いる。局所 Artin $\kk$ 代数 $B$ の剰余体は $\kk$ とする。
+$\Def_{\le1}(\cA)(B)$ は、曲率を許した Maurer--Cartan 変形のうち
+\begin{equation}\label{eq:lifts}
+       \HH^i_B(\cA_B)\longrightarrow\HH^i(\cA)
+                    \quad(i=0,1)
+\end{equation}
+が全射となるもののゲージ同値類の集合である。
+ゲージは剰余体上で恒等とする。持ち上げの選択は記録しない。
+正確な規約は第\ref{sec:dfmc}節に与える。
+
+\begin{theorem}\label{th:dfmain}
+式\eqref{eq:dfmodel}の九型と全ての $h\ge1$ について
+$\Def_{\le1}(\Perf U)$ は $a$ 変数の形式円板で表される。
+その接空間は中心上の加群の捩れの重み零部分
+\[
+     \big(\tors_{R_h}\HH^2(\Perf U)\big)_0\simeq T',
+     \qquad R_h=\kk[x,y,t]/(xy-t^h)
+\]
+である。重みは $x,y,t$ に順に $1,-1,0$ を与える。
+条件\eqref{eq:lifts}を $i=0$ にだけ課した関手の接空間は
+全ての型で無限次元である。
+\end{theorem}
+
+普遍族の方程式は簡単である。$a=0$ の場合は定数族を取る。
+$a>0$ では二次元トーラスの座標を $s,r$ と改めて書き、
+\begin{equation}\label{eq:dfg}
+ \begin{array}{c|c}
+ d&G\\\hline
+ \sixf&(1+s)(1+r)(1+qsr)\\
+ \sixp&(1+s+sr)(1+qr+p sr)\\
+ 7&(1+s+r)(1+qsr)
+ \end{array}
+ \qquad    G+t sr=0
+\end{equation}
+から楕円曲面の族を作り、式\eqref{eq:dfmodel}の構成を行う。
+パラメータは $q-1$ と、$\sixp$ ではさらに $p-1$ である。
+
+\begin{theorem}\label{th:dffuk}
+\cite[定理1.2、24.2、命題24.3]{DPXcyc} の増強付き同値と巻数の比較を用いる。
+$\Cat(X^{(h)})$ を$\kk[\eps]/(\eps^2)$ 上へ変形する際、
+\eqref{eq:lifts}を満たす方向はちょうど
+\[
+ H^2(Z;\kk)/\kk[H]\xrightarrow{\ \sim\ }H^2(X^{(h)};\kk)
+ \xrightarrow{c}\SH^2(X^{(h)})\xrightarrow{\mathrm{CO}}
+                      \HH^2(\Cat(X^{(h)}))
+\]
+の像である。この合成は単射である。
+また、この接空間同型を持ち、各有限段階で\eqref{eq:lifts}を満たす
+$a$ 変数の形式変形は、形式座標の取り替えで式\eqref{eq:dfg}の変形に一致する。
+座標の取り替えは、特殊ファイバーの同値を固定すれば一意である。
+\end{theorem}
+
+ここで $\Cat$ は標準の完全構造、二面に単純な極を持つ対数体積形式の引き戻しによる
+整数次数、背景類零、複素係数で、wrapped 深谷圏に錐と直和因子を加えたものである。
+$c$ は定数軌道写像である。第一の定理は代数幾何だけで示す。
+第二の定理の入力である同値は研究原稿の証明案である。
+第二の定理は指定した変形関手の比較であり、円板を二形式で重み付けした特定の族への適用には、
+接写像と低次数の持ち上げをその族で確認する必要がある。
+
+\subsection{既存の方法と主張の範囲}
+Sheridan \cite[定理2.1、2.5、第3、5節]{VersDF} は
+Maurer--Cartan 元と Kodaira--Spencer 写像を用いて
+ミラー対称性を形式近傍へ延ばす方法を解説している。
+本稿での全接空間 $\HH^2$ は無限次元である。
+変形する圏自体の低次数に対する全射性によって有限次元の問題を取り出す。
+次数による変形の絞り込みには Coulomb 枝の相対深谷圏を扱う
+van de Kreeke \cite[序論、命題4.9]{CoulDF} の例もある。
+ここでは変形後の作用や追加の次数を指定せず、自己同型の持ち上げを
+パラメータの一意性にも使う。
+
+曲率を許す変形と $\HH^2$ の対応については
+Lehmann \cite[序論、命題2.3--2.5]{LehDF} が
+双対数環上の曲率を許す Morita 変形を扱っている。
+本稿では全ての Artin 環でコチェインによる関手を採用する。
+スキームの Hochschild 複体の比較には
+Lowen--Van den Bergh \cite[定理7.5.1、7.8.1]{LVdBDF}、
+プレスタックの比較には \cite[定理4.1、5.3]{LMDF} がある。
+第\ref{sec:dfdiagram}節で有限被覆の図式を使い、
+必要な変形類と完全複体の比較を具体的に記述する。
+九型に対する表\ref{tab:df}と微分形式の入力は
+\cite[第30節]{DPXcyc}、\cite[第5節]{DPCdf} による。
+この変形関手についての優先権は未確認である。
+
+\input{sections/dfmc}
+\input{sections/dfdiagram}
+\input{sections/dftangent}
+\input{sections/dfpencils}
+\input{sections/dfwrap}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

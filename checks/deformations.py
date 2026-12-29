@@ -1,0 +1,82 @@
+"""Derivatives of the three marked pencils. Run from the repository root."""
+from math import gcd
+
+import sympy as sp
+
+s, r, t, q, p = sp.symbols("s r t q p")
+flag = (1 + s) * (1 + r) * (1 + q * s * r)
+product = (1 + s + s * r) * (1 + q * r + p * s * r)
+seven = (1 + s + r) * (1 + q * s * r)
+origin = {q: 1, p: 1}
+hexagon = [(-1, -1), (0, -1), (1, 0), (1, 1), (0, 1), (-1, 0)]
+pentagon = [v for v in hexagon if v != (1, 1)]
+
+
+def boundary(poly, vertices):
+    support = {(i - 1, j - 1): a for (i, j), a in sp.Poly(poly, s, r).terms()}
+    assert set(support) == set(vertices + [(0, 0)])
+    for u, v in zip(vertices, vertices[1:] + vertices[:1]):
+        assert support[u].subs(origin) != 0
+        assert gcd(v[0] - u[0], v[1] - u[1]) == 1
+
+
+for expr in [flag, product]:
+    boundary(expr, hexagon)
+boundary(seven, pentagon)
+assert sp.expand((product - flag).subs(origin) - s * r) == 0
+
+# In the second pencil's zero fibre the two coordinates are equal.
+z = sp.Symbol("z")
+cyclo = sp.Poly(1 + z + z**2, z, domain=sp.QQ)
+assert cyclo.is_irreducible
+
+
+def value(expr, pair):
+    v = sp.cancel(expr.subs({s: pair[0], r: pair[1], **origin}))
+    a, b = v.as_numer_denom()
+    a, b = (sp.Poly(poly, z, domain=sp.QQ) for poly in [a, b])
+    return (a * sp.invert(b, cyclo)).rem(cyclo).as_expr()
+
+
+def velocities(expr, points, params, target):
+    f = -expr / (s * r)
+    partial = [f.diff(v) for v in [s, r]]
+    hess = sp.factor(sp.hessian(f, [s, r]).det())
+    for point in points:
+        assert value(f - target, point) == 0
+        assert all(value(d, point) == 0 for d in partial)
+        assert value(hess, point) != 0
+    return sp.Matrix([[value(f.diff(v), point) for v in params] for point in points])
+
+
+pair = [(z, z), (z**2, z**2)]
+triple = [(-1, -1), (-1, 1), (1, -1)]
+F = velocities(flag, pair, [q], 1)
+P = velocities(product, triple, [q, p], -1)
+assert F == sp.Matrix([-z, 1 + z])
+assert sp.rem((F[0] - F[1])**2, cyclo.as_expr(), z) == -3
+assert P == sp.Matrix([[1, -1], [-1, 1], [-1, -1]])
+assert P.row_join(sp.ones(3, 1)).det() == 4
+velocities(flag, triple, [q], 0)
+velocities(product, pair, [q, p], 0)
+
+# Binary quartic of the degree-seven family.
+A, B, C = sp.Poly(seven + t * s * r, r).all_coeffs()
+a, b, c, d, e = sp.Poly(B**2 - 4 * A * C, s).all_coeffs()
+I = sp.expand(12 * a * e - 3 * b * d + c**2)
+J = sp.expand(72 * a * c * e + 9 * b * c * d - 27 * a * d**2 - 27 * b**2 * e - 2 * c**3)
+delta = sp.expand(4 * I**3 - J**2)
+assert sp.expand(delta.subs(q, 1) + 27 * 256 * t**2 * (t**3 + 2 * t**2 - 17 * t + 25)) == 0
+
+
+def numerator(v):
+    return sp.factor(2 * I * J.diff(v) - 3 * J * I.diff(v))
+
+
+nt, nq = numerator(t), numerator(q)
+assert sp.expand(nt + 3456 * q**4 * t * (2 * q - 7 * t + 8)) == 0
+assert sp.expand(nq - 3456 * q**3 * t**2 * (5 * q - 4 * t + 4)) == 0
+point = {q: 1, t: sp.Rational(10, 7)}
+assert all(form.subs(point) != 0 for form in [I, J, delta, nq, nt.diff(t)])
+assert nt.subs(point) == 0
+print("Marked pencils: degree 6 velocity determinants squared -3, 16; degree 7 simple KS zero 10/7.")

@@ -1,0 +1,126 @@
+% !TeX root = ../deformations.tex
+\section{低次数の作用と変形の台}\label{sec:dftangent}
+
+$U$ に戻り、$\lambda=\dd\log y$ と書く。
+$Y$ の非消滅体積形式を $\omega$ とする。
+$\Omega=\omega\wedge\lambda$ は $U$ で正則かつ非消滅である。
+$E$ を重み作用の生成ベクトル場、$V$ を
+\begin{equation}\label{eq:dfvec}
+   \iota_E\Omega=-\omega,\qquad
+   \iota_V\Omega=\dd t\wedge\lambda
+\end{equation}
+で定める。$V$ は $Y$ 上の Hamilton ベクトル場の持ち上げである。
+
+\begin{lemma}\label{lem:dflow}
+\[
+   H^i(U,\OO_U)=
+       \begin{cases}R_h&i=0,1,\\0&i\ge2,\end{cases}
+   \qquad H^0(U,T_U)=R_h E\oplus R_h V
+\]
+であり、
+\[
+   0\longrightarrow H^1(U,\OO_U)\longrightarrow \HH^1(\Perf U)
+      \longrightarrow H^0(U,T_U)\longrightarrow 0
+\]
+が完全である。
+\end{lemma}
+\begin{proof}
+\cite[第5節、式(5.1)、(5.5)と非零重みの計算]{DPCdf} によれば
+$\OO_U$ の重み零のコホモロジーは $Y$ のそれの引き戻しである。
+$x^l,y^l$ の正冪を掛ければそれぞれ重み $l,-l$ の全体を得る。
+これより最初の等式が従う。
+$U_y=(y\ne0)=Y\times\GG_m$ 上では、
+$H^0(Y,\Omega^1_Y)=A_0\,\dd t$、$H^0(Y,\Omega^2_Y)=A_0\omega$ から
+式\eqref{eq:dfvec}の二本が自由基底を与える。$U_x$ でも
+$\dd t\wedge\lambda=-\dd t\wedge\dd\log x$ なので同様である。
+二形式 $\dd t\wedge\lambda$ は残りの素因子でも正則である。
+実際、$y$ が消える素因子では $t$ が消え、
+局所パラメータを $z$ とすれば $\dd t$ の $\dd z$ 以外の係数は $z$ で割れる。
+よって $V$ が延びる。係数は
+$R_h[x^{-1}]\cap R_h[y^{-1}]=R_h$ となる。
+これは $R_h$ の正規性と残りの点の余次元二による。
+最後の完全列は補題\ref{lem:dfdiag}と $H^2(\OO_U)=0$ から従う。
+\end{proof}
+
+\begin{proposition}\label{prop:dfker}
+$\HH^i=\HH^i(\Perf U)$ と書くと
+\begin{align}
+ \{v\in\HH^2\mid [v,\HH^0]=0\}
+   &=\tors_{R_h}\HH^2,\label{eq:dfcenter}\\
+ \{v\in\HH^2\mid [v,x]=[v,y]=[v,E]=0\}
+   &=(\tors_{R_h}\HH^2)_0\simeq T'.\label{eq:dfeuler}
+\end{align}
+第二式で $E$ は微分した重み作用の Hochschild 類である。
+\end{proposition}
+\begin{proof}
+\proofstep{局所の二重ベクトル}
+補題\ref{lem:dfdiag}の系列では $H^i(\OO_U)=0$、$i\ge2$ より
+$\HH^2$ から $H^0(\bigwedge^2 T_U)$ への辺写像の核は
+$H^1(T_U)$ である。これは $R_h$ 加群の同定でもある。
+実際、関数倍は対角の旗分解上でも係数への掛け算である。
+辺写像は各アフィンでの代数への制限で計算できる。
+そこで $x,y$ との括弧を取ると、二重ベクトルへの $\dd x,\dd y$ の縮約となる。
+これは反対称二重導分に関数を挿入すれば分かる。
+一般点で二つの微分は独立であり、共通の核は一次元なので、
+両方と可換な二重ベクトルは零である。
+
+\proofstep{幾何的な成分}
+$H^1(T_U)$ の任意の元は開集合の貼り合わせを導分で変えて得られる。
+従って補題\ref{lem:dfdiag}により、関数 $g$ との括弧の消滅は
+$g$ がこの一次変形で持ち上がることと同値である。
+実際、$\cB$ は次数零に集中するので、この変形での中心は
+局所的な乗算の族で制限と可換なもの、すなわち大域関数である。
+従って条件は $\dd g:H^1(T_U)\to H^1(\OO_U)$ による像が零ということである。
+
+$R_h$ の分数体に移す。構造射 $\pi:U\to\Spec R_h$ の一般ファイバー $C$ は
+滑らかな楕円曲線で、接束の完全列は
+\[
+     0\longrightarrow T_C\longrightarrow T_U|_C
+          \xrightarrow{(\dd x,\dd y)}\OO_C^{\oplus2}\longrightarrow0 .
+\]
+ここで $T_C$ は分数体上の相対接束である。
+無限遠が $I_d$ なので $j$ は定数でなく、標数零ゆえ
+$t$ 方向の Kodaira--Spencer 写像は一般点で非零である。
+$xy=t^h$ から一般点で $\dd t\ne0$ となり、
+$H^0(\OO_C^{\oplus2})\to H^1(T_C)$ は全射である。
+よって $(\dd x,\dd y)$ は一次コホモロジーで単射である。
+局所化はコホモロジーと可換なので、$x,y$ の持ち上がる方向は捩れである。
+逆に $H^0(\bigwedge^2 T_U)$ と $H^1(\OO_U)$ は捩れを持たないので、
+捩れ部分は全ての $\dd g$ の核に入る。
+これで式\eqref{eq:dfcenter}を得る。
+
+\proofstep{重み零}
+重み作用を保つ有限アフィン被覆を用いる。
+実際、爆発は不変なイデアルを用いるので、$Y$ のアフィン被覆上で
+斉次な生成元によるチャートを順に取り、最後も斉次な主開集合で覆える。
+$\cB$ の各射に作用する導分が $E$ の代表である。
+その括弧は $H^1(T_U)$ 上では重みの微分である。
+導分で貼り合わせた一次変形を共役すればこの主張を直接確かめられる。
+コホモロジーは有理表現なので核は重み零である。
+
+$\Omega$ での縮約により $H^1(T_U)_0=H^1(\Omega_U^2)_0$ と書ける。
+\cite[式(5.5)]{DPCdf} によれば $U_y$ への制限はこの項で単射で、像は
+\begin{equation}\label{eq:dfrestr}
+ H^1(Y,\Omega^2_Y)\oplus
+        \lambda\wedge\big(tA_0 e\oplus T'\big)
+\end{equation}
+である。$e$ は切断の因子類で、第一項は $A_0$ 上自由である。
+$U_y$ 上では全体がこの曲面の計算に $\kk[y^{\pm1}]$ を掛けた中に入るので、
+捩れとなるのは $\lambda\wedge T'$ だけである。
+表\ref{tab:df}は \cite[補題30.2]{DPXcyc} による。
+\end{proof}
+
+\begin{corollary}\label{cor:dfaxes}
+式\eqref{eq:dfcenter}の左辺はどの型、どの $h$ についても無限次元である。
+\end{corollary}
+\begin{proof}
+各 $l>0$ で $U_x$ への制限は重み $l$ の項を
+\[
+ x^l\big(H^1(Y,\Omega_Y^2)\oplus
+       \dd\log x\wedge H^1(Y,\Omega_Y^1)\big)
+\]
+に同定する \cite[第5節]{DPCdf}。
+$H^1(Y,\Omega_Y^1)$ は $t=0$ に長さ $n-1$ の捩れを持ち、
+$n$ は $F$ の既約成分数で全ての型で二以上である。
+従って全ての正の重みに非零の捩れがある。
+\end{proof}
