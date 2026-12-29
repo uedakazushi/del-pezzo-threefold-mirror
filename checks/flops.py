@@ -80,6 +80,52 @@ def check_local(m, n):
                 assert Matrix(prev)+Matrix(post) == 2*Matrix(A[k] if a != k else B[l])
 
 
+def flop_defects(h):
+    """Eq. (14.4) of thimbles: transport cycles along every reduced edge.
+    Symbols 0,...,h-1 and h,...,2*h-1 are the two chains.
+    """
+    words = []
+    for path in paths(h, h):
+        words.append(tuple(i if i < a else h+j
+                           for (i, j), (a, b) in zip(path, path[1:])))
+    size = 2*h
+    assert len(set(words)) == comb(size, h)
+    # Reconstruct the order from the degree vectors on individual curves.
+    assert len({frozenset(zip(w, w[1:])) for w in words}) == len(words)
+    edges = 0
+    for start in words:
+        pos = {b: i for i, b in enumerate(start)}
+        inversions = {w: [(b, c) for c, b in combinations(w, 2)
+                          if pos[b] < pos[c]] for w in words}
+        order = sorted(words, key=lambda w: len(inversions[w]))
+        for slopes in (tuple(range(size)), tuple(-x for x in range(size)),
+                       tuple(pos[x] % 3 for x in range(size))):
+            cycles = {start: [0]*(size-1)}
+            for w in order:
+                # Direct expansion of the inversion roots in the final basis.
+                want = [0]*(size-1)
+                permitted = True
+                for b, c in inversions[w]:
+                    d = slopes[c]-slopes[b]
+                    permitted &= d in (-1, 0)
+                    for j in range(w.index(c), w.index(b)):
+                        want[j] -= d*(d+1)//2
+                assert cycles[w] == want and (not any(want)) == permitted
+                for j, (b, c) in enumerate(zip(w, w[1:])):
+                    if b//h == c//h or pos[b] > pos[c]:
+                        continue
+                    u = w[:j]+(c, b)+w[j+2:]
+                    y = cycles[w].copy()
+                    d = slopes[c]-slopes[b]
+                    # Filter O_D(j,j) and use the Euler characteristic on P^1.
+                    loss = sum(range(1, d+1)) if d >= 0 else sum(range(-d))
+                    y[j] = ((y[j-1] if j else 0) - y[j] - loss
+                            + (y[j+1] if j+1 < size-1 else 0))
+                    assert cycles.setdefault(u, y) == y
+                    edges += 1
+    return len(words)**2, edges
+
+
 def visible(d, rho):
     p = torus(d, rho)
     ax, ay = (min(v[i] for v in p) for i in range(2))
@@ -168,3 +214,5 @@ if __name__ == "__main__":
     for m, n in local:
         check_local(m, n)
     print("Local words, degrees and boxes checked.")
+    counts = [flop_defects(h) for h in range(1, 5)]
+    print("Flop transport (ordered pairs, edges tested):", counts)

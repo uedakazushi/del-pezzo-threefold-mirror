@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.2}
+\newcommand{\PaperVersion}{0.3}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -13,7 +13,7 @@
 \newcommand{\Mod}{\operatorname{Mod}}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\Tw}{\operatorname{Tw}}
-\title{del Pezzo 三様体の超平面束の消滅路と\\ミラーの零ファイバーの成分}
+\title{del Pezzo 三様体の超平面束の消滅路と\\ミラーの直線束を表すラグランジュ平面}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
 \begin{document}
@@ -38,6 +38,12 @@
 各直線束を一つの完全ラグランジュ $\RR^3$ で実現する。
 直和因子を取らずに圏全体を生成する最小本数を求め、
 直和因子を許せば三本で足りることを示す。後者の三本からの射で点の層も判定できる。
+
+非射影的な解消では、零ファイバーの二節点の輪とそれより長い輪で答えが分かれる。
+三節点と五節点では、各節点の順序が一つの全順序から得られないときにも、
+平面からの射で点の層を判定できる。
+二節点では、どの圏同値を選んでもそのような平面の族はない。
+この場合には、自然な一つの同値のもとで平面で表される直線束を決定する。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -161,6 +167,47 @@ $hF$ が被約ならば二本で足り、どの射影的解消でも判定のた
 上の二本・三本は三角生成系にはならない。
 表\ref{tab:types}で全ての場合に $g_h>3$ である。
 
+\subsection{同じ圏で異なる解消の点を選ぶ}
+
+以下で平面とは、定理\ref{th:planes}第一項の埋め込みを
+自明な階数一の局所系で考えた対象である。$U$ を任意の固有クレパント解消とし、
+$\Psi\colon\Cat(X^{(h)})\to\Perf(U)$ を同値とする。
+平面の族 $\mathcal P$ がこの同値で\emph{点の層を判定する}とは、
+全ての $E$ について
+\[
+      \big(\dim\Hom^*(D,E)=1\ \ (D\in\mathcal P)\big)
+          \quad\Longleftrightarrow\quad
+      \Psi E\simeq\OO_u[j]\quad(u\text{ は閉点},\ j\in\ZZ)
+\]
+であることをいう。非射影的な解消があるのは次数五以上の場合に限る。
+
+\begin{theorem}\label{th:manyplanes}
+$F=I_3,I_5$ のいずれかなら、非射影的なものも含め、
+全ての固有クレパント解消 $U$ に対して、点の層を判定する平面の族と同値がある。
+$h=1$ なら最小本数は二である。
+$h>1$ のときも $I_5$ なら四本、$I_3$ なら六本で足りる。
+同じ族で全次元を零とする検査は零対象を特徴付ける。
+さらに \cite[式(35.8)]{DPXflags} の有限集合の各直線束を
+同じ同値で一つずつ平面で表せる。
+\end{theorem}
+
+\begin{theorem}\label{th:twonogeo}
+$F=I_2$ とし、$U$ が非射影的であるとする。
+\begin{enumerate}
+\item どの同値を取っても、点の層を判定する平面の族は存在しない。
+族は無限でもよい。特に全ての直線束を平面で表せる同値もない。
+\item 節点を $z,z'$ とし、$z$ での局所列を全順序に使った射影的な解消から
+式\eqref{eq:psiu}で同値を取る。このとき平面で表される直線束は、
+$z$ から $z'$ への局所列の変更に関して式\eqref{eq:defect}を満たすものに限り、
+これらは全て表される。
+\end{enumerate}
+\end{theorem}
+
+従って問題には、ラグランジュの微分同相型を指定するときに初めて
+現れる区別がある。完備化された圏の抽象的な対象を許せば、
+どの解消にも四つ以下の判定対象がある \cite[系35.24]{DPXflags}。
+ここでの障害は、平面から錐を取ってそのような対象を作ることを妨げない。
+
 \subsection{先行結果と論点}
 
 挿入の右随伴を
@@ -234,6 +281,17 @@ Sylvan の挿入の比較 \cite{GPS,Sy,DPXflags} で、外部停止のある
 一般の解消で十分高い偏極の二つの冪が持つ障害には、
 Casnati \cite[定理1.1]{Casnati} の Ulrich 束を用いる。
 
+第\ref{sec:thflop}節では、Bondal--Orlov \cite{BOflop} の
+引き戻しと押し出しによる同値と、爆発のブロックの変異
+\cite[定理19.7]{DPLflags} を、区別路の変更と合わせる。
+第\ref{sec:defect}節で、途中の交差で直線束から外れた分を
+台付きの錐の Euler 標数で最後まで追跡する。
+第\ref{sec:edge}節では、この比較で交点を一つずつ除き、
+一つの全順序が存在しない解消にも平面を運ぶ。
+第\ref{sec:obstruction}節では、二節点上の鎖に残る順序を、
+原点上の部分圏の $K_0$ での対称性と比較する。
+このため、被覆での誘導と忘却の記述 \cite[第6節]{DPKflags} を使う。
+
 \input{sections/thsurface}
 \input{sections/thnode}
 \input{sections/thtwo}
@@ -245,6 +303,10 @@ Casnati \cite[定理1.1]{Casnati} の Ulrich 束を用いる。
 \input{sections/throtlines}
 \input{sections/thgen}
 \input{sections/thcutprobe}
+\input{sections/thflop}
+\input{sections/thdefect}
+\input{sections/thedge}
+\input{sections/thobstruction}
 
 \bibliographystyle{alpha}
 \bibliography{references}

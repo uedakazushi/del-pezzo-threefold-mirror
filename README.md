@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.108　研究中
+2026-12-29 / v0.109　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.52](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -41,7 +41,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 |---|---|
 | 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
 | 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 9.4〜命題 9.6](papers/sections/bandswap.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[系 17.6](papers/sections/order.tex) |
-| 消滅路の対、三次元の平面による全直線束の実現と最小生成系 | [消滅路稿](papers/thimbles.tex) |
+| 消滅路の対、三次元の平面と最小生成系、解消ごとの点の判定 | [消滅路稿](papers/thimbles.tex) |
 | 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
 | 固有対象からの復元と生成の段数、Viterbo 関手 | [反射性稿](papers/reflexivity.tex) |
 | 一枚を戻す操作、分岐被覆、係数体 | [相対特異点圏](papers/sections/excision.tex)、[重複ファイバー稿](papers/multiple.tex) |
@@ -72,7 +72,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 ### 消滅路と生成する平面
 
-[消滅路稿 v0.2](papers/thimbles.tex) は主稿の頁と円板の同定を用いる。[定理 1.1 の証明](papers/sections/thsplit.tex) では、全九型と巻数被覆について区別路を選び、消滅球面を $hF$ の各成分で隣り合う次数の二つの直線束に移す。各成分の対の個数は重複度であり、対の順序と最初の次数を指定できる。従って、主稿定理 37.16 の二条件のうち、二円板の列に関する条件 (a) は、分割ごとに円を選んで満たせる。
+[消滅路稿 v0.3](papers/thimbles.tex) は主稿の頁と円板の同定を用いる。[定理 1.1 の証明](papers/sections/thsplit.tex) では、全九型と巻数被覆について区別路を選び、消滅球面を $hF$ の各成分で隣り合う次数の二つの直線束に移す。各成分の対の個数は重複度であり、対の順序と最初の次数を指定できる。従って、主稿定理 37.16 の二条件のうち、二円板の列に関する条件 (a) は、分割ごとに円を選んで満たせる。
 
 次数 5 以上では [種数一の曲面の弧](papers/sections/thnode.tex) を用いる。二節点の場合、変異の軌道は無限個あるが、[定理 8.2](papers/sections/thsymmetry.tex) ではそのうち零番が幾何から来る。節点を交換する作用は三重積と次数 7 で係数の自己同型、次数 8 で符号局所系のテンソルである。[定理 7.1](papers/sections/thlinks.tex) では、補助曲面の境界の弧は、三様体の小解消で例外曲線上の次数 $-1$ の直線束に移り、頁では消える。
 
@@ -85,6 +85,8 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 最小本数 | $60h$ | $36h$ | $24h$ | $16h$ | $10h$ | $6h+1$ | $4h+2$ | $4h+1$ | $4h+1$ |
 
 [消滅路稿定理 1.3](papers/sections/thcutprobe.tex) では、直和因子を許した生成と、点の層の判定が同じ三本の平面でできる。$hF$ が被約なら二本が最小。非被約ならどの型と被覆次数でも、二本で判定できない射影的解消を少なくとも一つ作れる。判定条件は各平面からの射の全次元が一であることで、点の層を閉埋め込みで表せるかは別の問題である。
+
+**非射影的な解消の点**　[消滅路稿定理 1.4](papers/sections/thedge.tex) では、$I_5,I_3$ の輪で各節点の局所列を自由に選んでも、平面からの射で点の層を判定できる。元の補集合では二本が最小で、巻数被覆ではそれぞれ四本、六本で足りる。[定理 1.5](papers/sections/thobstruction.tex) では $I_2$ の非射影的解消について、どの同値でも平面の族によるそのような判定はできない。平面を固定する対称性と原点上の二本の鎖を使う。さらに一つの節点に順序を合わせた同値では、[交換での次数差](papers/sections/thdefect.tex) が $-1$ または $0$ という条件で平面に対応する直線束を決定する。
 
 ## 九型を区別する不変量とトーラス
 
