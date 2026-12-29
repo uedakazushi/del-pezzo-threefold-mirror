@@ -297,3 +297,23 @@ for x0, y0 in product((0, 1), repeat=2):
         expected = (3 if x0 else 3-i)*(3 if y0 else 3-j)
         assert (L**i * R**j).rank() == expected
 print("transpose, potential change and length-nine fibre actions OK")
+
+# Compare both nodes at once; the distinguished input is external.
+# D,E = old domain lines, I = old coproduct input including lambda.
+two_nodes = 0
+for a,b,c,q,t,L,R,W in product(range(4),range(4),range(4),range(2),range(2),range(2),range(2),range(2)):
+    k = a+b+c
+    I, U = q+L+R, L+R+W
+    deg = dict(a=a,b=b,c=c,z=1,d=q,e=t,i=I,l=L,r=R,w=W)
+    # Normal first; split insertion positions. The change of the two
+    # fixed evaluation points is encoded by moving its last c positions.
+    dom = move('abczde','zbdaec',deg)
+    inp = move('cbaiw','bicaw',deg)+move('lrcaw','calrw',deg)+move('carwl','crwla',deg)
+    # Both discs use the same sign as before for uninvolved inputs.
+    # For even t use two slots, for odd t one. This realizes both
+    # total parities W, including the even case with nonzero W.
+    ev0 = (L, W) + (0,)*(1-t) + (R,)
+    twist = triangular(k)+triangular(b)+multi(ev0)+multi((1,)*a+ev0+(1,)*c)
+    assert (dom+inp+twist-k) % 2 == 0
+    two_nodes += 1
+print("two-node gluing, all three insertion blocks OK (parities only):", two_nodes)
