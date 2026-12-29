@@ -143,7 +143,28 @@ def strip():
     assert vanishes(relative_lie(X) - grad(error))
     bracket = Z.diff(w) + Z.jacobian(coords)*X - X.jacobian(coords)*Z
     assert vanishes(B*bracket - grad(error))
-    # On the end T=x, Z(x)=1 and partial_w x=x*k*partial_k x.
+    # Implicit end coordinate x from F(phi_M^(-x)b, exp(-(1-w)x)k)=0.
+    x = sp.Function("x")(p, q, u, v, k, w)
+    E = k*sp.diff(x, k)
+    # Test both implicit derivatives for a general boundary F(b0,k0),
+    # with b0 encoded by a local flow coordinate s-x.
+    s = sp.Symbol("s")
+    cutoff_level = sp.Function("F_D")(s-x, sp.exp(-(1-w)*x)*k)
+    d_x = cutoff_level.diff(x)
+    partial_k = cutoff_level.diff(k).subs(sp.diff(x, k), 0)
+    partial_w = cutoff_level.diff(w).subs(sp.diff(x, w), 0)
+    assert sp.simplify(partial_w - x*k*partial_k) == 0
+    assert sp.simplify(d_x + cutoff_level.diff(s) + (1-w)*k*partial_k) == 0
+    cutoff = sp.Function("time_cutoff")(x)
+    slope = cutoff.diff(x)
+    field = B.inv()*grad((c-cutoff)*r*k)
+
+    def transport(f):
+        value = f.diff(w) + field.dot(grad(f))
+        return sp.expand(value.subs(sp.diff(x, w), x*E))
+
+    assert transport(x) == sp.expand((x+c-cutoff)*E)
+    assert transport(sp.log(r)-w*cutoff) == sp.expand(-c+slope*(1-w*(x+c-cutoff))*E)
     assert sp.expand(T*k*sp.diff(T, k) + X.dot(grad(T)) - c*k*sp.diff(T, k)) == 0
     r0 = sp.exp(-w*T)*r
     K = sp.Function("cutoff")(r0)*r*k
@@ -152,9 +173,36 @@ def strip():
                        * (Z.dot(grad(T))-1)) == 0
 
 
+def moving_stop():
+    # Cartan's formula for a moving coordinate map, with no linearity assumption.
+    t, x, y = sp.symbols("t x y")
+    u = sp.Function("u")(t, x, y)
+    v = sp.Function("v")(t, x, y)
+    A = sp.Function("A")(u, v)
+    B = sp.Function("B")(u, v)
+
+    def pullback(a):
+        return A*u.diff(a)+B*v.diff(a)
+
+    for z in (x, y):
+        contraction = (B.diff(u)-A.diff(v))*(u.diff(t)*v.diff(z)-v.diff(t)*u.diff(z))
+        assert sp.expand(pullback(z).diff(t)-pullback(t).diff(z)-contraction) == 0
+
+    # Cone over xi=-d. The contact coordinate is y and the Liouville time is x.
+    d, g = sp.symbols("d g", positive=True)
+    xi, nu = -d*sp.exp(x/2), -2*y*sp.exp(x/2)/d
+    for z in (x, y):
+        assert sp.simplify((xi*nu.diff(z)-nu*xi.diff(z))/2-sp.exp(x)*y.diff(z)) == 0
+    assert sp.simplify(g*sp.exp(x-sp.log(g))-sp.exp(x)) == 0
+    h = sp.Function("h")(t, y)
+    H = -sp.exp(x)*h
+    assert sp.simplify(-H.diff(x)-sp.exp(x)*h) == 0
+
+
 if __name__ == "__main__":
     compression()
     markings()
     triangle()
     strip()
-    print("Cubic stop: compression, markings, graded rotation, arrow model, relative Moser identities and cutoff checked.")
+    moving_stop()
+    print("Cubic stop: compression, markings, graded rotation, arrow model, Moser flow, width and stop transport checked.")
