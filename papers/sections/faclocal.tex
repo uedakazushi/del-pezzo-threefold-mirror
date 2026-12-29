@@ -1,0 +1,369 @@
+% !TeX root = ../factorizations.tex
+\section{列を標準化せずに決まる不変量}\label{sec:faclocal}
+この節では定理\ref{th:facblock}の二条件をどちらも課さない。
+正分解から来る任意の挿入 $J$ を用いる。
+円板の圏を $\cQ$、円環の圏を $\Cat$ と略記し、
+\[
+     \cD=\cD(\mathbf V),\quad
+     R_f=\kk[w,x,z]/(xz-f(w)),\quad
+     W_D^\times=Y\times\GG_m=\{x\ne0\}_{W_D}
+\]
+とする。$W_D$ は式\eqref{eq:facmodel}で定めた、解消前の特異模型である。
+
+\subsection{円環の上三角和とその核}
+\begin{proposition}\label{prop:faclocal}
+完全圏の局所化列
+\begin{equation}\label{eq:facloc}
+    \Perf_{jY}(\widehat B_0)\longrightarrow
+       \cA\longrightarrow\Cat,\qquad
+    \cA=\langle\Perf(B_0),\cD\rangle
+\end{equation}
+がある。ここで $\widehat B_0$ は $(x,f)$ を一度だけ吹いたもので、
+$jY$ は零切断の狭義変換である。$\cA$ での混合射は
+$\RHom_{B_0}(B',b_{0*}R A)$、$B'\in\Perf(B_0), A\in\cD$ である。
+このとき $\Perf(W_D)\to\Cat$ が充満忠実であり、
+$\Cat\to\Perf(W_D^\times)$ という局所化がある。
+\end{proposition}
+\begin{proof}
+$\cA$ の右加群の表示により、
+$\cP$ 上の構造射 $b_{0*}P\to JP$ をすべて可逆にした圏が
+式\eqref{eq:facann}である。実際、両側の右加群の組に
+$M_{\cD}(JP)\to M_{B_0}(b_{0*}P)$ という自然変換を加えたものが右加群である。
+混合射の導来余米田表示には $J\dashv R$ を使う。
+自然変換が同値という条件で押し出しの普遍性が得られる
+\cite[補題6.1]{DPX}。
+
+命題\ref{prop:facdirected}で得た充満忠実関手を
+$\iota\colon\Perf(D)\to\cD$ と書くと、$J=\iota i^*$、
+$R\iota=i_*$ である。ここで $i\colon D\to Y$ は包含である。
+$\cA$ 内で第二の部分を $\iota\Perf(D)$ に限った充満部分圏は
+\[
+        \cA_0=\langle\Perf(B_0),\Perf(D)\rangle
+                   \simeq\Perf(\widehat B_0)
+\]
+である。$(x,f)$ が正則列なので、特異な中心を許す爆発公式
+\cite[定理C]{Khan} の双対を使い、混合射と構造射まで
+\cite[補題6.1]{DPX} で確認できる。
+重要なのは全ての構造射が既に $\cA_0$ の中にあることである。
+そのファイバーはここで $j_*(P(-D))$ であり、
+これらの厚い包は $\Perf_{jY}(\widehat B_0)$ となる。
+$jY$ の近くは $x=f(w)l$ という $l$ の図式で滑らかであり、
+$l$ の冪によるろ過で十分である。
+従って $\cA$ に入れても核はこの圏のままであり、式\eqref{eq:facloc}を得る。
+$\cA_0$ を同じ核で割ると $\Perf(W_D)$ となる。
+同じ充満部分圏による両方の商の射の比較は Verdier 商の屋根か
+Drinfeld 商の bar 分解で従う。最後に $\cD$ 全体を零にすれば、
+残るのは $\Perf(B_0)$ を零切断上の台で割る局所化である。
+\end{proof}
+
+\subsection{中心の全射性と単射性}
+
+\begin{theorem}\label{th:faccen}
+円環の圏の中心と、正則部への制限はそれぞれ
+\[
+           \HH^0(\Cat)\simeq R_f,\qquad
+                    R_f\hookrightarrow \kk[w,x,x^{-1}]
+\]
+である。この結論には、式\eqref{eq:facloc}のほかに
+$\Cat$ の滑らかな三次元 Calabi--Yau 双対性を用いる。
+\end{theorem}
+\begin{proof}
+\proofstep{三次 Hochschild ホモロジー}
+$\HH_i$ はホモロジー次数で書く。式\eqref{eq:facloc}の核を $\cE$ とする。
+$\cA\to\Perf(B_0)$ を、$\cD$ を零とする射影とする。
+$\HH_*(\cD)$ は零次にしかないから、局所化と加法性 \cite[定理5.2]{Kel} により
+\begin{equation}\label{eq:fachh3}
+ \HH_3(\Cat)\xrightarrow{\ \sim\ }
+ H_3\Cone\big(\HH_\bullet(\cE)\to\HH_\bullet(B_0)\big)
+\end{equation}
+を得る。右辺は鎖複体での錐である。実際、射影は二次と三次で同型である。
+右辺の射は $\cA_0$ からの同じ射影を使うので、
+有向圏の選択にはよらない。
+
+この比較は $W_D^\times$ への写像も保つ。
+詳しくは $\cA\to\Perf(W_D^\times)$ を
+$\Perf(B_0)$ への射影と開制限との合成で取り、
+$\cE$ 上では $\cA_0$ での零への同定を使う。
+従って式\eqref{eq:fachh3}の右辺から開集合への写像は、
+零への同定も含めて同一である。これを標準列 $\mathbf U_D$ に適用する。
+標準列の上三角和は全段を吹いた滑らかな三様体の完全圏であり、
+$\cA_0$ の像は一度の爆発からの引き戻しである。
+実際、第一成分では明らかであり、第二成分では
+例外因子の構造層の引き戻しは各段の例外因子の全変換の和の構造層となる。
+$D$ 上の完全複体をそこに引く関手は、$Y$ からの制限上で
+$J_D$ に一致し、自由対象間の射は同じ単位付きモナドで記述される
+\cite[命題5.2、補題22.3]{DPX}。従って開制限も通常の開制限である。
+
+この標準列での商は $\Perf(U(D))$ であり、
+$\HH_3(U(D))=H^0(U(D),\omega_{U(D)})$ である。
+$W_D$ は超曲面で、特異集合は余次元二以上なので正規である。
+解消は固有双有理でクレパントであり、$w_*\OO_Y=\OO_{\AAf^1}$ と
+平坦基底変換から $H^0(W_D,\OO)=R_f$ である。
+従って留数形式の制限を $\Omega$ と書くと、一般の $\Cat$ でも
+\begin{equation}\label{eq:facvol}
+     \HH_3(\Cat)\ \hookrightarrow\ \HH_3(W_D^\times)
+           =\kk[w,x,x^{-1}]\Omega,\qquad
+          \im=R_f\Omega .
+\end{equation}
+
+\proofstep{体積類}
+$\cA_0$ の像の商への充満忠実関手により、
+$\Cat$ の中心は $\Perf(W_D)$ の中心 $R_f$ に作用する。
+正確には、中心をこの充満部分圏に制限して得る環準同型を $\epsilon$ とする。
+$W_D$ が特異でも、対角の構造層の零次自己射は関数である。
+$\Cat\to\Perf(W_D^\times)$ は局所化なので、中心の元は
+その値を局所化した自然変換を定める。この写像は $\epsilon$ と
+$x$ の逆を入れる操作の合成である。
+実際、$\Perf(W_D)$ 上での制限はその合成であり、
+$\Perf(W_D)\to\Perf(W_D^\times)$ 自体も局所化である。
+局所化先の関手間の自然変換は局所化前への制限で復元できる。
+また $\HH_3$ の写像はこの中心の作用と可換である。
+これは両側加群の対角の射を局所化に沿って両側から延長すれば、
+局所化先の対角の射になることによる。
+
+有限型 Weinstein 多様体に対する
+\cite[注意1.3、定理1.4]{CDRGGcubic} と
+\cite[定理1.1--1.3]{ganwrap} によって
+$\Cat$ は滑らかな三次元 Calabi--Yau 圏である。
+従って $\HH_3(\Cat)$ は $\HH^0(\Cat)$ 上、体積類を基底とする階数一の自由加群である。
+体積類の制限を $g\Omega$ とすると式\eqref{eq:facvol}により
+\[
+                 g\in R_f,\qquad g\,\epsilon(\HH^0(\Cat))=R_f .
+\]
+従って $g$ は $R_f$ の単元であり、$\epsilon$ は全射である。
+式\eqref{eq:facvol}の単射性と自由性から $\epsilon$ は単射でもある。
+\end{proof}
+
+この証明で Calabi--Yau 双対性の前には、中心と $\HH_3$ を同一視していない。
+一般の挿入での中心の部分環と局所化については
+\cite[補題6.3、系6.6]{DPX} も参照されたい。
+
+\subsection{次数六の区別に使う二つの群}
+
+$k$ を $m_F>0$ のファイバーの個数とし、
+\[
+        n=\sum_{m_F>0}n_F,\qquad
+        N=2\sum_F m_F n_F,\qquad
+        r=n-k+2,\qquad e=11-d-r
+\]
+と置く。$N$ はこの正分解の長さである。$\epsilon=1$ を $d=8$ で、
+他のとき $\epsilon=0$ とする。
+
+\begin{proposition}\label{prop:facgroups}
+任意の正分解で
+\begin{equation}\label{eq:facK}
+       K_0(\Cat)\simeq\ZZ^{N+e}\oplus(\ZZ/2)^\epsilon,\qquad
+       K_0(\cQ)\simeq\ZZ^{N-n}
+\end{equation}
+であり、円板の圏では
+\begin{equation}\label{eq:facHH}
+       \dim\HH_i(\cQ)=
+          \begin{cases}
+            0 & i<0,\\
+            N+h-n-k & i=0,\\
+            2h-2k & i=1,\\
+            3h+n-3k & i\ge2 .
+          \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{円環}
+$\cE$ は滑らかな近傍内の零切断上の台の圏である。
+従って非連結 $K$ 理論は dévissage で $K(Y)$ となり、
+負の群は零である。
+式\eqref{eq:facloc}で $j_*(P(-D))$ を入れたとき、
+二つの成分の $K_0$ 上の像は $(0,-[JP])$ である。
+実際、$b_{0*}P$ から $JP$ への構造射のファイバーであり、
+$b_{0*}$ は自明線束の零切断なので $K_0$ で零となる。
+従って
+\[
+            K_0(\Cat)\simeq K_0(Y)\oplus
+                     \coker(K_0(Y)\xrightarrow{J_*}\ZZ^N).
+\]
+$K_0(Y)\simeq\ZZ^{11-d}\oplus(\ZZ/2)^\epsilon$ は
+\cite[第2、3、7節]{DPK} を使う。
+$\ZZ^N$ の座標には $\chi_\cD(-,G_i)$ を使える。
+例外列の Euler 行列が対角一の上三角行列だからである。
+この座標で $J_*$ は
+$\chi_Y(P,V_i)$ である。余芯で評価すれば付着二球面との交点数の負となる。
+余芯は $K_0(Y)$ を生成する \cite[第7節]{DPK}。
+系\ref{cor:facgeomspan}により、二球面の類が張る格子は
+階数 $r$ の原始部分格子である。
+実際、一つの場合には \cite[定理11.11]{DPX} による。
+二つの場合は次数六だけであり、法円束の共通の二方向で割ると
+それぞれ $A_1,A_2$ で、和は全体である。
+これは $\PP^2$ の三点の爆発で、例外類の差二本と
+直線類から三例外類の和を引いた元が反標準類の直交補の整数基底となることからも分かる。
+従って双対写像の像も階数 $r$ で原始的となる。これで第一式を得る。
+
+\proofstep{円板}
+$m_F F$ ごとに考えて足す。
+$\iota\colon\Perf(m_F F)\to\cD_F$ の $K_0$ 上の像は、
+その成分の数を $n_F$ とすれば階数 $n_F+1$ で原始的である。
+実際、$\chi_{\cD_F}(\iota(-),G_i)$ は
+$\chi_{m_F F}(-,G G_i)$ である。
+ここで $G$ は \cite[命題5.2]{DPX} の比較で、$i_*GG_i=V_i$ となる。
+一般点の長さと Euler 標数で読むと $[GG_i]$ は
+定理\ref{th:facspan}の $[\bar V_i]$ である。
+従ってこれらは $G_0(m_F F)\simeq G_0(F)$ を生成する。
+完全複体での Euler 評価はこの群の整数双対全体を与える。
+実際、階数と各成分への次数が独立に取れる。
+各被約成分の一つの平滑点で、その成分に横断する局所方程式を用いれば、
+厚み付け上の Cartier 因子でその成分への次数一を実現できる。
+ほかの成分から離して取ればよい。
+また $K_{-1}(m_F F)=\ZZ$、$K_{-1}(\cD_F)=0$ である
+\cite[定理28.1の証明]{DPX}。
+従って商での自由階数は $2m_F n_F-(n_F+1)+1$ となる。
+
+\proofstep{Hochschild ホモロジー}
+$\HH_0(\iota)$ の階数も $n_F+1$ である。
+下界は同じ $K_0$ 計算と例外列の Chern 指標による。
+上界を確認するには、
+$\RHom_{\cD_F}(\iota(-),G_i)^\vee$ の誘導する線形形式を使う。
+例外列の Euler 行列から、像の座標をこれらに取れる。
+各関手は $\RHom_{m_F F}(-,GG_i)^\vee$ なので、
+誘導する線形形式は $[GG_i]\in G_0(m_F F)$ にだけ依存する。
+実際、第二変数の三角で生じる関手の三角に Hochschild 鎖の加法性を使えばよい。
+これが上界を与える。他の次数で $\HH_i(\cD_F)$ は零である。
+\cite[補題22.2]{DPX} により $\HH_i(\Perf(m_F F))$ の次元は
+$i=-1,0,i\ge1$ でそれぞれ
+$m_F,\,2m_F+n_F-1,\,3m_F+n_F-3$、$i<-1$ で零である。
+局所化の完全列に入れ、各 $F$ の寄与を足せば式\eqref{eq:facHH}を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:facdist}
+次数六では、円環と円板のいずれについても、
+圏の森田同値類から式\eqref{eq:facmixed}の順序付き対 $(a,b')$ が決まる。
+従って $h$ を固定したとき、二つの超平面鉛筆の連結だけで、
+同じ接触境界の充填の圏がちょうど $h+1$ 同値類得られる。
+\end{corollary}
+\begin{proof}
+円環では $R_f$ から正の重複度の多重集合が分かる
+\cite[系6.7]{DPX}。具体的には類群の自由階数が $k-1$、
+各特異点が $A_{m_F-1}$ で、滑らかな根の個数は差から分かる。
+$k=1$ では $K_0$ の自由階数は $4h+2,6h+1$ のいずれかであり、
+$k=2$ では $N=4h+2b'$ である。これで順序も決まる。
+円板では式\eqref{eq:facHH}の一次から $h-k$、
+二次から $n$ が分かる。$n=2,3,5$ で使用するファイバーが決まり、
+零次から $N$ が分かるので結論を得る。
+最後は補題\ref{lem:facpencil}と定理\ref{th:facmirror}を使う。
+\end{proof}
+
+\subsection{直和因子を取る前と充填の位相}
+
+\begin{theorem}\label{th:facactual}
+$\operatorname{Tw}$ はシフトと有限錐までを取る操作とする。
+任意の正分解に対して次が成り立つ。
+\begin{enumerate}
+\item $\operatorname{Tw}\cW(X_\times(\mathbf L))\simeq\Cat$ である。
+\item $\operatorname{Tw}\cW(X_\circ(\mathbf L))$ は $\cQ$ 内で、
+\begin{equation}\label{eq:facneg}
+         K_0(\cQ)\longrightarrow K_{-1}(D)\simeq\ZZ^k
+\end{equation}
+の値が零の対象全体である。この射は全射である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+停止付き円板の $K_0$ は幾何的な thimble の類で生成される。
+実際、旗の各係数への評価は、一臨界点の片からの関手の右随伴である。
+従ってその片の thimble の像から、第 $j$ 係数だけが非零の標準旗 $G_j$ への
+Euler 数はシフトを選んで $\delta_{ij}$ となる。
+これらの列は $K_0$ の基底である \cite[補題7.1]{DPK}。
+停止解除は、停止の芯がほとんど Legendrian なので
+\cite[定理1.20]{GPS} により直和因子完備化の前での商である。
+従って円板側の実際の対象で得られる $K_0$ の像は
+$K_0(\cD)$ の像に等しい。局所化完全列でこれは式\eqref{eq:facneg}の核であり、
+$K_{-1}(\cD)=0$ から全射性も従う。
+
+円環では式\eqref{eq:facloc}から $K_0(B_0)$ と $K_0(\cD)$ の像で足りる。
+前者の生成元には $M$ の円板を正則な切れ目との積にしたものを使える。
+実際、$K_0(Y)$ はそのような頁上の円板で生成され、
+切れ目の挿入は自己射を持つ対象から自己射を忘れる関手の左随伴、
+すなわち $Y$ から $B_0$ への引き戻しとなる \cite[補題7.1]{DPK}。
+$\cD$ からは上と同じ thimble を使う。
+従って実際の対象の像が $K_0(\Cat)$ を生成する。
+両方の場合に、完全包内での稠密な三角部分圏に対する
+Thomason の定理 \cite[定理2.1]{ThomDense} を使うと結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:facspace}
+$d\le7$ とし、$\mathbb V_e=\bigvee^e S^2$、$\mathbb V_0$ は一点とする。
+任意の正分解でホモトピー同値
+\begin{equation}\label{eq:facspace}
+ \begin{split}
+ X_\circ(\mathbf L)&\simeq \mathbb V_e\vee\bigvee^{N-r} S^3,\\
+ X_\times(\mathbf L)&\simeq (S^1\times\mathbb V_e)\vee\bigvee^N S^3
+ \end{split}
+\end{equation}
+がある。円環の場合には円周への射影のホモトピー類も保てる。
+\end{proposition}
+\begin{proof}
+$M$ は単連結で二次元 CW 複体の型を持ち、
+その二次ホモロジーは自由で階数 $11-d$ である
+\cite[補題5.1、定理5.2]{DPK}。従って $M\simeq\mathbb V_{11-d}$ である。
+円板では $M$ に、円環では $M\times S^1$ の一つの頁に、
+各 $L_i$ に沿って三胞体を付ける。
+付着は二次ホモロジー類で決まる。
+命題\ref{prop:facgroups}の証明で見た原始性から、
+源と標的の二球面の和の基底を取り替えれば、
+初めの $r$ 個は独立な二球面への次数一の写像、残りは定値となる。
+源での基底変換は、道を取って基点を合わせた楔和での自己同値で実現できる。
+これで円板の式を得る。円環では、この $r$ 個の二球面と円周の積のうち、
+一つの頁を潰しても各々三胞体が一つずつ残る。
+その付着は円周だけを通り零ホモトピックである。
+式\eqref{eq:facspace}の第二式が従う。
+\end{proof}
+
+\begin{example}
+例\ref{ex:facmixed}の混合した二周と、次数五の一周では
+$N=10$ で、$r$ はそれぞれ $5,6$、$e=0$ である。
+円板はそれぞれ五個、四個の三球面の楔和の型を持つ。
+完全包どうしは同値であるが、直和因子を取る前の三角圏は同値でない。
+実際、その像が $K_0$ で持つ余核の階数は式\eqref{eq:facneg}により
+それぞれ二と一である。この余核は三角同値で保存される。
+一方、円環ではいずれも $S^1\vee\bigvee^{10} S^3$ の型となり、
+中心の類群の階数がそれぞれ一と零なので、完全包どうしも同値でない。
+\end{example}
+
+\subsection{重複成分のある低次数への適用}
+
+\begin{corollary}\label{cor:faclow}
+$d=1,2,3,4$ の滑らかな del Pezzo 曲面から滑らかな反標準曲線を除いた
+$M$ において、境界のファイバー捻りの $h$ 乗の任意の正分解を取る。
+\cite[第9--13、18節]{DPX} の曲面の対応と一周の計算を用いると、
+円環の圏の中心は
+\[
+                    \kk[w,x,z]/(xz-w^h)
+\]
+である。また、円環、円板の双方で $\operatorname{Tw}\cW$ は直和因子完備である。
+\end{corollary}
+\begin{proof}
+ここで使う $Y$ は、有限な可約ファイバーが原点上の一つだけで、
+次数の順に $\mathrm{II}^*,\mathrm{III}^*,\mathrm{IV}^*,I_1^*$ である。
+球面対象は前と同じ Euler 自己対の理由でそこに台を持つ。
+命題\ref{prop:facsplit}の第一式は、写像類の関係から
+$Y$ 上の積が恒等となることと、核を使う議論だけで従う。
+このとき交点行列の核の原始元は重複度を込めた $F$ である。
+定理\ref{th:facsum}の証明にも、成分上の線束による捻りへの還元は不要である。
+式\eqref{eq:facunit}には低次数にも適用できる \cite[定理11.7]{DPX} を使える。
+従って射影曲面上での積は $Z_F^h$ である。
+正の積の標準射と命題\ref{prop:facdirected}により零因子は $hF$ となる。
+ここで命題の証明中、標準射の因子の一意性に必要な事実は、
+上記の交点行列の核と豊富因子による判定だけである。
+
+式\eqref{eq:facdisc}、\eqref{eq:facann}と命題\ref{prop:faclocal}はそのまま使える。
+定理\ref{th:faccen}では、比較先の標準列を各成分の重複度を込めて作る。
+逐次爆発による比較先は \cite[補題18.2、第19節]{DPX} で与えられるから、
+中心の証明に変更はない。
+定理\ref{th:facactual}の円環の議論も同じである。
+円板では $K_{-1}(hF)$ が零である。被約化が有理曲線の木であるためである
+\cite[定理28.1の証明]{DPX}。従って停止解除の像から $K_0$ 全体を得る。
+\end{proof}
+
+標準の超平面鉛筆とその底の被覆に適用すれば、
+一超平面補集合とその巡回分岐被覆では、
+直和因子を取る前の圏がすでに完備となるのは次数一から四であり、
+次数五から八では式\eqref{eq:facneg}の余分な一方向がある。
+ここで比較するのは複素係数の整数次数付き三角圏である。
+系\ref{cor:faclow}は低次数の任意の正分解の長さや、
+その圏と標準列の圏の同値を主張するものではない。

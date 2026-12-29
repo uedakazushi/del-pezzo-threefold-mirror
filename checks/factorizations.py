@@ -76,9 +76,43 @@ def check_word(n, word, coeff=None):
         assert expected == sum(coeff)
 
 
+def mixed_invariants():
+    # In degree six, even after forgetting the marking of the annulus or disk,
+    # the indicated numerical invariants recover the ordered multiplicities.
+    ann, disk = {}, {}
+    for h in range(1, 65):
+        for j in range(h+1):
+            a, b = h-j, j
+            parts = [(m, n) for m, n in [(a, 2), (b, 3)] if m]
+            branch = sum(2*m*n for m, n in parts)
+            k, n = len(parts), sum(l for _, l in parts)
+            r = n-k+2
+            e = 5-r
+            assert branch == 4*h+2*j
+            assert e == (2 if not b else 1 if not a else 0)
+            # The cone of HH(Perf(mF)) -> HH(directed).
+            dimensions = [0]*3
+            for m, l in parts:
+                chi = 2*l*m
+                rank = l+1
+                dimensions[0] += chi-rank + m
+                dimensions[1] += (2*m+l-1)-rank
+                dimensions[2] += 3*m+l-3
+                assert 2-2*(1+l*(m-1)) == 2*l-chi
+            assert dimensions == [branch+h-n-k, 2*h-2*k, 3*h+n-3*k]
+            assert branch-n-k >= 0
+            ann_key = tuple(sorted(m for m, _ in parts)), branch+e
+            disk_key = tuple(dimensions)
+            assert ann_key not in ann and disk_key not in disk
+            ann[ann_key] = disk[disk_key] = (a, b)
+    assert disk[(5, 0, 5)] == (1, 1)
+    print(f"Degree six: {len(ann)} pairs up to winding 64 separated by both tests")
+
+
 def main():
     for a in range(-4, 5):
         check_block(a)
+    mixed_invariants()
     rand = Random(1021)
     for n in range(2, 10):
         def make():

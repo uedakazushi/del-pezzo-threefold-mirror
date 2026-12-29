@@ -1,22 +1,13 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\cB}{\mathcal B}
-\newcommand{\cT}{\mathcal T}
-\newcommand{\cL}{\mathcal L}
 \newcommand{\cA}{\mathcal A}
-\newcommand{\cH}{\mathcal H}
 \newcommand{\cE}{\mathcal E}
-\newcommand{\cF}{\mathcal F}
-\newcommand{\cK}{\mathcal K}
-\newcommand{\cR}{\mathcal R}
-\newcommand{\sixf}{6_{\mathrm f}}
-\newcommand{\sixp}{6_{\mathrm p}}
 \DeclareMathOperator{\Symp}{Symp}
 \DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\ord}{ord}
 \title{楕円曲面上の球面捻りの長さと\\del Pezzo 曲面の境界捻りの分解}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -37,6 +28,13 @@
 次数六で許される長さは $4h,4h+2,\ldots,6h$ となる。
 各長さは Oba の二つの列を連結して得られる。
 次数五では $10h$、七と八では $4h$ に限られる。
+二成分の輪では、Arai の半捻りを四点を除いた球面のメリディアンに移すと、
+分解の対象列が Hurwitz 移動と各項のシフトを除いて決まる。
+
+次数六の二つの分解を組み合わせた Lefschetz 束から正則ファイバーを一つ除くと、
+ミラーは二つのファイバーに別々の重複度を持つ積の方程式の解消になる。
+任意の正分解で、消滅球面が張る整数格子と、充填の圏の中心、Grothendieck 群を計算する。
+次数一から四でも、円環の充填の中心と直和因子完備性を決定する。
 \end{abstract}
 \tableofcontents
 
@@ -108,6 +106,42 @@ $h\ge1$、$\delta^h=\tau_{L_1}\cdots\tau_{L_b}$ となる
 球面の順序と個々の同位類は指定していない。
 \end{theorem}
 
+\subsection{二つの充填とミラー}
+
+正分解から得る円板上の Lefschetz 束と、
+その底から正則値を一つ除いた円環上の束の全空間を考える。
+標準の一周では、前者は del Pezzo 三様体の一枚の超平面の補集合、
+後者は二枚の補集合に対応する。$\Cat$ は整数次数付き wrapped 深谷圏の
+直和因子完備な三角包を表す。ここでの次数の取り方は
+第\ref{sec:facfill}節で定める。
+
+\begin{theorem}[次数六の混合した充填]\label{th:facintro}
+次数六の長さ四の正分解を $a$ 個、長さ六の正分解を $b'$ 個連結し、
+$h=a+b'>0$ とする。第\ref{sec:facsymp}、\ref{sec:facfill}節の対応を用いると、
+円環上の全空間 $X_\times$ について
+\[
+ \Cat(X_\times)\simeq\Perf(U),\qquad
+        U\longrightarrow\{xz=(w-3)^a(w-2)^{b'}\}\subset Y\times\AAf^2
+\]
+となる。$Y$ は次数六の共通のミラー曲面、$U$ は各成分を重複度の回数ずつ吹く
+射影的クレパント解消である。
+固定した $h$ で $h+1$ 個の対は同じ接触境界の充填を与え、
+圏は二つずつ森田同値でない。同じことが円板上の充填にも成り立つ。
+\end{theorem}
+
+定理\ref{th:facmirror}と系\ref{cor:facdist}がこの主張を与える。
+各正分解を一周ずつに区切ることを仮定しなくても、
+次数七、八では圏同値まで、次数五、六では中心と二つの整数群までを求める。
+そのために二成分の輪での正分解の列を決定する
+（定理\ref{th:facfree}）。また、任意の輪では
+トーラスと球面の積に埋め込んだ分岐被覆から消滅格子を得る
+（定理\ref{th:facspan}）。
+中心の計算では、標準の解消との比較に三次 Hochschild ホモロジーだけを使う
+（定理\ref{th:faccen}）。
+一枚の超平面の補集合については、
+次数四と五の間で直和因子完備性が変わる
+（定理\ref{th:facactual}、系\ref{cor:faclow}）。
+
 \subsection{先行結果と本稿の方法}
 Uehara \cite[命題4.4]{Ueh16} は、楕円曲面における $I_n$ ファイバーに
 台を持つ球面対象を、球面捻りで一成分の線束のシフトに移す。
@@ -137,6 +171,11 @@ Oba \cite[定理1.1、命題4.3、4.6]{ObaMCG} は、
 \input{sections/faccover}
 \input{sections/factrace}
 \input{sections/facsymp}
+\input{sections/facfree}
+\input{sections/facdisc}
+\input{sections/facarcs}
+\input{sections/facfill}
+\input{sections/faclocal}
 
 \bibliographystyle{alpha}
 \bibliography{references}

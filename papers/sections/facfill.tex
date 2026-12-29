@@ -1,0 +1,187 @@
+% !TeX root = ../factorizations.tex
+\section{円板と円環の充填のミラー}\label{sec:facfill}
+\subsection{二つの付着}
+
+第\ref{sec:facsymp}節の $M$ で、式\eqref{eq:facrel}の正分解
+$\mathbf L=(L_1,\ldots,L_b)$ を取る。
+この列の完全 Lefschetz 束の全空間を $X_{\circ}(\mathbf L)$、
+臨界値のない小円板の内部を底から除き内端を凸にした全空間を
+$X_{\times}(\mathbf L)$ と書く。いずれも完備化して考える。
+添字 $\circ$ では底の枠は $\mathrm dt$、
+$\times$ ではくり抜いた正則値を $0$ として $\mathrm dt/t$ である。
+垂直の枠は $M$ のものを延ばす。円板への三ハンドルの付着は
+二乗標準束の自明化に障害を生じず、円環では内側の積でこの枠を指定する。
+$\Cat(X)=\Perf\cW(X;\kk)$ とし、以下の同値にはこの次数を使う。
+
+\begin{lemma}\label{lem:facpencil}
+この二つの全空間は Weinstein 変形型に取れる。
+それぞれの接触境界は頁 $M_0$ と境界固定の全モノドロミーの写像類から決まる。
+特に、同じ $M_0$ と $h$ でのすべての正分解について、
+円板どうし、円環どうしで余向きを保つ接触同型がある。
+さらに $X_\times$ の境界はこの頁を与える二超平面補集合の
+巻数 $h$ の被覆の接触境界に一致する。
+\end{lemma}
+\begin{proof}
+\proofstep{全空間}
+各球面に \cite[命題1.11、補題1.12]{SePL} の完全 Lefschetz 束を取り、
+正則な帯で同じ $M_0$ と標識して木の上に貼る。
+水平境界は積に保つ。帯では放射状の完全移送で自明化して、
+内部に台を持つ完全項と底方向の一形式を切断関数で除く。
+垂直の二形式は不変で、底の面積を大きく取れば水平面が正に保たれる。
+臨界値のない底の領域と端を付ければ円板が得られる。
+時計回りの区別路の順に $\mathbf L$ を並べると、境界を正に進む積は
+末尾から作用し、$\psi=\tau_{L_1}\cdots\tau_{L_b}$ となる。
+これは \cite[定義1.9、6.3]{GiPa} の抽象的な付着に対応する。
+円板の凸化には \cite[補題9.2]{DPX} を使える。
+具体的には、正則な中心円板で積にしておき、
+底の半径を $r$、角を $\theta$ として、外側で原始形式に $K\,\mathrm d\theta$ を加える。
+$K$ を大きく取ると $\log r$ は臨界点以外で増え、
+Morse 模型ではその実指数は三である。
+円環の内側では中心の積を $M_0$ と余接円環との積に替える。
+内端で負、外側で正の狭義増加な係数を $\mathrm d\theta$ に掛け、
+係数零の円周を小さい Morse 関数で摂動する。
+その外では前と同じ議論が使える。
+
+\proofstep{接触境界}
+底の端の近くに臨界値はない。
+外側の面は $\psi$ の写像トーラスで、内側があれば恒等の写像トーラス、
+残る面は $\partial M_0$ と底の積である。
+外側で $\psi^*\lambda_M-\lambda_M=\mathrm dg$ と書き、
+$g$ はコンパクト台とする。周回の変数 $s\in[0,1]$ と、
+零と一の近くでそれぞれ $0,1$ の関数 $\rho(s)$ を用いると、
+その面の接触形式は
+\begin{equation}\label{eq:facform}
+                  \lambda_M+\mathrm d(\rho(s)g)+K_1\,\mathrm ds
+\end{equation}
+に変形できる。終点を $\psi$ で始点と同定する。
+実際、移送で切り開けばファイバー上の差は相対完全項となる。
+これを補間し、残る底方向の項を補間しても、
+ファイバー上の二形式は不変なので $K_1$ を一様に大きく取れば接触性を保つ。
+端の定数と積の面の原始形式は底の正面積の原始形式で同時に選ぶ。
+円環では底の内周で境界の向きに正とする。
+底の面積と原始形式を変えるには、正面積で各周に正という条件の凸性を使える。
+角では積構造を保って共通に丸める。
+従って境界固定の完全同位に沿って式\eqref{eq:facform}を作れば、
+Gray の安定性から接触同型を得る。
+内端のない場合は通常の開本の記述である。
+
+超平面鉛筆で得る切断も、正則円環ではこの積構造を持つ
+\cite[補題9.1、命題9.3]{DPX}。
+一般の鉛筆の境界固定の一周は \cite[定理A.1]{ObaMCG} で $\delta$ であり、
+巻数の被覆の外周はその $h$ 乗、内周は正則円板のため恒等である。
+同じ接触境界の比較が使える。次数六で二型の境界を直接比較する別証は
+\cite[第5節]{DPBd} にある。
+\end{proof}
+
+\subsection{有向圏からの二つの圏}
+
+$\mathbf V=\Phi(\mathbf L)$ に第\ref{sec:facdisc}節の構成を用い、
+$D=\sum m_F F$、$B_0=Y\times\AAf^1_x$、$b_0\colon Y\to B_0$ を零切断とする。
+$\langle J\cP\rangle$ は $J$ の像の厚い包を表す。
+\begin{proposition}\label{prop:facann}
+\cite[第9、11節]{DPX} の切断帯の比較と一臨界点の同定の下で、
+次の同値がある。
+\begin{align}
+ \Cat(X_\circ(\mathbf L))&\simeq
+       (\cD(\mathbf V)/\langle J\cP\rangle)^\natural,\label{eq:facdisc}\\
+ \Cat(X_\times(\mathbf L))&\simeq
+       \Perf(B_0)\amalg^h_{\cP}\cD(\mathbf V).\label{eq:facann}
+\end{align}
+上付き $\natural$ は冪等完備化で、第二式の二脚は $b_{0*},J$ である。
+また $\langle J\cP\rangle\simeq\Perf(D)$ である。
+\end{proposition}
+\begin{proof}
+全臨界値を含む円板を、くり抜く正則値を避けて取る。
+正則値からその円板の停止まで積の帯を取り、これを根として
+区別路に沿って円板を一臨界点ずつの枝に分ける。
+補題\ref{lem:facpencil}で各片は水平境界が積で、Weinstein 変形型である。
+\cite[定理1.5、例1.31、系1.17、1.18]{GPS}、
+\cite[命題3.6、定理1.3]{Sy} を使う
+\cite[命題9.3、補題11.1、11.3]{DPX} の議論では、
+枝の挿入の右随伴は球面 $V_i$ をシフトを除き与える。
+重なりの両端を縮めてから、挿入と包含を同じ二停止の積で比較する。
+三停止の三角形を順に貼った旗の射は、逆向きで零、
+順向きで球面の間の全射複体であり、右随伴がこの比較を与える。
+従って停止付きの圏と外部挿入の右随伴は $(\cD(\mathbf V),R)$ である。
+各項のシフトは例外列のシフトで吸収する。
+ここまでに束の射影的なコンパクト化は用いていない。
+
+円板では外側の正則な襟を付け、\cite[定理1.20]{GPS} の停止解除を行うと
+式\eqref{eq:facdisc}となる。円環では、残りが正則な円環と積の帯である。
+原点を戻せば正則円板になるため、円環の移送は恒等である。
+底の枠 $\mathrm dt/t$ で一周の次数も零であり、
+\cite[命題9.3]{DPX} の帯の挿入が零切断の押し出しとなる。
+両辺で一つの $M$ の標識を使い、一様シフトがあれば左の圏のシフトで除ける。
+この切断の降下で式\eqref{eq:facann}を得る。
+最後は命題\ref{prop:facdirected}で、制限された豊富な線束の全冪が
+$\Perf(D)$ を厚く生成することを使う。
+\end{proof}
+
+\subsection{混合した零因子}
+$U(D)$ を $B_0$ の零切断の中で $D$ の各成分を重複度の回数ずつ吹き、
+最後の零切断の狭義変換を除いたものとする。$U(F)$ も同様である。
+
+\begin{theorem}\label{th:facmirror}
+命題\ref{prop:facann}の下で、$\mathbf V$ が定理\ref{th:facblock}の条件を満たすとする。
+このとき
+\begin{align}
+ \Cat(X_\times(\mathbf L))&\simeq\Perf(U(D)),\label{eq:facmirror}\\
+ \Cat(X_\circ(\mathbf L))&\simeq
+       \prod_{m_F>0}
+       \Dsg\big([\{x^{m_F}=0\}_{U(F)}/\GG_m]\big)^\natural .
+           \label{eq:facmirror2}
+\end{align}
+ここで $U(D)$ は
+\begin{equation}\label{eq:facmodel}
+     W_D=\{(y,x,z)\in Y\times\AAf^2\mid xz=f(w(y))\}
+\end{equation}
+の射影的クレパント解消で、$\GG_m$ は $x,z$ に重さ $1,-1$ で作用する。
+一次元トーラスの作用は解消に持ち上げる。
+特に次数六で
+\begin{equation}\label{eq:facmixed}
+     a=m_{w=3},\quad b'=m_{w=2},\quad
+     a+b'=h,\qquad xz=(w-3)^a(w-2)^{b'}
+\end{equation}
+となる。正分解の次のすべての場合に条件は成り立つ。
+\begin{enumerate}
+\item いずれの次数でも、一周の正分解を任意に $h$ 個連結したもの。
+\item 次数七、八では任意の正分解。次数六では $b'\le1$ の任意の正分解。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+定理\ref{th:facblock}で両式の右側の有向圏と挿入を標準の逐次爆発のものに取り替える。
+円環について、爆発の例外部分と $\Perf(B_0)$ の順向きの射は
+$\RHom_{B_0}(-,b_{0*}R_D(-))$ である。
+貼り合わせに必要な射 $p^*b_{0*}P\to J_D P$ のファイバーは
+$j_*(P(-D))$ となり、それをすべて零にするのは $jY$ を除く局所化である
+\cite[定理8.1、19.4の証明]{DPX}。
+異なるファイバーでは中心は互いに素であり、同一成分を反復する場合も
+\cite[補題18.2]{DPX} の各段の式が使える。
+実際、$f(w)=s_1\cdots s_l$ と局所的に成分の順で書けば、
+第 $i$ 図式は
+\[
+             x=s_1\cdots s_{i-1}u,\qquad s_i=uv,\qquad
+             z=v s_{i+1}\cdots s_l .
+\]
+各成分が滑らかなので各図式は滑らかで、留数形式は零も極も持たない。
+全体は比 $[x:s_1\cdots s_j]$ のグラフの閉包であり、解消の射影性も従う。
+これで式\eqref{eq:facmirror}を得る。
+
+円板では異なるファイバーの圏は直交し、$\Perf(D)$ 自体もそれらの直和である。
+従って商は各 $m_F F$ ごとの商の積である。
+一つの因子では、繰り返した標準の列を用いた停止解除の商なので
+\cite[定理21.1、補題21.2]{DPX} を使えば式\eqref{eq:facmirror2}を得る。
+ここで用いる重複度は一つの $F$ のものだけである。
+最後に、一周については命題\ref{prop:facsplit}と定理\ref{th:facsum}で
+ただ一つの $m_F$ が $1$ であり、
+$I_2$ については冪の制限がないので適用範囲も従う。
+\end{proof}
+
+\begin{example}\label{ex:facmixed}
+次数六で長さ四と六の列を一つずつ連結する。
+円環では $xz=(w-3)(w-2)$ の通常二重点は五つであり、
+中心は $\kk[w,x,z]/(xz-(w-3)(w-2))$ である。
+円板では $\Perf(\kk[\beta])$ の五個の積になる（$|\beta|=-2$）。
+従って円板の圏は次数五の一周のものに一致する。
+以下で見る通り、二つの円板の全空間の三次 Betti 数は異なる。
+\end{example}
