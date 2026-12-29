@@ -86,12 +86,25 @@ def cubic_stop():
                for g, d in product(sheets, repeat=2)}
     for length in range(8):
         for word in product(sheets, repeat=length):
-            for g in sheets:
-                h = g
-                for d in word:
-                    (h,) = targets[h, d]
-                assert h == (g + sum(word)) % 3
-                assert targets[g, sum(word) % 3] == [h]
+            # Rows are starting sheets.  Check all intermediate labels,
+            # including the neutral arrows used in the cone differential.
+            rows = [[g] for g in sheets]
+            for d in word:
+                for row in rows:
+                    (h,) = targets[row[-1], d]
+                    row.append(h)
+                assert sorted(row[-1] for row in rows) == list(sheets)
+            for g, row in enumerate(rows):
+                assert targets[g, sum(word) % 3] == [row[-1]]
+                if not any(word):
+                    assert row == [g] * (length + 1)
+                for delta in sheets:
+                    assert rows[(g + delta) % 3] == [(h + delta) % 3 for h in row]
+                    # Deck translation tensors every vertex with the
+                    # inverse character of delta, even inside a bar word.
+                    for eta in sheets:
+                        assert all((-eta*t + eta*h + eta*delta) % 3 == 0
+                                   for h, t in zip(row, rows[(g + delta) % 3]))
 
     # Additive exponents on a, b, z, v (the exponent on c is zero).
     group = [h for h in product(range(3), repeat=4) if sum(h) % 3 == 0]
