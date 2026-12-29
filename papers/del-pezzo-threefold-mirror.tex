@@ -1,7 +1,10 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.52}
+\newcommand{\PaperVersion}{0.53}
+\theoremstyle{plain}
+\newtheorem*{cutcompat}{切断と停止解除の補題}
+\newtheorem*{onehandle}{一臨界点の余芯の補題}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -157,7 +160,10 @@ $d\le3$ & 重み付きの頁、回転と例外列の順序 & 第\ref{sec:tubular
 Ganatra--Pardon--Shende \cite{GPS} の降下と Sylvan \cite{Sy} の球面性により
 一つの円板に対する関手が残る（第\ref{sec:pencil}節）。
 二分割を繰り返すときは外部の頁を無限遠の停止として保ち、
-切断壁を持つ模型に戻す比較を式\eqref{eq:gpscompare}で同時に行う。
+切断壁を持つ模型に戻す比較を式\eqref{eq:gpscompare}で行う。
+この比較には、残す停止の個数に応じて壁の押し幅を変える。
+第\ref{subsec:markedcut}小節では、外部停止の全ての部分集合で
+切断と商を同時に扱えることを示す。
 三次型の別稿 \cite{TriStop} の三つの商の方法と、二つの停止を交換する
 Sylvan の方法を合わせ、本稿で用いる球面性の証明も記した。
 挿入の像が円板の圏を生成するとの仮定を置かず、
@@ -167,7 +173,9 @@ Sylvan の方法を合わせ、本稿で用いる球面性の証明も記した�
 低次数に現れる有限回転では、安定化の増強付き同値を
 最小模型での平均により同変に選ぶ（命題\ref{prop:eqstab}）。
 この方法は \cite[注意8.14]{GPS} にある選択独立性を必要としない。
-一臨界点の円板では、thimble と挿入の交叉を停止の手前で計算する。
+一臨界点の円板では、Giroux--Pardon \cite[第6.2節]{GiPa} の動径方向の
+構成を用い、平行移送した円板を停止付きのハンドルの余芯として実現する
+（第\ref{subsec:weyl}小節）。この円板と挿入の交叉を停止の手前で計算する。
 消滅円の場合も円板からのスピンを用いれば、別の球面との交点を使わずに
 挿入の右随伴を同定できる（補題\ref{lem:onecup}）。
 第\ref{sec:cartier}、\ref{sec:linear}節では、この関手を抽象化し、
