@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.2}
+\newcommand{\PaperVersion}{0.3}
 \newcommand{\sixp}{6_{\mathrm p}}
 \newcommand{\sixf}{6_{\mathrm f}}
 \newcommand{\Def}{\operatorname{Def}}
@@ -34,6 +34,9 @@
 さらに、余芯の演算の各円板を二形式の積分の指数で重み付けする。
 二つの中心元を対数 PSS で持ち上げ、動く内部標点によって一次変分を計算すると、
 各冪零商上で形式座標の取り替えを伴う圏同値を得る。
+座標は三トーラスを境界とする円板の交数から得る指数関数である。
+その同定には、二出力円板の与える体積形式と、
+楕円曲線上の有理写像を冪零拡大に沿って延長する議論を用いる。
 これらは全ての巻数の有限巡回被覆で成り立つ。
 \end{abstract}
 \setcounter{tocdepth}{1}
@@ -163,7 +166,50 @@ Hochschild 変形類を一致させるものとして一意である。
 この定義では $\gamma_j$ の制限が非自明な任意の閉ラグランジュを
 追加のデータなしに対象としてはいない。
 級数の収束や非零の複素パラメータへの代入については主張しない。
-同値から形式変数の全係数を明示的に計算する問題も残る。
+
+\subsection{係数の公式}
+$a>0$ での基底を次のように選ぶ。旗多様体では第一の射影平面から、
+次数七の一点爆発では射影三空間から引き戻した超平面類を取る。
+三重積では因子に $0,1,2$ と添字を付け、第一と第二、すなわち
+$i=1,2$ からの引き戻しを取る。被覆では全てさらに引き戻す。
+$e_i=\exp(b_i)$、一変数なら $e=\exp(b)$ とする。
+
+二つの面の単位から作る重み付き対数 PSS 類を下で $X_S,X_T$ とする。
+$X_S^h,X_T^h,X_S X_T$ を各々全持ち上げの和に送り、
+重み付き閉開写像を施したものを $P_1,P_2,P_3$ とする。
+$q,p$ は式\eqref{eq:dfg}中のパラメータとし、一変数のとき $p$ は使わない。
+
+\begin{theorem}\label{th:dfexp}
+定理\ref{th:dfbulk}のもとで、$\Phi$ と可逆な係数 $C$ は次の表で与えられる。
+\begin{equation}\label{eq:dfmap}
+\begin{array}{c|ccc}
+ d&\Phi(q)&\Phi(p)&C\\ \hline
+ \sixf& E_0/E_1&-&E_1\\
+ \sixp& E_1/E_2&E_0/E_2&E_2\\
+ 7&e&-&1
+\end{array}
+\end{equation}
+ここで $(E_0,E_1)$ は $(1,e)$ の、
+$(E_0,E_1,E_2)$ は $(1,e_1,e_2)$ のある順列である。
+順列は特殊ファイバーで固定した比較に依存し得る。
+$x,y$ の順序と互いに逆の定数倍を選ぶと、
+式\eqref{eq:dfBfield}の同値を
+\begin{equation}\label{eq:dfmarks}
+               P_1\longmapsto x,\qquad
+               P_2\longmapsto(-C)^h y,\qquad
+               P_3\longmapsto-Ct
+\end{equation}
+を満たすように取れる。最後の等式は同値をこのように選ぶ前にも成り立つ。
+\end{theorem}
+
+次数六に残るのは、零ファイバー以外にある唯一の可約ファイバーの
+二つまたは三つの節点の番号である。全ての順列を
+任意の所与の同値の延長で実現できるという意味ではない。
+本稿の証明では、曲面の双有理座標から \eqref{eq:dfmap} を推測するだけでは足りない。
+滑らかな曲線のアフィン開集合は微小変形が自明なので、
+形式係数を入れた有理関数体の比較だけからは $j$ 不変量を復元できない。
+第\ref{sec:dfvolume}節で圏から微分形式を取り出し、
+第\ref{sec:dfextension}節でこの問題を解く。
 
 \subsection{既存の方法と主張の範囲}
 Sheridan \cite[定理2.1、2.5、第3、5節]{VersDF} は
@@ -200,7 +246,19 @@ Rabah \cite[定理1.2]{Rabah} はコンパクト化に伴う Maurer--Cartan 元�
 変形のうち、閉ラグランジュの充満部分圏を相対深谷圏と比較する。
 本稿では開多様体の内部での二形式による重みを扱う。
 高次の内部標点の比較は行わず、一次の比較と、全次数での中心元の
-持ち上げを別々に使う。これらの結論の優先権は未確認である。
+持ち上げを別々に使う。
+\cite[第34、37節]{DPXcyc} では定数係数でトーラスの局所系を用い、
+中心の座標と円板の Laurent 多項式を比較した。
+本稿では円板を相対類別に重み付けし、
+Ganatra \cite[定理1.3、第12節]{ganwrap} の二出力の演算で、
+局所系の三つの変形の外積を点の層の自己拡大と比較する。
+これで一般の楕円曲線上の微分が冪零方向にも制御される。
+定理\ref{th:dfexp}は定理\ref{th:dfbulk}での形式座標の可逆性を
+動く標点の比較とは独立に示す方法にもなる。
+さらに系\ref{cor:dfCY}では開閉写像で単位に対応する三形式の倍率が
+形式変数によらないことを示す。ここでは
+Ganatra \cite[定理13.1]{ganwrap} の円環による比較を同じ係数で使う。
+以上の主張の独立検証と優先権の確認は未了である。
 
 \input{sections/dfmc}
 \input{sections/dfdiagram}
@@ -224,6 +282,10 @@ $\Def_{\le1}$ に属する。命題\ref{prop:dfdiv}と定理\ref{th:dffuk}によ
 従って命題\ref{prop:dfformalM}を適用でき、
 各 Artin 商での同値とその両立性を得る。
 \end{proof}
+\input{sections/dftori}
+\input{sections/dfvolume}
+\input{sections/dfextension}
+
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

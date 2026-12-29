@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.81　研究中
+2026-12-29 / v0.82　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.44](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -89,7 +89,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 - **二つの開制限と固有台**　[定理 30.6〜30.7](papers/sections/chern.tex) は $xy=t^h$ の解消 $U$ で、$x$ を逆にすると消える $K_0(U)$ の格子を $H^3(X_{1,h};\mathbb Z)$ に同定する。両方の開制限で消える格子を固有台からの像で割ると $(\mathbb Z/h)^2$ となる。Hochschild ホモロジーの二軸は中心上の捩れの台から順序を除いて復元できる。
 - **円周作用と Chern 指標**　[定理 30.9〜30.11](papers/sections/chern.tex) では、$K_0(U)$ の複素化が負巡回ホモロジーから来る零次の Hochschild 類の重み零部分と一致する。外微分で閉じていても持ち上げに二段目の障害がある。一枚を戻した後は、その圏の $K_0$ の複素化が持ち上がる全ての零次の類を与える。$b$ を零ファイバーの重複度の和、$n$ を相異なる成分数、$\delta$ を双対グラフの第一 Betti 数とすると、この次元は $2bh-n-1+\delta$ で、全体での余次元は $h-\delta$ である。
-- **圏の形式変形**　[別稿 v0.2](papers/deformations.tex) は曲率を許した Hochschild コチェインによる変形のうち、零次と一次の全ての類が各段で持ち上がるものを調べる。特殊ファイバーを固定してゲージで割ると、[三つの鉛筆](papers/sections/dfpencils.tex) と残る六型の定数族が普遍となる証明案を得た。巻数の被覆を含め、主稿の同値で接空間は通常の $H^2$ からの定数軌道の像となる。定理 1.3 では、[二形式で円板を重み付けした余芯の圏](papers/sections/dftwist.tex) に対し、[動く内部標点](papers/sections/dfincidence.tex) と [両側加群の持ち上げ](papers/sections/dfmorita.tex) により、形式座標の取り替えの下で各冪零商上の完全包を鏡の完全複体に同定する証明案を記した。非零の複素パラメータへの特殊化は主張しない。
+- **圏の形式変形**　[別稿 v0.3](papers/deformations.tex) は曲率を許した Hochschild コチェインによる変形のうち、零次と一次の全ての類が各段で持ち上がるものを調べる。特殊ファイバーを固定してゲージで割ると、[三つの鉛筆](papers/sections/dfpencils.tex) と残る六型の定数族が普遍となる証明案を得た。巻数の被覆を含め、主稿の同値で接空間は通常の $H^2$ からの定数軌道の像となる。定理 1.3 では、[二形式で円板を重み付けした余芯の圏](papers/sections/dftwist.tex) に対し、[動く内部標点](papers/sections/dfincidence.tex) と [両側加群の持ち上げ](papers/sections/dfmorita.tex) により、形式座標の取り替えの下で各冪零商上の完全包を鏡の完全複体に同定する証明案を記した。定理 1.4 は [トーラスの円板](papers/sections/dftori.tex) と [二出力の演算](papers/sections/dfvolume.tex) から、[形式座標の指数関数表示](papers/sections/dfextension.tex) を次数 6 の節点の置換まで与え、単位に対応する三形式の倍率が形式変数によらないことも示す。非零の複素パラメータへの特殊化は主張しない。
 - **円周作用の全次数**　[別稿 v0.2](papers/cyclic.tex) は [形式近傍の二段目の微分](papers/sections/cycformal.tex) から、両方のミラーでの負巡回ホモロジーを全次数で計算する証明案である。主稿の HMS を用いると、[定理 1.1](papers/sections/cycdilation.tex) で二枚の補集合と巻数の被覆には cyclic quasi-dilation がなく、一枚を戻した $X_{1,h}$ では Zhou の次数が $h=1,\ d\ge5$ のとき 1、他は 2 となる。後者には通常の quasi-dilation もない。定数軌道の高次の項を許す semi-dilation は次数 7 の $h>1$ で未決定。
 - **一枚を戻す商関手**　[定理 7.1〜命題 7.5](papers/sections/cycresidue.tex) は、留数から全次数の Hochschild・負巡回ホモロジーの写像の階数を与える。三次の $p(t)\Omega$ の像は通常では $t^h$、負巡回では $t^{2h-\delta}$、さらに $u$ を掛けると $t^{h-\delta}$ を法とする。中心の像は $\mathbb C[t]/(t^h)$ で、二次と三次の Hochschild **コホモロジー** は全射である。商関手と Viterbo 移送を同一視していない。
 - **低次数から一般の指数列へ**　[Brieskorn–Pham 稿 v0.1](papers/brieskorn.tex) は一枚を戻した次数 1〜3 の [三次の計算](papers/sections/bpcompare.tex) を行列因子分解側から再現する。さらに $\sum_i1/a_i>1$ のとき、整数次数付き HMS (H) のもとで $D=\mathrm{SD}=\max_{j\ge0}(j-\sum_i\lfloor j/a_i\rfloor)$ となる証明案を与える。最短周期とその指数を固定しても全周期での最小指数は変わり得る。指数 2 を含む一般の (H) については [適用範囲](01_research_notes.md#brieskornpham-型と最小指数) に留意する。

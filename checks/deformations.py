@@ -1,4 +1,5 @@
 """Derivatives of the three marked pencils. Run from the repository root."""
+from itertools import permutations, product as cartesian
 from math import gcd
 
 import sympy as sp
@@ -60,12 +61,16 @@ assert P.row_join(sp.ones(3, 1)).det() == 4
 velocities(flag, triple, [q], 0)
 velocities(product, pair, [q, p], 0)
 
+def invariants(expr):
+    A, B, C = sp.Poly(expr + t * s * r, r).all_coeffs()
+    a, b, c, d, e = sp.Poly(B**2 - 4 * A * C, s).all_coeffs()
+    I = sp.expand(12 * a * e - 3 * b * d + c**2)
+    J = sp.expand(72 * a * c * e + 9 * b * c * d - 27 * a * d**2 - 27 * b**2 * e - 2 * c**3)
+    return I, J, sp.expand(4 * I**3 - J**2)
+
+
 # Binary quartic of the degree-seven family.
-A, B, C = sp.Poly(seven + t * s * r, r).all_coeffs()
-a, b, c, d, e = sp.Poly(B**2 - 4 * A * C, s).all_coeffs()
-I = sp.expand(12 * a * e - 3 * b * d + c**2)
-J = sp.expand(72 * a * c * e + 9 * b * c * d - 27 * a * d**2 - 27 * b**2 * e - 2 * c**3)
-delta = sp.expand(4 * I**3 - J**2)
+I, J, delta = invariants(seven)
 assert sp.expand(delta.subs(q, 1) + 27 * 256 * t**2 * (t**3 + 2 * t**2 - 17 * t + 25)) == 0
 
 
@@ -108,3 +113,35 @@ assert sp.trigsimp(-strip[0] / strip[1] - sp.cot(sp.pi * v)) == 0
 assert sp.trigsimp(strip.jacobian([u, v]).det() - sp.pi**2 * sp.exp(-2 * sp.pi * u)) == 0
 assert sp.trigsimp(sp.cot(sp.pi * v).diff(v) + sp.pi / sp.sin(sp.pi * v)**2) == 0
 print("Two interior points: Cayley normalization, corner degree, polygon and strip signs checked.")
+
+# The two moving degree-six discriminants and their labelled branches.
+IF, _, DF = invariants(flag)
+IP, _, DP = invariants(product)
+assert sp.expand(IF.subs(origin) - (t + 2) * (t**3 + 6*t**2 - 12*t + 8)) == 0
+assert sp.expand(IP.subs(origin) - (t + 3) * (t**3 + 9*t**2 + 3*t + 3)) == 0
+assert IF.subs({**origin, t: 1}) != 0 and IP.subs({**origin, t: -1}) != 0
+U, V = sp.symbols("U V")
+Fmoving = (t + 1 + q)**3 - 27*q*t
+assert sp.expand(DF - 6912*q**3*t**3 * Fmoving) == 0
+root_factors = sp.prod(t + (1 + U * w)**3 for w in [1, z, -1-z])
+assert sp.rem(sp.expand(root_factors - Fmoving.subs(q, U**3)), 1 + z + z**2, z) == 0
+root_factors = sp.prod(t + (1 + i*U + j*V)**2 for i, j in cartesian([1, -1], repeat=2))
+assert sp.expand(DP.subs({p: U**2, q: V**2}) - 6912*U**4*V**4*t**2*root_factors) == 0
+
+# Record the divisor-intersection weights before any choice of node labels.
+e1, e2 = sp.symbols("e1 e2")
+torus_flag = (1 + s)*(1 + r)*(1 + e1/(s*r))
+torus_product = (1 + e1*s + e2*s*r)*(1 + r + s*r)/(s*r)
+torus_seven = (1 + s + r)*(e1 + 1/(s*r))
+assert sp.cancel(torus_seven - seven.subs(q, e1)/(s*r)) == 0
+for (E0, E1), u, v in [((1, e1), s, r), ((e1, 1), 1/s, 1/r)]:
+    reduced = flag.subs({q: E0/E1, s: u, r: v}, simultaneous=True)
+    assert sp.cancel(torus_flag - E1*reduced/(u*v)) == 0
+for data in permutations([(sp.Integer(1), sp.Integer(1)), (e1, s), (e2, s*r)]):
+    (E0, z0), (E1, z1), (E2, z2) = data
+    u, v = E1*z1/(E0*z0), E2*z2/(E1*z1)
+    reduced = product.subs({q: E1/E2, p: E0/E2, s: u, r: v}, simultaneous=True)
+    assert sp.cancel(torus_product - E2*reduced/(u*v)) == 0
+    M = sp.Matrix([[sp.cancel(x * f.diff(x) / f) for x in (s, r)] for f in (u, v)])
+    assert M.det() in (-1, 1)
+print("Formal parameters: both factored discriminants and 2 + 6 + 1 labelled torus charts checked.")
