@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.8}
+\newcommand{\PaperVersion}{0.9}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -45,6 +45,11 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 逆に、閉完全整数次数付きラグランジュのある有限被覆が三トーラスへ
 非零次数で写るなら、もとの部分多様体が三トーラスである。
 従って全ての閉完全整数次数付きラグランジュの単体体積は零である。
+三トーラスの基本類は二枚の交わりの楕円曲線上の原始な一次類と対応し、
+二つの基本類から幾何的交点数の下界が得られる。
+全ての三トーラスによる三角生成の障害も整数上で計算する。
+局所系を付けて中心の原点の外に台を持てる連結な閉完全整数次数付きの
+ものは、三トーラスと二球面と円周の積に限られる。
 原点上の三球面による三角生成については、二節点の分裂が
 かえって生成の障害となる二つの型を与える。
 \end{abstract}
@@ -167,6 +172,25 @@ thimble との交点数を用いる。逆に消滅路を一周させて二倍を
 単体体積については Sun \cite[定理1.2]{SunDom} の仮想支配を
 三トーラスを標的として使う（系\ref{cor:volume}）。
 
+さらに定理\ref{th:torusclasses}では任意の完全次数付き三トーラスの
+基本類を整数係数で決定する。両法円を取って得た
+二つの類の代数的交点は零であるが、局所系を選ぶと Floer コホモロジーで
+もとの楕円曲線上の交点数の絶対値の四倍を検出できる。
+命題\ref{prop:torusmon}では Lvovski \cite[命題4.2、6.1]{LvMon}
+を用いて、中心の各閉点上で全ての原始元を実現する。
+これを、局所系の族をミラーで特殊化して得る上界と組み合わせると、
+全ての三トーラスでの厚い生成と三角生成の差が分かる
+（定理\ref{th:torustri}）。原点上での $K_0$ の階数は
+被覆の次数とともに大きくなるが、三トーラスの類の張る部分は常に階数二である。
+
+最後に定理\ref{th:away}では中心の非固定点を利用する。
+一つの有限階数局所系がそのような台を持てば、
+任意の有限商で捩った Alexander 多項式が消えない。
+Friedl--Vidussi \cite[定理1.1]{FVV} により円周上の束構造を得る。
+さらに、ユニポテントな局所系に対する中心の作用を使い、
+ファイバーの一次ホモロジー上のモノドロミーが恒等であることを示す。
+これにより、原点の外で必要な二つの位相型を決定する。
+
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
 $A$ 型 Milnor ファイバーの有限商である有理ホモロジー球体のうち
@@ -239,6 +263,9 @@ Liouville 多様体における非球面的な閉完全ラグランジュの非�
 \input{sections/torusgen}
 \input{sections/torialone}
 \input{sections/cuptrace}
+\input{sections/torusclasses}
+\input{sections/torustri}
+\input{sections/away}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

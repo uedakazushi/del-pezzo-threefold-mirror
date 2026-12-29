@@ -3,10 +3,10 @@ from collections import Counter
 from itertools import product, permutations
 from math import factorial, prod
 
-from sympy import ZZ, eye, zeros, Matrix
+from sympy import ZZ, eye, zeros, Matrix, kronecker_product
 from sympy.matrices.normalforms import smith_normal_form
 
-from fibres import check, intersections, STAR_ARMS
+from fibres import check, intersections, STAR_ARMS, OTHERS
 from numerics import table, v5_chi
 
 
@@ -215,13 +215,50 @@ def check_weight_orbits():
     print("Signed weight orbits and products of two lifted reflections checked.")
 
 
+def torus_quotients(d, rho, multiplicities):
+    """Relations from the two specialisations in G_0 of each singular fibre."""
+    for m in (multiplicities, *((1,)*ell for ell in OTHERS[d, rho])):
+        fibre = Matrix(list(m)+[0])
+        point = eye(len(m)+1)[:, -1]
+        relations = fibre.row_join(point)
+        diag = smith_normal_form(relations, domain=ZZ)
+        assert [abs(diag[i, i]) for i in (0, 1)] == [1, 1]
+        assert relations.rows - relations.rank() == len(m) - 1
+
+
+def unipotent_twists():
+    """Tg-1 on a Jordan block and D/(T-1)^j, with both winding signs.
+
+    The defect is the rank of T-1 on the cokernel. Already j=2 detects
+    any block of size at least two.
+    """
+    def jordan(m):
+        a = eye(m)
+        for i in range(m-1):
+            a[i, i+1] = 1
+        return a
+
+    for n in range(1, 8):
+        for j in range(1, 5):
+            m = n*j
+            t = kronecker_product(eye(n), jordan(j))
+            g = kronecker_product(jordan(n), eye(j))
+            for u in (t, t.inv()):
+                rel = u*g-eye(m)
+                defect = rel.row_join(t-eye(m)).rank()-rel.rank()
+                assert m-rel.rank() == min(n, j)
+                assert defect == min(n, j)-1
+    print("Winding and unipotent twists through size 7 and length 4 passed.")
+
+
 if __name__ == "__main__":
     for h in range(1, 65):
         sheet_coordinates(h)
     print("d rho h  SH3 SH2 RFH rank")
     for row in table():
         d, rho, _, k, r, _ = row
-        n, b, *_ = check(*row)
+        n, b, _, _, multiplicities = check(*row)
+        torus_quotients(d, rho, multiplicities)
         edges, closed = node_pushforward(d, rho, n, 2*b)
         for h in range(1, 65):
             count = 2*b*h
@@ -231,6 +268,7 @@ if __name__ == "__main__":
             assert rank_qq - difference == 2*b - 2*n + closed
             b3 = count - n - 1
             assert rank_proper == b3 + (d >= 5)
+            assert rank_proper + (n+1) - 2 == count + (d >= 5) - 2 > 0
             assert b3 + 11 - d - (rho-1) == count
             if edges != closed:
                 assert rank_qq == difference + 1 == b3
@@ -248,3 +286,4 @@ if __name__ == "__main__":
     print("All nine types, 1 <= h <= 64, Pham links, seven Lefschetz counts, "
           "K0 lattices, origin presentations, cyclic cuts and degrees of nodes passed.")
     check_weight_orbits()
+    unipotent_twists()
