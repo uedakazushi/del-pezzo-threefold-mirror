@@ -317,3 +317,42 @@ for a,b,c,q,t,L,R,W in product(range(4),range(4),range(4),range(2),range(2),rang
     assert (dom+inp+twist-k) % 2 == 0
     two_nodes += 1
 print("two-node gluing, all three insertion blocks OK (parities only):", two_nodes)
+
+# Boundary matching uses ev_- - ev_+ with its target first. Compare the
+# interpolation with the complex orientation in alternating real coordinates.
+for h in range(1, 7):
+    basis = list(range(h))
+    normal = list(range(h, 2*h))
+    complex_order = [i for pair in zip(basis, normal) for i in pair]
+    assert move(normal + basis, complex_order, [1]*(2*h)) == h*(h+1)//2
+    for s in [0, Q(1, 2), 1]:
+        I = eye(h)
+        mat = (s*I).row_join(I).col_join(I.row_join(zeros(h)))
+        assert mat.det() == (-1)**h
+        assert I.row_join(-s*I)*mat == zeros(h).row_join(I)
+
+# Stabilization B, image I, cokernel C. Moving I^dual through I and C^dual
+# gives the same parity as the exact triple followed by right evaluation.
+for b, extra in product(range(6), repeat=2):
+    for c in range(b+1):
+        i = b-c
+        assert (b*c + b - i*(i+c)) % 2 == 0
+        assert ((i+extra)*(i+extra+c) + extra*c - i*(i+c) - extra) % 2 == 0
+for h, k, extra in product(range(6), repeat=3):
+    assert (h*(k+extra) + h*extra - h*k) % 2 == 0
+print("boundary matching, complex order and stabilization parities OK")
+
+# Singular base S=k[t,e]/(e^2) and closed support e=0 in Theorem 2.9.
+# Over k[t] the Koszul differential is multiplication by e. The quotient
+# alone is not S-perfect. Check both reduced and derived fibre ranks.
+eps = Matrix([[0, 0], [1, 0]])
+assert eps**2 == zeros(2) and eps.rank() == 1
+assert eps.nullspace() == eps.columnspace()
+assert eps*Matrix([0, 1]) == zeros(2, 1)
+projection = Matrix([[1, 0]])
+assert projection*eps == zeros(1, 2)
+assert 2 - eps.rank() == 1  # H^-1 and H^0 each free of rank one over k[t].
+# At a non-rational closed point, two conjugate eigenvalues give one support.
+C = Matrix([[0, -1], [1, 0]])
+assert (C*C + eye(2)).is_zero_matrix and C.charpoly().all_coeffs() == [1, 0, 1]
+print("singular support and a degree-two closed point OK")
