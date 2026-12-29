@@ -1,0 +1,187 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\sB}{\mathrm B}
+\newcommand{\sP}{\mathrm P}
+\newcommand{\sZ}{\mathrm Z}
+\newcommand{\sA}{\mathrm{Aut}}
+\newcommand{\RR}{\mathbb R}
+\title{曲面上の方程式 \texorpdfstring{$xy=g$}{xy=g} の解消における\\相対自己同値と混合組紐群}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな複素曲面上で、正則関数 $g$ の零因子の被約台を
+単純正規交叉とする。$xy=g$ の固有クレパント解消の間で、
+特異模型からの引き戻しとその上での台を保つ完全複体の圏の同値を調べる。
+各交点には重複度の和だけの本数の二色の組紐を、
+各成分には重複度だけの本数の組紐を与える。
+一色を消したときに残る組紐が成分上のものと一致することが、
+大域的な同値に由来するための必要十分条件となり、
+同値はこのデータから同型を除いて一意に決まるという証明を与える。
+横断面での球面捻りと、横断面を変えて区別した階数一加群を使う。
+
+応用として、del Pezzo 三様体の二超平面補集合とその巻数による
+巡回被覆の wrapped 深谷圏において、正則円環からの関手を固定する
+自己同値の群を考える。先行するミラー対称性の証明案の下で、
+この群の中心を、台の条件を外したまま決定する。
+重複成分がある全ての場合に、次数を補正した円板の回転が中心を生成する。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+$Y$ を滑らかな連結準射影複素曲面、$g$ を零でない正則関数とし、
+\[
+          (g)_0=\sum_{i\in I}m_i C_i,\quad
+          W=\{xy=g\}\subset Y\times\AAf^2,\quad
+          r\colon U\longrightarrow W
+\]
+を考える。$C_i$ は異なる滑らかな既約曲線で、被約台は
+空でない連結な単純正規交叉因子、$m_i\ge1$ とする。
+$\Sigma$ は交点の集合であり、同じ二曲線の交点も一つずつ数える。
+矢印は固有なクレパント解消で、相対射影性は仮定しない。
+各交点 $p\in C_i\cap C_j$ の近くで、$s,t$ を両成分の方程式とし、
+単元を $y$ に吸収すると、局所式は
+\[
+                          xy=s^{m_i}t^{m_j}
+\]
+となる。解消は各 $p$ に一つずつ、$i$ が $m_i$ 個、
+$j$ が $m_j$ 個の語 $w_p$ を定める。逆に任意の語の族から解消を得る。
+これは \cite[定理18.6]{DPXflop} の分類である。
+以下の圏論的な結果には第\ref{sec:tiltstrip}節の局所表示だけが必要で、
+この表示で作った解消を対象とすれば分類の定理を使わない。
+
+\subsection{台を保つ同値}
+圏は $\kk$ 線形、整数次数付き、増強付き、直和因子完備とする。
+$\Perf$ は完全複体の圏、$\Perf_D$ はコホモロジー層が閉集合 $D$ に台を持つ
+充満部分圏を表す。引き戻しとテンソル積は導来する。
+二つの解消 $r,r'$ に対し、$\cA(r,r')$ を次を満たす完全同値
+$F\colon\Perf(U)\to\Perf(U')$ の同型類の集合とする。
+\begin{equation}\label{eq:norm}
+                         F r^*\simeq (r')^* \quad\text{on }\Perf(W).
+\end{equation}
+同型は存在だけを求める。さらに全ての閉集合 $D\subset W$ に対し
+\begin{equation}\label{eq:support}
+                 F\big(\Perf_{r^{-1}D}(U)\big)
+                       =\Perf_{(r')^{-1}D}(U')
+\end{equation}
+を満たす部分集合を $\cG(r,r')$ とする。自己同値の場合には
+$\cA_r,\cG_r$ と略す。例えば $\Perf(W)$ 線形で構造層を保つ同値は
+両条件を満たす。実際、閉集合を切る完全複体をテンソルして
+台を検査できる。以下では線形性の構造をあらかじめ与えない。
+
+$\sB_a$ を $a$ 本の組紐群とし、$\sB_1=1$ とする。
+$\sB(w,w')$ は下端の色の語 $w$ を上端で $w'$ に移す組紐の集合で、
+$w=w'$ のときは混合組紐群 $\sB(w)$ である。積の右から先に作用させる。
+色 $i$ だけを残し、両端を順に詰める操作を $\partial_i$ と書く。
+次の集合に成分ごとの合成を入れる。
+\begin{equation}\label{eq:bnet}
+\begin{split}
+ \cB(r,r')=\big\{&((b_i)_{i\in I},(b_p)_{p\in\Sigma}) \in
+              \prod_i \sB_{m_i} \times\prod_p \sB(w_p,w'_p) \ \big|\\[-2pt]
+            & \partial_i b_p=b_i\quad (p\in C_i\cap\Sigma)\big\}.
+\end{split}
+\end{equation}
+
+\begin{theorem}\label{th:gluebraid}
+$\cG(r,r')$ は合成と両立して $\cB(r,r')$ に同定される。
+局所的な正の交差には、色が異なれば一本の Atiyah フロップでの
+共通の爆発への引き戻しと反対側への押し出し、色が同じなら
+射影直線束での逆球面捻りを対応させる。
+この規約で固定した語の混合組紐群が各交点での同値を尽くす。
+\end{theorem}
+
+大域的な一列で解消を作ると、全ての出現を一度に動かす
+混合組紐群も作用する。これは式\eqref{eq:bnet}の群に写るが、一般に
+写像は単射でも全射でもない。像では同じ二色の異なる交点に同じ組紐を
+置くという条件だけが加わる（命題\ref{prop:oneword}）。
+例えば $C_1,C_2$ が二点で交わり両方の重複度が一なら、
+$\cG_r=\ZZ^2$ に対してこの像は対角の $\ZZ$ となる。
+
+\subsection{台の条件を外したとき}
+重複成分が $(-2)$ 曲線のとき、線織面全体に台を持つ球面対象での捻りは
+式\eqref{eq:norm}を保ちながら、点の上だけに台を持つという条件を壊し得る。
+一方、そのような捻りとも可換な同値には台の条件が戻る。
+$\sZ$ を群の中心とする。
+
+\begin{theorem}\label{th:centersupport}
+重複度二以上の全ての $C_i$ が自己交点 $-2$ の射影直線であるとする。
+このとき $\sZ(\cA_r)=\sZ(\cG_r)$ であり、これは
+$W$ の特異集合の各連結成分上の全捻りを基底とする自由アーベル群である。
+\end{theorem}
+
+この結果と \cite[第19節]{DPLturn} の円板の回転の同定を使う。
+滑らかな射影三様体 $Z$ と豊富な Cartier 因子 $H$ で
+$-K_Z\sim2H$ とし、滑らかで横断的な $S,T\in|H|$ を除く。
+切断の比の $h$ 乗根を取る被覆を $X^{(h)}$ とする。
+$\cA_\gamma$ はその wrapped 深谷圏を完全化した圏で、
+超平面束の正則円環からの関手 $I_\gamma$ を固定する自己同値の群である。
+正確な構造と使うミラー対応は第\ref{sec:bmirror}節で述べる。
+
+\begin{theorem}\label{th:centerapp}
+\cite[定理24.2、25.1]{DPX}、\cite[第19節]{DPLturn} の対応の下で、
+$d=H^3\le4$ または $h\ge2$ なら
+\[
+               \sZ(\cA_\gamma)=\langle H_\gamma\rangle\simeq\ZZ .
+\]
+$H_\gamma$ は次数を補正した円板の回転である。
+この範囲では台を保つ部分群は真部分群で、その中心も同じである。
+$h=1,\ d\ge5$ なら $\cA_\gamma$ 自身が自由アーベル群で、
+基底は節点ごとのフロップの往復、回転はその積となる。
+\end{theorem}
+
+\subsection{既知の作用と今回の問題}
+$A$ 型の曲面の球面捻りとその忠実性は
+Seidel--Thomas \cite[定理2.17、2.18]{STell}、
+Brav--Thomas \cite[命題3.1、定理3.1]{BraTh} による。
+曲線の上で動く配置では Szendrői \cite{SzBr} が組紐群の作用を構成した。
+Donovan--Segal \cite[定理5.2、5.3、命題5.17]{DSbr} は
+曲面特異点の変形に対し、部分分割に伴う混合組紐亜群の忠実な作用と、
+分割を粗くする制限との両立を証明した。二色の局所模型も含まれる。
+本稿では正の同色交差に\emph{逆}捻りを使うので、
+同論文第5.1節の捻りに対して符号を揃え直す。
+因子の旗による加群と導来同値には
+Iyama--Wemyss \cite[第5節]{IWcA} がある。
+
+Hirano--Wemyss \cite[定理7.1]{HiranoW}、Hara--Wemyss
+\cite[系5.9]{HaraW} は三次元のフロップ収縮に対して、
+押し出しと可換な Fourier--Mukai 同値がその核に誘導する群を
+純組紐群で記述した。重複成分上で因子を縮める写像は
+このフロップ収縮の仮定から外れる。
+横断面の核の有界な心については \cite[系5.1]{HaraW} が適用できる。
+ここでは必要な有限長の場合を Garside 長の評価から直接示す。
+
+主な問題は、変形の族から構成されたことを仮定せず、与えられた同値を
+交差の積として回収できるかどうかである。
+完備局所環上で傾斜束を一つ取り、その像の横断面への制限から
+組紐を求める。交差の積でこれを消した後、別の切片で
+各因子の出現数を復元して終点の語まで決める。
+さらに台の条件による局所化と構造層での正規化を使い、
+相対的に非射影的な解消も含めて貼る。
+最後に大域の球面対象による台の検査から中心を求める。
+局所作用の存在と忠実性は上記の既知の結果であり、局所の全射性、
+貼り合わせと中心の決定についても新規性の調査は完了していない。
+本稿は研究原稿であり、特に深谷圏への応用は上記の二つの原稿の
+証明案に依存する。
+
+\input{sections/tiltstrip}
+\input{sections/slicebraid}
+\input{sections/liftbraid}
+\input{sections/globalbraid}
+\input{sections/centerbraid}
+\input{sections/mirrorbraid}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
