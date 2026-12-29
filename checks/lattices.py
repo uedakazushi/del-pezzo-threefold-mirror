@@ -110,6 +110,36 @@ def plane_factors(C):
     return [0]*(C.rows-len(factors))+factors
 
 
+def check_turn(Q, order, A, inv):
+    """Full left braid, the inverse disk twist, and supported push-pull."""
+    n = len(order)
+    e, p = (eye(2*n)[:, ::2], eye(2*n)[:, 1::2]-eye(2*n)[:, ::2])
+    # First row per pair in this basis is O(-1), second row a point.
+    pair = Matrix.hstack(e, p)
+    q = Q.extract(order, order)
+    assert q*ones(n, 1) == zeros(n, 1)
+    # Move last block to first, repeating n times. Track its old labels.
+    word = list(range(n))
+    by_braid = eye(2*n)
+    for _ in range(n):
+        for j in reversed(range(n-1)):
+            a, b = word[j:j+2]
+            coeff = q[a, b]
+            if coeff:
+                for k in [2*b, 2*b+1]:
+                    by_braid[2*a+1, k] += coeff
+                    by_braid[2*a, k] -= coeff
+                    by_braid[2*b+1, k] -= coeff
+                    by_braid[2*b, k] += coeff
+            word[j:j+2] = [b, a]
+    assert word == list(range(n))
+    assert by_braid*pair == Matrix.hstack(e+p*q, p)
+    assert by_braid == eye(2*n)+inv.T*(A+A.T)
+    assert by_braid == -inv*A.T
+    assert (by_braid-eye(2*n))**2 == zeros(2*n)
+    assert by_braid.T*A*by_braid == A
+
+
 def check_disk(d, rho, h, N):
     """The ordered resolution pairs give a basis of the same disk lattice.
 
@@ -131,6 +161,7 @@ def check_disk(d, rho, h, N):
     block = zeros(n+1)
     block[:n, n], block[n, :n] = h*delta, -h*delta.T
     inv = A.inv()
+    check_turn(Q, order*h, A, inv)
     assert V*inv.T*V.T == block
     # In section 11 use (rank, fibre degree) and normal circle first.
     # chi(P,C_j(-1)) = -degree_j(P), chi(P,pt) = rank(P).

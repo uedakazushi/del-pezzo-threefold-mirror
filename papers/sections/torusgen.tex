@@ -2,19 +2,7 @@
 \section{一つの三トーラスからの原点上の生成}\label{sec:torusgen}
 
 この節では $h=1$ とし、$d\ge5$ の五型を扱う。
-$F=F_d$ は $n$ 成分の輪で、$N=2n$ である。
-切れ目 $\gamma$ に対する
-\[
-  \ell\colon\cQ\longrightarrow\cS
-  \quad\text{を}\quad
-        \prod_{p\in\Sigma}\Perf(\Lambda)
-       \longrightarrow\prod_{p\in\Sigma}\Perf(\Lambda^\pm),
-  \qquad \Lambda=\kk[\beta],\quad
-     \Lambda^\pm=\kk[\beta,\beta^{-1}],\quad |\beta|=-2
-\]
-と書く \cite[定理7.1、25.1]{DPX}。
-$\mathcal K_\gamma$ で第 $p$ 成分の $\kk_p=\Lambda/(\beta)$ に移る
-対象を $K_{\gamma,p}$ とする。これは三次元球面対象である。
+前節の記号を引き続き用い、$N=2n$ とする。
 
 \begin{theorem}\label{th:turngen}
 $h=1$、$d\ge5$ とする。$1+N$ 個以下の切れ目を選び、
@@ -41,40 +29,18 @@ $C\in\mathcal C$ に対して $N_p=(q_\gamma C)_p$ と置くと、
 \]
 \end{lemma}
 \begin{proof}
-\proofstep{二つの成分を比較する}
-$T=Rr_*C$、$N=q_\gamma C$ と書く。
-補題\ref{lem:turnpush}と式\eqref{eq:gradedturn}により
-$C,H_\gamma C$ はそれぞれ
+定理\ref{th:turngroup}の互いに直交する対象の逆捻りを合成する。
+一つの節点について式\eqref{eq:inversep}の射を取ると、
+他の節点への射複体は変わらない。
+したがって関手として
 \[
-     (T,N,\ \ell N\simeq q_W T),\qquad
-     (T,N[2],\ \ell N[2]\simeq q_W T)
+    H_\gamma C\longrightarrow C\longrightarrow
+       \bigoplus_{p\in\Sigma}K_{\gamma,p}
+                  \otimes(N_p\otimes^{\mathbf L}_\Lambda\kk)
 \]
-で表される。二つの貼り合わせ同型の比は
-$[2]\ell q_\gamma\simeq\ell q_\gamma$ という関手の同型である。
-$\ell q_\gamma$ は局所化なので、これは $\cS$ の上の
-$[2]\simeq\id$ の引き戻しである。実際、局所化による前合成は
-関手の圏で充満忠実であり、直和因子を加えても同じである。
-
-各成分の $\Lambda^\pm$ の上でこの同型は
-$a_p\beta$、$a_p\in\kk^*$ による乗法である。
-各対象がこの自由加群のシフトの有限直和だから、偶シフトとの整合性と
-自然性により、ホモトピー圏での各対象上の値も同じ乗法である。
-従って
-\[
-      \id_T,\qquad
-      \bigoplus_p(a_p\beta)\colon N[2]\longrightarrow N
-\]
-は $\cS$ で貼り合わせ同型と可換となる。
-引き戻し圏の射にはこの可換性を与えるホモトピーを一つ取ればよく、
-$H_\gamma C\to C$ という射を得る。
-全ての $C$ に対するホモトピーの同時選択を必要としない。
-
-\proofstep{錐}
-この射の錐は $\mathcal K_\gamma$ に属し、
-$q_\gamma$ による像は成分ごとに
-$N_p\otimes^{\mathbf L}_\Lambda\kk$ である。
-これは $\kk$ の有限複体を $\Lambda$ 加群としたものである。
-$N_p\ne0$ ならこの複体は非零である。
+という完全三角がある。実際、$C$ から各節点への余評価の和を取り、
+そのファイバーを一節点ずつ取ればよい。
+$N_p\ne0$ なら $N_p\otimes_\Lambda^{\mathbf L}\kk$ は非零である。
 実際、$\beta\colon N_p[2]\to N_p$ が同型なら、
 完全 $\Lambda$ 加群のコホモロジーが上に有界なことから $N_p=0$ となる。
 従って錐の直和因子として $K_{\gamma,p}$ のシフトが得られる。

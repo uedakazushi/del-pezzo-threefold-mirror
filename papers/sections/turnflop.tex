@@ -1,0 +1,275 @@
+% !TeX root = ../lagrangians.tex
+\subsection{貼り合わせの一意性と回転の関手}\label{sub:turnflop}
+
+次の群は増強付きの自己同値の\emph{同型類}の群である。
+\[
+   \mathcal A_\gamma
+     =\{H\in\operatorname{Aut}(\mathcal C)\mid HI_\gamma\simeq I_\gamma\}.
+\]
+同型の選択はデータに入れない。
+$\cQ$ の自己同値は固有対象を保ち、従って $\ell$ による商
+$\cS$ に作用する。$V=Y_d\times\AAf^2$ とし、超曲面の包含を
+$i\colon W\hookrightarrow V$、$g=i\circ r\colon U\to V$ とする。
+
+\begin{theorem}\label{th:turnflop}
+全九型、全 $h\ge1$ で、商に降ろす写像は群の同型
+\begin{equation}\label{eq:stabilizer}
+      \mathcal A_\gamma \xrightarrow{\ \sim\ }
+           \ker\big(\operatorname{Aut}(\cQ)\to\operatorname{Aut}(\cS)\big)
+\end{equation}
+を与える。回転 $H_\gamma$ は右辺の $[2]$ に対応し、
+$\mathcal A_\gamma$ の中心の無限位数の元である。
+さらに $Lg^*\colon\Perf(V)\to\Perf(U)$ は球面関手で、捻りは
+\begin{equation}\label{eq:turncone}
+   T_{Lg^*}=\Cone\big(Lg^*Rg_*\xrightarrow{\ \epsilon\ }\id\big)
+          \simeq H_\gamma^{-1}[2].
+\end{equation}
+従って次は増強付き関手の完全三角である。
+\begin{equation}\label{eq:turnunit}
+         \id[1]\longrightarrow Lg^*Rg_*
+            \longrightarrow H_\gamma\longrightarrow\id[2].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\proofstep{自然変換の持ち上げ}
+まず $\ell$ による写像は
+\begin{equation}\label{eq:turnhh}
+               \HH^j(\cQ)\xrightarrow{\ \sim\ }\HH^j(\cS)
+                    \qquad(j\le1)
+\end{equation}
+となる。ここでの余鎖の写像は、恒等関手の自然変換を
+$\ell$ の自然変換に送るものである。局所化による前合成は
+関手の圏で充満忠実なので、後者は $\cS$ の恒等関手の自然変換に等しい。
+両側加群では $\ell^*\cS$ に値を取る $\cQ$ の Hochschild 余鎖になる。
+\cite[式(22.4)、補題22.3]{DPX} により、対角の三角
+\[
+           \cQ^\vee[-3]\longrightarrow \cQ\longrightarrow\ell^*\cS
+\]
+があり、$\HH_i(\cQ)=0$ が $i<0$ で成り立つ。
+線形双対と導来テンソル積の随伴により
+\[
+       \HH^j(\cQ,\cQ^\vee[-3])=\HH_{j-3}(\cQ)^\vee
+\]
+だから、長完全列から式\eqref{eq:turnhh}を得る。
+特に零次の環が同型であり、単元が持ち上がる。
+零次の対象ごとの中心だけでこの議論を行うことはできない。
+
+\proofstep{自己同値の比較}
+$H\in\mathcal A_\gamma$ は補題\ref{lem:turnpush}によって
+$r^*\Perf(W)$ を保つから $\cQ$ の自己同値 $A$ を誘導する。
+同じ補題により $Rr_*H\simeq Rr_*$ であり、
+$\ell A q_\gamma\simeq q_W Rr_*\simeq\ell q_\gamma$ となる。
+局所化 $q_\gamma$ による前合成の充満忠実性から $\ell A\simeq\ell$ である。
+
+逆に $\ell A\simeq\ell$ とし、その同型を選ぶ。
+引き戻しの二つの成分に $\id_{\Db(W)}$ と $A$ を作用させ、
+選んだ同型で貼ると $\mathcal C$ の自己同値を得る。
+$P\in\Perf(W)$ に対する $(P,0)$ を関手として固定するから、
+これは $\mathcal A_\gamma$ に入る。
+
+ここで一般に $\mathcal C$ から引き戻しへの二つの関手で、
+両方の成分を $Rr_*$ と $A q_\gamma$ に同定したものを比較する。
+二つの貼り合わせの差は $\ell A q_\gamma$ の自己同型である。
+この合成も局所化だから、自己同型の類は $\HH^0(\cS)^\times$ に属する。
+式\eqref{eq:turnhh}により、これを $\cQ$ の恒等関手の自己同型から
+得られる。従って第二成分の同定を修正すれば、二つの貼り合わせは
+関手の圏でホモトピックになる。これが引き戻しへの二関手の同型を与える。
+特に上の持ち上げは同型を除いて一意であり、式\eqref{eq:stabilizer}が従う。
+
+命題\ref{prop:gradedturn}から $H_\gamma$ の像は $[2]$ である。
+$\cQ$ は零ではなく、各対象の自己射は上に有界である
+\cite[補題20.2、21.2]{DPX}。
+非零性は例えば $\cS$ が非零であることからも従う。
+従ってこのシフトは無限位数であり、全ての完全関手と可換である。
+
+\proofstep{超曲面の自己交叉}
+$T=T_{Lg^*}$ とおく。$Rg_*$ の値は $g$ の固有性と $V$ の滑らかさにより
+完全である。$i$ は主 Cartier 因子であり、自己交叉の三角
+\[
+        \id[1]\longrightarrow Li^*i_*
+            \xrightarrow{\ \epsilon_i\ }\id\longrightarrow\id[2]
+          \quad\text{on }\Db(W)
+\]
+がある \cite[定理3.1、式(25)]{BBturn}。
+この三角は二つの対角層を用いた核の切断から得るもので、分裂は仮定しない。
+$Rr_*r^*\simeq\id$ により $Rr_*$ は $T$ の余単位を
+$\epsilon_i Rr_*$ に移す。実際、$Li^*i_*Rr_*$ の値は完全だから、
+$r$ の随伴の三角恒等式を使える。
+また $Lg^*$ の像は $q_\gamma$ で消える。よって
+\[
+                      Rr_*T\simeq (Rr_*)[2],\qquad q_\gamma T\simeq q_\gamma .
+\]
+$T[-2]$ と $H_\gamma^{-1}$ は、二成分で一致する。
+上述の関手の比較は、一方が自己同値と分かる前にも使える。
+これで式\eqref{eq:turncone}が従う。
+
+一方、$Rg_*Lg^*=i_*Li^*$ であり、余捻り
+$\fib(\id\to Rg_*Lg^*)$ は $\OO_V(-W)$ とのテンソルである。
+$U,V$ の標準束は自明で、固有射の双対性から
+$g^!\simeq Lg^*[-1]$ を得る。よって $Lg^*$ は左随伴 $Rg_*[-1]$ も持つ。
+両随伴が完全複体を保ち、捻りと余捻りが同値だから、
+\cite[定理5.1]{al} で球面関手である。
+式\eqref{eq:turncone}を定めた三角に右随伴を取り、
+二だけずらして回せば式\eqref{eq:turnunit}となる。
+\end{proof}
+
+\begin{corollary}\label{cor:turnorder}
+$H_\gamma$ を与える完全シンプレクティック同型は、
+次数の持ち上げを忘れても、無限遠で円錐的な完全シンプレクティック同型の
+同位類の群で無限位数を持つ。
+\end{corollary}
+\begin{proof}
+ある冪が恒等に同位なら、同位に次数を持ち上げ、
+\cite[命題2.10]{Sy} を適用すると、その冪の関手は全体のシフトに同型である。
+空間の連結性によりシフトは一つである。
+$I_\gamma\OO_B=\OO_U$ が固定されるのでシフトは零であり、
+定理\ref{th:turnflop}が結論を与える。
+\end{proof}
+
+\subsection{二節点を別々に回せるか}\label{sub:turngeometric}
+
+この小節では $h=1$、$d\ge5$ とする。$F=F_d$ は $n$ 成分の輪である。
+$\Sigma$ をその節点集合とし、
+\[
+      \ell\colon\cQ\longrightarrow\cS
+      \quad\text{を}\quad
+      \prod_{p\in\Sigma}\Perf(\Lambda)\longrightarrow
+      \prod_{p\in\Sigma}\Perf(\Lambda^\pm),\qquad
+      \Lambda=\kk[\beta],\quad\Lambda^\pm=\kk[\beta,\beta^{-1}],\quad|\beta|=-2
+\]
+と書く \cite[定理7.1、25.1]{DPX}。
+$\mathcal K_\gamma$ で第 $p$ 成分の $\kk_p=\Lambda/(\beta)$ に移る
+対象を $K_{\gamma,p}$ とする。これは例外曲線上の $\OO(-1)$ のシフトであり、
+三次元球面対象である \cite[例25.4]{DPX}。節点と例外曲線の番号は
+この対応で合わせる。$T_p$ を $K_{\gamma,p}$ の球面捻りと書く。
+
+\begin{theorem}\label{th:turngroup}
+$\mathcal A_\gamma$ は $T_p^{-1}$ を基底とする階数 $n$ の自由アーベル群で、
+\[
+                       H_\gamma\simeq\prod_{p\in\Sigma}T_p^{-1}
+\]
+である。各生成元は対応する一本の Atiyah フロップの往復である。
+その中で次数付き完全シンプレクティック同型が誘導する自己同値の群は
+\begin{equation}\label{eq:geomturn}
+       \begin{cases}
+              \mathcal A_\gamma & (5,\sixf),\\
+              \langle H_\gamma\rangle\simeq\ZZ & (\sixp,7,8)
+       \end{cases}
+\end{equation}
+である。ここでは完全同型で部分多様体とその付加構造を移送する。
+別に係数体の自己同型や局所系とのテンソルを合成することは許さない。
+\end{theorem}
+
+\begin{proof}
+\proofstep{商上の自由生成元}
+式\eqref{eq:stabilizer}の右辺に属する $A$ について、
+各自由生成元 $\Lambda_p$ の像は直既約で、局所化すると
+$\Lambda^\pm_p$ になる。完全 $\Lambda$ 加群はシフトを除き
+$\Lambda$ と $\Lambda/(\beta^l)$、$l\ge1$ の有限直和である。
+実際、コホモロジー加群は有限生成で、次数付きの自由部分と
+冪零部分の Jordan 鎖に分解する。各生成元の閉代表と関係の零ホモトピーを選ぶと、
+この直和の二項自由分解からの擬同型を得る。
+従って $A\Lambda_p\simeq\Lambda_p[2a_p]$、$a_p\in\ZZ$ である。
+
+シフトを除いた後の自己同値は各 $p$ で $\beta$ を定数倍することしかできない。
+実際、一変数の自由 dg 代数の作用はこの一つの射の指定で決まる。
+より具体的には、像を表す両側加群を右側で自由階数一加群に同定し、
+左の $\beta$ の作用を右の $\beta$ の定数倍にホモトピーで合わせる。
+このホモトピーは両側加群の射に必要な全てのデータである。
+これは $\beta\otimes1-1\otimes\beta$ による対角の二項自由分解を
+左作用の側で用いれば分かる。局所化後に恒等と同型であるから定数は一である。
+実際、$\Lambda^\pm_p[2a_p]\simeq\Lambda^\pm_p$ を与える単元は
+$\beta$ と可換である。逆に偶シフトは局所化後に自明である。
+これで $A\mapsto(a_p)$ が $\ZZ^\Sigma$ への同型となる。
+
+\proofstep{逆捻りと往復}
+$C\in\mathcal C$ に対し $N_p=(q_\gamma C)_p$ とする。
+引き戻しの射の式から
+\[
+              \RHom(C,K_{\gamma,p})\simeq\RHom_\Lambda(N_p,\kk)
+                   \simeq (N_p\otimes_\Lambda^{\mathbf L}\kk)^\vee .
+\]
+逆捻りは
+\begin{equation}\label{eq:inversep}
+        T_p^{-1}C\longrightarrow C\longrightarrow
+              K_{\gamma,p}\otimes\RHom(C,K_{\gamma,p})^\vee
+\end{equation}
+で与えられ、$r^*$ の像を固定する。実際、$\mathcal K_\gamma$ は
+この像と両向きに直交する。第二射を $q_\gamma$ で送ると
+第 $p$ 成分で $N_p\to N_p\otimes_\Lambda^{\mathbf L}\kk$ になる。
+これは上の随伴による余評価そのものである。
+従って $T_p^{-1}$ は商上でこの一成分だけを $[2]$ ずらす。
+これで基底と積の主張を得る。
+
+標準フロップでの逆捻りの公式は
+\cite[定理A、$n=1$, $k=-1$]{FFT} である。
+増強と他の節点における選択も含めてここで確認する。
+一節点の両側を $U,U'$、共通の爆発を
+$U\xleftarrow{a}\widehat U\xrightarrow{b}U'$ とする。
+$Rb_*La^*$ と $Ra_*Lb^*$ は二つの方向の同値であり、
+共に $W$ からの引き戻しを保つ
+\cite[定理18.6、系18.9]{DPXflop}。
+従って往復は $\mathcal A_\gamma$ に属する。
+例外因子 $E=\PP^1\times\PP^1$ で $a,b$ はそれぞれ第一、第二射影である。
+$La^*\OO_{\PP^1}(-1)$ のコホモロジー層は、零次で $\OO_E(-1,0)$、
+負一次で $\OO_E(0,-1)$ である。
+実際、曲線を切る二つの式の Koszul 複体を引くと、
+その像イデアルは $\OO(-E)$ になり、負一次に残る余法方向は
+\[
+       \ker\big(\OO_E(1,0)^{\oplus2}\to\OO_E(1,1)\big)=\OO_E(1,-1)
+\]
+である。これに $\OO_E(-1,0)$ を掛ければよい。
+よって $Rb_*$ で $\OO_{\PP^1}(-1)[1]$ に移る。
+逆方向も同じで、往復はこの節点の $K_{\gamma,p}$ を $[2]$ ずらし、
+他の全ては固定する。これらのシフトが群の座標を決めるので主張を得る。
+
+\proofstep{一節点ずつの実現}
+型 $5,\sixf$ では定理\ref{th:exceptional}により
+$K_{\gamma,p}$ を三球面で実現できる。
+補題\ref{lem:geotwist}によりその捻りを一つずつ実現できる。
+他の三型でも対角部分は命題\ref{prop:gradedturn}で実現できる。
+残るのはこれら三型での必要性である。
+
+\proofstep{係数の共役}
+型 $\sixp,7$ では補題\ref{lem:fields}により、
+$\kk$ の $\QQ$ 上の自己同型で二節点を交換するものがある。
+円環からの関手と停止解除は係数変換と可換である。
+実際、切断の図式をスピン構造で向き付けた曲線の個数で定義し、
+各射の係数に体の自己同型を施せばよい。
+従って $q_\gamma$ による商の半線形作用は同補題のものとなる。
+次数付き完全シンプレクティック同型から来る関手もこの半線形作用と可換であり、
+商に降ろしても可換である。ここで $HI_\gamma\simeq I_\gamma$ を与える
+同型自体を有理数上で取る必要はない。局所化によって降ろした
+関手の同型は、前合成の充満忠実性により得られるからである。
+二因子の偶シフトは従って等しい。
+
+\proofstep{二つの局所系}
+次数八では節点は有理数上で分裂する。代わりに
+定理\ref{th:exceptional}の同一の $\RR\PP^3$ 上の
+自明局所系と符号局所系を $L_+,L_-$ とする。
+$X$ の階数一局所系 $\eta$ で、$\pi_1(X)=\ZZ\oplus\ZZ/2$ の
+捩れ部分に非自明なものを取る \cite[補題24.1]{DPX}。
+このとき $L_+\otimes\eta=L_-$ である。
+実際、命題\ref{prop:cuthandle}での円板の領域の完備化は
+$Q_0=1$ を反対点対合で割ったものであり、
+上述の $\RR\PP^3$ はその消滅球面の商である。
+この二重被覆は $X$ で $Q_0$ の平方根を取る被覆の円板への制限である。
+帯の伸縮と正則な襟の追加でこの局所系は変わらない。
+従って $\RR\PP^3$ の基本群は捩れ部分へ同型に写る。
+
+完全同型 $\phi$ の誘導する関手を $H$ とすると
+$HL_-\simeq HL_+\otimes\phi_*\eta$ であり、
+$\phi_*\eta$ も捩れ部分に非自明である。
+一方、$\mathcal A_\gamma$ の作用は
+$HL_\pm\simeq L_\pm[2a_\pm]$ である。
+従って $L_-[2a_-]\simeq L_-[2a_+]$ となる。
+この対象は非零かつ固有だから $a_-=a_+$ である。
+\end{proof}
+
+以上は円環からの関手を固定するという条件での
+\emph{圏への作用の像}の計算である。
+例えば型 $\sixp,7$ では、一節点だけの往復はこの圏の自己同値だが、
+幾何的な自己同型の作用にはならない。
+両方の往復の積には、球面を用いずに回転による実現がある。
+完全同型のコンパクト台や、作用の忠実性は主張していない。
