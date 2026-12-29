@@ -180,6 +180,48 @@ def check_quadratic_node(V, K, C, h):
     assert abs(change.det()) == 1 and action*change == change*block
 
 
+def check_axes(Q, V, A, inv, K, piv, free, tubes, h):
+    """Integral restrictions of the exceptional blocks in section 30.
+
+    b: L -> H^vee is the disk Euler pairing with the second entry in H.
+    Split both this quotient and the boundary map over the integers.
+    """
+    n = Q.rows
+    quotient = K.T*A.T
+    lift = inv.T[:, free]
+    boundary_lift = eye(V.cols)[:, piv]*V[:, piv].inv()
+    assert quotient*lift == eye(K.cols) and integral(lift)
+    assert V*boundary_lift == eye(n+1) and integral(boundary_lift)
+    insertion = inv.T*V.T
+    assert (quotient*insertion).is_zero_matrix
+    # Restrict on the other chart, taking degrees on the fibre components.
+    restriction = Q*V[:-1, :]
+    assert (restriction*insertion).is_zero_matrix
+    y_chart = restriction*lift
+    assert y_chart*quotient == restriction
+    assert (y_chart*quotient*K).is_zero_matrix
+    assert K.cols-(n-1) == V.cols-2*n
+    # The primitive kernel of the second restriction in G_0(hF):
+    # fibre multiplicities and a point.  The image of J has index h^2.
+    assert (Q*tubes[:-1, :]).is_zero_matrix
+    assert (restriction*boundary_lift*tubes).is_zero_matrix
+    j = list(tubes[:, 0]).index(1)
+    projection = eye(n+1)[[j, n], :]
+    assert projection*tubes == eye(2)
+    image = V*insertion
+    coordinates = projection*image
+    assert tubes*coordinates == image
+    factors = smith_normal_form(coordinates, domain=ZZ)
+    assert [abs(factors[i, i]) for i in range(2)] == [h, h]
+    # The chosen two classes have independent residues mod h, and their
+    # multiples lift to H=ker V after subtracting the image of J.
+    assert projection*V*boundary_lift*tubes == eye(2)
+    adjust = insertion[:, [n, j]]*diag(1, -1)
+    corrected = h*boundary_lift*tubes-adjust
+    assert K*corrected[free, :] == corrected
+    assert quotient*corrected == h*quotient*boundary_lift*tubes
+
+
 def check_disk(d, rho, h, N):
     """The ordered resolution pairs give a basis of the same disk lattice.
 
@@ -232,9 +274,9 @@ def check_disk(d, rho, h, N):
     K = eye(V.cols)[:, free]-eye(V.cols)[:, piv]*U.inv()*V[:, free]
     assert (V*K).is_zero_matrix
     assert (K.T*evaluations).is_zero_matrix
-    if h == 1:
-        # Kernel of restriction to x != 0 in weight zero, by Hodge degree.
-        assert K.cols == (n-1) + 2*(len(order)-n)
+    # The diagonal Hodge degrees for the kernel at x != 0, weight zero.
+    assert K.cols == (h*len(order)-1) + (h*len(order)-n)
+    check_axes(Q, V, A, inv, K, piv, free, tubes, h)
     C = K.T*A*K
     assert C == -C.T
     factors = plane_factors(C)

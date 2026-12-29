@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.43}
+\newcommand{\PaperVersion}{0.44}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -187,6 +187,20 @@ Kuznetsov \cite[定理3.3、4.2]{KuzHeight} は滑らかな射影多様体の
 零重みで一方の座標を逆にすると消える部分を、
 一枚を戻した三様体の三次コホモロジーと同定する。
 巻数の有限被覆でも、超平面を戻す際に分岐を許せば同じ比較が成り立つ。
+
+この比較には整数と円周作用による精密化がある。
+定理\ref{th:chernlattices}、\ref{th:chernaxes}では片方の開制限で消える
+$K_0$ の格子と、その指標を中心上の加群から求める。
+二つの制限でともに消える格子で、固有台の類のなす部分群の指数は
+被覆次数の二乗になる。さらに定理\ref{th:basicchern}、\ref{th:negU}で、
+全体の $K_0$ の複素化を負巡回ホモロジーからの像の重み零の部分に同定する。
+ここでは外微分だけで判定できず、二段目の障害が必要である。
+一枚を戻す商では負巡回ホモロジーからの像全体が指標で得られ、
+双対グラフが輪のときには一つの新しい指標が現れる
+（定理\ref{th:negQ}、系\ref{cor:negsymp}）。
+この応用は定理\ref{th:uniform}の証明に用いない。
+
+
 第\ref{sec:nodes}節では、特異点圏への関手の形を予め指定せず、
 例外列の順向きの射と二次元の双対性を使って求める。
 球面関手を通じた Picard--Lefschetz 理論には
@@ -428,6 +442,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/fieldk}
 \input{sections/torelli}
 \input{sections/hodge}
+\input{sections/chern}
 \input{sections/perverse}
 \input{sections/relative}
 \input{sections/potential}

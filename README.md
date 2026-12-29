@@ -1,8 +1,8 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.75　研究中
+2026-12-29 / v0.76　研究中
 
-[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.43](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
+[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.44](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
 滑らかな複素射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、$-K_Z\sim 2H$ とする。$S,T\in\lvert H\rvert$ を互いに横断的な滑らかな二元とする。$S\cap T$ は楕円曲線で、$X=Z\setminus(S\cup T)$ はアフィンな対数 Calabi–Yau 三様体である。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の例を、半反標準系の鉛筆から一様に扱う。
 
@@ -42,6 +42,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
 | 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
 | 一枚を戻す操作、分岐被覆、係数体 | [相対特異点圏](papers/sections/excision.tex)、[重複ファイバー稿](papers/multiple.tex) |
+| 二軸と固有台の格子、円周作用から来る類 | [主稿第 30 節の Chern 指標の計算](papers/sections/chern.tex) |
 | 直和因子、余芯、被覆の移送 | [代数的 K 理論稿](papers/k-theory.tex) |
 | ラグランジュ部分多様体の存在、基本類、位相 | [閉完全ラグランジュ稿](papers/lagrangians.tex)、[素分解稿](papers/essential.tex) |
 | 切れ目の回転と自己同値 | [組紐稿](papers/braids.tex) |
@@ -82,6 +83,9 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 - **直和因子を加える前の圏**　[停止解除と開制限](papers/sections/multw.tex) を三角圏の段階で比較した。[同値類の表](papers/sections/multri.tex) では $h=2$ の符号の例外が消え、$\mathbb Q(\sqrt{-3})$ で 9 類になる。余芯の群は $H^3$ に同型で、[固有対象との Euler 形式](papers/sections/muldual.tex) は完全包で行列式の絶対値が二節点が共役なら 2、他は 1 となる。
 
 ## 有限被覆と整数の格子
+
+- **二つの開制限と固有台**　[定理 30.6〜30.7](papers/sections/chern.tex) は $xy=t^h$ の解消 $U$ で、$x$ を逆にすると消える $K_0(U)$ の格子を $H^3(X_{1,h};\mathbb Z)$ に同定する。両方の開制限で消える格子を固有台からの像で割ると $(\mathbb Z/h)^2$ となる。Hochschild ホモロジーの二軸は中心上の捩れの台から順序を除いて復元できる。
+- **円周作用と Chern 指標**　[定理 30.9〜30.11](papers/sections/chern.tex) では、$K_0(U)$ の複素化が負巡回ホモロジーから来る零次の Hochschild 類の重み零部分と一致する。外微分で閉じていても持ち上げに二段目の障害がある。一枚を戻した後は、その圏の $K_0$ の複素化が持ち上がる全ての零次の類を与える。$b$ を零ファイバーの重複度の和、$n$ を相異なる成分数、$\delta$ を双対グラフの第一 Betti 数とすると、この次元は $2bh-n-1+\delta$ で、全体での余次元は $h-\delta$ である。
 
 - **被覆への拡張**　[単元の根と巻数](papers/sections/covers.tex) では $t=s^h$ に対して $xy=f_d^h$ の解消を取り、次数 8 の基本群の捩れから来る被覆も扱う。[中心の一般点](papers/sections/torelli.tex) の楕円曲線と二つの付値によって、連結有限被覆を含めた圏の同値類と自己同値の中心への像を記述した。
 - **直和因子を加える前の同値**　[代数的 K 理論稿 v0.5](papers/k-theory.tex) は上の対応の下で $\operatorname{Tw}\mathcal W(X;k)\simeq\operatorname{Perf}(\widetilde W_d)$ を得る証明案。標数零の任意の体で [全連結有限被覆の商スタック表示](papers/sections/kdeck.tex) を与え、[次数 8 の二系列](papers/sections/kextra.tex) も含めて $K_0$ を整数の $H^3$ と同定する。[余芯の持ち上げ](papers/sections/ksheets.tex) を使い、全有限被覆で同時に [引き戻しと移送](papers/sections/kdescent.tex) を保ち、[余芯の写像を実現する比較](papers/sections/kmark.tex) をスペクトルの上で選べる。[ミラーの計算](papers/sections/kblow.tex) と [補集合・被覆のホモトピー型](papers/sections/kcoch.tex) は HMS を仮定しない。

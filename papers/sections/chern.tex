@@ -1,0 +1,538 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\subsection{二つの開制限と固有台の整数格子}\label{sub:chernlattices}
+
+一枚を戻したときの格子が、二枚の圏の中でどのように見えるかを調べる。
+$U=U_{d,h}$ を $xy=t^h$ の全順序による解消とし、
+$U_x,U_y$ をそれぞれ $x,y$ が可逆な開集合とする。以下
+\[
+ \begin{aligned}
+ \Lambda_x&=\ker(K_0(U)\to K_0(U_x)),&
+ \Lambda_y&=\ker(K_0(U)\to K_0(U_y)),\\
+ \Lambda_o&=\Lambda_x\cap\Lambda_y,&
+ \Lambda_{\mathrm{c}}&=\im(K_0(\Perf_{\mathrm{prop}}U)\to K_0(U))
+ \end{aligned}
+\]
+とおく。最後の圏は固有な台を持つ完全複体の圏である。
+$H=H_3(X_{1,h};\ZZ)$ とし、定理\ref{th:middlepair}の標識を使う。
+
+\begin{theorem}\label{th:chernlattices}
+$\Lambda_x$ は $H^\vee$ と同型である。この同型で
+$\Lambda_{\mathrm{c}}$ は $\im I_H$ に、$\Lambda_o$ はその飽和に移る。
+特に
+\begin{equation}\label{eq:chernlattices}
+ \Lambda_x/\Lambda_{\mathrm{c}}\simeq K_0^{\mathrm{tr}}\big(\Dsg(hF_d)\big),
+ \qquad
+ \Lambda_o/\Lambda_{\mathrm{c}}\simeq(\ZZ/h\ZZ)^2,\qquad
+ \Lambda_x/\Lambda_o\simeq\ZZ^{n-1}.
+\end{equation}
+$\Lambda_{\mathrm{c}}$ を定義する際、原点 $x=y=t=0$ の逆像に台を限ってもよい。
+\end{theorem}
+
+\begin{proof}
+\proofstep{一方の制限}
+補題\ref{lem:wt}の $\widehat B$ で $F$ のリストを $h$ 回繰り返す。
+$B=Y\times\AAf^1_x$、$p\colon\widehat B\to B$ を爆発の合成、$b_0\colon Y\to B$ を
+零切断、$j\colon Y\to\widehat B$ をその最後の狭義変換とする。
+$\widehat B$ の半直交分解のうち例外ブロックの和を $\cD_h$ とし、
+$L=K_0(\cD_h)=\ZZ^{Nh}$ と書く。
+以下、閉部分集合に台を持つ $K_0$ は滑らかな周囲の空間で取り、
+連接層のろ過で閉部分の $G_0$ と同一視する。局所化と
+アフィン直線に関する不変性には \cite[第V章、例6.11、定理6.13]{WeibK} を用いる。
+
+$K_0(U)$ は $K_0(\widehat B)=K_0(Y)\oplus L$ を $j_*K_0(Y)$ で割ったものである。
+この写像は $(0,-(J_h)_*)$ に等しい。実際、補題\ref{lem:ramified}での
+例外因子の全変換の和を $L'$ とすれば、$p^*(b_0Y)=jY+L'$ と $j^*L'=hF_d$ から
+\[
+ j_*(P\otimes\OO_Y(-hF_d))\longrightarrow p^* b_{0*}P
+                 \longrightarrow J_h P
+\]
+を得る。左の捩りは自明で、中項は同じ完全複体の間の $x$ 倍写像の錐である。
+$U_x$ での制限は $L$ で消え、$K_0(Y)$ 上では $x=1$ による左逆を持つ。
+従って
+\begin{equation}\label{eq:openK}
+ K_0(U)=K_0(Y)\oplus\Lambda_x,\qquad
+ \Lambda_x=L/(J_h)_*K_0(Y)\simeq H^\vee .
+\end{equation}
+最後の同型は定理\ref{th:middlepair}の証明の $b$ を $H$ に制限したものによる。
+
+\proofstep{台を忘れる前の制限}
+$C=hF_d$ とし、$E=p^{-1}(F_d\times\{0\})$ を台として考える。
+$B_\infty=Y\times\AAf^1_u$ の座標は $x=t^hu$ であるから、
+\[
+ E\cap B_\infty=|F_d|\times\AAf^1_u,\qquad
+ E\setminus B_\infty=U_o:=\{x=y=t=0\}\subset U .
+\]
+$U_o$ は固有である。局所化列
+\begin{equation}\label{eq:supportloc}
+ G_0(U_o)\longrightarrow K_0^E(\widehat B)
+      \longrightarrow G_0(C\times\AAf^1_u)\longrightarrow0
+\end{equation}
+の第二の矢を計算する。右端を $u=0$ への導来制限によって $G_0(C)$ に戻す。
+これは台を持つ類に $j^*$ を施すことに等しい。
+
+半直交分解を台を持つ圏に制限すると
+\[
+                  K_0^E(\widehat B)=G_0(C)\oplus L
+\]
+となる。実際、$\cD_h$ の全ての対象は $E$ 上に台を持ち、
+$p^*$ の項の台は $B$ で $F_d\times\{0\}$ に入ることが必要十分である。
+この第一項は $F_d$ に台を持つ $P$ に対する $p^* b_{0*}P$ で表せる。
+$j^*$ を施すと $P\oplus P[1]$ となり、台を保ったまま類が消える。
+第二項での制限は各例外対を $C_i$ 上の二つの線束に送る。
+従って式\eqref{eq:supportloc}の第二の矢は $(0,\partial)$ である。
+ここで $\partial\colon L\to G_0(C)$ は定理\ref{th:middlepair}の境界写像である。
+一般点での長さと Euler 標数で同定しているので、厚みを選ぶ必要はない。
+
+台を忘れて $U$ に制限すれば第一項は再び零となる。
+ゆえに $G_0(U_o)$ の像はちょうど $H=\ker\partial$ の
+$\Lambda_x$ への像である。これが $H^\vee$ で $\im I_H$ を与える。
+他の固有台の対象から新しい類は生じない。
+実際、固有台のアフィン基底への像は有限集合である。原点の外では
+$x=a\ne0$ または $y=a\ne0$ を満たすので、ろ過してこのような
+閉部分からの押し出しに帰着する。例えば $x=a$ は $Y$ と同型であり、
+押し出しは $Y$ から引いた複体上の $x-a$ 倍の錐である。
+
+\proofstep{他方の制限と飽和}
+$U_y=Y\times\GG_{m,y}$ への $L$ の制限は
+\[
+      L\xrightarrow{\partial}G_0(C)\xrightarrow{i_*}K_0(Y)
+                   \longrightarrow K_0(U_y)
+\]
+である。これは $B_\infty$ の計算と最後の矢の分裂単射性による。
+$G_0(C)=\ZZ^n\oplus\ZZ$ の座標で、$m_i$ を $F_d$ の成分の重複度として
+\[
+ \ker i_*=\ZZ(m_i)_i\oplus\ZZ,\qquad
+ \partial\big((J_h)_*K_0(Y)\big)=h\ZZ(m_i)_i\oplus h\ZZ .
+\]
+実際、$Y$ の任意の点の類は零である。有理曲面 $\bar Y$ 上で
+無限遠の点と有理同値であり、零サイクルの類から $K_0$ への写像は
+有理同値を通るからである。さらに $\OO_{F_d}$ の類も主因子なので零である。
+逆の包含は一次 Chern 類と成分の交点行列の核から従う。
+第二式は定理\ref{th:middlepair}の証明で得た。
+従って $\Lambda_o/\Lambda_{\mathrm{c}}$ は表示した二つの格子の商であり、
+$\Lambda_x/\Lambda_o$ は自由である。
+\end{proof}
+
+\subsection{Chern 指標と二軸の消去イデアル}\label{sub:chern}
+
+$R_h=\kk[x,y,t]/(xy-t^h)$ とし、$\fm=(x,y,t)$、$\mathfrak p_x=(x,t)$、
+$\mathfrak p_y=(y,t)$ とおく。体積形式 $\omega_Y\wedge\mathrm d\log x$ を使えば
+\[
+       M=\HH_0(\Perf U)\simeq\HH^3(\Perf U)
+\]
+である。$\omega_Y$ は $Y$ の非消滅二形式である。
+補題\ref{lem:wt}の重みを取り、$M_j$ は重み $j$ の部分とする。
+$M[\mathfrak a]$ でイデアル $\mathfrak a$ に消される部分を表す。
+格子に $\kk$ をテンソルする操作は添字 $\kk$ で表す。
+
+\begin{theorem}\label{th:chernaxes}
+全九型と $h\ge1$ で、Chern 指標が次の同型を与える。
+\begin{equation}\label{eq:chernaxes}
+ \begin{aligned}
+ (\Lambda_x)_{\kk}
+  &\xrightarrow{\sim}\ker\big(M_0\to\HH_0(\Perf U_x)_0\big)
+   \xrightarrow{\sim}M[\mathfrak p_x]/\fm M[\mathfrak p_x],\\
+ (\Lambda_o)_{\kk}
+  &\xrightarrow{\sim} M[\fm] .
+ \end{aligned}
+\end{equation}
+第一行の第二の矢は商への射である。次元はそれぞれ $2bh-n-1$ と $2bh-2n$ である。
+右辺は二軸の交換を除いて圏だけで定まり、重みの選択を要しない。
+\end{theorem}
+
+\begin{proof}
+\proofstep{例外ブロックの指標}
+小さい増強付き圏で対象の指標はその恒等射の Hochschild 類である。
+これは Grothendieck 群を通り、完全関手で自然である
+\cite[定理5.2]{Kel}。従って $\widehat B$ 上で $L_\kk$ の指標は独立である。
+実際、例外列の各項 $A$ について $\RHom(A,-)$ を施せば、
+固有な台により有限複体が得られ、各指標は対応する Euler 数に移る。
+この行列はユニモジュラーである。各項は同変構造を持つので指標は重み零である。
+
+補題\ref{lem:wt}とその証明で $F_d$ を $h$ 回繰り返す。
+$\widehat B$ 上のこの指標の張る部分のうち、$U$ で消えるものの次元は高々 $n+1$ である。
+実際、Hochschild--Kostant--Rosenberg 同型で対角 $p=q$ を取ると、
+制限の核は式\eqref{eq:blH}の例外項に入る $r_0^0,r_1^1$ の像だけである。
+前者の階数は一、後者は成分の交点と切断の次数により $n$ である。
+他方、$(J_h)_*K_0(Y)$ は階数 $n+1$ でその指標は $U$ で消える。
+よって $\Lambda_x$ の指標は複素化後も単射である。
+
+$U_x$ に制限すると、$M_0$ からの核は式\eqref{eq:wtzero}の二つの余核に等しい。
+実際、例外項はここで消え、$Y$ からの項は分裂単射である。
+残る $\mathrm d\log u$ の係数については、$t\ne0$ で
+$\mathrm d\log u=\mathrm d\log x-h\,\mathrm d\log t$ を用いる。
+この係数が取り得るのは $V_0^1$ だけであり、これは $A_0$ 上自由であるから、
+$t$ を逆にした後で零なら零である。
+従って核の次元は $(bh-1)+(bh-n)$ であり、第一の同型を得た。
+
+\proofstep{重みを忘れた記述}
+$L$ の例外対の各項では関数 $x,t$ が零として作用する。
+実際、例外因子を作った段階でどちらも中心上零であり、
+その後の導来引き戻しでも作用は零のままである。
+関数倍した指標はその関数の作用の Hochschild 類なので、
+$P:=\ch((\Lambda_x)_\kk)$ は $M[\mathfrak p_x]$ に含まれる。
+一方、正の重みでは $U_x$ への制限が単射なので
+$M[\mathfrak p_x]$ は正の重みを持たない。
+負の重み $-j$（$j>0$）では $U_y$ に制限し、補題\ref{lem:surfaceH}より
+$t$ で消える部分は $y^j T_0$ だけである。
+この部分は $x$ でも消える。$j=1$ の場合も含めて確認するため、
+$P$ の $U_y$ への像を見る。定理\ref{th:chernlattices}の証明により、
+対応する類は $G_0(C)$ の $Y$ への押し出しである。
+その指標は階数零で、$H^2(Y,\Omega_Y^2)=0$ だから、
+一次 Chern 類だけが残る \cite[定理4.5]{Cal}。
+従って像は成分の類が張る $T_0$ 全体である。これで
+\[
+ M[\mathfrak p_x]=P\oplus\bigoplus_{j\ge1} y^jT_0,\qquad
+ \fm M[\mathfrak p_x]=\bigoplus_{j\ge1} y^jT_0
+\]
+を得る。$y$ を掛けたときの $P$ での核は
+$U_y$ への制限の核と等しく、次元は $2bh-2n$ である。
+$\ch((\Lambda_o)_\kk)$ はこれに含まれ、次元も等しい。
+
+最後に、$M$ の $R_h$ 上の捩れの台が含む二軸は共に既約成分である。
+$n\ge2$ であり、各軸の一般点には $T_0$ の寄与があるからである。
+両軸以外では $Y\times\GG_m$ 上の計算により、
+他の成分は $T'$ から来る $t=c\ne0$ の曲線に限られる。
+従って他の成分と交わる二成分がちょうど二軸で、その交点が $\fm$ である。
+$K_0$ の側でも $U_x$ への制限は $\mathfrak p_x$ の上に台を持つ
+対象を消す局所化であり、台は中心の作用で決まる。
+実際、完全複体についてはその各コホモロジー層に
+$x$ のある冪が零に作用すれば、有限の切断三角により
+複体にも $x$ のある冪が零に作用する。逆は明らかである。
+\end{proof}
+
+\begin{example}
+次数六の三重積で $h=2$ とする。$b=n=2$ なので
+$\Lambda_x$ は階数五、$\Lambda_o$ は階数四である。
+$M[\fm]$ は四次元だが、そこに含まれる固有台の指標の整数格子は
+$\ch(\Lambda_o)$ で指数四である。$h=1$ では $M[\fm]=0$ となる一方、
+$M[\mathfrak p_x]/\fm M[\mathfrak p_x]$ は一次元である。
+\end{example}
+
+\subsection{全体の Chern 指標に対する二つの微分}\label{sub:basic}
+$\theta$ は $(x,y)\mapsto(\lambda x,\lambda^{-1}y)$ が解消上に誘導する
+ベクトル場である。各中心はこの作用で不変なので持ち上げがある。
+Hochschild--Kostant--Rosenberg 同型で
+$\HH_j(\Perf U)=\bigoplus_{p-q=j} H^q(U,\Omega^p_U)$ と書き、
+$\iota_\theta$ を微分形式に対する縮約とする。
+Connes 作用素 $\mathsf B$ はこの表示で外微分である
+\cite[定理1.6、系7.8]{FPS}。ここでは二つの作用素を
+Hochschild ホモロジー上で用いる。
+
+\begin{theorem}\label{th:basicchern}
+複素化した Chern 指標は次の同型を与える。
+\[
+ K_0(U)_\kk\xrightarrow{\ \sim\ }
+ \ker\big(\mathsf B\colon M\to\HH_1(\Perf U)\big)
+  \ \cap\ \ker\big(\iota_\theta\colon M\to\HH_{-1}(\Perf U)\big).
+\]
+この空間の次元は $2bh+\rho(Z)-1$ である。
+\end{theorem}
+\begin{proof}
+\proofstep{曲面の閉じた類}
+最初に $Y$ 上で
+\begin{equation}\label{eq:basicY}
+ K_0(Y)_\kk\xrightarrow{\ \sim\ }
+ \ker\big(\mathrm d\colon\HH_0(\Perf Y)\to\HH_1(\Perf Y)\big)
+     = \kk\oplus\kk e\oplus T_0\oplus T'
+\end{equation}
+を示す。ここで $e$ は切断の類である。全ての点の類が零であるから、
+$K_0(Y)\simeq\ZZ\oplus\Pic(Y)$ である。
+実際、階数を除けば稠密開集合上の自明化と局所化により曲線上の層の類に帰着し、
+点を除けばそれらは各曲線の一般点での長さの和で表される。
+$\OO_D$ の類は有効因子 $D$ に対し線形同値だけで決まり、
+点の類を除いて因子の和について加法的である。これが行列式の逆を与える。
+
+$\Pic(Y)$ は $\Pic(\bar Y)$ を無限遠の成分で割ったもので階数 $10-d$ である。
+無限遠での独立性は交点行列の核を切断で検査すれば分かる。
+有理射影曲面 $\bar Y$ では因子類が $H^1(\bar Y,\Omega^1_{\bar Y})$ を張る。
+補題\ref{lem:surfaceH}の Leray 列で、この群は
+$H^0(\PP^1,R^1\bar f_*\Omega_{\bar Y}^1)$ に全射する。
+後者は切断で分裂した自明直線束の切断と、有限長の層の切断の和であり、
+有限部への制限の像はちょうど $\kk e\oplus T_0\oplus T'$ である。
+この次元は $1+(n-1)+a=10-d$ である。従って一次 Chern 類は
+$\Pic(Y)_\kk$ をこの部分に同型に写す。
+特に $T'$ も閉じた類からなる。Chern 指標との比較は
+$\bar Y$ 上で \cite[定理4.5]{Cal} を用いて開制限すればよい。
+$\mathrm d$ は $A_0$ で通常の微分、$A_0 e$ では
+$g e\mapsto g'\,\mathrm dt\wedge e$ である。
+補題\ref{lem:surfaceH}により後者の係数は自由で、式\eqref{eq:basicY}を得る。
+
+\proofstep{開制限と重み}
+$\mathrm d\iota_\theta+\iota_\theta\mathrm d=\mathcal L_\theta$ より
+二つの作用素に消される元は重み零である。
+$U_x$ 上の重み零の形式は、$Y$ の形式と
+$\mathrm d\log x$ に $Y$ の形式を掛けたものの和である。
+縮約が零なら後者は零だから、閉条件と式\eqref{eq:basicY}から
+$Y$ より引いた指標を引いて $U_x$ 上で零にできる。
+定理\ref{th:chernaxes}を用いれば、残りは $\Lambda_x$ の指標である。
+この分解と式\eqref{eq:openK}で単射性も従う。
+
+逆に、$Y$ からの指標は両作用素で消える。
+$\Lambda_x$ の指標は $U_x$ で零の重み零の元である。
+補題\ref{lem:wt}の証明より、このような元は
+$\HH_{\pm1}(\Perf U)$ にはない。実際、制限の核のうち
+$\widehat B$ からの例外寄与は成分が射影直線だから $p=q$ に限られる。
+$\mathrm d\log u$ の係数については、$U_x$ で消えるなら
+$t$ を逆にして零であり、$V_{p-1}^q$ の捩れのうち $t=0$ 上の部分に属する。
+唯一の候補は $p=2,q=1$ の $T_0$ だが、
+$r_1^1$ は交点行列から $T_0$ 上単射であり、式\eqref{eq:wtzero}でこれは除かれる。
+従って二つの作用素を施した結果は零である。次元は
+$(11-d)+(2bh-n-1)=2bh+a$ となる。
+\end{proof}
+
+\subsection{負巡回ホモロジーへの持ち上げと二段目の障害}\label{sub:negU}
+混合複体をホモロジー次数で書き、$u$ の次数を $-2$ とする。
+ここでの $u$ は形式変数である。小さい増強付き圏 $\mathcal A$ について
+\[
+ \mathcal N_j(\mathcal A)=
+ \im\big(\mathrm{HC}^-_j(\mathcal A)\longrightarrow\HH_j(\mathcal A)\big)
+\]
+と書く。負巡回複体は $u$ で完備化し、微分は $b+u\mathsf B$ である。
+$\ch K_0$ は必ず $\mathcal N_0$ に入る。各対象を
+$\Perf(\kk)$ からの関手と見て、体の単位の持ち上げを移せばよい
+（負巡回 Chern 指標の特徴付けは \cite[定理1.3]{TabCh}）。
+閉性 $\mathsf B\alpha=0$ だけで持ち上がるとは限らない。
+
+\begin{theorem}\label{th:negU}
+解消 $U=U_{d,h}$ について、重みを添字に用いると
+\begin{equation}\label{eq:negU}
+ \mathcal N_0(\Perf U)_j=
+ \begin{cases}
+     \ch(K_0(U)_\kk) & j=0,\\
+     \mathsf B\big(\HH_{-1}(\Perf U)_j\big)\simeq A_0 & j\ne0
+ \end{cases}
+\end{equation}
+となる。最後の同型はベクトル空間の同型である。
+重み零では二段目の障害
+\[
+ d_2\colon\ker(\mathsf B\colon M_0\to\HH_1(\Perf U)_0)
+           \longrightarrow\HH_3(\Perf U)_0/\mathsf B\HH_2(\Perf U)_0
+                     =A_0\,\omega_Y\wedge\mathrm d\log x
+\]
+の像の余次元は次数七で二、それ以外で一である。特に像は無限次元である。
+\end{theorem}
+\begin{proof}
+\proofstep{二段目までで十分であること}
+$\mathsf B$ で消える類の代表を $z$ とし、$b z_1=-\mathsf B z$ を解く。
+$d_2[z]=[\mathsf B z_1]$ は表示した商で定まる。
+これが消えれば $z_1$ を$b$ サイクルで修正して $b z_2=-\mathsf B z_1$ が解ける。
+以後の障害は $\HH_{2r-1}$（$r\ge3$）に入るが、滑らかな三様体なので零である。
+無限列は $u$ 進完備化で一つの元を与える。
+また任意の $\mathsf B$ の像は持ち上がる。実際、$b z=0$ なら
+$\mathsf B z$ 自体が負巡回サイクルである。
+$j\ne0$ では Cartan の公式で $\ker\mathsf B=\im\mathsf B$ である。
+$\HH_{-1}(\Perf U)_j$ は補題\ref{lem:wt}から、
+$x^j V_0^1$ または $y^{-j}V_0^1$ と同型で、
+微分後の対数微分の係数が元の係数の $j$ 倍または $-j$ 倍なので単射である。
+
+\proofstep{対数微分の係数による帰着}
+$U_x$ への制限で
+\[
+ M_0\longrightarrow\HH_0(\Perf Y)
+                   \oplus\mathrm d\log x\wedge H^1(Y,\OO_Y)
+\]
+は全射である。第一項は引き戻せる。
+第二項は式\eqref{eq:wtzero}で $r_0^1=0$ を用い、
+$t$ を逆にして対数微分の係数を比較すればよい。
+その係数は $H^1(Y,\OO_Y)$ で捩れを持たない。
+$\HH_1$ の重み零での制限は定理\ref{th:basicchern}の証明により単射である。
+従って重み零での $\ker\mathsf B$ を指標で割ると、
+対数微分の係数によって
+\[
+     \ker\big(\mathrm d\colon H^1(Y,\OO_Y)\to H^1(Y,\Omega^1_Y)\big)
+\]
+と同型になる。$\HH_3$ の重み零の制限は体積形式と
+$R_h$ の重み零の部分 $A_0$ により同型である。
+$U_x$ 上の重み零の大域二形式は $Y$ からの二形式と
+$\mathrm d\log x\wedge A_0\,\mathrm dt$ の和であり、全て閉じている。
+従って両側で $\mathsf B\HH_2$ の重み零の部分は零である。
+
+混合複体の比較 \cite[定理1.6]{FPS} により、$U_x$ 上では
+$\mathrm d\log x$ を外した $d_2$ は、符号を除いて
+$Y$ の Hodge から de Rham へのスペクトル系列の
+\[
+ d_2^{0,1}\colon\ker\big(V_0^1\to V_1^1\big)
+                \longrightarrow V_2^0/\mathrm d V_1^0=V_2^0
+\]
+である。実際、Čech 一コサイクルの外微分を局所一形式の差に書き、
+その一形式の外微分を貼る操作が $z_1$ の構成である。
+$Y$ は滑らかで、無限遠の成分の独立性と有理性から
+$H^1_{\mathrm{dR}}(Y)=0$、$\dim H^2_{\mathrm{dR}}(Y)=11-d$ である
+（\cite[定理1$'$]{GrothDR} と次節の計算）。
+従って $d_2^{0,1}$ は単射であり、式\eqref{eq:negU}を得る。
+
+\proofstep{次数七の寄与}
+$s$ を $\mathrm d\colon V_0^1\to V_1^1$ の階数とする。
+$\mathrm d$ の像は $T_0\oplus T'$ に入り、ファイバーの各射影直線への制限は
+$H^1(\PP^1,\OO)=0$ なので零である。
+交点行列と補題\ref{lem:surfaceH}から、次数七を除けば
+これらの制限は捩れ全体で単射である。従って $s=0$ である。
+次数七では $T_0$ だけが除かれ、$s\le1$ である。
+$c=10/7$ での滑らかなファイバー $E_c$ では Kodaira--Spencer 類が零なので
+$\OO_{E_c}\,\mathrm dt\hookrightarrow\Omega_Y^1|_{E_c}$ は分裂する。
+$V_0^1$ の生成元 $\eta$ を取れば
+$\mathrm d((t-c)\eta)$ は制限後に $\mathrm dt\cdot\eta|_{E_c}\ne0$
+を与え、$s=1$ を得る。
+よって Hodge から de Rham への系列で
+$E_\infty^{1,1}$ の次元は式\eqref{eq:basicY}より $10-d-s$、
+$E_\infty^{0,2}=0$ である。残る $E_\infty^{2,0}$ は
+$d_2^{0,1}$ の余核であり、その次元は $1+s$ である。
+\end{proof}
+
+\subsection{一枚を戻す商での負巡回ホモロジー}\label{sub:negQ}
+
+$C=hF_d$ とし、補題\ref{lem:ramified}の圏
+$\cQ_h=(\cD_h/\Perf(C))^\natural$ を使う。
+定理\ref{th:excision}の商を $\mathfrak f_h\colon\Perf U\to\cQ_h$ と書く。
+$\delta=0$（次数一から四）、$\delta=1$（次数五以上）は
+$|C|$ の双対グラフの第一 Betti 数である。
+$|C|$ の通常のコホモロジーから $H^1(C,\OO_C)$ への射には
+解析化と定数関数の包含を用いる。
+
+\begin{theorem}\label{th:negQ}
+次の図の行は完全であり、縦の射は単射である。
+\[
+\begin{array}{ccccccccc}
+0&\to&(\Lambda_x)_\kk&\xrightarrow{(\mathfrak f_h)_*}&K_0(\cQ_h)_\kk&
+        \to& K_{-1}(C)_\kk&\to&0\\
+ &&\Vert&&\downarrow{\scriptstyle\ch}&&\downarrow\\
+0&\to&(\Lambda_x)_\kk&\xrightarrow{(\mathfrak f_h)_*\ch}&\HH_0(\cQ_h)&
+          \xrightarrow{\partial_{\HH}}& H^1(C,\OO_C)&\to&0 .
+\end{array}
+\]
+右端の縦の像は $H^1(|C|,\kk)$ の像である。さらに
+\begin{equation}\label{eq:negQ}
+       \mathcal N_0(\cQ_h)=\ch\big(K_0(\cQ_h)_\kk\big),\qquad
+       \dim\HH_0(\cQ_h)/\mathcal N_0(\cQ_h)=h-\delta .
+\end{equation}
+$\HH_0(\mathfrak f_h)$ は全射であるが、負巡回ホモロジーからの像に限ると
+\[
+ \mathcal N_0(\Perf U)\longrightarrow\mathcal N_0(\cQ_h)
+\]
+の像は左下の $(\Lambda_x)_\kk$ で、余次元は $\delta$ である。
+\end{theorem}
+
+\begin{proof}
+\proofstep{二つの局所化列}
+$\Perf(C)\to\cD_h\to\cQ_h$ に非連結 $K$ 理論と
+Hochschild ホモロジーを施す。
+$K_0(\cD_h)$ への $K_0(C)$ の像は定理\ref{th:Kfield}の証明より
+階数 $n+1$ で、$(J_h)_*K_0(Y)$ を含む。後者は同じ階数の原始部分群なので
+二つは等しい。これと式\eqref{eq:openK}によって上の行を得る。
+$\cD_h$ の Chern 指標は複素化後に同型であり、
+補題\ref{lem:shdim}より $\HH_0(\Perf C)$ の像も次元 $n+1$ である。
+従って下の行の左端も $(\Lambda_x)_\kk$ となる。
+また $\HH_{-1}(\Perf C)=H^1(C,\OO_C)$ である。
+実際、アフィン上の Hochschild ホモロジーは負次数で消え、
+零次が構造層で、$C$ は一次元だからである
+\cite[定理5.2]{Kel}。これは特異性や冪零元を許す。
+$Y$ で $t^h$ 倍の余核を取ることにより、
+$H^1(C,\OO_C)\simeq A_0/(t^h)$ でもある。
+
+\proofstep{一周するグラフの類}
+負次数にもわたる指標の自然性を確認する。
+Hochschild 複体は森田不変で、局所化列を完全三角に移し、
+フィルター余極限と交換する \cite[定理5.2]{Kel}。
+最後の性質は鎖の各長さでのテンソル積と直和からも従う。
+従って \cite[定理8.1]{CisTab} で $\HH_0(\kk)$ の $1$ を取れば、
+局所化の接続射と可換な非連結 $K$ 理論からの変換を得る。
+零次では各対象を体からの関手で検査できるので、上の指標そのものである。
+特に図は可換である。この変換は Zariski の二開集合による
+Mayer--Vietoris 列の接続射とも可換である
+\cite[定理2.12]{KST}。
+
+$\delta=1$ の場合、輪の異なる二節点を一つずつ除いて
+$C=V\cup V'$ とする。$V,V'$ は連結で、交わりは二つの連結成分を持つ。
+交わりの片方で階数一の自明束、他方で零束を取り、
+その $K_0$ の類の境界を $K_{-1}(C)$ で取る。
+この類の指標を $\HH_{-1}(\Perf C)=H^1(C,\OO_C)$ で読むと、
+$1,0$ という定数の差から作る Čech 類である。
+これは $H^1(|C|,\kk)$ の生成元から来る。
+被約曲線に制限しても零でない。実際、正規化列では各成分が射影直線で、
+定数関数の差の余核は輪の一次コホモロジーとなる。
+定理\ref{th:Kfield}の証明で $K_{-1}(C)=\ZZ^\delta$ を得たので、
+これで右端の縦の射と中央での単射性が従う。木の場合は二つの群
+$K_{-1}(C)$ と $H^1(|C|,\kk)$ が零である。
+
+\proofstep{持ち上がる類の上界}
+負巡回ホモロジーへの移行は混合複体の完全三角を保つ。
+従って $\partial_{\HH}$ は $\mathcal N_0(\cQ_h)$ を
+$\mathcal N_{-1}(\Perf C)$ に送る。この最後の部分は
+\begin{equation}\label{eq:curvehodge}
+ \im\big(H^1(|C|,\kk)\longrightarrow H^1(C,\OO_C)\big)
+\end{equation}
+に含まれる。ここで $C$ を被約化するだけでは
+$H^1(C,\OO_C)$ の冪零な部分を見落とすので、理由を記す。
+
+可換環の正規化 Hochschild 鎖上で
+\[
+    a_0[a_1|\cdots|a_p]\longmapsto
+            \frac{1}{p!}a_0\,\mathrm da_1\wedge\cdots\wedge\mathrm da_p
+\]
+は通常の Kähler 微分形式への混合複体の射である。
+積の Leibniz 則で $b$ は零に移り、$\mathsf B$ の巡回和は外微分に移る。
+この射は制限と可換なので、アフィン開被覆で計算してよい。
+擬同型であることは要求しない。
+負巡回複体で $u^j$ の係数のうち形式次数が $j$ の部分を取ると
+通常の de Rham 複体への射を得る。実際、$u\mathrm d$ は
+形式次数と $u$ の指数を同時に一増やし、ここで残る形式次数は二までである。
+負一次ではこれによって $H^1(C,\OO_C)$ への射が
+$\mathbb H^1(C,\Omega^\bullet_C)$ を経由する。
+
+解析化すればこの通常の複体は定数層を解消する。
+局所方程式は $z^a w^b=0$（$a>0,\ b\ge0$）と取れ、
+原点への同時縮小は方程式とその微分が生成する微分イデアルを保つ。
+Euler ベクトル場との縮約を正の全次数で割れば、
+定数項以外に対する鎖ホモトピーとなり、収束冪級数にも作用する。
+従って解析化後の像は式\eqref{eq:curvehodge}の中にある。
+$H^1(C,\OO_C)$ の解析化は射影曲面 $\bar Y$ 上の連接層に
+\cite[第12節、定理1]{GAGASerre} を使えば同型である。
+これで上界が従う。逆に全ての指標は負巡回ホモロジーに持ち上がるから、
+図の二行の比較で式\eqref{eq:negQ}を得る。
+
+\proofstep{商への移送}
+$\HH_0(\mathfrak f_h)$ の像は左下の項を含む。
+残る右下への全射は、台を持つ圏の局所化
+\[
+ \Perf_{jY}(\widehat B)\longrightarrow\Perf(\widehat B)
+                  \longrightarrow\Perf U
+\]
+を円板の局所化と比較して示す。
+中央の関手を半直交分解の $\cD_h$ への射影とする。
+これは $p^*\Perf B$ を消し、定理\ref{th:chernlattices}の証明の三角から
+$j_*P$ を $J_hP[-1]$ に送る。左の圏は $j_*\Perf Y$ で厚く生成される。
+実際、台を持つ連接層をイデアルの冪でろ過でき、周囲と $Y$ は滑らかである。
+従って射影は左の圏上で $\Perf C$ を経由し、
+$j_*$ との合成は $i^*[-1]$ である。商での関手は定理\ref{th:excision}の
+$\mathfrak f_h$ である。両者とも $\Perf(\widehat B)$ で
+台を持つ圏と $p^*\Perf B$ を消す同じ局所化だからである。
+
+$\HH_{-1}(\Perf Y)$ を $j_*$ で左の圏へ送った類は
+$\HH_{-1}(\Perf(\widehat B))$ で消える。
+実際、$p^*b_{0*}$ は加法性により零を誘導し、
+$\HH_{-1}(\cD_h)=0$ である。一方、$\HH_{-1}(\Perf C)$ への射は
+符号を除き $H^1(Y,\OO_Y)\to H^1(C,\OO_C)$ であり、これは全射である。
+よって局所化列の比較で $\HH_0(\mathfrak f_h)$ は全射となる。
+最後に $\HH_{-1}(\cQ_h)=0$ であるから、式\eqref{eq:negU}の
+非零重みの部分は商で消える。重み零の指標のうち $K_0(Y)$ の部分も商で消え、
+残りがちょうど左下の項を与える。
+\end{proof}
+
+\begin{corollary}\label{cor:negsymp}
+$\SH^3(X_{1,h})$ のうち、シンプレクティックコチェインの円周作用に対する
+ホモトピー固定点から来る部分の次元は $2bh-n-1+\delta$ である。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:shdim}で用いた開閉同型を
+\cite[定理1、系1、第3.3、4.1節]{GanSOne} の同変開閉写像で取る。
+$X_{1,h}$ は完備化された Weinstein 多様体であり、
+完全な円錐状のブレインとシンプレクティックコチェインを用いる
+同文献第3.3.1節の仮定1に関する Liouville の場合を使う。
+すなわちブレインの原始関数は端で零、Hamilton 関数には第4.1.1節の
+二次増大と摂動を取り、注意35、36の再尺度化を含むデータで計算する。
+ここで円周作用を用いるのは停止解除後だけである。
+開閉写像の次数差は三で、負巡回複体はホモトピー固定点に対応する。
+直和因子完備化は混合複体を変えないので、式\eqref{eq:negQ}と
+補題\ref{lem:shdim}から従う。
+\end{proof}
