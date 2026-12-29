@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.9}
+\newcommand{\PaperVersion}{0.10}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -52,6 +52,13 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 ものは、三トーラスと二球面と円周の積に限られる。
 原点上の三球面による三角生成については、二節点の分裂が
 かえって生成の障害となる二つの型を与える。
+被覆を取る前には、量子積と普遍被覆上の Floer 複体から、
+次数五以上の閉完全整数次数付きのものの位相型を決定する。
+さらに全ての型で、埋め込まれた閉完全整数次数付きラグランジュに
+全ての有限階数複素局所系を許してもなお残る三角生成の障害を計算する。
+三重積と次数七で自由階数三、他で零である。
+次数五以上の二球面と円周の積では、閉三様体での円板ポテンシャルの
+零でない係数が全て絶対値一となる。
 \end{abstract}
 \tableofcontents
 
@@ -183,13 +190,28 @@ thimble との交点数を用いる。逆に消滅路を一周させて二倍を
 （定理\ref{th:torustri}）。原点上での $K_0$ の階数は
 被覆の次数とともに大きくなるが、三トーラスの類の張る部分は常に階数二である。
 
-最後に定理\ref{th:away}では中心の非固定点を利用する。
+定理\ref{th:away}では中心の非固定点を利用する。
 一つの有限階数局所系がそのような台を持てば、
 任意の有限商で捩った Alexander 多項式が消えない。
 Friedl--Vidussi \cite[定理1.1]{FVV} により円周上の束構造を得る。
 さらに、ユニポテントな局所系に対する中心の作用を使い、
 ファイバーの一次ホモロジー上のモノドロミーが恒等であることを示す。
 これにより、原点の外で必要な二つの位相型を決定する。
+
+定理\ref{th:hightop}では、被覆のない場合に基本群が無限なら
+次数五以上で必ずこのような台があることを示す。
+その結果、有限な基本群の場合と合わせて位相型が決まる。
+系\ref{cor:alltri}は被覆前の九型における三角生成を決定する。
+特に三重積と次数七では、全ての閉完全整数次数付きラグランジュを使っても、
+原点上で埋め込みから来る類は三トーラスによる二方向だけである。
+
+定理\ref{th:rootpot}は二球面と円周の積の円板ポテンシャルを求める。
+二つの係数の積はミラー上の二つの中心元から計算する。
+一項のときの絶対値は、正標数での因子の作用を使って決める。
+特に旗多様体では標数二で球面の係数を一次変形する。
+系\ref{cor:fullclasses}では九型の三次ホモロジーを
+全ての埋め込みの基本類で割った商を決定する。
+三角生成の商とは異なり、ここでは位数二の捩れが現れる。
 
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
@@ -242,6 +264,19 @@ Liouville 多様体における非球面的な閉完全ラグランジュの非�
 例えば $S^1\times\Sigma_g$ では $g\ge2$ の場合が除かれる。
 ここで $\Sigma_g$ は種数 $g$ の閉有向曲面である。
 
+Damian \cite[定理1.5、1.6]{DamTop} は、Hamilton 同位で自分と
+交わらない位置に移せる単調なラグランジュに対し、
+普遍被覆の奇数次ホモロジーの消滅の下で有限共役類を検出した。
+とくに $\mathbb C^3$ での閉有向単調ラグランジュは
+円周と曲面の積に限ることを示した。
+Konstantinov--Smith \cite[命題17]{KonSmith} は
+持ち上げた Floer 複体への量子積の作用を使う。
+本稿の命題\ref{prop:noncommW}では、単連結な閉六次元多様体で
+$c_1$ の可逆性を仮定し、移動可能性を仮定せず、
+指数二の円板を境界の語で数えた元の非消滅を導く。
+この元を二つの成分に分け、対数 PSS で検出する。
+以上は三重積型と次数七で全ての埋め込みを同時に扱うために必要となる。
+
 \input{sections/augmentation}
 \input{sections/galois}
 \input{sections/closedlag}
@@ -266,6 +301,8 @@ Liouville 多様体における非球面的な閉完全ラグランジュの非�
 \input{sections/torusclasses}
 \input{sections/torustri}
 \input{sections/away}
+\input{sections/universaldisks}
+\input{sections/rootpot}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
