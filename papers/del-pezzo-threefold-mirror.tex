@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.39}
+\newcommand{\PaperVersion}{0.40}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -21,6 +21,8 @@ Picard 数が一より大きいとき、二つの境界から来る部分を結�
 境界の一周による交点数の計算の二通りで基底の一次性を示す。
 節点では射の周期性から貼り合わせの一意性を導く。
 消滅球面が生成する部分圏は、選んだファイバーに台を持つ完全複体全体となる。
+二変数の積で引き戻した三様体の全ての固有クレパント解消を分類する。
+射影性は成分ごとの順序で判定でき、非射影的な解消も同じ圏を与える。
 低次数では有限被覆と軌道体曲線の例外列を用いて商スタックによる模型を与える。
 また、円板への挿入を有限位数の余捻りと楕円曲線の良い還元から復元する別証も与える。
 鎖上の例外列の変異によって、全型で停止付き円板と挿入を同定する。
@@ -212,7 +214,19 @@ Hacking--Keating \cite[命題5.2、第7.2、7.3節]{HKsym} による球面と
 全空間でも底のシートの巡回とこの作用を区別して同変圏を記述する。
 第\ref{sec:uniform}節で McKay 対応とフロップを経て
 定理\ref{th:uniform}の共通の表示に移る。
-さらに第\ref{sec:hurwitz}節では、低次数の円板が与える列を
+
+この表示の一意性には、圏と多様体とで違いがある。
+第\ref{sub:allflops}小節では、一般に $xy=g$ で $g$ の零因子の被約台が
+滑らかな曲面上の単純正規交叉因子のとき、全ての固有クレパント解消を求める。
+局所的な三角分割 \cite[命題4.1]{BPSstrip} と
+相対豊富錐による貼り合わせ \cite[第3.3節]{StGlu} を踏まえ、
+局所射影性もトーラス作用の持ち上げも仮定しない。
+節点ごとの順序が大域的な順序に延びることと射影性は同値で、
+例えば次数五では三十二通りのうち二通りが非射影的である。
+圏の比較には標準フロップの関手 \cite[定理3.6とその直後]{BOflop} を使う。
+独立な局所選択を許しても解消からの押し出しを保つ同値がある。
+
+第\ref{sec:hurwitz}節では、低次数の円板が与える列を
 球面捻りの組紐関係で対に分ける。各成分の重複度が対の個数として現れるので、
 停止付き円板と挿入も全型で共通の逐次爆発の模型に同定できる。
 これで三次元の商とフロップによる比較を経ない第二の証明を得る。
@@ -323,6 +337,8 @@ Fano 三様体の Laurent 多項式やそのコンパクト化の存在は
 \cite[定理1.1]{Tdesc} と比較すると二つの変数の積の規格化が決まる。
 
 さらに第\ref{sec:toruscharts}節では、局所系の族からトーラスの開埋め込みを得る。
+一つの解消に同時に入るための条件を、各交点での三角分割から読み取る。
+標準の全因数分解に必要な解消の最少個数は、例えば旗多様体で三となる。
 Lutz \cite[付録、定理8.4]{HK} の曲面上の分解と、楕円曲面上の捩れ切断の
 高さの上界を使い、代数的変異による円板ポテンシャルの同一視と、
 その指数の生成する格子が全格子であることを導く。
@@ -379,6 +395,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/matching}
 \input{sections/order}
 \input{sections/uniform}
+\input{sections/flops}
 \input{sections/hurwitz}
 \input{sections/single}
 \input{sections/branched}
@@ -398,6 +415,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/potential}
 \input{sections/normalization}
 \input{sections/toruscharts}
+\input{sections/chartflops}
 \input{sections/proportional}
 \input{sections/realization}
 \input{sections/twisting}

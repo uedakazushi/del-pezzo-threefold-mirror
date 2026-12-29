@@ -1,0 +1,170 @@
+"""Counts and local chart tests for xy=f_d^h.  Run with python3 checks/flops.py."""
+from itertools import combinations, product
+from math import comb, factorial, prod
+
+from sympy import Matrix, Poly, Symbol, factor_list, groebner
+
+from fibres import intersections
+from numerics import table
+from pencils import x, y
+from periods import torus
+
+
+def data(d, rho):
+    Q, _ = intersections(d, rho)
+    v, = Q.nullspace()
+    m = tuple(int(x / min(v)) for x in v)
+    pairs = [(i, j) for i, j in combinations(range(len(m)), 2)
+             for _ in range(int(Q[i, j]))]
+    return m, pairs
+
+
+def traces(m, pairs):
+    """Cartier-Foata inclusion-exclusion; parallel edges commute in neither case."""
+    n = len(m)
+    independent = [s for r in range(1, n+1) for s in combinations(range(n), r)
+                   if not any(i in s and j in s for i, j in pairs)]
+
+    # Mixed radices encode each coefficient by a single index.
+    strides = [prod(u+1 for u in m[i+1:]) for i in range(n)]
+    offsets = [([], []) for _ in range(1 << n)]
+    for mask, changes in enumerate(offsets):
+        for s in independent:
+            if all(mask & (1 << i) for i in s):
+                changes[len(s) % 2].append(sum(strides[i] for i in s))
+    dp = [1]
+    for u in product(*(range(v+1) for v in m)):
+        mask = sum(1 << i for i, x in enumerate(u) if x)
+        if mask:
+            k = len(dp)
+            sub, add = offsets[mask]
+            dp.append(sum(dp[k-t] for t in add)-sum(dp[k-t] for t in sub))
+    return dp[-1]
+
+
+def paths(a, b):
+    for h in combinations(range(a+b), a):
+        s = [(0, 0)]
+        for i in range(a+b):
+            x0, y0 = s[-1]
+            s.append((x0+int(i in h), y0+int(i not in h)))
+        yield s
+
+
+def check_local(m, n):
+    """Unimodularity, coordinate ratios, local flop and chart criterion."""
+    A = [(1, 0, v) for v in range(m+1)]
+    B = [(0, 1, v) for v in range(n+1)]
+    for path in paths(m, n):
+        for (k, a), (k1, a1) in zip(path, path[1:]):
+            if k != k1:
+                triangle = Matrix([A[k], A[k1], B[a]])
+            else:
+                triangle = Matrix([B[a], B[a1], A[k]])
+            assert abs(triangle.det()) == 1
+            u = Matrix([-k, -a, 1])
+            v = Matrix([k1, a1, -1])
+            assert list(triangle*u) == [0, 1, 0]
+            assert list(triangle*v) == [1, 0, 0]
+        for s, t in product(range(m+1), range(n+1)):
+            regular = all((s-k)*(t-a) >= 0 for k, a in path)
+            assert regular == ((s, t) in path)
+        for i in range(1, m+n):
+            (a, b), (k, l), (s, t) = path[i-1:i+2]
+            # The wall relation gives the degree against a test divisor.
+            prev = A[a] if k > a else B[b]
+            post = A[s] if s > k else B[t]
+            if a != k and t != l or b != l and s != k:
+                assert Matrix(prev)+Matrix(post) == Matrix(A[k])+Matrix(B[l])
+            else:
+                assert Matrix(prev)+Matrix(post) == 2*Matrix(A[k] if a != k else B[l])
+
+
+def visible(d, rho):
+    p = torus(d, rho)
+    ax, ay = (min(v[i] for v in p) for i in range(2))
+    polynomial = Poly(sum(c*x**(a-ax)*y**(b-ay) for (a, b), c in p.items()), x, y)
+    _, fac = factor_list(polynomial)
+    orders = [m for _, m in fac]
+    edges = []
+    for i, j in combinations(range(len(fac)), 2):
+        # Invert the two coordinates before eliminating the second variable.
+        w = Symbol("w")
+        g = groebner([w*x*y-1, fac[i][0].as_expr(), fac[j][0].as_expr()],
+                     w, y, x, order="lex")
+        if 1 in g:
+            continue
+        px = Poly(g.polys[-1].as_expr(), x)
+        assert px.degree() in [1, 2] and px.is_sqf and px.eval(0) != 0
+        assert any(f.LM().exponents == (0, 1, 0) for f in g.polys)
+        edges.append((i, j, px.degree()))
+    return orders, edges
+
+
+def symmetric_box(lengths):
+    """Partition a product of chains, then extend all chains to maximal paths."""
+    chains = [[()]]
+    for n in lengths:
+        extended = []
+        for c in chains:
+            for j in range(min(len(c), n+1)):
+                part = [a+(j,) for a in c[:len(c)-j]]
+                part += [c[-j-1]+(i,) for i in range(j+1, n+1)]
+                extended.append(part)
+        chains = extended
+    allpoints = list(product(*(range(n+1) for n in lengths)))
+    assert sorted(p for c in chains for p in c) == allpoints
+    assert len(chains) == sum(sum(p) == sum(lengths)//2 for p in allpoints)
+    for c in chains:
+        assert sum(c[0])+sum(c[-1]) == sum(lengths)
+        for p, q in zip(c, c[1:]):
+            assert sum(q)-sum(p) == 1 and all(a <= b for a,b in zip(p,q))
+    return len(chains)
+
+
+def check_charts(d, rho):
+    v, edges = visible(d, rho)
+    if d <= 3:
+        assert v == [{1: 6, 2: 4, 3: 3}[d]] and not edges
+        return v[0]+1, v[0]+1, 1
+    assert len(edges) == (3 if (d, rho) == (6, 2) else 1)
+    assert all(e == (1 if d == 4 or d == 5 or (d, rho) == (6, 2) else 2)
+               for i, j, e in edges)
+    orders = [v[i] for i in sorted({a for e in edges for a in e[:2]})]
+    assert orders == [2, 2] if d == 4 else all(r == 1 for r in orders)
+    for h in range(1, 11):
+        m = [r*h for r in orders]
+        width = symmetric_box(m)
+        if len(m) == 2:
+            assert width == m[0]+1
+        else:
+            assert width == (3*(h+1)**2+1)//4
+    return (prod(r+1 for r in v),
+            (sum(orders)+1)*prod(r+1 for r in v)//prod(r+1 for r in orders),
+            symmetric_box(orders))
+
+
+if __name__ == "__main__":
+    expected = [(16173039960000, 16173039960000, 7, 7, 1),
+                (16537500, 16537500, 5, 5, 1), (27000, 27000, 4, 4, 1),
+                (486, 486, 9, 5, 3), (32, 30, 8, 6, 2), (8, 6, 8, 4, 3),
+                (4, 2, 4, 3, 2), (4, 2, 4, 3, 2), (4, 2, 4, 3, 2)]
+    print("d rho   proper  projective  charts  on-one  minimum")
+    local = set()
+    rows = list(table())
+    assert len(rows) == len(expected)
+    for (d, rho, *_), ref in zip(rows, expected):
+        m, pairs = data(d, rho)
+        local |= {tuple(sorted((m[i], m[j]))) for i,j in pairs}
+        total = prod(comb(m[i]+m[j],m[i]) for i,j in pairs)
+        count = total if d <= 4 else 2**len(m)-2
+        ans = (total, count, *check_charts(d, rho))
+        assert ans == ref, (d, rho, ans)
+        print(d, rho, *ans)
+        assert count == traces(m, pairs)
+        if d >= 5 and len(m) <= 3:
+            for h in range(1, 6):
+                assert traces([h]*len(m), pairs) == factorial(h*len(m))//factorial(h)**len(m)
+    for m, n in local:
+        check_local(m, n)
+    print("Local words, degrees and boxes checked.")
