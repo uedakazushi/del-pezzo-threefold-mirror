@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.7}
+\newcommand{\PaperVersion}{0.8}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\cV}{\mathcal V}
 \newcommand{\sM}{\mathsf M}
@@ -52,6 +52,8 @@ wrapped 深谷圏の代数的 $K$ 理論は、係数体の $K$ 理論に値を�
 さらに標数零の任意の体でこの障害を計算する。
 二節点が共役の場合、被覆前に階数二の局所系が必要であり、
 三角生成の障害には位数二の直和因子が三つ現れる。
+中心の原点の外では、閉点の上の固有対象を三角生成するのに必要な
+局所系の階数の上限の最小値は、その閉点の次数に等しい。
 \end{abstract}
 \tableofcontents
 
@@ -167,7 +169,17 @@ Euler 数に現れない偶数倍を調べるため、
 特に既約節点曲線で必要な点を見落とさないため、
 \cite[定理37.1]{DPXeq} の具体的な Laurent 多項式を使う。
 命題\ref{prop:karaway}と系\ref{cor:karrank}では
-生成に必要な局所系の階数を閉点の次数と比較する。
+少数のトーラスに限ったときの局所系の階数を閉点の次数と比較する。
+一方、定理\ref{th:kpoints}では \cite[定理35.11]{DPXeq} で得た
+頁の全チャートを利用し、正則円環の積の同定で
+一つの閉埋め込みが表す点の層を決める。
+次数八では符号局所系のテンソルが一次自己射に与える作用から
+四つの曲線が除かれる。定理\ref{th:kmin}では、この点の層の実現と
+\cite[補題14.6の証明]{DPLaxis} のモノドロミーを用い、
+原点の外の全ての閉点で生成に必要な階数の最小値を決める。
+これらを統合した定理\ref{th:kcost}は、
+各固有対象をどの階数までの局所系で三角生成できるかを、
+$K_0$ の商での値と中心上の台から判定する。
 
 さらに全ての有限被覆で、固有対象を全体の $K_0$ に送る写像は
 Euler 数で得た類に交点形式を適用する写像と一致する
@@ -303,6 +315,7 @@ Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対す�
 \input{sections/kaxes}
 \input{sections/kprobe}
 \input{sections/karithmetic}
+\input{sections/kpoints}
 
 \bibliographystyle{alpha}
 \bibliography{references}

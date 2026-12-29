@@ -317,6 +317,22 @@ def check_field_lattice():
     assert smith(Matrix([[2, -2], [1, 0], [0, 1]])) == [1, 1]
 
 
+def check_residue_degree():
+    """Distinguish a degree-two point upstairs from its rational base value."""
+    p = torus(8, 1)
+    g = sum(a*x**i*y**j for (i, j), a in p.items())
+    section = Poly(cancel(y*(g.subs(x, 1)-5)), y)
+    assert section.is_irreducible and section.discriminant() == 5
+    assert section.as_expr() == y**2-3*y+1
+    dx, dy = cancel(x**2*g.diff(x)), cancel(y**2*g.diff(y))
+    assert dx == x**2-1 and dy == y**2-1
+    critical_values = {g.subs({x: i, y: j}) for i, j in product((-1, 1), repeat=2)}
+    assert critical_values == {-4, 0, 4} and 5 not in critical_values
+    rays = boundary(p)
+    assert all(z == (1, 1) for z in rays.values())
+    assert sorted(i for i, j in rays) == [-1, -1, 1, 1]
+
+
 def check_two_points():
     """Eliminate r from both moving probes. This does not test Floer theory."""
     a, b, c, d, e, s, t, u, z = symbols('a b c d e s t u z')
@@ -344,6 +360,8 @@ def check_two_points():
 
 
 if __name__ == "__main__":
+    check_residue_degree()
+    print("Degree two over the rational value 5 on the degree-eight page verified.")
     check_field_lattice()
     print("Split and nonsplit presentation matrices at h=1 verified.")
     check_two_points()
