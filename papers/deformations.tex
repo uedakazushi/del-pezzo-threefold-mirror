@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\sixp}{6_{\mathrm p}}
 \newcommand{\sixf}{6_{\mathrm f}}
 \newcommand{\Def}{\operatorname{Def}}
@@ -9,6 +9,7 @@
 \newcommand{\MC}{\mathrm{MC}}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
 \newcommand{\fg}{\mathfrak g}
 \newcommand{\ad}{\operatorname{ad}}
 \newcommand{\Spf}{\operatorname{Spf}}
@@ -30,6 +31,9 @@
 二超平面補集合のホモロジー的ミラー対称性の証明案を用いると、
 形式円板の接空間は、定数軌道から閉開写像を経た
 通常の二次コホモロジーと一致する。
+さらに、余芯の演算の各円板を二形式の積分の指数で重み付けする。
+二つの中心元を対数 PSS で持ち上げ、動く内部標点によって一次変分を計算すると、
+各冪零商上で形式座標の取り替えを伴う圏同値を得る。
 これらは全ての巻数の有限巡回被覆で成り立つ。
 \end{abstract}
 \setcounter{tocdepth}{1}
@@ -129,8 +133,37 @@ $a$ 変数の形式変形は、形式座標の取り替えで式\eqref{eq:dfg}�
 整数次数、背景類零、複素係数で、wrapped 深谷圏に錐と直和因子を加えたものである。
 $c$ は定数軌道写像である。第一の定理は代数幾何だけで示す。
 第二の定理の入力である同値は研究原稿の証明案である。
-第二の定理は指定した変形関手の比較であり、円板を二形式で重み付けした特定の族への適用には、
-接写像と低次数の持ち上げをその族で確認する必要がある。
+
+\subsection{二形式の重みを入れた同値}
+有限個の Weinstein 臨界余芯を取り、各円板を
+$\exp(\sum b_j\int \gamma_j)$ で重み付けする。
+$\gamma_j$ は余芯の近傍で零で、通常の二次コホモロジーの基底を表す。
+下の議論では $Z$ 上の整係数類から取るが、複素係数の任意の基底には
+形式変数の線形変換で移れる。
+特に曲面の端での拡大を戻してから積分する。正確な規約は
+第\ref{sec:dftwist}節に与える。
+係数環を $\Lambda=\kk[[b_1,\ldots,b_a]]$、
+$B_N=\Lambda/\fm_\Lambda^{N+1}$ とし、この余芯の圏を $\cE_{b,N}$ と書く。
+式\eqref{eq:dfg}の族を $\mathcal U\to\Spf D$ とする。
+$\Spf D$ は $a$ 次元の形式円板である。
+
+\begin{theorem}\label{th:dfbulk}
+定理\ref{th:dffuk}の同値を固定する。
+形式環の同型 $\Phi:D\to\Lambda$ があり、
+全ての $N\ge0$ について両立する $B_N$ 線形の増強付き同値
+\begin{equation}\label{eq:dfBfield}
+       \Perf(\cE_{b,N})\simeq
+            \Perf\big(\mathcal U\times_{\Spf D,\Phi}\Spec B_N\big)
+\end{equation}
+を得る。$\Phi$ は指定した特殊ファイバー上の比較によって定まる
+Hochschild 変形類を一致させるものとして一意である。
+\end{theorem}
+
+この主張は余芯の完全包の形式近傍に関するものである。
+この定義では $\gamma_j$ の制限が非自明な任意の閉ラグランジュを
+追加のデータなしに対象としてはいない。
+級数の収束や非零の複素パラメータへの代入については主張しない。
+同値から形式変数の全係数を明示的に計算する問題も残る。
 
 \subsection{既存の方法と主張の範囲}
 Sheridan \cite[定理2.1、2.5、第3、5節]{VersDF} は
@@ -154,13 +187,43 @@ Lowen--Van den Bergh \cite[定理7.5.1、7.8.1]{LVdBDF}、
 必要な変形類と完全複体の比較を具体的に記述する。
 九型に対する表\ref{tab:df}と微分形式の入力は
 \cite[第30節]{DPXcyc}、\cite[第5節]{DPCdf} による。
-この変形関手についての優先権は未確認である。
+二形式による捩りは Ritter \cite[第7節]{RitT} と
+Siegel \cite[第3節、注意3.2、第4.3、4.4.2節]{SiegelDF} に従う。
+Sheridan \cite[第2.5節、命題3.8]{ShF} は単調な多様体の相対深谷圏で
+因子の交点数による微分と閉開写像を比較した。
+本稿の第\ref{sec:dfinc}節は二つの内部標点を用いるこの方法を
+非コンパクトな余芯に使う。特に、第二標点を忘れたデータを使う際の
+帯の極限と、有向重複度を与える二変数の座標を記す。
+Borman--El Alami--Sheridan \cite[第1節、第5.3節]{BESlin} は
+閉開写像の $L_\infty$ 構造を与え、定数ループからの変形に関する期待を述べた。
+Rabah \cite[定理1.2]{Rabah} はコンパクト化に伴う Maurer--Cartan 元による
+変形のうち、閉ラグランジュの充満部分圏を相対深谷圏と比較する。
+本稿では開多様体の内部での二形式による重みを扱う。
+高次の内部標点の比較は行わず、一次の比較と、全次数での中心元の
+持ち上げを別々に使う。これらの結論の優先権は未確認である。
 
 \input{sections/dfmc}
 \input{sections/dfdiagram}
 \input{sections/dftangent}
 \input{sections/dfpencils}
 \input{sections/dfwrap}
+\input{sections/dfmorita}
+\input{sections/dftwist}
+\input{sections/dfincidence}
+
+\begin{proof}[定理\ref{th:dfbulk}の証明]
+系\ref{cor:dfbulklift}により $\cE_{b,N}$ は各段で
+$\Def_{\le1}$ に属する。命題\ref{prop:dfdiv}と定理\ref{th:dffuk}により
+この族の接写像は同型である。
+従って定理\ref{th:dfmain}により $D\to\Lambda$ は一意に定まり、
+形式逆写像定理から同型となる。
+式\eqref{eq:dfg}の族の側では注意\ref{rem:dffamily}の
+生成元の dg 自己射代数を $Q_{B_N}$ とする。
+これは有限の旗分解による有界な自由複体で各段の完全圏を表す。
+余芯は特殊ファイバーを分裂生成する。
+従って命題\ref{prop:dfformalM}を適用でき、
+各 Artin 商での同値とその両立性を得る。
+\end{proof}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

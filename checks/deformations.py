@@ -80,3 +80,31 @@ point = {q: 1, t: sp.Rational(10, 7)}
 assert all(form.subs(point) != 0 for form in [I, J, delta, nq, nt.diff(t)])
 assert nt.subs(point) == 0
 print("Marked pencils: degree 6 velocity determinants squared -3, 16; degree 7 simple KS zero 10/7.")
+
+# The two interior points in the wrapped divisor comparison.  This checks
+# changes of coordinates and local degrees, not Fredholm regularity.
+R, a, b, xi, eta, h = sp.symbols("R a b xi eta h", real=True)
+
+
+def normalized(x):
+    z = sp.I * (1 + sp.I * x) / (1 - sp.I * x)
+    return (z * (1 + h**2) + 2 * h) / (1 - h**2)
+
+
+assert sp.cancel(normalized(h) - sp.I) == 0
+dist = sp.cancel(normalized(-h) - sp.I)
+assert sp.cancel(dist - 4 * h / (1 - h**2)) == 0
+assert sp.cancel(dist.diff(h) - 4 * (1 + h**2) / (1 - h**2)**2) == 0
+mark = sp.Matrix([(R * a - 1) / b, a / b])
+assert sp.cancel(mark.jacobian([a, b]).det() + 1 / b**3) == 0
+inverse = {a: eta / (R * eta - xi), b: 1 / (R * eta - xi)}
+assert all(sp.cancel(c) == 0 for c in mark.subs(inverse) - sp.Matrix([xi, eta]))
+first_two = sp.Matrix([-xi / eta, (1 - xi) / eta])
+assert sp.cancel(first_two.jacobian([xi, eta]).det() - eta**(-3)) == 0
+u, v = sp.symbols("u v", real=True)
+strip = sp.Matrix([-sp.exp(-sp.pi * u) * sp.cos(sp.pi * v),
+                   sp.exp(-sp.pi * u) * sp.sin(sp.pi * v)])
+assert sp.trigsimp(-strip[0] / strip[1] - sp.cot(sp.pi * v)) == 0
+assert sp.trigsimp(strip.jacobian([u, v]).det() - sp.pi**2 * sp.exp(-2 * sp.pi * u)) == 0
+assert sp.trigsimp(sp.cot(sp.pi * v).diff(v) + sp.pi / sp.sin(sp.pi * v)**2) == 0
+print("Two interior points: Cayley normalization, corner degree, polygon and strip signs checked.")
