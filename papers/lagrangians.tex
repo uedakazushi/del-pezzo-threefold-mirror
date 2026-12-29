@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.3}
+\newcommand{\PaperVersion}{0.4}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\sixp}{6_{\mathrm p}}
@@ -31,7 +31,8 @@ wrapped 深谷圏は直和因子完備化の後で互いに同値になる。
 部分領域への制限を用いて、その生成系を二枚の補集合へ持ち上げ、
 ミラーの解消からの押し出しの核を幾何的に実現する。
 また二枚の補集合と巻数による被覆の三次ホモロジーにおいて、
-球面の基本類が生成する部分群を決定する。
+球面の基本類が生成する部分群を決定する。次数五と旗多様体では
+一つの球面で表せる類の集合も決定する。
 \end{abstract}
 \tableofcontents
 
@@ -103,6 +104,12 @@ thimble との交点数を用いる。逆に消滅路を一周させて二倍を
 切断の比の $h$ 乗根を取る被覆に移す。
 除くファイバーを近づける道の選び方を変えた差を
 法円束として計算し、巻数のキャップ積による制約の鋭さを示す。
+さらに定理\ref{th:onesphere}では次数五と旗多様体について
+一つの球面の類を、二通りの押し出しを用いて決める。
+必要性には複素数上の一枚の圏を用いる。十分性では一つの消滅根の
+異なる持ち上げに沿う二反射の積により、二重の法円束を足す。
+最後の定理\ref{th:extraclasses}は次数八での捩れを含む
+残りの有限被覆と、二成分が比例する二つの追加例を扱う。
 
 \subsection{関連する結果}
 Lekili--Maydanskiy \cite[定理1.3]{LMballs} は
@@ -138,6 +145,8 @@ $A$ 型 Milnor ファイバーのラグランジュ有理ホモロジー球面�
 \input{sections/sphclasses}
 \input{sections/handle}
 \input{sections/slits}
+\input{sections/weightspheres}
+\input{sections/extraspheres}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

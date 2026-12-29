@@ -128,3 +128,17 @@ for m, n, rank, b11, b21, b32 in (
     compare(3, three(1+b11, b21, H, ell+b32), three(H, ell+m-2, 1+H, ell-m+1))
 compare(3, three(2, 0, 1, 1), three(1, 1, 2, 0))
 print("Square, divisor classes and four-variable P=W coefficients checked.")
+
+# Meridians in the four-punctured curve of the square conic, in the
+# order 0, 1, 1-a. The matched real sphere bounds the last two points.
+a = sp.Symbol("a")
+ysq = (1-a-x)/(1-x)
+winding = sp.Matrix([[sp.residue(sp.diff(t, x)/t, x, p)
+                      for p in (0, 1, 1-a)] for t in (x, ysq)])
+assert winding == sp.Matrix([[1, 0, 0], [0, -1, 1]])
+assert winding.nullspace() == [sp.Matrix([0, 1, 1])]
+# Angular average of (1+z)^(-1)(1+conjugate(z))^(-1), |z|^2 = t.
+terms = 24
+average = sum((-1)**(2*i)*x**i for i in range(terms))
+assert sp.integrate(-average, (x, 0, a)) == sp.log(1-a).series(a, 0, terms+1).removeO()
+print("Meridians and 24 terms of the real sphere period checked.")

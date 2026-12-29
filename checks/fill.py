@@ -1,9 +1,9 @@
 """Check the lci HKR, localisation and Reeb counts of the branched fillings."""
 from collections import Counter
-from itertools import product
-from math import prod
+from itertools import product, permutations
+from math import factorial, prod
 
-from sympy import ZZ, eye, zeros
+from sympy import ZZ, eye, zeros, Matrix
 from sympy.matrices.normalforms import smith_normal_form
 
 from fibres import check, intersections, STAR_ARMS
@@ -138,6 +138,45 @@ def sheet_coordinates(h):
     assert [sum(base[:, j]) for j in range(h)] == [0]*(h-1)+[1]
 
 
+def weight_orbits(n):
+    # Orbit sizes modulo simultaneous translation and sign are obtained
+    # from the multiplicities of the ordered distinct coordinate values.
+    for length in range(2, n+1):
+        for part in product(range(1, n), repeat=length):
+            if sum(part) != n:
+                continue
+            size = factorial(n)
+            for mult in part:
+                size //= factorial(mult)
+            least = size//2 if part == part[::-1] else size
+            if least <= n:
+                yield part, least
+
+
+def reflection(dim, pair, shift):
+    """Map on P_n and the radical, lifted to Z^n plus a two-dimensional kernel."""
+    root = eye(dim+2)[:, pair[0]]-eye(dim+2)[:, pair[1]]
+    r = Matrix([0]*dim+list(shift))
+    return eye(dim+2)-(root+r)*root.T
+
+
+def check_weight_orbits():
+    assert sorted(weight_orbits(3)) == [((1, 1, 1), 3), ((1, 2), 3), ((2, 1), 3)]
+    assert sorted(weight_orbits(5)) == [((1, 4), 5), ((4, 1), 5)]
+    for n in (3, 5):
+        basis = eye(n+2)
+        for i, j in permutations(range(n), 2):
+            bare = reflection(n, (i, j), (0, 0))
+            for shift in ((1, 0), (0, 1), (-2, 3)):
+                lifted = reflection(n, (i, j), shift)
+                assert lifted*lifted == basis
+                assert bare*lifted*basis[:, j] == basis[:, j]+Matrix([0]*n+list(shift))
+                assert bare*lifted*basis[:, i] == basis[:, i]-Matrix([0]*n+list(shift))
+        assert sum(1 for s, t in product((1, -1), repeat=2)
+                   if (s-t) % n == 0)*n**2 == {3: 18, 5: 50}[n]
+    print("Signed weight orbits and products of two lifted reflections checked.")
+
+
 if __name__ == "__main__":
     for h in range(1, 65):
         sheet_coordinates(h)
@@ -170,3 +209,4 @@ if __name__ == "__main__":
                 print(f"{d} {rho:3} {h} " + " ".join(f"{x:4}" for x in values))
     print("All nine types, 1 <= h <= 64, Pham links, seven Lefschetz counts, "
           "K0 lattices and degrees of nodes passed.")
+    check_weight_orbits()

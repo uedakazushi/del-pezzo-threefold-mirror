@@ -1,0 +1,171 @@
+% !TeX root = ../lagrangians.tex
+\section{一つの三球面で表せる類}\label{sec:weightspheres}
+
+次数五と旗多様体については、基本類の集合そのものを求められる。
+$D=S,T$ に対し $U_D=Z\setminus D$ と書き、$X$ からの包含が誘導する写像を
+$j_D\colon H_3(X)\to H_3(U_D)$ とする。
+\[
+ Q_n=\{(a_i)\in\ZZ^n\mid \textstyle\sum a_i=0\},\qquad
+ P_n=\ZZ^n/\ZZ(1,\ldots,1),\qquad
+ \mathcal E_n=\{\pm[e_i]\mid 1\le i\le n\}\subset P_n
+\]
+とおく。$Q_n$ の形式を負の標準内積とし、双対格子を $P_n$ と書いた。
+$e_i$ は座標ベクトルである。
+$n=5,3$ は順に次数五、旗多様体に対応する。
+
+\begin{theorem}\label{th:onesphere}
+上の二型で次が成り立つ。
+\begin{enumerate}
+\item $H_3(U_D)$ は
+$\Xi_D=\ker(H_2(D)\to H_2(Z))\simeq Q_n$ の双対 $P_n$ である。
+一つの閉ラグランジュ三球面の基本類となるのはちょうど
+$\mathcal E_n$ の元である。
+\item $u\in H_3(X)$ が一つの閉ラグランジュ三球面の基本類であるための
+必要十分条件は
+\begin{equation}\label{eq:weightpair}
+       \lambda_1(u)=0,\qquad j_T u\in\mathcal E_n,\qquad
+                                   j_S u\in\mathcal E_n
+\end{equation}
+である。両側の格子の同定の符号を選べば、像の組は
+$([e_i],[e_j])$ とその同時符号反転の $2n^2$ 個になる。
+各組の上には、$H_1(S\cap T)$ の二重法円束を足した
+階数二の格子の平行移動が全て現れる。
+\end{enumerate}
+なお、ここでラグランジュ三球面は埋め込みであり、自動的に完全である。
+\end{theorem}
+
+\subsection{一枚を除いたとき}
+
+$H_3(Z)=0$ と Gysin 列により、法円束を取る写像は
+\[
+        H_2(D)/\im H_4(Z)\simeq H_3(U_D)
+\]
+を与える。右辺は自由で、分子の交点格子はユニモジュラーである。
+従ってこの商は $\Xi_D^\vee$ で、$\Xi_D$ 自身の法円束は
+$Q_n\hookrightarrow P_n$ に当たる。根格子の同定は前節の通りである。
+
+\begin{lemma}\label{lem:fundamental}
+定理\ref{th:onesphere}の第一項が成り立つ。
+\end{lemma}
+\begin{proof}
+\proofstep{類の個数の上界}
+補題\ref{lem:localcount}により、球面の対象の同型類はシフトを除き
+高々 $n$ 個である。対象がシフトを除いて同じなら、
+ホモロジー類は符号を除いて同じである。これを確認する。
+一枚の補集合の Lefschetz 束で正則ファイバー $M$ を取り、
+補題\ref{lem:matchhom}の相対 thimble の双対として、
+各臨界点から外へ出る thimble を取る。道は基点を通らず、
+対応する内向きの道に臨界点だけで会うものにできる。
+外向きの thimble を完備化し、そこから球面への射の Euler 標数を取る。
+包み込みは球面の外で行うことができ、交点の次数の偶奇は、
+次元による共通の符号を除き、次数構造から決まる向きでの
+局所交点符号を与える。実際、接空間の横断的な対で一つの方向が
+非横断的な壁を越えると、双方の符号が反転する。
+従って Euler 標数の列は、各 thimble の向きに応じた符号を付けた
+整数の相対座標である。全ての対象に共通な向きの選び方でよい。
+$H_3(U_D)\to H_3(U_D,M)$ は単射なので主張が従う。
+
+\proofstep{軌道と原始性}
+補題\ref{lem:b1}により、球面の類は $P_n$ を整数上で生成する。
+またその集合は $D$ を鉛筆に沿って動かしたモノドロミーで保たれる。
+第\ref{sec:slits}節によれば $Q_n$ を生成する消滅根の反射が作用する。
+根 $e_i-e_j$ を辺 $ij$ とみなしたグラフは連結だから、
+これらの反射は対称群全体を生成する。
+$P_n$ の非零元を座標の最小値が零の代表で書く。
+符号を除いた軌道の長さが高々 $n$ なら、
+次の一つの例外を除いて、座標は一つを除き全て同じである。
+実際、$n=3$ で三つとも異なる場合は符号で長さ三になることもある。
+この例外では、負号と平行移動で元の三つの数に戻る必要があり、
+三つは等差数列をなす。従って座標の和は三の倍数である。
+$n=5$ では、重複度が $3+2$ なら負号で軌道は縮まず長さ十、
+他の分割で $4+1$ と $5$ を除くものは符号を入れても十以上となる。
+
+上記の $n=3$ の例外だけでは $P_3/Q_3$ を生成できず、
+非零の軌道は符号を除いて少なくとも $n$ 個の類を使う。
+従って非零の軌道は一つで、全ての類は $\pm m[e_i]$ である。
+生成性より $m=1$ と取れる。これで第一項が従う。
+\end{proof}
+
+\subsection{除く切断を動かしたときの作用}
+
+$K=\ker\lambda_1$、$P=\ker(H_2(M)\to H_2(U_T))$ とする。
+第\ref{sec:slits}節より
+\begin{equation}\label{eq:kernelone}
+       0\to P\xrightarrow{\tau}K\xrightarrow{j_T}H_3(U_T)\to0
+\end{equation}
+を得る。$v\in P$ の $H_2(S)$ への像を $\bar v$ とすると
+$j_S\tau(v)=\bar v\in Q_n\subset P_n$ である。
+$P\to Q_n$ は全射で、その核 $R$ は $M=S\setminus(S\cap T)$ の
+Gysin 列により $H_1(S\cap T)$ の法円束である。
+これは $H_3(S)=0$ と $H_2(U_T)\to H_2(Z)$ の単射性による。
+
+\begin{lemma}\label{lem:doubletube}
+一つの消滅二球面 $v$ に対応する $S$ のモノドロミーは
+$H_3(X)$ 上で次の写像である。
+\begin{equation}\label{eq:liftreflection}
+             g_v(u)=u+\langle j_S u,\bar v\rangle\,\tau(v).
+\end{equation}
+ここで組は負の標準内積である。
+この作用は閉完全ラグランジュ三球面の基本類の集合を保つ。
+\end{lemma}
+\begin{proof}
+相対単純正規交叉の境界の補集合を動かすので、完全同型によって
+このモノドロミーを実現できる。ホモロジーの作用は位相的に計算してよい。
+臨界値の小円板上、Morse 球の外では、周囲の $Z$ と $T$ を含む
+対を自明化できる。実際、球の境界も含めた各層で固有な沈め込みであり、
+底のベクトル場を各境界に接するように持ち上げて積分すればよい。
+従って変化分は球内の補集合の三次ホモロジーの像に入る。
+これは球の中の滑らかな Milnor ファイバーの二次ホモロジーから来る
+$\ZZ\tau(v)$ である。球の外での恒等性を使うときは、
+襟を少し広げ、鎖を分割して内側の鎖の変化だけを取れる。
+一方、$j_S$ の後では通常の反射である。
+$\bar v\ne0$ なので係数は式\eqref{eq:liftreflection}に一意に決まる。
+小円への往復を入れれば元の基点での式を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:orbit}
+$u\in K$ で $j_S u\in\mathcal E_n$ とする。
+式\eqref{eq:liftreflection}の群による $u$ の軌道は、
+$j_T$ による像が同じで、$j_S$ による像が $j_S u$ の座標置換である
+$K$ の元全てからなる。
+\end{lemma}
+\begin{proof}
+消滅類 $v_i$ は $P$ を整数上で生成する。
+$\bar v_i$ が表す辺の中から全域木を選ぶ。その $n-1$ 本の根は
+$Q_n$ の基底で、対応する $v_i$ は切断 $b\colon Q_n\to P$ を定める。
+選んだ反射は $j_S$ の後で任意の置換を実現し、
+$\tau P$ では $b(Q_n)$ に同じ置換で、$\tau R$ に恒等で作用する。
+従って共役を取れば任意の根 $\alpha$ に対する
+$g_{b(\alpha)}$ が群に入る。
+さらに $r_i=v_i-b(\bar v_i)$ とすれば、同じ共役により
+$g_{b(\alpha)+r_i}$ も入る。合成の式は
+\[
+         g_{b(\alpha)}g_{b(\alpha)+r_i}(u)
+                   =u+\langle j_Su,\alpha\rangle\,\tau(r_i)
+\]
+である。$j_Su$ が符号付きの一座標なので、係数を一にできる。
+この操作は $j_Su$ を変えず、$r_i$ は $R$ を生成する。
+従って置換後に $\tau R$ の任意の元を足せる。
+式\eqref{eq:kernelone}からこれで軌道の全てが分かる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:onesphere}の第二項の証明]
+必要性は二通りに一枚を戻して補題\ref{lem:fundamental}を適用すればよい。
+十分性には、指定された $j_T u$ を表す球面を $U_T$ で取り、
+補題\ref{lem:slit}により $X$ に持ち上げる。その類を $u_0$ とする。
+$j_S u$ と $j_S u_0$ は $P_n/Q_n=\ZZ/n$ で等しい。
+これは式\eqref{eq:kernelone}と $j_S\tau(P)=Q_n$ による。
+$\mathcal E_n$ の元のこの剰余類は座標の符号で $\pm1$ となり、
+$n>2$ なので異なる。従って補題\ref{lem:orbit}を適用でき、
+$u$ 自身を表す球面が得られる。
+
+最後に、$j_S$ を $Q_n$ で割った写像は
+式\eqref{eq:kernelone}から $H_3(U_T)$ を経由する。
+$S$ と $T$ を交換しても $K$ は変わらない。
+実際、巻数の符号が反転し、キャップ積の消滅は
+$H_2(Z)$ に送って検査できる。従って $S$ を固定して $T$ を動かす反射群は $H_3(U_S)$ 上で恒等であり、
+$[e_i]$ の像は $i$ によらず同一の剰余類となる。
+上の持ち上げによりこれは $\pm1$ のいずれかであるから、
+格子の同定の符号を選んで一とできる。
+各組での残る自由度はちょうど $\tau R$ である。
+\end{proof}
