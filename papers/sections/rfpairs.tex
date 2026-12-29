@@ -12,7 +12,7 @@ $r:U\to W$ は $F$ の成分を重複度の回数だけ用いた順序付き解�
 以下で使う特異点圏は、スキームに対しては有界連接圏を完全複体で割った商、
 固有な小さい圏 $\cK$ に対しては $\Dsg(\cK)=\Ps(\cK)/\Perf(\cK)$ とする。
 
-\begin{proof}[定理\ref{th:rfpair}の第二項の証明]
+\begin{proof}[ミラーを用いた定理\ref{th:rfpair}の第二項の別証明]
 $X_{1,h}$ は滑らかなアフィン三様体である。分岐を許す点でも
 $t$ は正則なパラメータであり、$s^{1-h}\mathrm dt=h\,\mathrm ds$
 なので整数次数が延長する。Weinstein 型に対する \cite[系1.19]{GPS}
@@ -54,6 +54,22 @@ $(\cQ/\cP)^\natural\simeq\Perf\mathcal{RW}(X_{1,h};k)$ と合わせればよい�
 また、二周期的なのは $\Dsg(F)$ である。$\cQ$ 自体が
 二周期的かつ上に有界ならば零圏になってしまう。
 \end{remark}
+
+\begin{proposition}\label{prop:rfmatch}
+$k=\kk$ とし、\cite[定理22.1とその証明]{DPXpage} の同定を用いる。
+ミラーの $y^h$ に対応する $\beta$ と、第\ref{sec:rfbesse}節で構成した
+$\xi$ について、ただ一つの $u\in\HH^0(\cQ)^\times$ が存在して
+$\xi=u\beta$ である。特に任意の固有対象での二つの冪零指数は一致する。
+\end{proposition}
+\begin{proof}
+$\beta$ は $q$ を通した後には、$y\ne0$ での乗法と
+超曲面の周期同型から来る同型になる。
+$q$ は固有対象で割った商を同定するから、
+$\beta$ の各対象での錐は固有である。
+命題\ref{prop:rflift}を適用すればよい。
+\end{proof}
+ここでは $u$ が体の非零元であることも、
+特定の向きで $\xi=\beta$ となることも主張していない。
 
 \subsection{切断の商と二つの直交}
 

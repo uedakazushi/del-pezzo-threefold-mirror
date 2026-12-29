@@ -3,7 +3,7 @@
 
 \subsection{幾何的な試験対象}
 
-以下は $k=\kk$ とし、第\ref{sec:rfpairs}節の計算を用いる。
+以下は特に断らない限り $k=\kk$ とする。
 $A=X_{1,h}$、$V=X^{(h)}$ と略記する。埋め込み閉完全整数次数付き
 スピンラグランジュとその有限階数局所系が生成する完全圏を
 $\mathcal F_{\mathrm{cl}}(A)$ と書く。
@@ -36,8 +36,14 @@ $\mathbb R\PP^3$ に自明と符号の局所系を付ける。
 値が体上完全という条件は有限の構成と直和因子で保存されるから、
 擬完全加群でも同じ結論が従う。
 最後の二型では \cite[定理1.1]{DPLaxis} によって
-$\mathcal F_{\mathrm{cl}}(A)=0$ である一方、前節末の計算で $\cQ\ne0$ である。
+$\mathcal F_{\mathrm{cl}}(A)=0$ である一方、命題\ref{prop:rfnonzero}で
+$\cQ\ne0$ である。
 \end{proof}
+
+七型の全ての $h$ における幾何的な置き換えには、
+\cite[定理6.1]{DPLaxis} の生成の部分だけで十分であり、HMS を使わない。
+隣り合うシートの球面に限る主張と、残る二型での生成または非存在には、
+同稿で用いるミラー側の計算が必要である。
 
 \begin{corollary}\label{cor:rfisotopy}
 系\ref{cor:rfclosed}で幾何的な置き換えが成立する場合、$A$ の完備化で
@@ -66,18 +72,16 @@ $\mathcal L$ を全ての埋め込み閉完全次数付きラグランジュに�
 \begin{equation}\label{eq:rfbranes}
        \nu(B)\le\ell_{\mathcal L}(B)\le\ell_{L_0}(B)\le c\,\nu(B),
        \qquad
-       \nu(B)=\min\{n\ge1:\beta^n(B)=0\}\quad (B\ne0)
+       \nu(B)=\min\{n\ge1:\xi^n(B)=0\}\quad (B\ne0)
 \end{equation}
 である。とくに $\mathcal L$ の各対象は $L_0$ から一様に有界な段数で
 作れるが、$\cP$ の全対象を $\mathcal L$ から作る段数には上界がない。
 \end{corollary}
 \begin{proof}
-全ての場合で零ファイバーは特異点を持ち、$\Dsg(F)^\natural\ne0$ である。
-例えば二成分の交点の剰余体は正則でない局所環上で完全でない。
-従って $\cQ$ は固有でなく、定理\ref{th:rflength}で前半を得る。
-複素係数では $\xi_1=\beta$ を使う。
+命題\ref{prop:rfnonzero}で前半を得る。
+後半では第\ref{sec:rfbesse}節で構成した $\xi$ を用いる。
 $L\in\mathcal L$ では自己射が局所係数での通常のコホモロジーなので
-負次数がない。従って $\beta(L)=0$ である。
+負次数がない。従って $\xi(L)=0$ である。
 この消滅はシフト、直和と直和因子に移るから、同定理の証明の下界が使える。
 一方 $H=T_1 G$ は $L_0$ から有限の段数で作れる。
 $r=1$ で同定理の上界を適用し $c=m\ell_{L_0}(H)$ とすればよい。
@@ -95,6 +99,7 @@ $\beta$ によるろ過からちょうど $a$ 段で足りる。
 
 \subsection{終域の標識}
 
+以下では第\ref{sec:rfpairs}節のミラーの計算を用いる。
 $V$ の一つの Liouville 模型で、正則な帯を除いた円板に対応する
 部分領域 $A_0$ を取る。完備化は $A$ である。
 \cite[命題10.1]{DPLaxis} では、

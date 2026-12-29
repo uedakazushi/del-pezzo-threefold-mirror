@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cK}{\mathcal K}
@@ -28,9 +28,10 @@ Hochschild 類の上で有限生成とする。固有対象への制限米田関
 証明には中心作用の冪のファイバーから成る塔と、事前に鎖上の
 多項式環作用を指定せずに使える完全性の判定を用いる。
 一枚の超平面を除いた del Pezzo 三様体とその巡回分岐被覆では、
-一つの負の周期作用を用いる。停止付き円板のミラー対応の証明案のもとで
-全九型に反射性を適用し、解消からの押し出しの核上の擬完全加群として
-円板への商関手を記述する。全ての埋め込み閉対象を一度に使っても、
+境界の Reeb 流の一周から負次数の中心元を構成する。
+これにより、全九型でミラー対称性を用いずに反射性を導く。
+さらにミラー対応の証明案のもとで、解消からの押し出しの核上の
+擬完全加群への制限として、円板への商関手を記述する。全ての埋め込み閉対象を一度に使っても、
 固有部分圏を生成するのに必要な拡大の段数は一様に抑えられない。
 二枚を除いた場合には、全ての連結有限被覆で
 半反射性さえ成立しない。後者の証明ではミラー対称性を使わない。
@@ -107,9 +108,9 @@ $\Cat(V)=\Perf\cW(V;k)$ と書く。
 任意の小さい $k$ 線形圏 $\cB$ に対し、
 $\Cat(V)$ またはその反対圏から $\Ps(\cB)$ への
 充満忠実な $k$ 線形関手は存在しない。この主張に HMS は用いない。
-\item \cite[補題20.2、21.2、定理26.1、系27.6]{DPXpage} の
-円板の計算のもとで、全九型と全ての $h$ について
-$\cQ=\Cat(X_{1,h})$ は定理\ref{th:rfmain}の仮定を満たす。
+\item 全九型と全ての $h$ について
+$\cQ=\Cat(X_{1,h})$ は一つの $\xi\in\HH^{-2}(\cQ)$ によって
+定理\ref{th:rfmain}の仮定を満たす。この主張にも HMS は用いない。
 特に、$\cP=\cQ_{\mathrm{prop}}$ のみから
 \[
     \cQ\simeq\Ps(\cP),\qquad
@@ -118,6 +119,8 @@ $\cQ=\Cat(X_{1,h})$ は定理\ref{th:rfmain}の仮定を満たす。
 \]
 を標準関手ごと復元できる。$\mathcal{RW}$ は Rabinowitz 深谷圏で、
 $(-)^\natural$ は直和因子完備化である。
+以下、固有な圏 $\cP$ について
+$\Dsg(\cP)=\Ps(\cP)/\Perf(\cP)$ と書く。
 \end{enumerate}
 \end{theorem}
 
@@ -127,8 +130,7 @@ $\cC=\Cat(X^{(h)})$ とし、正則な帯を一つ指定して円板に切る。
 対応するミラーの解消 $r:U\to W$ において
 $\cK=\ker(Rr_*:\Perf(U)\to\Db(W))$ と置く。
 \begin{theorem}\label{th:rfquot}
-\cite[定理25.1、26.1]{DPXpage} の二つの局所化と
-定理\ref{th:rfpair}の第二項の仮定のもとで、
+\cite[定理25.1、26.1]{DPXpage} の二つの局所化のもとで、
 $\mathfrak f_h$ は
 \[
        \Perf(U)\longrightarrow\Ps(\cK),\qquad
@@ -177,6 +179,19 @@ Gao--Gao \cite[定理A、命題4.5、第6節]{GaoGaoFam} はこの仮定と
 形式完備化の計算 \cite[命題5.5、系5.6]{DPTriRF} と比較されたい。
 本稿では、対数 PSS スペクトル系列の巻数によって
 任意の連結有限被覆で障害を得る。
+一枚の場合には、周期的な Reeb 流を持つ接触端での
+閉軌道の次数差を仮定し、開弦の作用を構成する
+（定理\ref{th:rfbesse}）。
+Uebele \cite[定理3.33、3.36]{UebRF} の閉弦での周期性、
+Pomerleano \cite[補題4.36、定理4.42]{P} の零次の作用の
+最低エネルギー項と有限生成性との違いを第\ref{sec:rfbesse}節で述べる。
+開入力と出力が同時に新しい弦を得るとき、
+二つの短い弦の部分複体においても継続と作用を比較し、
+作用の錐の次数分布を一周期分の計算に帰着する。
+この比較により、十分巻いた後の有限段と直極限に残る像で、
+一周あたりの次元の増分がともに自由階数に等しいと分かる
+（系\ref{cor:rfgrowth}、\cite[主定理1.2]{McLWR} と比較）。
+
 これらの幾何への応用のうち、他稿の証明案を入力とする主張には、
 その旨を明記する。定理\ref{th:rflength}と系\ref{cor:rfbranelength}では、
 中心作用の冪零指数によって、全ての埋め込み閉対象を使っても残る
@@ -185,6 +200,9 @@ Gao--Gao \cite[定理A、命題4.5、第6節]{GaoGaoFam} はこの仮定と
 \input{sections/rfcentral}
 \input{sections/rflength}
 \input{sections/rffinite}
+\input{sections/rfbesse}
+\input{sections/rfaction}
+\input{sections/rfperiod}
 \input{sections/rfpairs}
 \input{sections/rfgeom}
 

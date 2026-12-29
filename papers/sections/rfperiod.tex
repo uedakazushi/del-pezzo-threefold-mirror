@@ -1,0 +1,212 @@
+% !TeX root = ../reflexivity.tex
+\section{一枚の補集合の反射性の幾何的証明}\label{sec:rfperiod}
+
+\subsection{Rabinowitz 深谷圏への移行}
+
+\begin{proposition}\label{prop:rfrw}
+定理\ref{th:rfbesse}の状況で $\cQ=\Cat(A)$、$\cP=\cQ_{\mathrm{prop}}$
+とすると、標準関手を保つ同値
+\begin{equation}\label{eq:rfrw}
+   \Perf\mathcal{RW}(A;k)
+       \simeq(\cQ/\cP)^\natural
+       \simeq\cQ[\xi^{-1}]^\natural
+       \simeq\Dsg(\cP)^\natural
+\end{equation}
+がある。とくにこの圏には増強付きの $2e$ 周期がある。
+\end{proposition}
+\begin{proof}
+$\cP$ は全ての対象上での $\xi$ の錐で厚く生成される。
+これは補題\ref{lem:rftower}と、固有対象では十分高い冪が零になることによる。
+従って真ん中の同値を得る。右端の同値は定理\ref{th:rfmain}である。
+第一の同値には同定理の Koszul 双対性と
+\cite[命題6.4]{GGV} を使える。対象の直和因子を取る位置を明確にするため、
+直接にも比較しておく。
+
+商の射は
+\[
+    \Hom^a_{\cQ/\cP}(U,V)
+       =\varinjlim_{j\ge0}\Hom^{a-2ej}_{\cQ}(U,V)
+\]
+となる。実際、分母 $\xi^j(U):U[2ej]\to U$ の錐は固有であり、
+固有な錐を持つ任意の分母 $U'\to U$ に対して高い冪はそれを経由する。
+これは $U$ からその錐への合成が高い冪を前置すると零になるためである。
+同じことを零に落ちる射の判定に使える。
+遷移は十分低い次数で同型だから、商への写像は各対で十分低い次数で同型になる。
+
+一方、\cite[定理1.1、命題6.4の前半、式(4.14)、(4.20)、(4.40)]{GGV}
+により、標準関手は固有対象を零にし、幾何的な二対象の間には
+\[
+    \RHom_\cQ(V,U)^\vee[-l]\longrightarrow\RHom_\cQ(U,V)
+              \longrightarrow\RHom_{\mathcal{RW}}(U,V)
+\]
+という三角がある。ここで $\dim_{\mathbb R} A=2l$ とした。
+一つ目の項は下に有界である。従って商から誘導した関手も十分低い次数で
+射の同型を与える。商に存在する周期同型を適用すれば全次数で同型となる。
+生成により完全包で同値を得る。
+\end{proof}
+
+\subsection{円作用と次数}
+
+\begin{proof}[定理\ref{th:rfpair}の第二項の証明]
+$\cQ=\Cat(X_{1,h})$ と置く。
+必要な接触形式は \cite[補題22.4]{DPXpage} の幾何的な構成による。
+この補題のうち境界の模型と指数の計算にミラー同値は使われていない。
+確認のため構成の要点を書く。
+$Z$ 上で $\mathcal L^h=\OO(H)$ となる根と
+$a^h=s_S,\ b^h=s_T$ となる二切断を取り、共通の $\mu_h$ で割る。
+局所的には滑らかな空間の有限群による商で、$b\ne0$ は
+$s=a/b$ により $X_{1,h}$ である。
+$b=0$ は $T$ の $E=S\cap T$ に沿う根軌道体であり、
+安定化群は $E$ の上でだけ非自明になり得る。
+正の計量について $-\log\|b\|^2$ の大きいレベルを取り、
+法半径を小さくすると負の角形式が得られる。
+円束の全空間 $B$ は滑らかであり、この接触形式での Reeb 流は
+$b$ を時計回りに回す。標準のアフィンの構造との比較は
+同補題における二つのポテンシャルの補間による。
+
+一般軌道の周期は一、短い軌道は $E$ 上の周期 $1/h$ とその反復である。
+$E$ の接方向の局所座標を $z_0$ とすれば、次数を定める形式は
+非消滅な因子を除いて
+$\mathrm da\wedge\mathrm db\wedge\mathrm dz_0/b^2$ となる。
+従って $b\partial_a,b\partial_b,\partial_{z_0}$ の枠で指数を測れる。
+周期 $t$ の間に第一の方向が正に $t$ 回転し、
+動径平面には正のずれが入る。閉軌道の最小次数と最大次数は
+\begin{equation}\label{eq:rfbounds}
+ \begin{array}{c|cc}
+     &\text{最小}&\text{最大}\\ \hline
+     t\in\ZZ_{>0} &-2t&5-2t\\
+     t\in\tfrac1h\ZZ_{>0}\setminus\ZZ&-2\lfloor t\rfloor&3-2\lfloor t\rfloor
+ \end{array}
+\end{equation}
+である。特に \eqref{eq:rfindex} は $e=1$ で全ての $h$ について成り立つ。
+最短周期に対応する閉入力が負の次数を持つことは必要ない。
+定理\ref{th:rfbesse}と命題\ref{prop:rfrw}を適用して結論を得る。
+\end{proof}
+
+\subsection{周期作用の非冪零性}
+
+\begin{proposition}\label{prop:rfnonzero}
+全九型、全ての $h\ge1$ で、$\cQ$ は非零かつ固有でなく、
+$\xi\in\HH^{-2}(\cQ)$ は冪零でない。とくに $\cP$ は
+一つの生成元を持つが、強生成元を持たない。
+これらの主張にも三様体の HMS を使わない。
+\end{proposition}
+\begin{proof}
+\proofstep{定数軌道からの次元の下界}
+$N$ を分岐前の Lefschetz 鉛筆の臨界点数、$\rho$ を $Z$ の Picard 数とする。
+順序 $1,2,3,4,5,\sixf,\sixp,7,8$ で
+\[
+       N=(60,36,24,16,10,6,4,4,4),\qquad
+       \rho=(1,1,1,1,1,2,3,2,1)
+\]
+である。通常のコホモロジーは
+\begin{equation}\label{eq:rflower}
+         b_3(X_{1,h})=hN-(11-d)+\rho-1 .
+\end{equation}
+実際、$S\setminus E$ の二次元胞体模型では第二 Betti 数が $11-d$ であり、
+一枚目の円板で $N$ 個の三次のハンドルを付けると
+$X_1$ での第二 Betti 数は Gysin 列で $\rho-1$ になる。
+同じ原点からの消滅路を各シートに持ち上げると付着類が同じなので、
+他の $h-1$ 枚で第二 Betti 数は変わらない。
+これらの臨界点数と胞体の計算は
+\cite[第2節、補題22.4の直後]{DPXpage} を参照されたい。
+
+正の作用の部分で、三次の定数軌道を殺し得るのは全次数二の項だけである。
+作用で順次切って得る商のコホモロジーを調べる。
+式\eqref{eq:rfbounds}から整数周期一の寄与は $H^4(B;k)$ である。
+円束の底の軌道体の標数零コホモロジーは $T$ と等しく、
+Euler 類は符号を除いて $H|_T/h$ である。
+$H^3(T;k)=0$、$H^2(T;k)\to H^4(T;k)$ は Euler 類との積で全射なので、
+$H^4(B;k)=0$ となる。整数周期二以上の寄与もない。
+非整数周期では $j/h$、$1\le j<h$ だけを考えればよい。
+その族は $E$ 上の円束であり、Euler 数は零でない。
+実際、安定化群を除くため法円を $h$ 乗すると $\OO_E(H)$ の円束となる。
+第二 Betti 数は二である。ここでも \cite[定理 C.9、D.3]{RZ}
+の局所計算を用いる。動径関数の流れは接触型の複素構造を保つように選べる。
+従って各作用切断で正部分の二次の次元は高々 $2(h-1)$ である。
+定数軌道の複体と正部分の完全列から
+\[
+     \dim\im\big(H^3(X_{1,h};k)\to\SH^3(X_{1,h};k)\big)
+                   \ \ge\ b_3(X_{1,h})-2(h-1)>0
+\]
+を得る。ここでは内側の Hamilton 関数を固定し、定数軌道の項で
+継続が恒等となる列を使った。最後の不等式は \eqref{eq:rflower} で
+$h=1$ で既に正であり、$N>2$ だからである。
+
+\proofstep{滑らかな Calabi--Yau 双対性}
+$\SH^3$ が零でないので単位が零ではない。一方、式\eqref{eq:rfbounds}
+と内部のコホモロジーの有界性から $\SH^6=0$ である。
+もし $\cQ$ が固有であれば、\cite[定理1.1、1.3]{ganwrap} の滑らかな
+$3$-Calabi--Yau 構造は固有な構造も与え、対角の線形双対が
+$\Delta_\cQ[3]$ になる \cite[定理3.5]{GaoGaoFam}。
+すると
+\[
+  0\ne\SH^0(X_{1,h};k)^\vee
+       \simeq\HH_3(\cQ)^\vee
+       \simeq\HH^3(\cQ,\Delta_\cQ^\vee)
+       \simeq\HH^6(\cQ)
+       \simeq\SH^6(X_{1,h};k)
+\]
+となって矛盾する。第二の同型はテンソルと射の随伴である。
+よって固有でなく、定理\ref{th:rfbesse}および
+定理\ref{th:rflength}が残りの主張を与える。
+\end{proof}
+
+\subsection{商への移行と周期元の一意性}
+
+次の命題は \cite[定理19.4の証明]{DPLaxis} における
+自然変換の持ち上げを、負の周期作用から直接に得るものである。
+特異点圏との同定を必要としない。
+
+\begin{proposition}\label{prop:rflift}
+$A=X_{1,h}$、$\cQ=\Cat(A)$ とし、局所化を
+$\ell:\cQ\to\mathcal S=(\cQ/\cP)^\natural$ とする。
+\begin{equation}\label{eq:rfiso}
+     \HH^j(\cQ)\longrightarrow\HH^j(\mathcal S)
+\end{equation}
+は $j\le1$ で同型、$j=2$ で単射である。
+特に次が成り立つ。
+\begin{enumerate}
+\item $\xi$ の積は $j\le1$ で
+$\HH^j(\cQ)\to\HH^{j-2}(\cQ)$ の同型であり、$j=2$ で単射である。
+\item 全ての対象で錐が固有となる $\HH^{-2}(\cQ)$ の元の全体は、
+$\HH^0(\cQ)^\times$ の乗法による単純推移的な作用を持つ。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+式\eqref{eq:rfiso}は恒等関手の自然変換への $\ell$ の後合成で定める。
+実際、$\ell$ による前合成は関手圏で充満忠実であり、
+$\ell$ の自己射は $\mathcal S$ の恒等関手の自己射に一致する。
+一方、$\cQ$ で計算すれば $\ell^*\Delta_\mathcal S$ に値を持つ
+Hochschild 余鎖である。
+
+\cite[命題2.11、式(2.54)--(2.57)、命題2.13]{GGV} の
+形式的穿孔近傍の記述と定理\ref{th:rfmain}から、
+$\cQ$ 上の両側加群の完全三角
+\[
+       \Delta_\cQ^\vee[-3]\longrightarrow\Delta_\cQ
+                 \longrightarrow\ell^*\Delta_\mathcal S
+\]
+を得る。すなわち同文献の式の左右を交換し、形式的穿孔近傍への関手を
+商と同定し、逆双対化両側加群に滑らかな $3$-Calabi--Yau 同型を使った。
+直和因子を取ってもこの引き戻しは変わらない。
+第一項を係数とする $j$ 次の群は
+\[
+     \HH_{j-3}(\cQ)^\vee\simeq\SH^{6-j}(A;k)^\vee
+\]
+で、\eqref{eq:rfbounds}により $j\le2$ で零となる。
+長完全列で \eqref{eq:rfiso} の主張を得る。
+
+錐が固有であることは、局所化後の自然変換が同型になることと同値である。
+従って第一項は商での $\xi$ の可逆性から従う。
+第二項では二つの元の比を商で取って次数零の単元とし、
+\eqref{eq:rfiso}でその単元と逆元を持ち上げる。
+次数 $-2$ での単射性で所要の関係が従い、次数零での単射性で
+単元の一意性も従う。
+\end{proof}
+
+特に閉開同型 \cite[定理1.1]{ganwrap} によって $\xi$ を
+$\SH^{-2}(A;k)$ へ移せば、最初の主張は
+シンプレクティックコホモロジーの一次以下での二周期性を与える。
+この記述は、補題\ref{lem:rfhoch}の両側加群による構成と
+当該閉開同型が鎖上で等しいという主張を含まない。

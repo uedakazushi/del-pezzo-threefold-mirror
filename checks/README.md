@@ -1,6 +1,6 @@
 # 計算の再現と範囲
 
-2026-12-29 / v0.102　[研究方針](../00_research_plan.md) ・ [論文と組版](../README.md)
+2026-12-29 / v0.103　[研究方針](../00_research_plan.md) ・ [論文と組版](../README.md)
 
 リポジトリ直下から実行する。動作確認した環境は Python 3.12.14 と SymPy 1.14.0 である。`brieskorn.py`、`cyclic.py`、`numerics.py`、`order.py`、`weights.py` は標準ライブラリのみを使う。
 
