@@ -1,6 +1,6 @@
 # 研究方針
 
-2026-12-29 / v0.78　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
+2026-12-29 / v0.79　[運用](AGENTS.md) ・ [主原稿](papers/del-pezzo-threefold-mirror.tex) ・ [ノート](01_research_notes.md)
 
 ## 目標と現状
 
@@ -15,7 +15,7 @@
 ## 優先課題
 
 1. **HMS の証明を固める。** [円環の貼り合わせ](01_research_notes.md#円環の貼り合わせと独立検証点) から始め、帯の幅の一様な制御と包含の同位、複数の停止の自然性、頁と安定化の同値の増強、回転の次数と Spin 構造を照合する。[重み付きの頁](01_research_notes.md#重み付きの頁と対角回転) では対角回転と消滅弧の向きを検査する。低次数の [標識に依存しない別証](01_research_notes.md#消滅球面の個別の標識を使わない経路) と仮定を混ぜない。
-2. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[重複成分への制限](papers/sections/cycquot.tex) を再検査し、[定数軌道からの写像](01_research_notes.md#円周作用の全次数と単位) を次数 7 の非自明な分岐被覆で求める。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
+2. **円周作用を幾何側で検査する。** [円周作用稿](papers/cyclic.tex) では、両ミラーの負巡回ホモロジーを全次数で計算し、主稿の HMS のもとで通常と高次の dilation を判定した。[商関手の留数と持ち上げの不定性](papers/sections/cycresidue.tex) を用いて、[定数軌道からの写像](01_research_notes.md#円周作用の全次数と単位) を次数 7 の非自明な分岐被覆で求める。[低次数から一般の指数列への拡張](01_research_notes.md#brieskornpham-型と最小指数) では、指数 2 を許すミラーの適用範囲を確認する。
 3. **埋め込みによる生成を決める。** [高次数の全ての埋め込み](01_research_notes.md#高次数の全ての埋め込み) を参照。三重積と次数 7 の非自明な巡回被覆で、複素係数の三角生成に残る巡回群の有限性を、原点上の球面空間形の因子と巻数を捩る局所系から検討する。
 4. **独立稿の検証。** 三次型では [二変数族](01_research_notes.md#三次の二変数族) の固定重みの円環の向きと [停止解除](01_research_notes.md#三次の停止解除と二種類の被覆) の挿入の復元を検証し、二つの対数 PSS 類の定数を比較する。他の各稿は [論文別の検証点](01_research_notes.md#論文別の検証点) から必要な項目だけに進む。
 
@@ -24,7 +24,7 @@
 | 日本語 LuaLaTeX | 主な対象 |
 |---|---|
 | [主稿 v0.44](papers/del-pezzo-threefold-mirror.tex) | 九型の HMS、解消、閉弦、切除と被覆 |
-| [円周作用 v0.1](papers/cyclic.tex) | 負巡回ホモロジー、dilation と局所化 |
+| [円周作用 v0.2](papers/cyclic.tex) | 負巡回ホモロジー、dilation と商関手の留数 |
 | [Brieskorn–Pham v0.1](papers/brieskorn.tex) | 行列因子分解による低次数の再計算と全周期の最小指数 |
 | [三次の族 v0.13](papers/cubic-koszul.tex) | 族による Koszul 双対性、最小次元と三次の独立な HMS |
 | [三次の停止解除 v0.12](papers/cubic-stop.tex) | 二停止の回転、三つの挿入と三次の独立な HMS |

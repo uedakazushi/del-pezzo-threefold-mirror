@@ -68,6 +68,43 @@ def test_jets(delta, h):
             assert r == (min(p, 2)*h-delta, h-delta, 0, 0)[jump]
 
 
+def check_residue(delta, h):
+    """Use actual matrices of the restrictions of polynomials and derivatives.
+
+    Compare the three jets, on Hochschild, negative cyclic and u times
+    negative cyclic homology, and test the image in degrees 1 and 2.
+    """
+    # A change of volume by the unit 2-3t+5t^3 should not affect ranks.
+    def change(j, bound):
+        return {j+s: c for s, c in [(0, 2), (1, -3), (3, 5)] if j+s < bound}
+
+    for bound in (h, 2*h-delta, h-delta):
+        cols = [change(j, bound) for j in range(3*h+1)]
+        assert rank(cols) == bound and all(not c for c in cols[bound:])
+    # The B images of t^j and t^j e restrict to the two derivative blocks.
+    cols = [{(b, j-1): j} if j < h else {}
+            for b in range(2) for j in range(1, 2*h+2)]
+    assert rank(cols) == 2*h-2
+    if delta == 1:
+        c = Fraction(10, 7)
+        # Impose simultaneously a prescribed h-jet and value and first
+        # derivative at c. This tests the interpolation in Proposition 7.5.
+        cols = []
+        for j in range(h+2):
+            a = {j: 1} if j < h else {}
+            a[h] = c**j
+            a[h+1] = j*c**(j-1)
+            cols.append(a)
+        assert rank(cols) == h+2
+        # Model P(g)=t^{-1}(t*d_t)^2 g on g=(t-c)^2 p,
+        # which vanishes to order at least two at c.
+        mat = []
+        for j in range(h):
+            mat.append({i-1: coef*i*i for i, coef in
+                        ((j, c*c), (j+1, -2*c), (j+2, 1)) if 0 < i < h})
+        assert rank(mat) == h-1
+
+
 def curve_pages(n, delta, h):
     """Reconstruct dimensions from the filtered cohomology and exact couple."""
     def m(l, p, r):
@@ -147,6 +184,8 @@ if __name__ == "__main__":
     for delta in (0, 1):
         for h in (1, 2, 3, 5, 8):
             test_jets(delta, h)
+        for h in range(1, 25):
+            check_residue(delta, h)
     for (d, rho, a, _, _, count), mult in zip(table(), MULT, strict=True):
         n, b = len(mult), sum(mult)
         assert 2*b == count and n+a == 10-d and a == rho-1
@@ -159,4 +198,4 @@ if __name__ == "__main__":
                 if h*mi > 1:
                     # Vanishing threshold of Omega^2 on z^(h*mi)=0.
                     assert mi*(h-delta) >= h*mi-1 > 0
-    print("cyclic: 10 jet tests and 9 x 24 exact-couple, disk, open and local checks")
+    print("cyclic: 10 jet, 48 residue and 9 x 24 exact-couple, disk, open and local checks")

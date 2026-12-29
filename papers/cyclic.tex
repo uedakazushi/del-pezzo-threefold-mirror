@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \newcommand{\HHm}{\mathrm{HC}^-}
 \newcommand{\HP}{\mathrm{HP}}
 \newcommand{\BB}{\mathsf B}
@@ -30,6 +30,9 @@ Hochschild ホモロジーからのスペクトル系列の全ての微分を計
 一変数の二階以下の微分作用素が現れる。その像の付値は
 成分の双対グラフが木か輪かによって決まる。
 二つのミラーでは三段目以降の微分が消える。
+一枚を戻す商関手についても、全次数の像の次元を求める。
+重み零の留数を使うと、体積形式の倍数の像は
+通常のホモロジーと負巡回ホモロジーで異なる長さの剰余に決まる。
 ホモロジー的ミラー対称性の証明案を用いると、
 一枚を戻した空間はいずれも cyclic dilation を持つ。
 通常の dilation が存在するのは被覆が自明で三様体の次数が五以上の場合に限る。
@@ -153,12 +156,18 @@ Bhatt \cite[系4.27、注意4.29]{BhattComp} を参照されたい。
 一枚の計算と、零次で負巡回ホモロジーに持ち上がる像を与えている。
 ここでは両方の空間で全次数の $u$ の作用を計算する。
 特に、単位の判定には零次の像に加えて三次での局所化が要る。
+さらに第\ref{sec:residue}節では、二つのミラーの間の商関手が誘導する
+写像を計算する。三次の負巡回ホモロジーでは、
+零ファイバーの $h$ 倍に制限しても $2h-\delta$ 個の係数が残る
+（定理\ref{th:cycf}）。ここで $\delta$ は被約ファイバーの双対グラフの第一 Betti 数である。
+この計算から、中心の像と、次数七で定数軌道の比較に必要な情報を明らかにする。
 
 \input{sections/cycmodel}
 \input{sections/cycformal}
 \input{sections/cycquot}
 \input{sections/cycopen}
 \input{sections/cycdilation}
+\input{sections/cycresidue}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

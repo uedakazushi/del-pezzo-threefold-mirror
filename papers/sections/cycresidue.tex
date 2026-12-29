@@ -1,0 +1,310 @@
+% !TeX root = ../cyclic.tex
+\section{一枚を戻す商関手の像}\label{sec:residue}
+
+\subsection{関手と主張}
+前節で扱った二つの圏は、\cite[定理25.1]{DPXcyc} の局所化
+\[
+              \mathfrak f:\Perf U\longrightarrow Q
+\]
+で結ばれる。この射の円周作用との両立性を調べる。
+ここでは $x=t^h v$ となる $jY$ の近傍を使う。
+$v=1/y$ であり、$jY$ は $v=0$ である。
+$\lambda=\dd\log y$、$r=2bh-n-1$ とおく。
+
+\begin{theorem}\label{th:cycf}
+$\mathfrak f$ による射は、Hochschild ホモロジーと負巡回ホモロジーの
+いずれでも重み零以外で消える。全ての次数での階数は次の通りである。
+\begin{equation}\label{eq:cycf}
+ \begin{array}{c|cccccc}
+ i&3&2&1&0&-2,-4,\ldots&\text{その他}\\\hline
+ \HH_i(\mathfrak f)&h&2h-2&2h-2&r+h&0&0\\
+ \HHm_i(\mathfrak f)&2h-\delta&2h-2&h-\delta&r&r&0
+ \end{array}
+\end{equation}
+特に周期巡回ホモロジーへの射の階数は偶数次で $r$、奇数次で零である。
+
+さらに $p\in\kk[t]$ に対し、$p\Omega$ は三次の一意な負巡回持ち上げを持つ。
+その像は次の各条件のもとで、かつそのときに限り零である。
+\begin{equation}\label{eq:cycjets}
+ \begin{array}{c|c}
+ \text{標的での類}&\text{条件}\\\hline
+ \HH_3(Q) & t^h\mid p\\
+ \HHm_3(Q)& t^{2h-\delta}\mid p\\
+ \HHm_1(Q)\text{ での }u\text{ 倍}&t^{h-\delta}\mid p
+ \end{array}
+\end{equation}
+\end{theorem}
+ここで $\Omega=\omega\wedge\lambda$ は補題\ref{lem:volume}の体積形式である。
+最後の条件は $\HH_3(Q)$ での像が $\BB\HH_2(Q)$ に入ることとも同値である。
+
+\subsection{重み零における留数}
+
+$\cT=\Perf_{jY}(\widehat B)$、$i:C\to Y$ とする。
+$\widehat B$ の半直交分解において $Y\times\AAf^1_x$ からの項を消す射影を
+$\pi_{\cD}$ と書く。混合複体の局所化を次の図に使う
+\cite[定理30.11の証明]{DPXcyc}。
+\begin{equation}\label{eq:cycdiag}
+\begin{array}{ccccc}
+ \cT&\longrightarrow&\Perf(\widehat B)&\longrightarrow&\Perf U\\
+ {\scriptstyle p_0}\downarrow &&\downarrow{\scriptstyle \pi_{\cD}}
+   &&\downarrow{\scriptstyle\mathfrak f}\\
+ \Perf C&\xrightarrow{\Phi}&\cD&\longrightarrow&Q .
+\end{array}
+\end{equation}
+実際、$j_*P$ に射影を施すと $\Phi(i^*P)[-1]$ を得る。
+これは $x=0$ の全変換から $L'$ への制限三角と、
+$\OO_Y(-C)$ の方程式 $t^h$ による自明化から、$P$ について自然である。
+$j_*\Perf Y$ が $\cT$ を厚く生成し $\Phi$ が充満忠実なので $p_0$ が定まる。
+従って $p_0j_*\simeq i^*[-1]$ である。台を持つ圏での全ての自己拡大まで
+$Y$ への射影で説明できると仮定する必要はない。
+
+\begin{lemma}\label{lem:cycdiag}
+次が成り立つ。
+\begin{enumerate}
+\item $\GG_m$ の各元の作用と $\mathfrak f$ の合成は $\mathfrak f$ と同値である。
+\item $\cT$ の混合複体の重み零部分は $j_*$ により
+$\Perf Y$ の混合複体と同一視できる。
+式\eqref{eq:cycdiag}の上の行の接続射は、この同一視で $U_y$ への制限の後、
+$\lambda$ の係数を取る射に符号を除いて一致する。
+\item 従って $\mathfrak f$ の後で下の行の接続射を取る合成は、
+重み零において符号を除き、$\lambda$ の係数の $C$ への導来制限となる。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\proofstep{作用}
+各爆発は同変で、$\cD$ とその半直交補、$jY$ は保たれる。
+$\cD$ の各例外対象に、各段の中心上の自明な作用からの同変構造を入れる。
+全ての中心が最後の狭義変換に至る各段の零切断上にあるからである。
+これらの構造を $j^*$ で制限すると指標は自明である。
+実際、各段の例外因子とその段の零切断の横断交叉を使える。
+異なる対象の間の順方向の射複体は $j^*$ で保たれる
+\cite[第8節、第18節]{DPXcyc}。
+従ってそのコホモロジーの重みは全て零である。逆向きの射は消え、
+各自己射では恒等だけを考えればよい。
+同変な生成元の自己射 dg 代数は重み零部分代数の包含と擬同型である。
+例えば不変なアフィンチャートによる Čech 複体で、同変な完全複体の
+射とその合成を計算すれば、重みによる直和分解を使える。
+これで $\cD$ 上の各作用は恒等と同値である。
+局所化関手 $\cD\to Q$ への前合成は $Q$ からの関手の圏で充満忠実だから、
+$Q$ に降りた作用も恒等と同値である。
+式\eqref{eq:cycdiag}の可換性を使えば第一項を得る。
+
+\proofstep{台を持つ圏}
+開近傍 $Y\times\AAf^1_v$ への制限で台を持つ圏は変わらない。
+実際、両方で $j_*\Perf Y$ が厚く生成し、その間の射は台の近傍で計算できる。
+この近傍と $U_y=Y\times\GG_{m,y}$ の制限三角において、
+重み零の混合複体は $\bal(\Perf Y)$ と $\lambda\wedge\bal(\Perf Y)$ を用いて
+\[
+       \bal(\Perf Y)\longrightarrow
+       \bal(\Perf Y)\oplus\lambda\wedge\bal(\Perf Y)
+\]
+という第一成分の包含になる。従って接続射は第二成分を取り出す。
+この同定が $j_*$ によることを確かめる。
+直線上の原点に台を持つ圏は $\OO_0$ が厚く生成する。
+二項の Koszul 解消を使うと、$\OO_0$ の自己射 dg 代数は
+奇数の元一つの外積代数と同変に擬同型である。
+実際、解消の左項を右項に係数一で移す次数一の写像は自乗零で、
+恒等とこの写像が自己射のコホモロジーを張る。
+この次数一の元は非零の重みを持つ。従って正規化 Hochschild 鎖の重み零は
+単位の張る一項で、原点への押し出しはこの項の同型を誘導する。
+係数の規格化も記しておく。局所化の境界で、可逆な座標 $v$ の
+$K_1$ 類は乗法の錐 $\OO_0$ に符号を除いて移る。
+Hochschild への指標は $v$ に対して
+$v^{-1}[v]$、すなわち $\dd\log v=-\lambda$ を与える。
+これは自己同型のループに対する Dennis トレースの式である。
+指標の局所化との両立性 \cite[定理8.1]{CisTab} から、
+重み零の二つの同型は符号を除いて一致する。
+混合複体でも体から体への零次の射は通常のホモロジーで決まる。
+$Y$ との外積を取れば第二項が従う。
+実際、$j_*$ はこの外積であり、$j_*\Perf Y$ の間の射も同じ
+Koszul 解消で外積になる。混合複体での外積は
+円周作用付きの Hochschild 鎖のテンソル積として取る。
+第三項は二行の自然性と $p_0j_*$ の計算による。
+\end{proof}
+
+\subsection{像の計算}
+\begin{proof}[定理\ref{th:cycf}の証明]
+補題\ref{lem:cycdiag}の第一項により重み零だけを計算すればよい。
+完備直和でも、例えば二倍の作用から恒等を引いた写像は
+非零重みの全体で可逆である。
+次の計算で $\partial$ は式\eqref{eq:cycdiag}下段の接続射とする。
+$\cD$ の混合複体が零次にあるため、正次数では
+$\HH_i(Q)$ と $\HHm_i(Q)$ の両方で $\partial$ が単射であり、
+$i\ge2$ では同型となる。
+
+\proofstep{三次}
+負巡回持ち上げは、最高次形式そのものを使える。
+一意性は $U$ で $\HH_{>3}=0$ による。
+補題\ref{lem:cycdiag}に従い $\lambda$ を外して $p\omega$ を制限すると、
+式\eqref{eq:formW}の
+\[
+             W_2=A/(t^{2h-\delta})\,\omega
+                    \subset H^2(K_2)
+\]
+に入る。$u$ 倍は $W_1=A/(t^{h-\delta})\,\omega$ への商となる。
+さらに $H^2(G_2)$ に移すときの核は、$H^2(K_3)$ からの像
+$t^hW_2$ である。これで式\eqref{eq:cycjets}と三次の行を得る。
+$W_2$ は多項式からの制限で尽くせる。
+また負巡回持ち上げの $u$ 倍が消える条件と、
+通常の類が $\BB$ の像に入る条件がここで一致する。
+実際、補題\ref{lem:normal}の分解で $u$ で割れる曖昧さは $u^2$ で消え、
+負巡回三次に自由部分はない。長さ一の対の終点だけが
+$\BB$ の像である。
+
+\proofstep{一、二次}
+$\HH_1(U)_0$ の $\lambda$ の係数には、式\eqref{eq:openrestr}から
+$t\kk[t]$ と $t\kk[t]e$ を取れる。各々 $t^j,t^je$（$1\le j<h$）を取る。
+これらの $\BB$ 像には $\lambda$ の係数として、それぞれ
+$jt^{j-1}\dd t,jt^{j-1}\tau$ が符号を除いて現れる。
+形式的なフィルターの計算で、制限後の前者は $H^1(K_1)$、
+後者は $H^3(K_2)$ の基底を与える。
+これらはさらに $H^1(G_1),H^3(G_2)$ に単射で移る。
+実際、二つの群への直前の遷移はともに零である。
+従って $\HH_1(Q)$ の次元 $2h-2$ は尽くされ、
+$\HH_2(Q)$ にもその $\BB$ 像が全て現れる。
+
+これで二次の像を尽くすことを確認する。
+式\eqref{eq:openpage}の通り、$\HH_2(U)_0$ は $\BB\HH_1(U)_0$ と
+$Y$ から引き戻した二形式で張られ、後者の留数は零である。
+負巡回二次では通常の二次への写像が $Q$ で単射である。
+これは式\eqref{eq:Qminus}で正の偶数次の捩れが長さ一だからである。
+$\BB$ 像は常に負巡回に持ち上がるから同じ階数を得る。
+また負巡回一次の標的は $u$ 倍による三次からの像だけであり、
+上で見た $W_1$ が全てを与える。
+
+\proofstep{零次以下}
+通常の零次では \cite[定理30.11]{DPXcyc} の全射を使う。
+具体的に、$\cD$ の $2bh$ 個の例外対象の像は $r$ 次元を張り、
+残りは $\lambda$ の係数
+$H^1(Y,\OO_Y)\to H^1(C,\OO_C)$ の全射で得られる。
+負巡回零次の標的から通常の零次への射は式\eqref{eq:Qminus}により単射である。
+持ち上がる通常の零次での像は、同文献の定理30.9--30.11により
+ちょうど上の $r$ 次元の部分である。
+負の偶数次は負巡回零次からの $u$ の冪による全射を使う。
+実際、始域でも式\eqref{eq:nonzero}、\eqref{eq:zero}の
+自由部分と捩れの各生成元が非負次数にある。
+負の奇数次の標的は零である。
+最後に $u$ を逆にすれば周期巡回での主張を得る。
+\end{proof}
+
+\subsection{中心と単位の標識}
+
+\begin{corollary}\label{cor:cyccenter}
+$\mathfrak f$ による中心の射は包含を誘導する。
+\[
+ \HH^0(\Perf U)/(x,y)=\kk[t]/(t^h)\lhook\joinrel\longrightarrow\HH^0(Q).
+\]
+$\HH^j(\Perf U)\to\HH^j(Q)$ は $j=1$ で階数 $2h-2$、
+$j=2,3$ で全射である。$j=1$ の像は、$\mathfrak f$ を通して運んだ
+体積形式による双対性の下で $\BB\HH_1(Q)$ に一致する。
+\end{corollary}
+
+\begin{proof}
+$\mathcal E=\Perf U$ とし、滑らかな圏の対角の
+両側加群としての双対を $\mathcal E^!$ と書く。
+$U$ の対角は余次元三の正則埋め込みであり、
+対角の Koszul 解消の双対は、対角上の法束の行列式を $[-3]$ だけずらしたものである。
+従って
+\[
+ \mathcal E^!\simeq\mathcal E[-3],\qquad
+ \HH_3(\mathcal E)=
+      \Hom_{\mathcal E^{\mathrm{op}}\otimes\mathcal E}
+              (\mathcal E^!,\mathcal E[-3]).
+\]
+ここで対角とその双対は外積の完全複体による森田表示で計算した。
+第二式は完全な両側加群のトレースをその双対からの射として書いたものである。
+右辺の同型を与える元は中心上の基底であり、
+左辺の $\Omega$ も基底である。
+よって $\Omega$ 自身が同型を与える。
+
+補題\ref{lem:cap}の両側の係数拡大は対角を対角に送る。
+また完全な両側加群を完全な両側加群に送り、その双対を保つ。
+実際、二つの表現可能加群の外積で確認し、有限錐と直和因子を使えばよい。
+トレースの射を双対からの射で書くと、この係数拡大による射になる。
+これも外積では二対象間の射を $\mathfrak f$ で送ることに等しく、
+両側加群について自然な比較なので一般の場合が従う。
+従って $Q$ も滑らかで、$\mathfrak f_*\Omega$ が
+$Q^!\simeq Q[-3]$ を与える。
+以上の同定で余鎖の射は鎖の射に移る。
+補題\ref{lem:cycdiag}と式\eqref{eq:cycjets}から
+三次の鎖での核は $(x,y)\Omega$ である。
+残りも定理\ref{th:cycf}とその証明から従う。
+\end{proof}
+
+\begin{corollary}\label{cor:cycunit}
+体積形式の像による次の同型がある。
+\begin{equation}\label{eq:markedjet}
+   \kk[t]/(t^{h-\delta})
+       \xrightarrow{\ \sim\ }
+       \frac{\ker(\BB:\HH_3(Q)\to\HH_4(Q))}{\BB\HH_2(Q)},\qquad
+       p\longmapsto [\mathfrak f_*(p\Omega)] .
+\end{equation}
+これはベクトル空間の同型である。
+左の環での乗法が右の商に自然に作用することは仮定していない。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:cycjets}とその直後の条件から単射であり、
+式\eqref{eq:Q}から両辺の次元が等しい。
+\end{proof}
+
+\subsection{次数七の定数軌道と持ち上げの曖昧さ}
+
+式\eqref{eq:markedjet}は注意\ref{rem:seven}の問題で必要な情報を示す。
+通常の類を指定しても決まらない部分を、特に明示的な持ち上げの間で調べる。
+混合複体の完全列
+\[
+    0\longrightarrow uK^-\longrightarrow K^-\longrightarrow K\longrightarrow0
+\]
+の接続射を $u$ で割ったものを
+$\partial^-:\HH_i\to\HHm_{i+1}$ と書く。
+これはサイクル $z$ を $\BB z$ に送り、その通常の像は $\BB[z]$ である。
+
+\begin{proposition}\label{prop:cycambiguity}
+$d=7$、$h>1$ とする。式\eqref{eq:openrestr}の $\HH_0(U)_0$ からの制限で
+$\lambda\wedge g\eta$ を与える元を $z_g$ とする。ここで
+$g\in\kk[t]$ は任意である。
+式\eqref{eq:openV}の $T'$ の非零元 $\vartheta$ を固定し、
+$D(g\eta)=\vartheta$ とする。
+そのような $g$ を動かすと、$\partial^-z_g$ の通常の像は
+同じ非零の類 $-\lambda\wedge\vartheta$ となるのに対し、
+\[
+                \mathfrak f_*(\partial^-z_g)\in\HHm_1(Q)
+                         \simeq A/(t^{h-1})\,\omega
+\]
+は標的の全ての値を取る。右端は $W_1$ による同定であり、
+この値は符号を除き $P(g)\omega$ の剰余である。
+$P$ は命題\ref{prop:operator}の形式的な微分作用素である。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:openrestr}で $z_g$ は存在し、$\HH_1(U)_0$ では制限が単射なので
+通常の像が直ちに分かる。
+$\partial$ による $\HHm_1(Q)$ の像は $W_1$ である。
+これは式\eqref{eq:Qminus}で全てが $u$ 倍であることと
+定理\ref{th:cycf}の三次での計算から分かる。
+補題\ref{lem:cycdiag}と接続射の自然性により、
+$\partial^-:H^1(C,\OO_C)\to\HHm_0(\Perf C)$ を
+$g\eta\bmod t^h$ に適用すればよい。
+式\eqref{eq:formfil}では $G_0$ から $K_1$ への接続射である。
+$g\eta$ の Čech 代表を持ち上げ、第一の外微分を
+形式近傍の局所一形式の差で消せば、次の外微分が $P(g)\omega$ となる。
+ここで局所一形式は $K_1$ の一形式の条件を満たし、
+持ち上げを $t^h$ の倍数だけ変えると $P(t^hA)=t^{h-1}A$ である。
+これで値の式を得る。
+
+最後に $c=10/7$ とすれば $T'$ は $t-c$ で消える。
+Leibniz 則から $D((t-c)^2 g\eta)=0$ であり、
+$D((t-c)\eta)\ne0$ である。後者は式\eqref{eq:openD}の計算による。
+従って $D(g\eta)$ を指定したまま、原点での $g\bmod t^h$ は自由に選べる。
+命題\ref{prop:operator}の全射性により結論を得る。
+\end{proof}
+
+この不定性は次数七での $\mathrm{SD}$ の決定に関係する。
+式\eqref{eq:oc}を選べば、注意\ref{rem:seven}の標的は
+式\eqref{eq:markedjet}によって $h-1$ 個の係数で記述される。
+しかし $\mathfrak f$ は円板と円環の貼り合わせから作る商であって、
+二つのアフィン多様体の間の Viterbo 移送と同一視していない。
+また、商で得た体積形式を開閉同型での単位の像と同一視していない。
+仮に通常の類 $-\lambda\wedge\vartheta$ が分かっても、
+命題\ref{prop:cycambiguity}によりそれだけから補正項は選べない。
+この問題には定数軌道の負巡回持ち上げを比較する、別の幾何学的な入力が要る。

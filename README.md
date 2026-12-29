@@ -1,6 +1,6 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-29 / v0.78　研究中
+2026-12-29 / v0.79　研究中
 
 [研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.44](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
@@ -88,7 +88,8 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 - **二つの開制限と固有台**　[定理 30.6〜30.7](papers/sections/chern.tex) は $xy=t^h$ の解消 $U$ で、$x$ を逆にすると消える $K_0(U)$ の格子を $H^3(X_{1,h};\mathbb Z)$ に同定する。両方の開制限で消える格子を固有台からの像で割ると $(\mathbb Z/h)^2$ となる。Hochschild ホモロジーの二軸は中心上の捩れの台から順序を除いて復元できる。
 - **円周作用と Chern 指標**　[定理 30.9〜30.11](papers/sections/chern.tex) では、$K_0(U)$ の複素化が負巡回ホモロジーから来る零次の Hochschild 類の重み零部分と一致する。外微分で閉じていても持ち上げに二段目の障害がある。一枚を戻した後は、その圏の $K_0$ の複素化が持ち上がる全ての零次の類を与える。$b$ を零ファイバーの重複度の和、$n$ を相異なる成分数、$\delta$ を双対グラフの第一 Betti 数とすると、この次元は $2bh-n-1+\delta$ で、全体での余次元は $h-\delta$ である。
-- **円周作用の全次数**　[別稿 v0.1](papers/cyclic.tex) は [形式近傍の二段目の微分](papers/sections/cycformal.tex) から、両方のミラーでの負巡回ホモロジーを全次数で計算する証明案である。主稿の HMS を用いると、[定理 1.1](papers/sections/cycdilation.tex) で二枚の補集合と巻数の被覆には cyclic quasi-dilation がなく、一枚を戻した $X_{1,h}$ では Zhou の次数が $h=1,\ d\ge5$ のとき 1、他は 2 となる。後者には通常の quasi-dilation もない。定数軌道の高次の項を許す semi-dilation は次数 7 の $h>1$ で未決定。
+- **円周作用の全次数**　[別稿 v0.2](papers/cyclic.tex) は [形式近傍の二段目の微分](papers/sections/cycformal.tex) から、両方のミラーでの負巡回ホモロジーを全次数で計算する証明案である。主稿の HMS を用いると、[定理 1.1](papers/sections/cycdilation.tex) で二枚の補集合と巻数の被覆には cyclic quasi-dilation がなく、一枚を戻した $X_{1,h}$ では Zhou の次数が $h=1,\ d\ge5$ のとき 1、他は 2 となる。後者には通常の quasi-dilation もない。定数軌道の高次の項を許す semi-dilation は次数 7 の $h>1$ で未決定。
+- **一枚を戻す商関手**　[定理 7.1〜命題 7.5](papers/sections/cycresidue.tex) は、留数から全次数の Hochschild・負巡回ホモロジーの写像の階数を与える。三次の $p(t)\Omega$ の像は通常では $t^h$、負巡回では $t^{2h-\delta}$、さらに $u$ を掛けると $t^{h-\delta}$ を法とする。中心の像は $\mathbb C[t]/(t^h)$ で、二次と三次の Hochschild **コホモロジー** は全射である。商関手と Viterbo 移送を同一視していない。
 - **低次数から一般の指数列へ**　[Brieskorn–Pham 稿 v0.1](papers/brieskorn.tex) は一枚を戻した次数 1〜3 の [三次の計算](papers/sections/bpcompare.tex) を行列因子分解側から再現する。さらに $\sum_i1/a_i>1$ のとき、整数次数付き HMS (H) のもとで $D=\mathrm{SD}=\max_{j\ge0}(j-\sum_i\lfloor j/a_i\rfloor)$ となる証明案を与える。最短周期とその指数を固定しても全周期での最小指数は変わり得る。指数 2 を含む一般の (H) については [適用範囲](01_research_notes.md#brieskornpham-型と最小指数) に留意する。
 - **被覆への拡張**　[単元の根と巻数](papers/sections/covers.tex) では $t=s^h$ に対して $xy=f_d^h$ の解消を取り、次数 8 の基本群の捩れから来る被覆も扱う。[中心の一般点](papers/sections/torelli.tex) の楕円曲線と二つの付値によって、連結有限被覆を含めた圏の同値類と自己同値の中心への像を記述した。
 - **直和因子を加える前の同値**　[代数的 K 理論稿 v0.5](papers/k-theory.tex) は上の対応の下で $\operatorname{Tw}\mathcal W(X;k)\simeq\operatorname{Perf}(\widetilde W_d)$ を得る証明案。標数零の任意の体で [全連結有限被覆の商スタック表示](papers/sections/kdeck.tex) を与え、[次数 8 の二系列](papers/sections/kextra.tex) も含めて $K_0$ を整数の $H^3$ と同定する。[余芯の持ち上げ](papers/sections/ksheets.tex) を使い、全有限被覆で同時に [引き戻しと移送](papers/sections/kdescent.tex) を保ち、[余芯の写像を実現する比較](papers/sections/kmark.tex) をスペクトルの上で選べる。[ミラーの計算](papers/sections/kblow.tex) と [補集合・被覆のホモトピー型](papers/sections/kcoch.tex) は HMS を仮定しない。
