@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.2}
+\newcommand{\PaperVersion}{0.3}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\FF}{\mathrm F}
@@ -30,7 +30,13 @@
 直和因子を加える前の wrapped 深谷圏の Grothendieck 群でも
 同じ核と同じ単位成分が得られる。
 
-さらにミラー対称性を用いると、正則な頁の任意のトーラスチャートに対して、
+三様体のミラー対称性のもとで、各正の小周回を
+アフィン直線上の球面関手の捻りと同定する。
+その関手は、動く境界の端に向かう一本の thimble から定まる。
+開集合上の比較を、反対の端に向かう例外列を使って
+解消の例外部分を含む圏全体に延ばす。
+
+さらに正則な頁の任意のトーラスチャートに対して、
 片方の円板ポテンシャルが単項式となる指定された対を持つ
 閉完全三トーラスを無限個得る。これらは二枚の補集合では
 互いに Hamilton 同位でなく、一方の境界を戻すと Hamilton 同位になる。
@@ -102,7 +108,21 @@ $\Aut(\Cat(W))/\langle[1]\rangle$ は増強付き自己同値を自然同型と
 これによって、Lazarev \cite[定理1.4]{LazG} の余芯からの全射に対し、
 この部分ではミラーの階数を使わずに逆写像が得られる。
 系\ref{cor:mirroract}は、ミラー対称性を用いてこれを解消の自己同値へ移す。
-得られる群は中心の関数を全て固定する。
+得られる群は中心の関数を全て固定し、その上で線形に取れる。
+
+自己同値そのものの記述が定理\ref{th:meridian}である。
+$b_0$ から臨界値への路 $\delta$ と、これに沿う正の小周回を取る。
+$S$ に向かう thimble を $A_\delta$、対応する対数 PSS 類を $x$ と書くと、
+小周回は各 $B$ に対し
+\[
+      B\longmapsto\Cone\left(
+         A_\delta\otimes_{\kk[x]}^{\mathbf L}\RHom(A_\delta,B)
+                                  \longrightarrow B\right)
+\]
+を誘導する。ミラーでは $xy=f$ の解消を使い、
+$A_\delta$ は $y=0$ に台を持つ。二つの開集合 $x\ne0,\ y\ne0$ では
+それぞれ頁の球面捻り、恒等になる。式は $x=y=0$ の上を含めて成り立つ。
+巡回被覆では、同じ式を軸の座標も動かして同変化する。
 
 以下のトーラスへの応用には \cite{DPXpage} のミラー対称性の証明案を用いる。
 同稿の表 1、定理 1.2 と第 18 節の開有理楕円曲面を
@@ -196,6 +216,20 @@ Menet--Nguyen \cite[定理A、B]{MNz} は球面の巡回被覆から得る純組
 一方の境界を戻した後の結論は、二枚の補集合の中だけで
 Hamilton 同位が得られることを意味しない。
 
+Horja \cite[定義2.1、定理2.11]{HorjaTurn} は滑らかな部分多様体と
+その平坦な射を使って EZ 球面対象に付随する自己同値を構成した。
+ここでは thimble の像について、そのような部分多様体上の
+束の押し出しという仮定を置かない。
+Anno--Logvinenko \cite[定理5.1]{al} の球面関手の判定を
+軸上の相対自己射とそのトレースで使う。
+\cite[定理19.4、19.7]{DPLaxis} は全臨界値を含む円板の回転を
+解消の関手と組紐によって記述した。
+一つの臨界値を回るときは、切れ目自体が変わる。
+本稿では Sylvan \cite[命題3.6]{Sy} の三停止の三角で
+二つの切れ目の差を求め、さらに第一射を評価射と同定する。
+次いで円板の有向な射と挿入への射の制限を使い、
+貼り合わせ上の自然同型を得る。
+
 \input{sections/paends}
 \input{sections/pafree}
 \input{sections/paparity}
@@ -203,6 +237,9 @@ Hamilton 同位が得られることを意味しない。
 \input{sections/pazariski}
 \input{sections/pakgroup}
 \input{sections/patori}
+\input{sections/paaxis}
+\input{sections/pabands}
+\input{sections/pareconstruct}
 
 \bibliographystyle{alpha}
 \bibliography{references}

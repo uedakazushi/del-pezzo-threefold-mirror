@@ -1,0 +1,177 @@
+% !TeX root = ../pencil-actions.tex
+\section{一つの臨界値を越える帯}\label{sec:merbands}
+
+$\gamma$ を $\gamma_-$ と書き、$\delta$ が達する $a$ だけを
+挟んでその上に $\gamma_+$ を取る。正の角度を上向きに取る。
+$S$ から $T$ に走る $\gamma_-$ と逆向きの $\gamma_+$ は
+$a$ の正の周回をなす。底の両端は小円で切っておく。
+$\mathcal P_\pm=\mathcal P_{\gamma_\pm}$ の頁の標識には
+$T$ の近くの同じ正則な自明化を用いる。
+$S$ 側を残す切断では、円板の根が左にある。
+補題\ref{lem:merout}の外向きの thimble の像を $B_j=QC_j$ と書き、
+$a$ に対応する添字を $e$ とする。これは列の端である。
+以下 $\doteq$ は一様なシフトを除いた自然同型を表す。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.88cm]
+ \fill[blue!5] (0,0) rectangle (9,2);
+ \fill[white] (0,.35) -- (2.5,.35) .. controls (4.1,.35) and (4.1,1.65) ..
+       (2.5,1.65) -- (0,1.65) -- cycle;
+ \draw[thick] (0,-.32) -- (0,4.55) (9,-.32) -- (9,4.55);
+ \draw[dashed,gray] (0,4.55)--(9,4.55) (0,-.32)--(9,-.32);
+ \draw[very thick,blue!75!black,->] (0,0)--(9,0);
+ \draw[very thick,blue!75!black,->] (0,2)--(9,2);
+ \draw[thick,blue!75!black] (0,.35) -- (2.5,.35)
+       .. controls (4.1,.35) and (4.1,1.65) .. (2.5,1.65)--(0,1.65);
+ \draw[red!70!black,very thick] (0,1)--(2.4,1);
+ \draw[gray,dashed] (2.4,1)--(9,1);
+ \foreach \y in {2.75,3.65}{
+    \draw[teal!75!black,thick] (2.4,\y)--(9,\y);
+    \fill (2.4,\y) circle (.06);
+ }
+ \fill (2.4,1) circle (.06);
+ \node[left] at (0,1) {$S$};
+ \node[right] at (9,1) {$T$};
+ \node[above] at (1,1) {$\delta$};
+ \node[above] at (2.4,1) {$a$};
+ \node[above] at (7,0) {$\gamma_-$};
+ \node[below] at (7,2) {$\gamma_+$};
+ \node[above] at (6,2.75) {$B_j\ (j\ne e)$};
+ \node[above] at (6,3.65) {$B_k\ (k\ne e)$};
+ \node at (4.12,1.31) {$0$};
+ \node at (5.3,.32) {$1$};
+ \node at (5.3,1.68) {$2$};
+\end{tikzpicture}
+\caption{帯の三角。上下の破線を貼る。青い領域では一臨界点の片に接する
+辺を $0$ とし、反時計回りに $1,2$ と数える。
+$a$ から $T$ に向かう破線は例外列の端の一本である。}\label{fig:merband}
+\end{figure}
+
+\begin{lemma}\label{lem:mermove}
+$\mu=\mu_\delta$ とすると、
+\[
+    \mu\mathcal P_-\doteq\mathcal P_+,\qquad \mu A_\delta\doteq A_\delta .
+\]
+$j\ne e$ なら $\mu B_j\doteq B_j$ かつ
+$\RHom_{\mathcal B}(A_\delta,B_j)=0$ である。
+\end{lemma}
+\begin{proof}
+\proofstep{弧と thimble の移送}
+小周回を、$\delta$ の小近傍に台を持ち $a$ を固定する底の同位で実現する。
+$b_0$ を $a$ の近くまで寄せ、そこで $\delta$ の短い末端を
+$a$ の周りに一回転し、寄せた部分を戻せばよい。
+$\delta$ 自身は路として元に戻り、他の $B_j$ の路は動かない。
+$\gamma_-$ は $b_0$ を始点にしたとき小周回の逆を
+先頭に付けた路になる。実際、同位の正方形で始点の軌跡を
+移送後の弧の前に付けると元の弧になる。
+従って $T$ 側の小近傍で端を合わせれば $\gamma_+$ に同位である。
+$S$ 側の端は小円上を動かしてよい。ここでは $S$ を戻すと
+正則な頁であるため、この小円に沿う標識の変化は完全同位である。
+
+\proofstep{包含関手の比較}
+この同位に沿って底の帯を取り、$T$ 側の固定した小領域から
+正則移送でその積の標識を延ばす。
+\cite[補題9.1、第9.3、9.4小節、補題37.14の証明]{DPXpage} の
+積の襟の構成を区間上で行う。具体的には、幅を小さく固定し、
+各時刻の帯の内部で $\lambda_M+p_0\,\mathrm dq_0$ を指定し、
+丸めと底の大きい正の項を一様に取る。
+この指定を外す変形も区間上で行える。端の同じ帯について二通りの
+延長があるときは、垂直形式を合わせた後、帯上固定のまま水平項と
+垂直の完全項を補間し、同じ大きい底の項を用いる。
+これによって族の移送は補題\ref{lem:family}のものになる。
+全空間をその Moser 移送で同一視すると
+$M\times T^*I$ からの包含の同位が得られる。
+端では場が平行移動不変で原始形式の差の原始関数はコンパクト台を持つ。
+従って \cite[命題2.10]{Sy} が適用できる。
+同じ安定化を前合成すれば第一の関手の同型を得る。
+一臨界点の小片でも路の近傍を動かし、Morse 点では小半径の
+実 thimble を回して用いればよい。別の言い方をすれば、
+その片の圏は $\Perf(\kk)$ であり、移送は生成元を
+シフトを除いて保つ。これで対象の二つの同型も得る。
+
+\proofstep{異なる端の直交性}
+$j\ne e$ では二つの thimble の底への射影は交わらず、
+境界の球面は異なる端の頁の内部にある。$S$ 側の小円の上を
+積にし、球面上の原始関数の延長の微分を引いて
+$\lambda_M$ が球面上で零となるようにする。
+この変更は狭い襟で行え、球面はコンパクトである。
+襟の境界形式を $c\,\mathrm d\theta+\lambda_M$ とすれば、
+正の向きに取った $\theta$ に沿い、$c>0$ で Reeb 流は頁の点を保つ。
+従ってこの球面の端は任意の時間だけ同じ襟で正に巻ける。
+共終性は \cite[補題2.2]{GPS} による。
+巻いたときも $T$ 側にしか端を持たない $B_j$ と交点がなく、
+所要の消滅が従う。
+\end{proof}
+
+\begin{lemma}\label{lem:mertri}
+$T$ 側を残す切断の頁の同値と命題\ref{prop:merdual}の $V$ を使う。
+ある整数 $m,n$ に対し、増強付き関手の完全三角
+\begin{equation}\label{eq:mertri}
+  A_\delta\otimes_\kk\RHom_Y(V,-)[m]
+       \xrightarrow{u}\mathcal P_-
+       \longrightarrow\mu\mathcal P_-[n]
+\end{equation}
+がある。
+\end{lemma}
+\begin{proof}
+図\ref{fig:merband}のように、$\gamma_\pm$ の間で $S$ から $S$ へ戻る
+第三の帯を用いて $a$ の小片を切り出す。残る正則な三停止円板を
+$T$ 側から自明化する。第三の帯を第零辺とすれば、正則な片の
+境界の反時計回りの順序は第三の帯、$\gamma_-$、$\gamma_+$ である。
+\cite[命題3.6]{Sy} の三角 $I_0[-1]\to I_1\to I_2[1]$ を含める。
+三つの挿入がこの図での帯の包含と同じであることは
+\cite[第9.3、9.4小節、命題9.3]{DPXpage} による。
+実際、正則な片とその外の部分は三つの互いに素な帯で重なり、
+外側は一臨界点の片と残る円板との非交和である。
+従ってこの二分割では三本を同時に標識できる。
+安定化の向きを反転したときの差は各脚の一様なシフトである。
+
+第一項は一臨界点の片への挿入を経由する。
+その片の生成元は $A_\delta$ に移る。挿入は
+$P\mapsto\RHom_Y(P,V')^\vee$ であり、$V'$ は小片の
+消滅球面を $T$ 側からの標識で読んだものである。
+これは根を右に置いたときの最下の内向きの路の消滅球面である。
+実際、正則な三角形を通り $a$ に至る路を最下の路として
+残りの区別路をその上に選べる。小片での接近の向きの変更は
+自身の Dehn 捻りによるシフトしか生じない。
+補題\ref{lem:merout}より $V'\doteq V$ となる。
+固有な台での双対性と補題\ref{lem:mermove}を用いて
+全てのシフトをまとめると式\eqref{eq:mertri}になる。
+\end{proof}
+
+\begin{proposition}\label{prop:mereval}
+式\eqref{eq:mertri}の第一射は非零定数倍を除いて
+$\mathcal F_\delta\mathcal F_\delta^R\mathcal P_-\to\mathcal P_-$
+の評価射である。従って
+\[
+                  T_\delta\mathcal P_-\doteq\mu\mathcal P_-
+\]
+が関手として成立する。
+\end{proposition}
+\begin{proof}
+$A=A_\delta$ とする。式\eqref{eq:mermix}から、評価射の始域は
+$A\otimes_\kk\RHom_Y(V,-)$ である。増強付き米田の補題によって
+$u$ は
+\[
+      \xi\in H^{-m}\RHom_{\mathcal B}(A,\mathcal P_-(V))
+               =\Ext^{-m}_Y(V,V)\otimes\kk[x]
+\]
+で決まり、評価射には $\id_V\otimes1$ が対応する。
+
+$P=V$ で三角に $\RHom_{\mathcal B}(A,-)$ を施す。
+補題\ref{lem:mermove}により $\mu^{-1}A\doteq A$ であり、
+系\ref{cor:mirroract}の証明により $\mu$ は $x$ を保つ。
+従って式\eqref{eq:merend}、\eqref{eq:mermix}から、
+三項の全コホモロジーは $\kk[x]$ 上自由で階数は順に $4,2,2$ である。
+商体に移すと長完全列から第一射の階数は $(4+2-2)/2=2$ となる。
+元の環における余核は第三項の自由加群に入る捩れ加群だから零である。
+
+とくに第二項の零次の単位が像に入る。
+第一射は $\xi$ に $\Ext_Y^*(V,V)$ を後から、
+$H^*\RHom_{\mathcal B}(A,A)$ を前から合成する射である。
+両方とも非負次数にしかないから、$\xi$ が次数二なら単位に届かない。
+従って $m=0$ であり、$\xi=\id_V\otimes c(x)$ となる。
+零次の全射性は $c(x)$ が $\kk[x]$ の単元であることを意味する。
+これで評価射とその錐が決まる。
+\end{proof}

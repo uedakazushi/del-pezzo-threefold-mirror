@@ -1,0 +1,235 @@
+% !TeX root = ../pencil-actions.tex
+\section{軸の上の球面関手}\label{sec:axis}
+
+正則値 $b_0$ を一本の埋め込まれた路 $\delta$ に沿って
+臨界値 $a$ の近くまで動かし、正向きに一周させて戻す。
+$b_\infty$ と他の臨界値は避ける。これを $\delta$ の小周回と呼ぶ。
+その作用を $\mu_\delta$ と書く。$\delta$ の消滅球面を
+$a$ でつぶし、$b_0$ の側では完備化の端に延ばした thimble を
+\[
+                 A_\delta\in\Cat(\widehat X)=:\mathcal B
+\]
+と書く。次数は一様なシフトを許す。次の主張での $\mu_\delta$ の次数は
+固定した側の積にシフトを入れないものに取る。
+以下では \cite[定理1.2、19.4、24.2、34.1、第37.7小節の両端の比較]{DPXpage}
+の証明案を用いる。両端の比較については同文献の定理37.11と
+補題37.12、37.14を参照されたい。
+
+\begin{theorem}\label{th:meridian}
+九つの型のいずれでも、各小周回について次が成立する。
+\begin{enumerate}
+\item $x=x_S$ を中心の関数とする。
+$A_\delta$ と、その上の $x$ の作用により定まる
+\begin{equation}\label{eq:merfunctor}
+       \mathcal F_\delta\colon\Perf(\kk[x])\longrightarrow\mathcal B,
+      \qquad B\longmapsto A_\delta\otimes_{\kk[x]}^{\mathbf L} B
+\end{equation}
+は球面関手である。
+\item $\mu_\delta$ は増強付き関手として右随伴による捻り
+\begin{equation}\label{eq:merid}
+          T_\delta=\Cone(\mathcal F_\delta\mathcal F_\delta^R
+                       \xrightarrow{\ \mathrm{ev}\ }\id_{\mathcal B})
+\end{equation}
+に同型である。$b_\infty$ を動かす小周回には
+$S,T$ を交換した式を使う。
+\item 補題\ref{lem:family}の被覆への持ち上げは、系\ref{cor:mirroract}の
+商スタックの表示で、式\eqref{eq:merfunctor}を $\mu_h$ 同変化した
+$\Perf[\AAf^1_x/\mu_h]$ からの球面関手の捻りに一致する。
+ここでは \cite[定理1.2、補題6.4]{DPKa} も用いる。
+\end{enumerate}
+\end{theorem}
+
+被覆前の式には、$\kk[x]$ の生成元として一本の自己射を指定すればよい。
+実際一変数の多項式代数は一元上の自由結合代数である。
+第三項の同変化では、軸の座標も動く。
+指標で捻った同変構造の選択の違いは始域の自己同値に吸収できる。
+証明はこの節から第\ref{sec:reconstruct}節までで行う。
+
+\subsection{二つの切断で用いるデータ}
+
+正則な円環の残る側で切断を呼ぶ。$S$ 側を残すときは
+$(z,v)=(x,y)$、$T$ 側を残すときは $(z,v)=(y,x)$ とする。
+$y=\varepsilon_d x_T$ とし、互いに逆な定数倍で座標を正規化する。
+式 $zv=f$ を保つこの変更は以下の議論に影響しない。
+\[
+ W=\{zv=f\}\subset Y\times\AAf^2,\qquad
+ U=U_{d,1}\xrightarrow{r}W,\qquad
+ \pi_z\colon W\longrightarrow Y\times\AAf^1_z
+\]
+とし、$\pi_v$ も同様とする。$p\colon U\to Y$ は射影である。
+切断ごとに頁の標識と解消の順序を選んでよい。
+$F=(f=0)$ の埋め込みを $i$、$z=0$ の埋め込みを
+$g\colon F\times\AAf^1_v\to W$、$b\colon Y\to Y\times\AAf^1_z$ と書く。
+$B[v]$ は $B$ の $\AAf^1_v$ との積への引き戻しを表す。
+
+\begin{lemma}\label{lem:merdata}
+二つの端を結び臨界値を避ける単純弧 $\gamma$ を指定してよい。
+その帯からの安定化と包含の合成を $\mathcal P_\gamma$ とする。
+$\cP=\Perf(Y)$、$\cD$ を全臨界値を含む一停止円板の圏とする。
+それぞれの切断で、次の押し出しと関手の同定がある。
+\begin{gather}
+ \mathcal B\simeq \Perf(Y\times\AAf^1_z)
+                 \amalg^h_{\cP}\cD\simeq\Perf(U),
+ \qquad
+ \Perf(Y\times\AAf^1_z)\xleftarrow{b_*}\cP\xrightarrow{J}\cD ,
+                                                        \label{eq:mercut}\\
+ I=r^*\pi_z^*,\qquad Q\colon\cD\longrightarrow\mathcal B,\qquad
+ I b_*\simeq QJ,\qquad
+ \mathcal P_\gamma(P)\simeq I(P[z])=p^*P .\label{eq:merband}
+\end{gather}
+$I,Q$ は両側からの構造関手である。最後の式は帯の一様なシフトを許す。
+$R=J^R=i_*G$、$G\colon\cD\to\Db(F)$ とすると、
+$J^L\simeq R[-1]$、$RJ\simeq i_*i^*$ であり、
+\begin{equation}\label{eq:merpush}
+   \mathrm Rr_* QD\simeq g_*((GD)[v]),\qquad
+   \Pi_v QD\simeq (RD)[v],\qquad \Pi_v=\mathrm R(\pi_v r)_* .
+\end{equation}
+さらに、$D,D'\in\cD$ に対し両側加群の同型
+\begin{equation}\label{eq:merhom}
+ \RHom_{\mathcal B}(QD,QD')\simeq
+ \RHom_{\cD}(D,D')\oplus
+       \big(\RHom_Y(RD,RD')\otimes v\kk[v]\big)
+\end{equation}
+がある。$\Pi_v$ は右辺の定数項に $R$、正の項に恒等を施す。
+\end{lemma}
+\begin{proof}
+\cite[命題9.3、定理19.4、24.2、補題37.12、37.14の証明]{DPXpage}
+の切断を使う。一停止円板のデータを取るときには、
+二つの正則値をまだ除かなくてよい。
+臨界値を全て含む円板の補円板を、正則な範囲で小さくしてから
+移動し、再び広げることができる。一停止とその標識を共に運ぶ。
+これは正則な襟の変更と停止の同位であり、挿入を保つ
+\cite[補題2.15]{Sy}。従って特殊な切断で計算した円板のデータは、
+頁の標識を許せばこの切断でも使える。
+補題\ref{lem:somevisible}と同様に一般の束に移せる。
+実際、型を固定した滑らかな変形族の一般の鉛筆の開集合で移送し、
+正則な補円板は必要に応じて縮小すればよい。
+$\gamma$ で切り開いた長方形の内部に全臨界値を集めた円板を取り、
+補円板の側に $\gamma$ の帯を残す。
+\cite[補題37.14の証明]{DPXpage} により二つの切断に対し同じ帯の
+包含を使え、その右随伴は円環の加群の値を取るので式\eqref{eq:merband}を得る。
+
+随伴の式は \cite[仮定5.1、命題5.2、定理19.4]{DPXpage} による。
+同文献の式(6.6)のもう一つの押し出しで $\Perf(W)$ からの関手は
+$r^*$ であり、右随伴側の極限で $QD$ の第一成分は $g_*((GD)[v])$
+である。これが式\eqref{eq:merpush}である。式\eqref{eq:merhom}と
+$v\ne0$ での比較は同文献の補題6.7である。
+$\Pi_v$ での比較は Laurent 多項式への包含に多項式部分を取る
+左逆があることからも従う。ここで $\Pi_v$ は一般には準連接複体に値を取り、
+式\eqref{eq:merpush}の対象については有界連接に値を取る。
+\end{proof}
+
+\begin{lemma}\label{lem:merout}
+円板を長方形とし、一辺に根を置く。反対の辺に向かう外向きの
+thimble を $C_j$ とする。添字は根からの内向きの区別路を
+時計回りに数えたものとし、両方の路は対応する臨界点だけで交わるように取る。
+このとき $(C_l,\ldots,C_1)$ は充満例外列であり、
+$RC_j$ は固有な台を持つ二次元球面対象である。
+この列で先にある項から後の項への射複体に $R$ は擬同型を誘導する。
+両端の $j=1,l$ では $RC_j$ は対応する内向きの路の
+消滅球面とシフトを除いて一致する。
+\end{lemma}
+\begin{proof}
+標準旗を $D_j$ とすると \cite[命題9.3、補題35.12の証明]{DPXpage}
+により $\RHom(C_j,D_k)\simeq\delta_{jk}\kk$ と次数を取れる。
+順に $D_j$ をその右の全ての項の向こうへ右変異することで
+この双対列が得られる。実際、変異の三角から $D_k$ への射は
+$k>j$ で消え、$k\le j$ では変化しない。これによって
+$\RHom(-,D_k)$ が指定の値を持つ。この条件で各項が決まることは、得られた変異列での分解から分かる。
+実際、$D_k$ への導来射の双対がこの分解での各係数である。
+順向きの射と球面性は \cite[補題19.1]{DPXpage} による。
+$C_l=D_l$、$C_1=\mathbb S_{\cD}^{-1}D_1$ である。
+$\mathbb S_{\cD}$ は Serre 関手で、$J^L=R[-1]$ と
+$Y$ の固有な台での双対性から
+$\mathbb S_{\cD}J\simeq J[1]$ となる。
+従って $R\mathbb S_{\cD}^{-1}D_1\simeq RD_1[-1]$ となり、
+\cite[補題11.1、第11.3小節]{DPXpage} で結論を得る。
+\end{proof}
+
+\subsection{相対的な自己射と双対性}
+
+$S$ を左、$T$ を右に置き、$\gamma$ で切った長方形に
+臨界値を縦に並べる。$\delta$ は最下の臨界値から左へ延びる路とする。
+任意の $\delta$ についてこの図を取れる。実際、その正則近傍を先に取り、
+近傍のすぐ下を通る $\gamma$ を選んでから残りの点を動かせばよい。
+$T$ 側を残す切断で、根を右に置いた円板の最下の外向きの
+thimble は左へ出る。これを $C$ とおけば $A_\delta=QC$ である。
+$V=RC$ とおく。以下この切断では $z=y,v=x$ である。
+
+\begin{proposition}\label{prop:merdual}
+$A=A_\delta$ の台は $y=0$ に含まれ、$x$ 軸上固有である。
+次数付き $\kk[x]$ 加群として
+\begin{equation}\label{eq:merend}
+   H^*\RHom_{\mathcal B}(A,A)
+      \simeq \kk[x]\oplus x\kk[x][-2] .
+\end{equation}
+右辺の第二項は次数二にある。自然に
+\begin{equation}\label{eq:mermix}
+   \RHom_{\mathcal B}(A,\mathcal P_\gamma(P))
+                  \simeq \RHom_Y(V,P)\otimes\kk[x] .
+\end{equation}
+ここで帯のシフトは式\eqref{eq:merband}で合わせる。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:merout}と式\eqref{eq:merhom}を使う。
+$x$ を可逆にしたとき、定数項の単位は $V$ の単位となり、
+残りは正の冪の係数として入る。従ってコホモロジーの制限は単射であり、
+$x$ の作用も式\eqref{eq:merend}での積である。
+$V=i_*GC$ なので $f$ の作用は零である。
+$x$ を可逆にすれば $y=f/x$ の作用も零になり、単射性から
+元の $A$ で既に零である。$U\to\AAf^2_{x,y}$ は固有なので台の主張を得る。
+
+$r$ は固有クレパントで、完全な対象への $r^!$ は $r^*$ に等しい。
+また $g$ は方程式 $y$ の主 Cartier 因子の埋め込みである。
+$\pi\colon W\to Y$ に対して、双対性と式\eqref{eq:merpush}から
+\[
+ \begin{aligned}
+ \RHom_U(A,p^*P)
+    &\simeq\RHom_W(g_*((GC)[x]),\pi^*P)\\
+    &\simeq\RHom_F(GC,i^*P)[-1]\otimes\kk[x]\\
+    &\simeq\RHom_Y(V,P)\otimes\kk[x].
+ \end{aligned}
+\]
+最後は $i^!P=i^*P[-1]$ による。ここで $GC$ が $F$ 上完全である
+必要はない。有界連接な第一変数に対し局所的に有限階数の上に有界な
+自由分解を取り、第二変数は有界に取れるので、各次数で平坦な
+多項式環への拡大と射複体が可換である。
+\end{proof}
+
+\begin{proof}[定理\ref{th:meridian}第一項の証明]
+$u\colon U\to\AAf^1_x$ とし、$\mathcal F=\mathcal F_\delta$ と書く。
+右随伴は $\mathcal R(B)=\mathrm Ru_*\mathcal R\mathit{Hom}_U(A,B)$ である。
+台の固有性から値は完全である。
+$U$ は標準束が自明な滑らかな三様体なので、固有な台の相対双対性により
+\[
+     \mathcal R(B)^\vee\simeq
+         \mathrm Ru_*\mathcal R\mathit{Hom}_U(B,A)[2],
+                  \qquad \mathcal L=\mathcal F^L\simeq\mathcal R[2].
+\]
+ここで双対は $\kk[x]$ 上である。固有な台での式は $u$ をコンパクト化し、
+台を含む開集合に双対化複体を制限すればよい \cite{StacksDual}。
+
+$\mathcal R\mathcal F$ は相対自己射とのテンソルであり、二つの
+$\kk[x]$ 作用は構造射を通る。単位は式\eqref{eq:merend}の
+零次の同型だから、余捻り $\mathcal K=\fib(\id\to\mathcal R\mathcal F)$
+は $x\kk[x][-3]$ とのテンソルである。
+$x\kk[x]$ は軸上の可逆加群であり、相対トレースが
+$H^2\mathcal R(A)=x\kk[x]$ を $\kk[x]$ に同型に移す。
+実際、これは単位の相対双対の零次の射である。
+従って $\mathcal R\mathcal F\to\mathcal K[1]$ はこの自明化で
+次数二のトレースそのものとなる。左随伴の単位を用いた
+\[
+  \mathcal R\longrightarrow\mathcal R\mathcal F\mathcal L
+                     \longrightarrow\mathcal K\mathcal L[1]
+\]
+は双対性の同型となる。具体的には $\mathcal L(B)$ を
+$\mathrm Ru_*\mathcal R\mathit{Hom}_U(B,A)$ の双対で書くと、
+この射は合成とトレースによる完全対を随伴したものである。
+以上から \cite[定理5.1 (2)、(4)]{al} を適用できる。
+\end{proof}
+
+$x\ne0$ では $A$ は $V$ の定数族であり、式\eqref{eq:merid}は
+$T_V$ の定数族になる。$y\ne0$ では恒等である。
+また $T_\delta$ は中心を保つ。実際、評価の錐は $y\ne0$ に台を持つ
+点の層を全て保ち、この開集合は稠密である。
+この二つの開集合の情報だけから、原点上の作用はまだ決まらない。

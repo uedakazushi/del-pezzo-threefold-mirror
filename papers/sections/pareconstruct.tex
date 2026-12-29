@@ -1,0 +1,272 @@
+% !TeX root = ../pencil-actions.tex
+\section{帯から全圏への延長}\label{sec:reconstruct}
+
+原点上の曲線の層に関する捻りは、両方の開集合で恒等になり得る。
+ここでは一本の帯に加え、反対の端へ向かう thimble のうち
+端の一本を除いたものを使う。これらの対象を固定したとき、
+間の射にも自由度が残らないことを示す。
+
+\subsection{自由加群と円板の射の比較}
+
+以下 $S$ 側を残す切断で $z=x,\ v=y$ とする。
+補題\ref{lem:merdata}の記号を引き続き用いる。
+右随伴と大きい直和には $\Ind$ 延長を使う。
+二つの増強付き関手の間の導来射複体を
+$\operatorname{Nat}^\bullet(-,-)$ と書く。
+
+\begin{lemma}\label{lem:mermonad}
+$\mathcal B$ の自己同値 $H$ が中心を固定し、
+$H\mathcal P_-\simeq\mathcal P_-$ が関手として与えられているとする。
+この同型は
+\[
+                Hr^*\simeq r^*,\qquad \mathrm Rr_*H\simeq\mathrm Rr_*
+\]
+に延びる。特に $HI\simeq I$ と $\Pi_v H\simeq\Pi_v$ は、
+$I$ に $\Pi_v$ を施した上で一致するように取れる。
+\end{lemma}
+\begin{proof}
+\cite[補題19.2]{DPLaxis} のモナドの議論を、初めから
+二つの変数を持たせて行う。$\pi\colon W\to Y$ はアフィンであり、
+$r^*$ は充満忠実である。後者は \cite[第6、第8節]{DPXpage} の
+解消の構造関手の計算からも従う。従って $\mathcal P_-=r^*\pi^*$
+によるモナドは
+\[
+                   \mathcal A=\OO_Y[x,y]/(xy-f)
+\]
+との導来テンソルである。
+$H$ と指定した同型はこのモナドの自己同型を与える。
+連続関手を準連接核で計算すると \cite[定理8.9]{ToenMorita}、
+モナドの核は対角上の層 $\Delta_*\mathcal A$ で、
+その反復合成は非正次数にある。従って各反復合成から
+この核への写像空間は離散的で、自己同型は通常の
+$\OO_Y$ 代数の自己同型で決まる。
+$x,y$ は中心の自然変換を $\mathcal P_-$ に作用させて得る単位からの射である。
+$H$ が両方を固定するため代数の自己同型は恒等である。
+
+これで $\pi^*\Perf(Y)$ の自由対象の間の全ての射と合成を保つ
+同型が得られる。すなわちモナドの自由加群の充満部分圏での同型である。
+この像は $\Perf(W)$ を厚く生成するため、第一の同型に延びる。
+右随伴を使って第二の同型を取る。$r^*$ の充満忠実性により
+$r^*$ の像では第一の同型に $\mathrm Rr_*$ を施したものに一致する。
+式\eqref{eq:merband}により最後の主張が従う。
+\end{proof}
+
+\begin{lemma}\label{lem:mersplit}
+式\eqref{eq:merhom}の両側加群を $v\ne0$ に制限する射は、
+第一変数が $JP$ または第二変数が $JP$ のとき、
+それぞれ $\cP,\cD$ の変数について自然な左逆を持つ。
+このため、任意の二関手をこれらの変数に代入した後の
+自然変換のコホモロジーでも開制限は単射である。
+\end{lemma}
+\begin{proof}
+正の重みは対応する Laurent 係数を取り出せばよい。
+零重みでは
+\[
+       \RHom_{\cD}(JP,D)\longrightarrow\RHom_Y(RJP,RD)
+\]
+の右辺に $P\to RJP$ を前合成すると随伴の同型だから、左逆が得られる。
+もう一方では
+\[
+        \RHom_{\cD}(D,JP)\longrightarrow\RHom_Y(RD,RJP)
+                   \longrightarrow\RHom_Y(RD,P[1])
+\]
+を取る。最後の射は余捻りの三角から来る。
+合成は $R\to RJJ^L\to J^L[1]$ が同型であることから同型である
+\cite[命題5.2の証明]{DPXpage}。
+これらは全て両側加群の射である。二関手を代入する引き戻しと、
+その共通の始域の対角両側加群からの導来射を取る操作は
+いずれも左逆を保つ。
+\end{proof}
+
+\begin{lemma}\label{lem:merbar}
+補題\ref{lem:mermonad}の状況で、双対例外列から選んだ任意の部分列が
+生成する部分圏を $\cD'$ とする。選んだ各 $j$ について
+$HB_j\doteq B_j$ なら、$\Pi_v H\simeq\Pi_v$ と整合する同型
+\[
+                     (HQ)|_{\cD'}\simeq Q|_{\cD'}
+\]
+がある。
+\end{lemma}
+\begin{proof}
+$\Pi_v B_j=(RC_j)[v]$ は零でない有界な対象なので、
+各 $j$ のシフトは零である。各頂点では式\eqref{eq:merhom}により
+\[
+         \Ext^k_{\mathcal B}(B_j,B_j)
+            \longrightarrow
+         \Ext^k_{Y\times\AAf^1_v}(\Pi_v B_j,\Pi_v B_j)
+\]
+は $k\le1$ で同型である。実際、零次はともに $\kk[v]$、
+負次数と一次は零である。列の順向きの異なる頂点の間では
+補題\ref{lem:merout}により全次数で同型である。
+第一変数を $HB_j$ に変えても、各頂点での同型を一度使えば
+同じ主張が成り立つ。
+
+この比較を頂点の集合で止めず、自然変換の射複体に移す。
+例外列の頂点の充満部分圏の単位付き極小 $A_\infty$ 模型を使う。
+増強付き関手の自然変換は正規化した bar 分解で計算でき、
+入力の長さで有限な減少フィルトレーションを持つ。
+実際、自己射は単位だけで、非単位入力は列の順にしか進まない。
+長さ $q>0$ の逐次商には
+\[
+  \Hom_\kk\left(
+    \bigotimes_{i=1}^{q}\Hom^*(C_{j_{i-1}},C_{j_i})[1],
+                \RHom_{\mathcal B}(HB_{j_0},B_{j_q})\right)
+\]
+が各順向きの鎖について現れる。$j_0\ne j_q$ だから
+$\Pi_v$ はこれらで擬同型を誘導する。長さ零の比較は上の頂点の計算である。
+従って自然変換の零次でも同型を得る。頂点から完全包への延長は
+増強付き関手とその間の射を保つ。
+指定された $\Pi_v H Q\simeq\Pi_v Q$ の逆像を取ると、
+各頂点で同型である。実際、既知の頂点の同型との差は
+$\kk[v]$ の単元に移るため、もとの圏でも単元である。
+\end{proof}
+
+\subsection{残りの一本と貼り合わせ}
+
+\begin{proposition}\label{prop:merunique}
+補題\ref{lem:mermonad}の二条件と、
+$j\ne e$ に対する $HB_j\doteq B_j$ を満たす $H$ は、
+増強付き関手として恒等に同型である。
+ここで $e$ は双対例外列のどちらかの端でよい。
+\end{proposition}
+\begin{proof}
+\proofstep{欠けた項を含む分解}
+$C_e$ 以外の項が生成する部分圏を $\cD'$ とする。
+補題\ref{lem:merbar}でこの部分には整合する同型がある。
+$C_e$ が最初なら、半直交分解で $P\in\cP$ に対して
+\[
+       D'(P)\longrightarrow JP\longrightarrow C_e\otimes\alpha(P),
+     \qquad
+       \alpha(P)=\RHom_{\cD}(JP,C_e)^\vee
+                          \simeq\RHom_Y(P,RC_e)^\vee
+\]
+と書ける。$C_e$ が最後なら
+\[
+       C_e\otimes\alpha(P)\longrightarrow JP\longrightarrow D'(P),
+     \qquad
+       \alpha(P)=\RHom_{\cD}(C_e,JP)
+                          \simeq\RHom_Y(RC_e,P[1])
+\]
+と書ける。いずれも $D'(P)\in\cD'$ である。
+この三角に $Q$ を施す。
+
+$HQJP\simeq QJP$ は $QJ=Ib_*$ から取る。これと
+$HQD'(P)\simeq QD'(P)$ はどちらも $\Pi_v$ で
+補題\ref{lem:mermonad}の同型に移る。$v$ を可逆にすると
+$\pi_v r$ は同型だから、これらは上の三角の二項の間の射を
+開制限後に保つ。その射の始域または終域は $QJP$ である。
+従って補題\ref{lem:mersplit}により、もとの圏でも射は保たれる。
+
+$P=RC_e$ と取れば $\alpha(P)$ は二次元球面性により、
+次数が二だけ離れた二つの直線の和である。
+三角の残りの項を比較し、共通シフトを戻せば
+\[
+                HB_e\oplus HB_e[2]\simeq B_e\oplus B_e[2]
+\]
+を得る。ここから $HB_e\simeq B_e$ が従うことを確認する。
+右辺の自己射の最低次数は $-2$ である。
+左辺から右辺への射の最低次数も同じで、
+$\Ext^*(HB_e,B_e)$ の最低次数から二を引いたものである。
+従ってこの混合射も逆向きの混合射も負次数で消える。
+同型とその逆は同じ向きの三角行列になり、対角成分が同型となる。
+
+\proofstep{関手の同型の降下}
+今度は全列に補題\ref{lem:merbar}を適用し $HQ\simeq Q$ を取る。
+$QJ=Ib_*$ の上で、これと $HI\simeq I$ から来る同型を比較する。
+両者は $v$ を可逆にすると自然変換として一致する。
+一つで他方を割って得る $QJ$ の自己同型は、
+補題\ref{lem:mersplit}を $J$ の両側で使えば恒等である。
+従って二つの同型は貼り口上でホモトピックである。
+式\eqref{eq:mercut}の押し出しの普遍性が $H\simeq\id$ を与える。
+\end{proof}
+
+\begin{proof}[定理\ref{th:meridian}第二項の証明]
+命題\ref{prop:mereval}のシフトを用い
+$H=T_\delta^{-1}\mu_\delta[n]$ として $H\mathcal P_-\simeq\mathcal P_-$ とする。
+両関手とも中心を固定する。補題\ref{lem:mermove}より $j\ne e$ で
+$\mu_\delta B_j\doteq B_j$ かつ $T_\delta B_j\simeq B_j$ である。
+従って命題\ref{prop:merunique}が使える。
+
+最後に固定した境界 $T$ の近傍の積を取る。
+$b_\infty$ の外のアフィン座標を $q$ とし、$q-b$ で動く切断を指定すると、
+固定した小近傍では体積形式の変化の比は一周で巻数零である。
+実際、小近傍を $b$ のループとそれが囲む領域から離せばよい。
+従って補題\ref{lem:productmove}で定数の積は、
+第\ref{sec:actionK}節の次数の取り方でシフトなしに戻る。
+この近傍から一つ、$y\ne0$ に台を持つ非零の積を取れる
+\cite[定理37.11]{DPXpage}。$T_\delta$ もその対象を保つため
+$n=0$ となる。反対側を動かす場合も同じである。
+\end{proof}
+
+\subsection{巡回被覆での指標の決定}
+
+$G=\mu_h$ とし、$G$ は $x,y$ に重み $1,-1$ で作用する。
+以下、$\mathfrak I\colon\Perf(U)\to\Perf[U/G]$ は誘導関手とする。
+
+\begin{lemma}\label{lem:merchar}
+自己同値 $K$ が $K\mathfrak I\simeq\mathfrak I$ を満たすなら、
+$K$ は一つの $G$ 指標によるテンソルである。
+\end{lemma}
+\begin{proof}
+誘導と忘却のモナドは $g\in G$ に対する $g^*$ の直和である。
+補題\ref{lem:mermonad}と同じく自己同型を核で計算する。
+核とその反復合成はグラフの構造層の有限直和であり、
+負次数の射はない。異なるグラフどうしには零次の射もない。
+実際、作用は忠実で $U$ は整だから、像がグラフの真の閉集合に
+台を持てば零である。各直和因子の自己同型は
+$\Gamma(U,\OO_U)^\times=\kk^\times$ である。
+乗法と単位を保つことは、各因子へのスカラーが一つの指標をなす条件である。
+この自己同型は指標によるテンソルで実現できる。
+標数零で平均を取ると全ての同変対象は誘導対象の直和因子なので、
+自由対象間の全ての射の比較から結論を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{th:meridian}第三項の証明]
+\cite[補題6.4、命題6.5]{DPKa} の同値を一つ固定する。
+この表示で全逆像関手は $\mathfrak I$ であり、被覆に沿う直像は
+同変構造の忘却である。$A_\delta$ には線形化がある。
+実際、thimble は可縮なのでその持ち上げの一枚の直像が $A_\delta$ になる。
+ここで被覆に沿う直像は、全逆像に対する随伴で記述してもよい。
+持ち上げ一枚への弦の始点を全シートに許すと下の弦に一対一に対応し、
+終点を指定した多角形の持ち上げにより右加群としても一致する。
+特に $\delta$ ごとに商表示を変更する必要はない。
+$T$ 側を残す切断では \cite[式(6.6)、補題6.7]{DPXpage} の
+$Q$ の線形化を使ってもよい。$A_\delta$ の零次の自己同型は
+非零定数倍だけで負次数の自己射がないため、線形化の差は一つの指標である。
+軸への射も同変だから $\mathcal F_\delta$ は $G$ 同変関手である。
+両随伴と単位、余単位を同変に取り、同変対象の圏で評価の錐を取る。
+同変版の余捻りも可逆である。これは可逆加群 $x\kk[x]$ と
+その線形化によるテンソルのシフトであり、随伴を比較する射が
+同型であることも忘却後に確かめられる。
+このようにして得た球面捻りを $\widetilde T$ とすると
+$\widetilde T\mathfrak I\simeq\mathfrak I T_\delta$ である。
+
+幾何的な持ち上げを $\widetilde\mu$ とすれば、
+$\widetilde\mu\mathfrak I\simeq\mathfrak I\mu_\delta$ である。
+実際、下の移送の完全同型と Floer データを引き上げると、
+全逆像と移送のどちらを先に施しても、弦の全ての持ち上げと
+各多角形の持ち上げの和が一致する。継続についても同じである。
+従って第二項と補題\ref{lem:merchar}から
+$\widetilde\mu\simeq\chi^a\otimes\widetilde T$ となる。
+$\chi$ は正の被覆変換に対応する指標とした。
+
+$h>1$ とし、$\chi$ の作用の原始 $h$ 乗根 $\zeta$ の固有部分を
+複素係数の $K_0$ で取る。
+定理\ref{th:row}、\ref{th:actionK}と \cite[定理1.2]{DPKa} により
+この部分は次元 $l\ge4$ で、$\widetilde\mu-1$ の階数は一である。
+ここでは幾何的な持ち上げとして $q-b$ から定まるものを使う。
+円板上の自明化を変えてもその比は小周回で巻数零である。
+他方、$\widetilde T-1$ は $K_0([\AAf^1_x/G])$ を経由し、
+この分解は指標のテンソルと可換である。
+後者の群は $R(G)$ である。実際、原点以外の商は
+$\GG_m$ で $K_0=\ZZ$、原点の寄与は $R(G)$ の各指標の押し出しで、
+$x$ による二項分解から指標付き自由加群の差になる。
+従って指標付き自由加群で生成され、原点への導来制限で独立である。
+よって $\widetilde T-1$ はこの固有部分で階数高々一である。
+以上から $(\zeta^a-1)\id$ の階数は高々二であり、
+$\zeta^a=1$ となる。$h=1$ には曖昧さがない。
+\end{proof}
+
+この計算で原点以外の制限から見えなかった二種類の自由度が消える。
+一つは被覆前の解消の例外部分の作用で、反対側の thimble を用いた。
+もう一つは被覆変換を合成する自由度で、非自明な固有部分での階数を用いた。
