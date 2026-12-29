@@ -1,0 +1,146 @@
+% !TeX root = ../k-theory.tex
+\section{被覆の胞体と安定な貼り付け写像}\label{sec:kcoch}
+$G=\ZZ/h$ とし、$R$ 加群スペクトル $A$ に対し
+$A[G]=\bigoplus_{g\in G}A$ に成分を置換する作用を入れる。
+置換の生成元を $\tau$ とする。
+以下の位相の議論は $R$ を任意の環スペクトルとしてもよい。
+
+\subsection{ハンドルの付着}
+$Z\setminus T$ を $t$ 平面の上で考える。
+滑らかな横断対の変形で一般の束としてよい。
+爆発により固有化すると、軸は全てのファイバーに積で入り、
+一般の束で内部の特異点は Morse 型である
+\cite[第2、8、11、24節]{DPX}。
+同じ切断の比による有限被覆もこの変形で運べる。
+$Z\setminus T$ のホモトピー型は $M$ に $N$ 個の三胞体を付けたものである。
+付着写像を $v_i\colon S^2\to M$ とし、
+\[
+                  \partial\colon \ZZ^N\to H_2(M;\ZZ)
+\]
+をその基本類を列とする写像とする。
+ここでの球面 $S^j$ と超平面切断 $S$ は区別する。
+
+\begin{lemma}\label{lem:kattach}
+$X^{(h)}$ は次の空間と $G$ 同変ホモトピー同値である。
+円周を $h$ 角形として $M$ との積を取り、各頂点で $M$ に
+$v_1,\ldots,v_N$ に沿って三胞体を付ける。$G$ はこの図を回転する。
+$\partial$ の像は階数 $n+1$ の原始部分格子で、余核は $\ZZ^a$ である。
+\end{lemma}
+\begin{proof}
+原点を避け全臨界値を含む閉円板を一つ選ぶ。
+円板から小さな原点周りの円周までを細い帯でつなぐ。
+この合併の正則近傍の外は二つの正則な襟であり、
+軸を含む滑らかな対の移送で逆像を縮められる。
+帯上は自明で、円周上の自明化は原点を入れた円板上から取れる。
+他方、臨界値を含む閉円板の逆像は、帯の端のファイバーを基準とする
+Lefschetz の thimble の付着で得る。
+被覆は円周の上だけでつながるので、これで前半を得る。
+この円板だけの逆像は $Z\setminus T$ ともホモトピー同値である。
+
+$M$ は滑らかなアフィン曲面なので有限二次元 CW 複体の型を持つ。
+$S$ 上の $E$ についての Gysin 列と
+$H_2(S;\ZZ)=\ZZ^{10-d}$ により
+\[
+    H_2(M;\ZZ)=\ZZ^{11-d},\qquad H_1(M;\ZZ)=(\ZZ/2)^\epsilon .
+\]
+実際、$E$ の類は次数七以下では $(-1)$ 曲線と一点で交わり、
+次数八では $\PP^1\times\PP^1$ 上の $(2,2)$ である。
+三胞体の付着と $H_1(T;\ZZ)=0$ によって
+\[
+   \coker\partial=H_2(Z\setminus T;\ZZ)
+       =\ker\big(H_2(Z;\ZZ)\xrightarrow{\cdot H}\ZZ\big)=\ZZ^a.
+\]
+低次数を含む $H_2(Z;\ZZ)$ の自由性については
+\cite[定理11.11の証明]{DPX} を参照。
+$11-d-a=n+1$ より主張が従う。
+\end{proof}
+
+\subsection{次数八の安定写像}
+球スペクトルを $\mathbb S$ と書く。連結な空間からの写像の
+被約部分は、基点を選んで付加基点による球スペクトルの項を除いて考える。
+\begin{lemma}\label{lem:stablemoore}
+安定分解
+\begin{equation}\label{eq:Kstable}
+ \Sigma^\infty M_+\simeq\mathbb S\oplus
+      (\Sigma^2\mathbb S)^{11-d}\oplus(\Sigma\mathbb S/2)^\epsilon
+\end{equation}
+を取り、全ての $v_i$ の被約部分を、第二項への
+$\partial$ の列だけで表せる。
+\end{lemma}
+\begin{proof}
+自由な $H_2$ の双対基底を $H^2$ に持ち上げ、
+二次元の胞体模型から $S^2$ への写像で表す。
+次数八ではさらに非零の $H^1(M;\ZZ/2)$ の元を
+$\mathbb{RP}^\infty$ への写像で表し、胞体近似で
+$\mathbb{RP}^2$ に値を取らせる。これは整数の $H_1$ 上同型である。
+以上の写像の安定な直和は被約整数ホモロジーで同型なので安定同値である。
+例えば一度懸垂して余積への写像を作り、単連結な空間での
+ホモロジー同値に Whitehead の定理を適用すればよい。
+$\mathbb{RP}^2$ の被約懸垂スペクトルは $\Sigma\mathbb S/2$ である。
+
+各球面から $\mathbb{RP}^2$ への合成は被覆
+$S^2\to\mathbb{RP}^2$ を経由する。この被覆写像が安定に零であることを確認する。
+これは $\mathbb{RP}^3$ の最上胞体の付着写像である。
+$\mathbb{RP}^3\simeq\operatorname{SO}(3)$ は平行化可能で、
+十分大きなユークリッド空間に埋め込めば法束も自明になる。
+法束を自明化して管状近傍の外を潰すと、安定写像
+$\Sigma^3\mathbb S\to\Sigma^\infty\mathbb{RP}^3_+$ を得る。
+最上胞体への射影との合成は次数一である。
+実際、向きを合わせ、胞体内部の一点において管状座標内の
+局所次数を数えればよい。従って射影は安定に分裂し、
+付着写像は安定に零である。
+最後に $S^2$ 成分は次数で決まり、付加基点の成分は
+空間を一点に送る写像の自然性によって被約部分上で零である。
+\end{proof}
+
+\subsection{コチェインの表示}
+$\cV=\Sigma^2\sC(M;R)$ と置く。
+被約部分への制限を用いて
+$\alpha\colon\cV\to R^N$ を $v_i$ による引き戻しの列とする。
+補題\ref{lem:stablemoore}により
+\[
+  \cV\simeq R^{11-d}\oplus\Sigma^2R\oplus(R/2)^\epsilon,\qquad
+  \alpha=(\partial^{\mathsf t},0,0).
+\]
+ここで $\Map_{\spt}(\mathbb S/2,R)=\Sigma^{-1}(R/2)$ を使った。
+$\one=R$ として命題\ref{prop:jointproj}の $P,B$ を使えば、
+$\cV=P\oplus B$ と分けて $\alpha$ は $P$ への射影と
+標準的な直和因子への包含の合成に取れる。
+これは補題\ref{lem:kattach}により整数上の基底変換でできる。
+
+\begin{proposition}\label{prop:kcoch}
+$G$ 作用付きの表示
+\begin{equation}\label{eq:Kcoch}
+ \Sigma^3\sC(X^{(h)};R)\simeq
+  \cof\left(\cV[G]\xrightarrow{\ \binom{1-\tau}{\alpha[G]}\ }
+                         \cV[G]\oplus R^N[G]\right)
+\end{equation}
+がある。
+\end{proposition}
+\begin{proof}
+頂点の $M$ の余積に、辺の $M\times[0,1]$ と
+三胞体を同時に付けるホモトピー押し出しを使う。
+辺ごとに両端の制限から円柱上の定数部分を消去すると
+両端の差が残る。三胞体ごとに境界の $S^2$ への制限から
+球上の定数部分を消去すると被約部分への制限が残る。
+従ってコチェインは頂点から辺と被約球面への写像のファイバーである。
+三回懸垂し、ファイバーを余錐に直すと式\eqref{eq:Kcoch}を得る。
+消去と基底変換は一つの頂点、辺、付着の組で選び $G$ で動かせばよい。
+\end{proof}
+
+$P[G]$ からは $\alpha[G]$ の単位成分を使って消去でき、
+$R^N[G]$ が残る。$B[G]$ からは $1-\tau$ だけが残る。
+作用を忘れるとこれは整数上で $h-1$ 個の単位と一つの零に対角化できる。
+従って全体は
+\[
+                   R^{Nh}\oplus B\oplus\Sigma B
+\]
+である。定理\ref{th:kmotive}と \cite[定理24.2、26.1]{DPX} により
+定理\ref{th:kmain}の非同変な部分が従う。
+特に $R=H\ZZ$ とすれば
+\begin{equation}\label{eq:H3cyc}
+  H^3(X^{(h)};\ZZ)\simeq\ZZ[G]^N\oplus\ZZ^a\oplus(\ZZ/2)^\epsilon ,
+\end{equation}
+右辺の後二項の作用は自明である。
+$R=K(k)$ から $H\ZZ$ への零次切断は
+式\eqref{eq:Kcoch}の $\pi_0$ 上で同型を与える。

@@ -1,0 +1,123 @@
+% !TeX root = ../k-theory.tex
+\section{零ファイバーの各成分への制限}\label{sec:kmulti}
+$F=\sum m_iC_i$ は $f$ の零因子である。
+全ての $C_i$ は $k$ 上の射影直線である。
+次数一から三は平面の直線と三本の鎖であり、
+次数四は二本の重複成分とそれぞれに付く二本ずつである。
+次数五以上は第\ref{sec:ktor}節の分解で得る有理曲線に、
+次数五では二本の例外曲線も加える。
+以下、成分の順序は任意である。
+
+\subsection{多重次数の整数格子}
+\begin{lemma}\label{lem:kmultideg}
+各成分上での次数を取る写像
+\[
+        \Pic(Y)\longrightarrow\ZZ^n,\qquad
+              L\longmapsto(\deg L|_{C_i})_i
+\]
+は整数上で全射である。
+\end{lemma}
+\begin{proof}
+滑らかな射影コンパクト化を一つ取る。
+第\ref{sec:ktor}節のトーリック模型において境界を残したものを
+$\bar B$ とすればよい。境界の狭義変換が反標準因子である。
+$\Pic(\bar B)$ は自由で、交点形式はユニモジュラーである。
+実際、分裂トーリック曲面は平面または Hirzebruch 曲面から
+有理な点の爆発で作れ、さらにここで使った全ての中心も有理点である。
+各爆発で直交直和因子 $\langle-1\rangle$ を得る。
+
+$F$ はファイバー類で原始的である。
+実際、極の位数一の辺で最後に吹いた例外曲線は切断で、
+表\ref{tab:krays}では毎回このような辺がある。
+$C_0$ を重複度一の成分に選び、
+$F^\perp/\ZZ F$ の中の他の $n-1$ 成分の像が張る格子を考える。
+$F^\perp/\ZZ F$ は自由アーベル群である。
+計算を相対極小な有理楕円曲面 $\bar Y$ の上で行えばこの格子は偶である。
+すなわち低次数で収縮する境界の $(-1)$ 曲線を先に収縮し、
+$K_{\bar Y}=-F$ と随伴公式を使えばよい。
+これらの収縮は $k$ 上で可能であり、元の格子との差は
+$C_i$ に直交する自由な直和因子である。
+
+負の交点行列は次数一から順に型
+\[
+          E_8,\ E_7,\ E_6,\ D_5,\ A_4,\ A_2,\ A_1,\ A_1,\ A_1
+\]
+の Cartan 行列で、行列式は $1,2,3,4,5,3,2,2,2$ となる。
+これは表\ref{tab:kintro}のグラフから重複度一の頂点を一つ外したものである。
+飽和部分格子での指数の二乗がこの行列式を割る。
+可能性が残るのは $D_5$ での指数二だけだが、
+その場合には階数五の偶ユニモジュラー格子ができる。
+二を法として非退化交代形式の階数が奇数になることはない。
+従って全て原始的である。
+$F$ と $C_i$（$i\ne0$）で張る群も $\Pic(\bar Y)$ で原始的であり、
+$m_0=1$ なのでこれは全ての $C_i$ の張る群である。
+ユニモジュラー性から全ての整数値の線形形式を交点数で実現し、
+$Y$ に制限すれば主張を得る。
+\end{proof}
+
+\subsection{点評価と係数体}
+$p_i\in C_i(k)$ を選び、$e_i\colon\sM(Y)\to\one$ を
+$p_i$ への引き戻しとする。
+$\pi_i\colon C_i\to\Spec k$、$k_i\colon C_i\hookrightarrow Y$ と書く。
+\[
+       d_i=\sM\big(R\pi_{i*}(\OO_{C_i}(-1)\otimes Lk_i^*(-))\big)
+                     \colon\sM(Y)\to\one
+\]
+は $K_0$ 上で次数を取る。
+
+\begin{lemma}\label{lem:keval}
+全ての $e_i$ は同じ射 $e$ である。
+\end{lemma}
+\begin{proof}
+$\PP^1$ の有理点への制限は $\sM(\PP^1)$ 上で全て等しい。
+例外対 $\OO(-1),\OO$ による二項分解で両成分が恒等になるためである。
+従って有理な交点で連結している成分について主張が従う。
+ここで注意を要するのは $\sixp,7$ だけである。
+$\sixp$ での二成分の交点は $s=t,\ s^2+s+1=0$、
+次数七では $t=-1-s,\ s^2+s-1=0$ である
+\cite[第27節]{DPX}。
+これらは $k$ 有理とは限らず、二次拡大後の一致だけでは不十分である。
+
+この二つの場合に式\eqref{eq:ky}は $\one^{\,11-d}\oplus\Sigma^2\one$ である。
+$\one$ の各項からの合成は通常の階数で決まる。
+$\Sigma^2\one$ からの射は補題\ref{lem:symbol}の持ち上げを使う。
+各成分のトーラス部分に $k$ 有理点を選べるから、
+その点での $\{-s,-t\}\in K_2(k)$ を調べればよい。
+$\sixp$ の成分 $1+s+st=0$ では $-s=(1+t)^{-1}$ なので
+Steinberg 関係により零である。もう一方では $s,t$ を交換する。
+次数七では一方で $-s-t=1$、他方で $st=-1$ である。
+後者でも $\{u,-1/u\}=0$ だからやはり零である
+\cite[第III章、定理6.1とその直後]{WeibK}。
+従って射は $k$ 上で一致する。
+\end{proof}
+
+\begin{proposition}\label{prop:jointproj}
+$P=\one^{n+1}$、
+$B=\one^a\oplus\Sigma^2\one\oplus(\one/2)^\epsilon$ と置く。
+分解 $\sM(Y)\simeq P\oplus B$ を選び、
+同時制限を次の合成に同定できる。
+\begin{equation}\label{eq:joint}
+  P\oplus B\xrightarrow{\ \pr_P\ }P
+    \xrightarrow{(r,d_1,\dots,d_n)\mapsto((r,d_i))_i}
+       \bigoplus_i\one^2=\bigoplus_i\sM(C_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+各 $C_i$ では点評価と $R\pi_{i*}(( - )\otimes\OO(-1))$ が
+$\sM(C_i)\simeq\one^2$ を与える。実際、例外対上の行列は
+$\left(\begin{smallmatrix}1&1\\-1&0\end{smallmatrix}\right)$
+である。補題\ref{lem:keval}によって問題は
+$(e,d_1,\ldots,d_n)$ だけになる。
+補題\ref{lem:kmultideg}から、この射の式\eqref{eq:ky}の
+$\one^{\,11-d}$ に対する部分行列は分裂全射である。
+ここで捩れから整数への射は零で、$\Sigma^2\one$ の零次群も零である。
+この整数行列を基底変換して $P$ 上で恒等、
+$\one^a$ 上で零とする。$11-d=n+1+a$ を使った。
+残りの $\Sigma^2\one\oplus(\one/2)^\epsilon$ から $P$ への
+射があっても、その負を非対角項に持つ三角行列で消せる。
+従って式\eqref{eq:joint}を得る。
+\end{proof}
+
+この手順で重要なのは二成分での点評価の\emph{差}を消したことである。
+一般に $\Sigma^2\one$ からの射を零次だけで調べたり、
+捩れの余錐 $\one/2$ から $\one$ への射を常に零としたりはできない。

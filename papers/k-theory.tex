@@ -1,0 +1,199 @@
+\input{preamble.inc}
+\newcommand{\PaperDate}{2026年12月29日}
+\newcommand{\PaperVersion}{0.1}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\sM}{\mathsf M}
+\newcommand{\sC}{\mathsf C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\spt}{\mathrm{Sp}}
+\newcommand{\tw}{\operatorname{Tw}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\sixp}{6_{\mathrm p}}
+\newcommand{\sixf}{6_{\mathrm f}}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\KH}{KH}
+\title{二超平面補集合の wrapped 深谷圏の\\代数的 \texorpdfstring{$K$}{K} 理論と中間コホモロジー}
+\author{}
+\date{\PaperDate\quad v\PaperVersion}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな del Pezzo 三様体の二つの横断的な滑らかな超平面を除き、
+切断の比の任意の正整数乗根を取る。
+この空間のミラーとして提案されたクレパント解消について、
+非連結代数的 $K$ 理論と $\AAf^1$ 局所化非可換モチーフを計算する。
+曲面上のトーラスの二つの座標に負号を付けた Steinberg 記号を使うと、
+例外曲線での境界が消える。さらに、有限ファイバーの節点が
+係数体上で分離しないときにも、二成分での点評価の差が消える。
+これにより、次数八に現れる二捩れを含め、スペクトルの分解を
+標数零の任意の体上で得る。
+
+先行するホモロジー的ミラー対称性の証明案を使うと、
+wrapped 深谷圏の代数的 $K$ 理論は、係数体の $K$ 理論に値を取る
+通常のコチェインスペクトルを三つ懸垂したものと同値になる。
+複素係数では巻数の被覆変換の作用も比較する。
+零次では余芯により定まる中間コホモロジーからの写像が
+整数上の同型になり、二枚を除いた場合の圏同値から
+直和因子完備化を外せる。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+\subsection{設定と結果}
+$Z$ を滑らかな複素射影三様体、$H$ を $-K_Z\sim 2H$ となる
+豊富な Cartier 因子とする。$S,T\in|H|$ を滑らかで互いに横断的に取り、
+その定義切断の比を $t$ として
+\[
+ X=Z\setminus(S\cup T),\qquad
+ X^{(h)}=\{(z,v)\in X\times\kk^\times\mid t(z)=v^h\},\qquad h\ge1
+\]
+と置く。$E=S\cap T$ は楕円曲線、$M=S\setminus E$ は超平面束の
+正則ファイバーの型である。切断のノルムの負の対数による完全構造と
+極 $S+T$ の対数体積形式による整数次数を用いる。計量は正曲率とし、
+被覆にはこれらを引き戻す。背景類は零とする。
+
+係数体 $k$ は標数零とする。$\cW(V;k)$ は wrapped 深谷圏、
+$\tw\cW(V;k)$ は有限のシフト、直和と錐を加えた圏、
+$\Cat_k(V)=\Perf\cW(V;k)$ はさらに直和因子を加えた圏である。
+関手と圏同値は増強付きとする。$K$ は非連結代数的 $K$ 理論で、
+環スペクトル $R=K(k)$ を用いる。
+$\Sigma$ はスペクトルの懸垂とし、空間 $B$ に対して
+\[
+        \sC(B;R)=\Map_{\spt}(\Sigma^\infty B_+,R)
+\]
+と書く。基点は新たに一つ加える。
+$R/2$ は $R$ への二倍写像の\emph{余錐}を表す。
+
+\begin{theorem}\label{th:kmain}
+\cite[定理24.2、26.1]{DPX} のミラー対応の下で
+$R$ 加群スペクトルの同値
+\begin{equation}\label{eq:kmain}
+              K(\Cat_k(X^{(h)}))\simeq\Sigma^3\sC(X^{(h)};R)
+\end{equation}
+がある。$k=\kk$ では、この同値を巡回被覆変換群
+$G=\ZZ/h$ の作用と両立させられる。
+ここでの同値は $\operatorname{Fun}(BG,\operatorname{Mod}_R)$ におけるもので、
+真の同変スペクトルの主張ではない。
+\end{theorem}
+
+\begin{theorem}\label{th:kzero}
+同じ対応と停止付きの同定の下で
+\[
+  \tw\cW(X^{(h)};k)\xrightarrow{\ \sim\ }\Cat_k(X^{(h)}),\qquad
+  H^3(X^{(h)};\ZZ)\xrightarrow{\ \sim\ }K_0(\Cat_k(X^{(h)}))
+\]
+となる。第二の同型は指数三の Weinstein 余芯の双対コサイクルを
+その余芯の類に送る。特にこの二枚の補集合では、完全包のどの対象も
+幾何的対象のシフト、有限直和と錐だけで作れる。
+\end{theorem}
+
+一枚を戻した場合とはこの点が異なる。
+例えば次数五以上で $h=1$ の一枚の補集合の $H^3$ の階数は
+$n-1$ であるが、完全圏の $K_0$ の階数は複素係数で $n$ となる
+\cite[定理28.1、28節末]{DPX}。ここで $n$ は表\ref{tab:kintro}の数である。
+この差は特異曲線の $K_{-1}$ から来る。二枚の補集合での
+定理\ref{th:kzero}は、固有対象だけを幾何的な閉部分多様体で
+三角生成できるかという別の問題にも答えるものではない。
+
+\subsection{代数的な主張}
+$d=H^3$、$a=\rho(Z)-1$、$N=-\chi(X)$、$\epsilon=1$（$d=8$）、
+$\epsilon=0$（その他）と置く。$Y=Y_{d,k}$ は有理楕円曲面から
+無限遠の $I_d$ を除いたもの、$f$ は表\ref{tab:kintro}のファイバーを
+零に置く関数である。$\sixf$ は旗多様体、$\sixp$ は三重積を表す。
+$U_h$ は
+\[
+                     W_h=\{xy=f^h\}\subset Y\times\AAf^2
+\]
+の、重複度の回数だけ各成分を順に使う解消とする。
+このスキームは $k$ 上で定める。構成は第\ref{sec:ktor}節と
+第\ref{sec:kblow}節で述べる。
+
+\begin{table}[htbp]\centering
+\caption{九つの型。$n$ は有限零ファイバーの成分数、
+$b$ はその重複度の和、$c$ は曲面を作るための境界の内点での爆発の回数。}
+\label{tab:kintro}
+\small
+\begin{tabular}{cccccccc}
+\toprule
+$d$ & $a$ & $N$ & $F=(f)_0$ & $n$ & $b$ & $c$ & $K_0(U_1)$\\
+\midrule
+1 &0&60&$\mathrm{II}^*$ &9&30&11&$\ZZ^{60}$\\
+2 &0&36&$\mathrm{III}^*$ &8&18&10&$\ZZ^{36}$\\
+3 &0&24&$\mathrm{IV}^*$ &7&12&9&$\ZZ^{24}$\\
+4 &0&16&$I_1^*$ &6&8&8&$\ZZ^{16}$\\
+5 &0&10&$I_5$ &5&5&7&$\ZZ^{10}$\\
+$\sixf$ &1&6&$I_3$ &3&3&6&$\ZZ^7$\\
+$\sixp$ &2&4&$I_2$ &2&2&6&$\ZZ^6$\\
+7 &1&4&$I_2$ &2&2&5&$\ZZ^5$\\
+8 &0&4&$I_2$ &2&2&4&$\ZZ^4\oplus\ZZ/2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+以下の二つの場合を同時に扱う。
+\begin{itemize}
+\item $\sM(B)=K(\Perf B)$、$\one=R$。
+\item $\sM(B)=U_{\mathrm{loc}}^{\AAf^1}(\Perf B)$、
+$\one=U_{\mathrm{loc}}^{\AAf^1}(k)$。
+これは $k$ 線形 dg 圏に対する Tabuada の
+$\AAf^1$ 局所化非可換モチーフ \cite[定理2.1]{A1Mot} である。
+\end{itemize}
+後者でも $\one/2$ は二倍の余錐を表す。
+\begin{theorem}\label{th:kmotive}
+ミラー対称性を仮定せず、次の分解がある。
+\begin{align}
+   \sM(Y)&\simeq\one^{\,11-d}\oplus\Sigma^2\one
+                         \oplus(\one/2)^\epsilon,\label{eq:ky}\\
+   \sM(U_h)&\simeq
+        \one^{\,Nh+a}\oplus(\Sigma\one)^a\oplus
+           \Sigma^2\one\oplus\Sigma^3\one
+           \oplus\big(\one/2\oplus\Sigma(\one/2)\big)^\epsilon .
+                       \label{eq:ku}
+\end{align}
+$U_h$ の構成で成分を選ぶ順序は任意である。
+\end{theorem}
+従って式\eqref{eq:ku}は、極限での条件も含む
+\cite[定理2.1]{A1Mot} の普遍性を満たす任意の
+$\AAf^1$ 不変な局所化不変量について成り立つ。
+通常の非連結 $K$ 理論は一般の dg 圏上で $\AAf^1$ 不変と仮定していない。
+ここでは滑らかなスキームに対して直接計算する。
+
+\subsection{背景と証明の方針}
+Lazarev \cite[定理1.4、命題2.9、2.11]{LazG} は Weinstein 領域の
+中間コホモロジーから、三角化した wrapped 深谷圏の Grothendieck 群への
+全射を構成した。一般には単射にならない。同論文の基本の規約は
+向きによる二周期の次数と標数二の係数である。
+本稿で用いる整数次数、スピン構造と係数については、
+Ganatra--Pardon--Shende \cite[定理1.10、1.13]{GPS} の
+三角を用いる議論を第\ref{sec:kgeo}節に記す。
+直和因子を加えた後の群を扱うには、この全射だけでは足りない。
+Hacking--Keating \cite[定理4.9]{HK} の曲面での thimble の同定と、
+\cite[第8、9、19、24節]{DPX} の円環と円板からの二つの関手を利用する。
+
+Dyckerhoff \cite[定理6.1]{DycK} は実二次元の標識付き曲面に対する
+位相的深谷圏の局所化 $\AAf^1$ 不変量を相対ホモロジーで記述した。
+本稿では実六次元の具体的な完全シンプレクティック多様体に対し、
+ミラーの有理楕円曲面と余次元二の爆発を使って比較する。
+分解の数値的一致のほか、関手の与える射をスペクトル上で求める必要がある。
+例えば $\Sigma^2 R\to R$ の成分は $K_0$ からは検出できない。
+また $R/2$ を二つのホモトピー群に分けてしまうと高次の情報が失われる。
+
+第\ref{sec:ktor}節から第\ref{sec:kblow}節は代数幾何だけの計算である。
+第\ref{sec:kcoch}節でこれを位相と比較し、
+第\ref{sec:kdeck}節で巡回作用を入れ、第\ref{sec:kgeo}節で
+整数の写像を調べる。スペクトルの同値には選択が入り、
+環の同型や全てのシンプレクティック同型に関する自然性は主張しない。
+深谷圏への結論は \cite{DPX} の研究原稿に記した対応の証明案に依存する。
+本稿の主張について独立の査読および新規性の調査は完了していない。
+
+\input{sections/ktor}
+\input{sections/kmulti}
+\input{sections/kblow}
+\input{sections/kcoch}
+\input{sections/kdeck}
+\input{sections/kgeo}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

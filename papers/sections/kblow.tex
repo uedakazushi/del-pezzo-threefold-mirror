@@ -1,0 +1,115 @@
+% !TeX root = ../k-theory.tex
+\section{解消の局所化列}\label{sec:kblow}
+$B_0=Y\times\AAf^1_x$ の零切断を $b_0$ とし、
+$hF$ を重複度の回数だけ記号を使った列
+$C(1),\ldots,C(bh)$ に書く。零切断の狭義変換の中の
+$C(j)$ を順に吹き、得られる射を $a_0\colon\widehat B\to B_0$、
+最後の狭義変換を $j_0\colon Y\hookrightarrow\widehat B$ とする。
+各中心はこの狭義変換の中で Cartier なので、常に狭義変換は $Y$ である。
+\[
+                            U_h=\widehat B\setminus j_0(Y)
+\]
+が求める解消となる。実際、局所方程式 $f^h=z_1\cdots z_{bh}$ に
+単元を吸収して、$j$ 番目のチャートは
+\[
+        x=z_1\cdots z_{j-1}u,\quad z_j=uv,\qquad
+        y=vz_{j+1}\cdots z_{bh}
+\]
+となる。従って滑らかで、体積形式の留数に余分な零はなく、
+$W_h$ 上固有である。固有性は全体が比 $[x:z_1\cdots z_j]$ の
+グラフの閉包であることからも従う
+\cite[補題18.2]{DPX}。
+
+\subsection{全変換のろ過}
+$V_j$ を $j$ 段目の例外因子に引き戻し、押し出した後で
+残りの段階を引き戻す関手とする。
+$D_h$ をこれらの像がなす部分圏とする。
+爆発公式 \cite[定理C]{Khan} の双対により
+\[
+    \Perf(\widehat B)=\langle a_0^*\Perf(B_0),D_h\rangle,\qquad
+    \sM(D_h)=\bigoplus_{j=1}^{bh}\sM(C(j))\simeq\one^{Nh}.
+\]
+最後に $2b=N$ を使った。ここでは dg 圏にも同じ $\sM$ の記号を使う。
+
+\begin{lemma}\label{lem:exceptionfilter}
+自然な完全三角
+\begin{equation}\label{eq:zerosect}
+       j_{0*}\big(( - )\otimes\OO_Y(-hF)\big)
+             \longrightarrow La_0^* b_{0*} \longrightarrow J_h
+\end{equation}
+があり、$J_h\colon\Perf(Y)\to D_h$ の $\sM$ での各成分は
+$C(j)$ への制限と線束のテンソルの合成となる。
+\end{lemma}
+\begin{proof}
+例外因子の全変換を $E_j'$ とする。
+$a_0^*(b_0Y)=j_0Y+\sum E_j'$ で、$j_0Y$ への $\sum E_j'$ の制限は $hF$ である。
+構造層の列
+\[
+ 0\to j_{0*}\OO_Y(-hF)\to\OO_{a_0^*(b_0Y)}
+            \to\OO_{\sum E_j'}\to0
+\]
+に $Y$ からの完全複体の引き戻しをテンソルする。
+第二項には零切断の引き戻しに由来する余分な Tor がない。
+各段階で $x$ は非零因子だからである。
+
+最後の項を $\sum_{i\le j} E_i'$ の順に制限していくと、
+逐次商は $\OO_{E_j'}(-\sum_{i<j}E_i')$ である。
+$E_j'$ の構造層は $j$ 段目の例外因子の構造層の導来引き戻しである。
+先行する和の線束は $j$ 段目で中心からの引き戻しに制限され、
+その線束は $\OO_Y(-\sum_{i<j}C(i))|_{C(j)}$ となる。
+従って各商は $V_j$ に係数を入れた形になり、加法性から主張を得る。
+この三角については \cite[定理8.1、24.2の証明]{DPX} と
+\cite[補題17.2]{DPLaxis} も参照。
+\end{proof}
+
+\begin{proof}[式\eqref{eq:ku}の証明]
+$\OO_Y(-hF)$ は自明である。
+また $\sM(b_{0*})=0$ である。零切断は自明な線束の
+正則切断の零点で、$b_{0*}$ は同じ関手の間の射の余錐だからである。
+従って式\eqref{eq:kgysin}で $j_0$ の押し出しは
+$(0,-\sM(J_h))$ となり、
+\begin{equation}\label{eq:Kspl}
+       \sM(U_h)\simeq\sM(Y)\oplus
+                   \cof\big(\sM(Y)\xrightarrow{\sM(J_h)}\one^{Nh}\big).
+\end{equation}
+第一項は $Y$ からの引き戻しによる。
+$D_h$ からの関手は第二項に対する余錐への写像となる。
+
+線束とのテンソルを各ブロックで取り除くと、
+命題\ref{prop:jointproj}と補題\ref{lem:exceptionfilter}により
+$\sM(J_h)$ は $P$ への射影の後に分裂単射を合成したものである。
+実際、階数は全ての場所にコピーされ、各次数も少なくとも一度現れる。
+その補空間は $\one^{Nh-n-1}$ に選べる。従って
+\[
+                \sM(U_h)\simeq P\oplus B
+                             \oplus\one^{Nh-n-1}\oplus\Sigma B .
+\]
+これに $P,B$ の式を入れて結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:k0blow}
+$K_0(U_h)$ は $\ZZ^{Nh+a}\oplus(\ZZ/2)^\epsilon$ である。
+$Y$ からの引き戻しの像と $D_h$ からの像で生成され、
+$K_0(D_h)$ の像の階数は $Nh-n-1$ である。
+捩れは存在するとき全て $Y$ からの引き戻しに含まれる。
+$Y,U_h$ の係数体拡大による $K_0$ の写像は同型である。
+\end{corollary}
+\begin{proof}
+$K(k)$ は連結であり、$\pi_0 R=\ZZ$ であるから、
+懸垂された成分は $K_0$ に寄与しない。
+係数体拡大については曲面の計算で $\ZZ\oplus\coker V$ の
+生成元を構造層と各例外曲線の構造層に取り、
+$D_h$ の生成元に各ブロックの二つの線束を取れる。
+いずれも有理数上で定義されており、関係式は変わらない。
+\end{proof}
+
+\begin{remark}
+式\eqref{eq:ku}から例えば
+\[
+      K_1(U_h)\simeq(k^\times)^{Nh+a}\oplus\ZZ^a
+             \oplus\big(k^\times/(k^\times)^2\oplus\ZZ/2\big)^\epsilon
+\]
+となる。一般の次数で $R/2$ のホモトピー群に用いるのは
+$0\to K_i(k)/2\to\pi_i(R/2)\to K_{i-1}(k)[2]\to0$ である。
+ここで最後の $[2]$ は二倍の核を意味し、列の分裂は仮定しない。
+\end{remark}
