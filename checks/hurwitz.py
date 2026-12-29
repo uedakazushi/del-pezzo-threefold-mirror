@@ -32,6 +32,40 @@ def twist_action(word, q):
     return result
 
 
+def check_partial_disks(block, q, central, arms, m, total):
+    """Solve the upper triangular Euler system before any mutations."""
+    word = block * m
+    gram = [[int(j == i) if j <= i else -q[a][b]
+             for j, (b, _) in enumerate(word)]
+            for i, (a, _) in enumerate(word)]
+    coeff = []
+    multiplicities = [0] * len(q)
+    prefixes = []
+    for j, (c, e) in enumerate(word):
+        k = e + 1 - sum(x * gram[i][j] for i, x in enumerate(coeff))
+        coeff.append(k)
+        assert sum(x * gram[i][j] for i, x in enumerate(coeff)) == e + 1
+        multiplicities[c] += k
+        if (j + 1) % len(block):
+            continue
+        ell = (j + 1) // len(block)
+        prefixes.append(multiplicities.copy())
+        assert all(multiplicities[c] == ell for c in central)
+        pos = len(central)
+        for size in arms:
+            p = size + 1
+            a, r = divmod(ell, p)
+            for depth in range(1, p):
+                weight = multiplicities[pos]
+                assert weight == a * (p - depth) + min(r, p - depth)
+                assert 0 <= weight <= total[pos]
+                assert (m * weight == ell * total[pos]) == (r == 0)
+                pos += 1
+        assert pos == len(q)
+    assert prefixes[-1] == total
+    return prefixes
+
+
 class Moves:
     def __init__(self, q):
         self.q = q
@@ -176,6 +210,11 @@ class Moves:
         # Check the original product against tensoring by the full divisor.
         assert all(sum(x*y for x, y in zip(row, b)) == 0 for row in self.q)
         assert twist_action(original, self.q) == [([0]*len(b), d) for d in b] + [(b, 0)]
+        prefixes = check_partial_disks(block, self.q, central, arms, m, b)
+        if d == 2:
+            # The chart with two elementary transformations meets E_{1,2}.
+            assert prefixes[1][2] == b[2] == 2 and m == 4
+        print("d =", d, "partial multiplicities =", prefixes)
         return b
 
 

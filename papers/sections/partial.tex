@@ -1,0 +1,447 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\subsection{部分的な移送からの因子の計算}\label{sub:partial}
+
+前小節の条件 (a) は、どの解消上で点の層になるかを決めるために使った。
+二つのポテンシャルの計算には (b) だけで足りる。
+鍵は、$\delta$ の移送が $Y$ 全体で線束を掛ける操作であることを要求せず、
+$j$ への制限と、二本の矢の一方を可逆なままにした二通りの族を用いることである。
+
+$\Theta=\GG_m^2$ とし、$\Phi_M$、$j\colon\Theta\to Y$、$K$ を
+条件 (b) の通りとする。$\Delta_i$ の挿入を $J_i$、右随伴を $R_i$、
+余捻りとその自然変換を
+\[
+        C_i=\fib(\id\to R_i J_i),\qquad c_i\colon C_i\longrightarrow\id
+            \qquad(i=A,B)
+\]
+と書く。いずれも $\Phi_M$ を通じて $\Perf(Y)$ 上で考える。
+各円板で仮定\ref{ass:disk}の第二条件を満たす充満例外列
+$D_{i,1},\ldots,D_{i,r_i}$ を取り、$V_{i,l}=R_iD_{i,l}$ とおく。
+例えば消滅路の旗を使える。次を整数で計算する。
+\begin{align}
+ G_{i,kl}&=
+ \begin{cases}
+ 1 & k=l,\\
+ \chi_Y(V_{i,k},V_{i,l}) & k<l,\\
+ 0 & k>l ,
+ \end{cases}
+ & (a_{i,1},\ldots,a_{i,r_i})G_i
+     &=\big(\chi_Y(\OO_Y,V_{i,l})\big)_{l=1}^{r_i}.
+ \label{eq:partialEuler}
+\end{align}
+固有な台を持つ完全複体 $V$ と既約曲線 $C\subset Y$ について
+\[
+  \nu_C(V)=\sum_q(-1)^q\operatorname{length}_{\OO_{Y,\eta_C}}
+                  H^q(V)_{\eta_C},\qquad
+  n_i(C)=\sum_l a_{i,l}\nu_C(V_{i,l})
+\]
+と定める。$\eta_C$ は一般点である。
+
+\begin{theorem}\label{th:partial}
+条件 (b) だけを仮定する。次が成り立つ。
+\begin{enumerate}
+\item $j(\Theta)$ に会う全ての既約曲線 $C$ について
+\begin{equation}\label{eq:partialbound}
+     0\le n_A(C),\quad 0\le n_B(C),\quad
+              n_A(C)+n_B(C)=\operatorname{ord}_C f .
+\end{equation}
+\item $K$ の懸垂 $N$ は閉完全次数付き三トーラスに取れる。
+第\ref{sub:pagemono}小節の表示と適切なスピン、ホロノミー座標のもとで
+\begin{equation}\label{eq:partialpoly}
+ \begin{gathered}
+   P_S=z A,\qquad P_T=B/z,\qquad AB=\varphi_j,\\
+   \operatorname{div}(A)=\sum_C n_A(C)j^*C,\quad
+   \operatorname{div}(B)=\sum_C n_B(C)j^*C .
+ \end{gathered}
+\end{equation}
+これは整数 Laurent 多項式 $A,B$ を単元の移動を除いて決める。
+\item 同じ切断と $\Phi_M$ を使う限り、条件 (b) を満たすチャートの
+合併の上で $C_A$ は線束とのテンソルである。
+$c_A$ の零因子は第一項の重複度を持つ。$B$ についても同様である。
+\end{enumerate}
+\end{theorem}
+
+特に式\eqref{eq:partialbound}は Hamilton 同位による帰還の必要条件である。
+$\nu_C$ は波及先の曲線ごとに取る必要がある。
+例えば楕円ファイバー全体を加える違いは、曲線どうしの交点数では判別できない。
+
+\subsubsection{余捻りの射と一つの開集合}
+
+\begin{lemma}\label{lem:partialpair}
+全臨界値の円板の余捻りの射は、二つの射 $c_A,c_B$ の合成で表される。
+$\Phi_M$ のもとでこれは恒等関手からそれ自身への $f$ の非零定数倍である。
+さらに $\gamma$ の帯からの関手 $I_\gamma$ について、ある $\beta\in\kk^*$ で
+\begin{equation}\label{eq:partialband}
+       (x_S x_T) I_\gamma =
+              I_\gamma\Phi_M^{-1}(\beta\varepsilon_d f)\Phi_M
+\end{equation}
+となる。ここでは関手上の自然変換を比較している。
+\end{lemma}
+
+\begin{proof}
+\proofstep{二枚を一枚にする}
+$\gamma\cap\delta$ から二つの三角形の中を通って二枚の円板に至る
+二本の路を取った。これらの路と円板の和の閉正則近傍を取り、
+根を路の出発点側に置くと、一つの全臨界値の円板になる。
+根への移送を同じ二本の路で標識する。一停止の旗は二枚の旗を
+一方の末尾から他方に続けたものである。根の順序を一方に決める。
+
+補題\ref{lem:factor}の証明では $P_c=P$ から $P_0$ への射も、
+まさに $P\to\Cone(R'R'^R P\to P)$ である。
+実際、各段の二つの評価三角の比較は、余錐を同定するとともに
+$P_j$ から次の余錐への射を保つ。この同型は全段の合成でも成り立つ。
+従って余捻りの逆への射は、各ブロックでこの計算を行って得た
+二射の合成である。随伴で戻すと $C_B C_A\to C_A\to\id$、
+または $A,B$ を交換した式となる。外部挿入での一様なシフトは
+余捻りとその射を変えない。
+
+全臨界値の円板では定理\ref{th:diskall}と式\eqref{eq:Dres}から
+この射は $f$ による乗法である。
+円板の取り方については、$0,\infty$ を正則ファイバーとして戻せば、
+補集合は臨界値のない円板である。その円板を内部の一点の近傍に縮め、
+臨界値を避けて動かすことにより、二つの全臨界値の円板を比較できる。
+正則な領域を延縮し、標識の差は頁の同値に含めてよい。
+この比較では相対次数を用い、底が円板の各段の全空間の次数の取り方は
+自明化の一様な変更を除いて同じである。
+頁の同値の変更は $f$ を非零定数倍するだけである。
+実際、補題\ref{lem:anncentre}の中心とその上の捩れの議論を
+自己同値と $\Perf(\GG_m)$ 上の恒等の外積に使えばよい。
+従って $C_A,C_B$ は互いに逆であり、全体の射についての主張を得る。
+
+\proofstep{全空間の中心}
+今度は $\gamma$ の小さい帯を保って全ての臨界値を外側に切り出す。
+これは $\gamma$ で切り開いた長方形の内部の臨界値をまとめればよく、
+直前の二本の路を保持する必要はない。
+補題\ref{lem:twocut}の積の帯を固定する比較で、
+$I_\gamma$ は一様なシフトとある頁の同値を除き、
+解消上の $Y$ からの引き戻しになる。
+定理\ref{th:marked}でその関手への $x_S x_T$ の作用は
+頁の $\varepsilon_d f$ の作用の非零定数倍である。
+もう一度頁の自己同値に対する議論を使うと式\eqref{eq:partialband}を得る。
+\end{proof}
+
+\begin{lemma}\label{lem:partialopen}
+条件 (b) のもとで、$\delta$ の移送 $R$ は $j(\Theta)$ 上の
+各点の層をシフトなしで同型なものに移す。
+$C_A,C_B$ はこの開集合への局所化に降り、それぞれ線束を掛ける。
+線束の枠を取って $c_A,c_B$ を二つの関数 $s_A,s_B$ と書くと、
+積 $s_A s_B$ は $j^*f$ の Laurent 単元倍であり、
+各 $s_i$ の $j^*C$ における位数は式\eqref{eq:partialEuler}から求めた
+$n_i(C)$ である。
+\end{lemma}
+
+\begin{proof}
+\proofstep{指標と局所化}
+補題\ref{lem:twistedann}の初めの一周の次数の計算は条件 (a) を使わない。
+従って $R=C_A^{-1}$ である。消滅路の旗での $V_{A,l}$ の台を全て避ける点の層は
+球面捻りのどの因子でも保たれる。
+$\psi K$ を $K$ へ戻す Hamilton 同位を合成すれば、指標トーラスに
+整数基底の変更とスピンによる符号の変更が作用し、共通の次数の変更が生じる。
+一般の点の層で同型であるから次数の変更は零で、
+指標の変換は稠密開集合で恒等である。従って全指標で恒等となる。
+特に補題\ref{lem:middlelag}の最初の段階の結論が得られるので、
+同補題の懸垂と式\eqref{eq:middletest}がそのまま使える。
+
+$Y\setminus j(\Theta)$ に台を持つ完全複体は、$j(\Theta)$ の全点の層と
+直交する完全複体である。従って $R$ も逆もこの部分圏を保つ。
+開制限による局所化により $\Perf(\Theta)$ に自己同値を誘導する。
+$\Ind$ 圏では $j^*$ の充満忠実な右随伴 $j_*$ の像も保ち、
+この像での作用は同じ局所化の作用である。
+
+$\Theta$ はアフィンである。誘導された自己同値で構造層を移したものから
+各点の層への射は零次にのみ一次元だから、構造層の像は線束である。
+構造層の自己準同型環での作用は、全閉点を保つので恒等である。
+ここで構造層は生成元であり、自己準同型複体は零次に集中する。
+従って関手はその線束のテンソルである。開集合を合わせる場合も、
+各チャートで同じグラフの核が対角上の線束になり、これらは制限で貼り合う。
+詳しくは、合併に降りた自己同値は \cite[定理8.9]{ToenMorita} で核を持つ。
+各チャートの点に第一変数を制限した像は同じ点の層であるから、
+導来中山で核の台は対角内である。チャートの積に制限した核が
+先に得た対角上の線束だから、大域的にも対角上の線束である。
+
+\proofstep{重複度}
+補題\ref{lem:partialpair}により $C_A,C_B$ は局所化で互いに逆の
+線束を掛け、$c_A,c_B$ の積は枠の単元を除いて $j^*f$ である。
+$\OO_Y$ に作用させてから制限すると $R_i J_i\OO_Y$ は
+$s_i$ による乗法の余錐になる。$s_i$ は非零なので、各一般点での
+余錐の交代長は位数そのものである。
+$[J_i\OO_Y]$ の例外基底での係数は式\eqref{eq:partialEuler}である。
+実際、$D_{i,l}$ を第二変数として Euler 数を取り、随伴と
+順向きの比較を使えば同式になる。$R_i$ を施し、一般点で交代長を取ると
+$\nu_C(R_i J_i\OO_Y)=n_i(C)$ となる。従って式\eqref{eq:partialbound}と
+定理\ref{th:partial}第三項が従う。
+\end{proof}
+
+\subsubsection{指標を持つ二本の可逆な矢}
+
+条件 (a) を置かず、補題\ref{lem:twistedann}の二つの三角形の計算を
+式\eqref{eq:middlekr}の直前まで用いる。
+$\Ind\Cat(X)$ の右加群のデータは
+\begin{equation}\label{eq:partialdiagram}
+ \begin{gathered}
+   a\colon A_1\to A_0,\qquad b\colon A_1\to R A_0,\qquad
+                  D_i'\in\Ind\cD_i,\\
+   \operatorname{cofib}(a)\simeq R_B D_B',\qquad
+   \operatorname{cofib}(b)\simeq R_A D_A'
+ \end{gathered}
+\end{equation}
+となる。ここでは各挿入の共通のシフトを $D_i'$ に含めた。
+$A_1$ は $I_\gamma$ の右随伴での値を $\Phi_M$ で移したものである。
+以下、$\Theta$ 上で $R=C_A^{-1}$ を自明化し、
+$u$ を二本の可逆な矢の比 $a/b$ とする。
+$j_*$ の像では補題\ref{lem:partialopen}により同じ自明化を使える。
+
+\begin{lemma}\label{lem:partialgraph}
+$\mathcal P(\eta,u)$ を、式\eqref{eq:partialdiagram}で
+$D_i'=0$、$A_0=A_1=\OO_{p_\eta}$、$a=u,\ b=1$ とした対象とする。
+$p_\eta=j(\eta)$ であり、$K$ の指標は $j$ に合わせて表示した。
+懸垂 $N$ 上の各指標 $\chi$ による対象は、シフトを除き
+$\mathcal P(\eta,u)$ となる。ここで $\eta$ は $K$ への指標の制限で、
+$u$ は $\chi$ の Laurent 単元である。
+$K$ の指標を固定して、残りのホロノミーを動かしたときの
+$u$ の指数は $1$ または $-1$ である。
+\end{lemma}
+
+\begin{proof}
+\proofstep{一頂点の台}
+$N_\chi$ は両円板と直交するので $D_i'=0$ となる。
+従って $a,b$ は可逆である。$A_1$ は $Y$ 上で固有な台を持つ
+完全複体である。実際、帯から $N_\chi$ への射は有限次元なので、
+$\Cat(M)$ 上での右加群は各対象で完全である。
+滑らかさによりこれは完全加群であり、$Y$ 上で
+全ての完全複体からの射が全次数で有限次元だから台は固有である。
+式\eqref{eq:middletest}と点における導来中山から、$A_1$ の台は
+$j(\Theta)$ では $p_\eta$ 一点だけである。
+
+$A_1$ 自身の直既約性はまだ分からない。
+台の中で孤立した $p_\eta$ の成分と残る成分に $A_1$ を分解する。
+前者は $\OO_{p_\eta}$ の厚い包に入り、後者はその直交部分に入る。
+$R$ とその逆はこの両方を保つ。
+従って $a$ で $A_0$ を $A_1$ と同定すると、$b$ は両成分を
+それぞれ対応する成分に写す。この分解は図全体の直和分解となり、
+$\End^0(N_\chi)=\kk$ より後者は零となる。
+
+\proofstep{残る自己同型}
+点に台を持つ部分では $R$ は自明化されている。
+従って残るデータは一つの複体 $A_1$ とその自己同型 $v=a^{-1}b$ である。
+図の自己射複体は
+\[
+    \fib\big(\RHom_Y(A_1,A_1)\xrightarrow{\,g\mapsto vg-gv\,}
+                                  \RHom_Y(A_1,A_1)\big)
+\]
+である。実際、可逆な矢 $a$ で二頂点の比較の片方を消去すればよい。
+零次で可換な自己射の空間はこのファイバーの零次からの商だから一次元であり、
+$v$ 自身もそれに属するのでスカラーである。
+従って全次数で交換子はコホモロジー上零であり、
+$A_1$ は負次数の自己射を持たず、零次の自己射は一次元である。
+有限な台の議論から $A_1$ は一点の層のシフトとなる。
+
+\proofstep{族}
+普遍局所系でも $I_\gamma$ からの射は指標環上完全である。
+補題\ref{lem:torusfamily}と同じく頁の対角の完全性を使うと、
+$A_1$ は $Y$ と指標トーラスの積上の完全複体となる。
+その被約台は $\chi\mapsto p_\eta$ のグラフなので、シフトと枠を合わせて
+このグラフの構造層を得る。$A_0$ も同じである。
+自明化した $R$ と二つの矢も係数拡大後に使える。
+実際、増強付きの図式\eqref{eq:partialdiagram}の中で指標環の作用を
+与えることは、各頂点にその作用と辺にその整合性を与えることである。
+従ってグラフの構造層の自己同型の比 $u$ は正則な単元である。
+同じ $p_\eta$ と同じ $u$ は同じ図を与え、異なる指標は直交する。
+よって残りの一変数の指数は $\pm1$ である。
+\end{proof}
+
+\subsubsection{一方を可逆に保つ二つの族}
+
+\begin{lemma}\label{lem:partialdiv}
+$\mathcal P(\eta,u)$ における $x_S,x_T$ の作用は
+\begin{equation}\label{eq:partialx}
+       u A'(\eta),\qquad u^{-1}B'(\eta),\qquad
+       A' B'=\beta\varphi_j .
+\end{equation}
+$A',B'$ は Laurent 多項式であって、$s_A,s_B$ とそれぞれ単元倍を除き等しい。
+\end{lemma}
+
+\begin{proof}
+\proofstep{二本とも可逆な族}
+まず $A_0=A_1=j_*\OO_\Theta$ として $a=b=1$、$D_i'=0$ を使う。
+これは $\Ind$ 圏の対象であり、$A_1$ 上での中心の作用を取れる。
+$\End^0_Y(j_*\OO_\Theta)=\Gamma(\Theta,\OO)$ なので、
+$x_S,x_T$ に対し正則関数 $A',B'$ を得る。積は
+式\eqref{eq:partialband}により $\beta\varphi_j$ である。
+この図は座標環の作用を持ち、各閉点で特殊化できる。
+実際、$j_*$ は準連接複体の余極限を保ち、点の層には座標環上の
+有限自由解消がある。中心の変換も右加群の係数を特殊化することと可換である。
+二つの点の矢の自己射を計算すると、零次の自己射はスカラーであり、
+$A_1$ における値で決まる。
+
+右加群の前合成で $a$ を保ち $b$ を $c^{-1}$ 倍するという
+補題\ref{lem:middlecat}の二本の帯の計算は $R$ の形によらない。
+従って前合成では $u$ が $cu$ に移る。命題\ref{prop:winding}の
+$x_S,x_T$ の重みを使えば、一般の $u$ で式\eqref{eq:partialx}を得る。
+ここで右加群 $H$ への変換 $x_S$ の作用は $H(x_S)$ であるから、
+$H\circ D_c$ への作用は $H(D_c x_S)=c H(x_S)$ である。
+
+\proofstep{内側の円板で埋める}
+$\mathcal O=j_*\OO_\Theta$ と書く。今度は $A_0=\mathcal O$ とし、
+次のデータを取る。
+\[
+ \begin{gathered}
+ A_1=C_A R\mathcal O\simeq\mathcal O,\qquad
+ a\colon A_1\xrightarrow{\sim} A_0,\qquad
+ b=c_A(R\mathcal O)\colon A_1\longrightarrow R\mathcal O,\\
+ D_A'=J_A R\mathcal O,\qquad D_B'=0 .
+ \end{gathered}
+\]
+これはまさに余捻りの定義により式\eqref{eq:partialdiagram}の対象である。
+自明化のもと $a=1,\ b=s_A$ となるように、$C_A$ の枠は $R$ の双対に取る。
+$s_A$ が消えてもこの図は定義される。
+従って $x_S$ の $A_1$ での作用は $\Theta$ 上正則であり、
+$s_A\ne0$ での特殊化によれば $A'/s_A$ である。
+ゆえに $s_A$ は $A'$ を割る。
+
+\proofstep{外側の円板で埋める}
+$C_B\simeq R$ として
+\[
+ \begin{gathered}
+ A_0=\mathcal O,\qquad A_1=C_B\mathcal O,\qquad
+ a=c_B(\mathcal O),\qquad b\colon A_1\xrightarrow{\sim}R\mathcal O,\\
+ D_B'=J_B\mathcal O,\qquad D_A'=0
+ \end{gathered}
+\]
+を取る。枠を合わせると $a=s_B,\ b=1$ である。今度は $x_T$ の作用から
+$B'/s_B$ が正則である。各充填の図は自然変換だけで作っているので、
+座標環の作用と特殊化には最初の図と同じ議論が使える。
+$A'B'$ と $s_A s_B$ は単元倍を除いて等しいから、
+両方の商が単元である。これは被約な零集合の比較よりも強い。
+\end{proof}
+
+\begin{proof}[定理\ref{th:partial}の証明]
+補題\ref{lem:partialopen}から残るのは第二項のポテンシャルの表示である。
+補題\ref{lem:partialgraph}、\ref{lem:partialdiv}と
+補題\ref{lem:COdisk}で得た二関数は懸垂上の円板ポテンシャルである。
+$u$ とホロノミーの違いは Laurent 単元だから、$K$ の指標と $\Theta$ の
+パラメータを合わせたところで両因子の位数は求めたものとなる。
+この段階ではまだ複素定数による平行移動を許している。
+
+定理\ref{th:pagemono}の証明と同じく、初めの二つの定数項を取れば
+$\beta=1$ となる。ただし次数八で $\beta=-1$ なら $\sigma$ によって直す。
+$\sigma$ は零因子の各成分を保つので、各成分への割り当ては変わらない。
+補題\ref{lem:intmut}により $K$ の二変数に必要な平行移動は符号だけである。
+巻数の絶対値一の変数の基底を取り直して $u=c z$ とする。
+すると $A=cA', B=c^{-1}B'$ は円板の係数により整数係数となり、
+必要な分解を得る。二つの分解で位数が同じならその比は Laurent 単元である。
+積に係数一の項があるので両因子の内容は一であり、
+この比の定数倍の部分は符号に限る。これもスピンに吸収できる。
+\end{proof}
+
+\subsubsection{同じ円板の繰り返しと回転の障害}
+
+次数一から四では、定理\ref{th:diskall}の証明のように、
+同じ一停止円板を $m$ 枚並べる。ここで次数四では $m=2$ である。
+正則な原点の近傍で標識を揃え、一枚を正に回る幾何的移送を $\psi$、
+その圏への作用を $R$ とする。次数三以下では
+命題\ref{prop:hopf}の $g$ が使える。
+$\Phi_M$ は定理\ref{th:diskall}で McKay 同値を用いたものとする。
+次数三以下の腕を $E_{ij}$（$1\le j<p_i$）とし、
+次数四の四本の例外曲線は各々を $p_i=2$ の腕と呼ぶ。
+その場合、各腕は $J_1,J_2$ の一方に付く。
+
+\begin{corollary}\label{cor:partialrotation}
+正整数 $\ell\le m$ を取る。
+$R^\ell$ が $j(\Theta)$ の全ての点の層を同型な対象に移すための
+必要十分条件は、$j(\Theta)$ が会う腕の全てで $p_i\mid\ell$ となることである。
+特に $K$ がこのチャートの点の層の族を与え、
+$\psi^\ell K$ が $K$ に Hamilton 同位ならこの整除条件が必要である。
+
+$\ell<m$ 枚を連続して内側に入れる分離円でこの同位があるとき、
+式\eqref{eq:partialpoly}の二因子の零因子は
+\begin{equation}\label{eq:partialfraction}
+        \frac{\ell}{m}\,j^*F,\qquad \frac{m-\ell}{m}\,j^*F
+\end{equation}
+である。各型に、$K,\psi K,\ldots,\psi^{m-1}K$ が
+互いに Hamilton 同位でないチャートが存在する。
+\end{corollary}
+
+\begin{proof}
+\proofstep{重複度を直接計算する}
+$\ell$ 枚の旗に一枚分の列を $\ell$ 回用いる。
+これは下の一つの円板の列を同じ標識で引き戻したものである。
+式\eqref{eq:partialEuler}の係数を左から順に決め、
+既に得た重複度の和を曲線ごとに $h_C$ とし、
+$H'=\sum h_C C$ と書く。シフトは係数と長さに同じ符号を掛けるので省く。
+次の項が $C(e)$ なら $h_C$ は
+\[
+                      h_C+e+1+H'\cdot C
+\]
+に更新される。曲線上の線束どうしの Euler 数は交点数の負である。
+一対 $[C;e]$ の二回の更新を合わせると、$C^2=-2$ からちょうど一増える。
+
+従って一枚ごとに中央の各曲線の値は一増える。
+一つの腕で $p=p_i$、$l$ 枚後の $j$ 番目の値を $h_j(l)$ とおく。
+中央を $h_0(l)=l$、端の外を $h_p(l)=0$ とする。
+$E_{ij}(-1)$ を順に足すから
+\[
+              h_j(l)=h_{j-1}(l)+h_{j+1}(l-1)-h_j(l-1).
+\]
+初期値は全て零で、$l=ap+r,\ 0\le r<p$ とすると
+\begin{equation}\label{eq:partialarm}
+                   h_j(l)=a(p-j)+\min(r,p-j).
+\end{equation}
+実際、左からの差 $h_{j-1}(l)-h_j(l)$ は一つ前の列の
+$h_j(l-1)-h_{j+1}(l-1)$ であり、残る最後の差は全差の和 $l$ から決まる。
+この規則で末尾 $r$ 箇所の差だけが $a+1$、他は $a$ となる。
+以上は帰還をまだ仮定しない整数計算である。
+
+\proofstep{余捻りの射の冪}
+一枚の余捻りを $C$、その射を $c$ とし、反復した射を
+$c^{[l]}\colon C^l\to\id$ と書く。
+補題\ref{lem:partialpair}の合成により $c^{[m]}$ は $f$ の非零定数倍である。
+$R^\ell$ が点の層を固定するなら $C^\ell$ もそうであり、
+補題\ref{lem:partialopen}の局所化以後の計算を使える。
+$c^{[\ell]}$ を $m$ 回合成したものと $c^{[m]}$ を $\ell$ 回合成したものは
+同じ $c^{[m\ell]}$ である。従って $j(\Theta)$ では $c^{[\ell]}$ の
+零因子が式\eqref{eq:partialfraction}の第一式となる。
+$C$ 自身の局所化は仮定していない。
+
+$E_{ij}$ で要求される値は $\ell(p_i-j)/p_i$ である。
+式\eqref{eq:partialarm}との比較で、$0<r<p_i$ なら
+\[
+                    \min(r,p_i-j)>\frac{r(p_i-j)}{p_i}
+\]
+だからどの $j$ にも一致しない。これで必要性が分かった。
+幾何的帰還があれば補題\ref{lem:partialopen}の第一段が使える。
+実際、正則な内円板から連続する $\ell$ 本の枝の細い近傍を取り、
+その境界を丸めて分離円とする。正則な内側での移送は自明化できるので
+一周は $\psi^\ell$ であり、二つの標識は一つの根から取れる。
+従って定理\ref{th:partial}により式\eqref{eq:partialfraction}を得る。
+
+\proofstep{点の層での十分性}
+次数三以下では一枚の作用は命題\ref{prop:rotate}により
+$\mathcal N$ とのテンソルであり、軌道点上での指標の位数は $p_i$ である。
+次数四では補題\ref{lem:equiv}により余捻りの射は
+$w_8$ の乗法を同変化したもので、余捻りは符号指標とのテンソルになる。
+実際、商写像の単位からの核は $(w_8)$ であり、$w_8$ 自身が反不変である。
+いずれも McKay 同値で、点の層は普遍族のクラスターに双対と
+線束を施したものに対応する。自由な軌道上ではどの指標を掛けても
+同型であり、腕の点では安定化群に自明な指標を掛ければ同型である。
+後者は完備近傍で群を安定化群に制限すればよい。
+従って整除条件で十分である。
+逆に、クラスターの局所環をその極大イデアルで割ると
+自明表現が残るので、非自明な指標との差も直接検出できる。
+最後に $p_i=m$ の腕が各型にあり、
+定理\ref{th:pageatlas}と補題\ref{lem:diskpage}でその腕に会う
+チャートとトーラスを取れば、主張の $m$ 個の同位類を得る。
+\end{proof}
+
+\begin{example}
+次数二の $p_1=4$ の辺で基本変換を二回行い、
+$s=s'(1+t)^2$ とすると
+\[
+       \varphi_j=\frac{(1+t)^2\big(1+s'(1+t)\big)^4}{s't} .
+\]
+$\ell=2$ では零因子を半分にしても整である。しかし $t=-1$ は
+$E_{12}$ の開部分であり、この曲線で式\eqref{eq:partialarm}の値は二、
+式\eqref{eq:partialfraction}が要求する値は一である。
+従ってこのチャートのトーラスは $\psi^2$ では戻らない。
+この禁止は指定した分離円に関するものであり、別の臨界値の取り方や
+トーラスの別の構成には適用していない。
+\end{example}

@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.49}
+\newcommand{\PaperVersion}{0.50}
 \title{del Pezzo 三様体の二超平面補集合の\\ホモロジー的ミラー対称性}
 \author{}
 \date{\PaperDate\quad v\PaperVersion}
@@ -427,6 +427,10 @@ Hacking--Keating \cite[第3.4.8、6.1節]{HK} の区別路の変換を
 二切断を別々に吹く。零因子を重複度込みで二つに配ることにより、
 両因子の共通零点でも指標の全情報を持つ点の層の族を得る。
 ここでは各円板の例外列の標識と、頁での Hamilton 同位を仮定する。
+一方、定理\ref{th:partial}で二つのポテンシャルを決めるには
+頁での同位だけでよい。挿入の余捻りの射と一般点での交代長から
+各成分を何回使うかが分かる。系\ref{cor:partialrotation}では
+次数一から四の回転が保ち得るトーラスに、腕の長さによる必要条件を得る。
 
 同じポテンシャルに対応するトーラスは一意ではない。
 第\ref{sec:twistedtori}節では、特異値を二つ選んでその間で円を捻る。
@@ -497,6 +501,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/polyorbits}
 \input{sections/globalpage}
 \input{sections/middle}
+\input{sections/partial}
 \input{sections/twisting}
 \input{sections/lattice}
 \input{sections/rootdisk}
