@@ -1,0 +1,330 @@
+% !TeX root = ../thimbles.tex
+\section{被約な輪の円板で節点の層を持ち上げる}\label{sec:pointeddisk}
+
+第\ref{sec:links}節の記号に戻る。$h=1$ で
+$F$ が被約な輪である一停止円板の圏 $\cD$ と
+挿入の右随伴 $R=i_*G$ を考える。$i\colon F\hookrightarrow Y$ である。
+$\cD$ の二つのブロックの中で、$R$ により同じ節点の層に移る
+対象を比較する。節点の上で現れる整数は、第\ref{sec:pointflop}節の
+解消上の整数とは別に、停止付き円板内で定める。
+
+\subsection{二つの自由加群の次数}
+
+$\Sigma$ を節点集合、$\Lambda=\kk[\beta]$、$|\beta|=-2$ とする。
+$q\colon\cD\to\cQ$ を一枚の補集合への商とする。
+\cite[補題5.3、定理7.1]{DPXflags} により
+\begin{equation}\label{eq:diskpull}
+\begin{aligned}
+ \cD&\simeq\Db(F)\mathop{\times}\limits^h_{\cS}\cQ,\\
+ \cQ=\prod_{o\in\Sigma}\Perf(\Lambda)&\longrightarrow
+ \cS=\prod_{o\in\Sigma}\Perf(\Lambda[\beta^{-1}])
+\end{aligned}
+\end{equation}
+であり、下の矢は係数拡大である。
+一つの $o$ ごとに生成元を一つ固定した。もう一方の矢は特異点圏への射影である。
+
+\begin{proposition}\label{prop:disklift}
+$y_0\in F$ を取り、$\cD$ の対象 $B'$ に
+\begin{equation}\label{eq:diskbrick}
+          R B'\simeq\kappa=\OO_{y_0},\qquad
+     \Hom^{<0}(B',B')=0,\qquad \End^0(B')=\kk
+\end{equation}
+を課す。
+\begin{enumerate}
+\item 滑らかな点では同型類はただ一つである。
+節点 $o$ では $r\in\ZZ$ と一対一に対応する。
+$qB'$ はその節点以外で零、$o$ で
+\begin{equation}\label{eq:freeshift}
+                      \Lambda[r]\oplus\Lambda[r+1]
+\end{equation}
+である。
+\item 節点のとき
+$\Hom^1(B',B')\to\Ext^1_Y(\kappa,\kappa)=T_oY$
+は単射である。像は二本の枝の接線の一方で、$r$ の偶奇を変えると
+もう一方になる。
+\item 同じ節点に属する二つの対象を $B'_1,B'_2$ とする。
+\[
+            \Hom^*(B'_2,B'_1)=0
+                \quad\Longleftrightarrow\quad r_1=r_2+1 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{商での直和因子}
+$i_*$ は層の上で完全かつ忠実だから $GB'$ も $\kappa$ である。
+$\Lambda$ 上の完全 dg 加群は、自由加群のシフトと
+$\Lambda/(\beta^a)$ のシフトの有限直和に分かれる。
+実際、コホモロジーは有限生成な次数付き加群で、
+斉次な生成元の被覆の核は次数付き自由加群である。
+単項式の成分で最小の指数を使って行と列を消去すると、
+斉次なままこの表示を対角化できる。
+長さ一の自由分解の生成元を閉代表に持ち上げ、
+関係の像を境界として原始元を選ぶと、
+分解の全複体から元の dg 加群への擬同型となる。
+従って加群としての分解をそのまま使ってよい。
+捩れの直和因子があれば式\eqref{eq:diskpull}の対象の
+第一成分が零の直和因子になり、式\eqref{eq:diskbrick}に反する。
+これで滑らかな点の主張は従う。実際、このとき
+$\kappa$ は $F$ 上で完全であり $(\kappa,0)$ でよい。
+
+\proofstep{節点での二つの次数}
+完成局所環は $A=\kk[[s,t]]/(st)$ である。
+$\kappa$ の第一シジジーは $(s)\oplus(t)$ であるから、
+$\cS$ では一つの節点にだけ偶奇一本ずつが現れる。
+$\Ext^n_F(\kappa,\kappa)$ から特異点圏への射は
+$n\ge1$ で同型であり、零次ではスカラーの対角の単射である。
+具体的には、第一微分 $(s,t)$ の後で
+$\operatorname{diag}(t,s)$ と $\operatorname{diag}(s,t)$ を交互に並べる。
+$\kappa$ への射では全微分が零になり、二次の周期作用素は
+次数一以降の二成分を恒等で二つ先に移す。
+実際、二つの対角行列の積を正則な周囲で取れば
+$st$ 倍の恒等である。あるいは一次以降で同じ二周期の
+シジジーを繰り返す比較射を使ってもよい。
+これで \cite[補題7.2、7.3]{DPXflags} の局所化を計算できる。
+また、$\Ext^1_F(\kappa,\kappa)\to\Ext^1_Y(\kappa,\kappa)$ は
+接空間の同型である。$st$ に一次項がないからである。
+
+従って $qB'$ の該当部分は $\Lambda[a]\oplus\Lambda[b]$ で
+$a<b$、差は奇数である。貼り合わせの同型の取り方は残らない。
+実際、$\cS$ における自己同型は二つの独立な定数倍であり、
+両方とも $\cQ$ に持ち上がる。
+
+式\eqref{eq:diskpull}の射の複体の完全三角は、$\Db(F)$ と $\cQ$ での
+二つの射複体の和から $\cS$ のものへの差のファイバーである。
+$\Hom^0(B',B')\to\Hom^0_F(\kappa,\kappa)$ は単射だから、
+次数 $-1$ において $\cQ$ から $\cS$ への自己射の写像は全射でなければならない。
+ところが $\Lambda[a]$ から $\Lambda[b]$ への射の最高次数は $a-b$ である。
+従って $b-a=1$ を要する。逆に隣り合う二次数なら、
+$\cQ$ の自己射は非正次数では全て $\cS$ のものに同型に写り、
+正次数では一次だけが一次元である。
+先のファイバーを取ると式\eqref{eq:diskbrick}が成り立ち、
+一次は $\cQ$ のこの一次元空間の像に対応する。
+これで第一項と第二項の単射を得る。
+
+\proofstep{偶奇と順序}
+一次の射は高いシフトの生成元から低い方への射である。
+$\cS$ への像の直線は生成元を二つずつシフトしても変わらず、
+一つずらすと偶奇が入れ替わり、別の直線となる。
+二つの直線が実際に枝の接線であることは、
+第\ref{sec:links}節の爆発の二ブロックから分かる。
+各々で曲線上の $o$ の層を取り、$R$ による像を
+$\kappa$ に合わせる。ブロック上の $R$ は
+曲線上の線束のテンソルとシフトを除いて押し出しであるから、
+一次の自己射の像は対応する曲線の接線である。
+従って以上の二つの直線を尽くす。
+
+最後に $B'_2$ から $B'_1$ への射で同じ差のファイバーを取る。
+消滅の必要十分条件は、全次数で二つの射の像が直和として
+$\cS$ での射を尽くすことである。
+正次数で $\cQ$ からの射は零、零次で一次元を要する。
+この射の最高次数は $r_2+1-r_1$ だから $r_1=r_2+1$ が必要である。
+逆にこの等式のもとでは負次数で $\cQ$ からの射が同型、
+正次数で $\Db(F)$ からの射が同型になる。
+零次で $\cQ$ からの一次元は片方の偶奇だけに成分を持つので
+対角と相補的である。これで第三項も得る。
+\end{proof}
+
+\subsection{小円板のうち一つの枝だけを見る}
+
+全円板内の複数の小円板を第\ref{sec:annbl}節の順にまとめる。
+この小節では $h$ 枚の全円板をさらに一枚の円板にまとめたときも許す。
+$\cV_i$ を第 $i$ 小円板の外側のブロックとし、全円板の挿入の右随伴
+$R$ の $\cV_i$ への制限を $S_i$ とする。
+$J_i$ は $S_i$ の左随伴、$H_i=\fib(\id\to S_iJ_i)$ とする。
+以下、$R$ の終域は $\Perf(Y)$ であり、
+小円板の内部の標識と外側のブロックへの制限を区別する。
+
+\begin{lemma}\label{lem:outerforward}
+$i<j$ なら、$B_i\in\cV_i,B_j\in\cV_j$ に対し
+\begin{equation}\label{eq:outerforward}
+              \RHom(B_i,B_j)\xrightarrow{\ R\ }
+                      \RHom_Y(S_i B_i,S_j B_j)
+\end{equation}
+は擬同型である。$S_i$ は小円板固有の右随伴に、
+それより前の小円板の余捻りの合成とシフトを施したものである。
+特に各 $J_i$ は球面関手である。
+\end{lemma}
+\begin{proof}
+一つ前までの挿入を $\alpha$、次を $\beta$ とし、
+補題\ref{lem:binary}の二つの包含を $u,v$ とする。
+$L_\alpha\dashv\alpha\dashv R_\alpha$、
+$H_\alpha=\fib(\id\to R_\alpha\alpha)$ と書く。
+$\fib(u\alpha\to v\beta)$ の右随伴を用いると
+\[
+           R u=R_\alpha,\qquad Rv=H_\alpha R_\beta[1].
+\]
+実際、$vB$ への射を取ったときの余錐は
+$R_\beta B\to R_\alpha\alpha R_\beta B$ の余錐である。
+従って混合射の式\eqref{eq:binary}の比較は
+\[
+ \RHom_Y(L_\alpha A,R_\beta B)
+      \longrightarrow\RHom_Y(R_\alpha A,H_\alpha R_\beta B[1])
+\]
+で、$g$ に対し
+$R_\alpha A\to R_\alpha\alpha L_\alpha A
+                 \to H_\alpha L_\alpha A[1]\xrightarrow{H_\alpha g[1]}
+                         H_\alpha R_\beta B[1]$
+を取る。これは挿入の三角の構造射に随伴を用いた式である。
+最初の二射の合成は球面性の標準同型
+\cite[補題9.5、命題9.6]{DPXflags} なのでよい。
+また全挿入の余捻りから恒等への射は
+$H_\alpha H_\beta\to H_\alpha\to\id$ である。
+実際、挿入のファイバーに右随伴を施すと、
+二つの単位を順に取った三角の八面体を得る
+\cite[補題37.21の証明]{DPXflags}。
+具体的に $K=\fib(u\alpha\to v\beta)$ と書くと
+$H_\alpha R_\beta\beta\to RK\to R_\alpha\alpha$ は完全三角である。
+単位 $\id\to RK$ と $RK\to R_\alpha\alpha$ の合成は
+$\alpha$ の単位であり、二つの単位のファイバー間の比較を続けた
+$H_\alpha\to H_\alpha R_\beta\beta$ は $H_\alpha$ を
+$\beta$ の単位に施したものである。
+帰納法で主張が従う。
+\end{proof}
+
+$j\colon\Theta\hookrightarrow Y$ を一つのトーラスチャートとする。
+小円板の各余捻りがこの開集合への局所化に降りて線束を掛け、
+余捻りから恒等への標準射が非零だとする。
+前の余捻りによる共役では、開集合でこの射の零因子は変わらない。
+従って $H_i\to\id$ にも同じ零因子 $D_i^\circ$ を用いられる。
+
+\begin{lemma}\label{lem:pointblock}
+$y_0\in j(\Theta)$ とする。
+$y_0\notin D_i^\circ$ なら $J_i\kappa=0$ である。
+$D_i^\circ$ が $y_0$ で滑らかな曲線なら、
+$\cV_i$ に $E_i$ があり
+\begin{equation}\label{eq:pointblock}
+       J_i\kappa\simeq E_i\oplus E_i[1],\qquad
+                  S_i E_i\simeq\kappa
+\end{equation}
+である。$E_i$ は式\eqref{eq:diskbrick}を満たし、
+一次自己射の $Y$ での像は $T_{y_0}D_i^\circ$ である。
+これらの性質と式\eqref{eq:pointblock}で $E_i$ は同型を除き決まる。
+\end{lemma}
+
+\begin{proof}
+$\Ind$ に延長しても $J_i\dashv S_i$ である。
+余捻りとその逆は開制限の核を保つので、
+その右直交、すなわち $j_*$ の像も保つ。
+$S_iJ_i$ とその単位をこの像で見ると
+\[
+             P\longrightarrow P\otimes\OO_{D_i^\circ}
+\]
+である。ここでは $\Theta$ 上の枠を使った。
+従って $D_i^\circ$ の外で $S_iJ_i\kappa=0$ であり、
+随伴により $J_i\kappa$ の単位射も零となる。
+
+零因子上では、この像に制限したモナドの積と高次の整合性は
+\cite[命題5.2の証明]{DPXflags} の通りである。
+すなわち、反復した核は非正次数であって、
+対角上の $\OO_{D_i^\circ}$ への射の空間は離散で、
+零次の積は単位律により指定される。
+よって普通の閉埋め込みへの制限と押し出しのモナドと同じである。
+自由対象の間の射は随伴によりこのモナドで決まる。
+$J_i j_*\OO_\Theta$ の厚い包を
+$\Perf(D_i^\circ)$ と同定でき、$S_i$ はそこで
+$D_i^\circ$ からの押し出しに $j_*$ を続ける関手となる。
+この主張は $\Ind\cV_i$ の中でのものである。
+
+$D_i^\circ$ 上の $y_0$ の層は完全である。
+$\kappa$ を制限すると同じ点の層とその $[1]$ の直和になる。
+実際、$y_0$ の近くで方程式を正則パラメータの一つに取り、
+二変数の Koszul 分解を制限すればよい。
+従って点の層に対応する $E_i$ はコンパクトな
+$J_i\kappa$ の直和因子となり、もとの $\cV_i$ に入る。
+一次の射の比較は閉埋め込みの接写像である。
+最後に、式\eqref{eq:pointblock}の二項は直既約で、
+$S_i$ での値の次数により区別できる。固有な圏の直和分解の一意性を使えばよい。
+\end{proof}
+
+\subsection{二枚を交換するときの試験対象}
+
+$D_i^\circ$ は $y_0$ で滑らかであるか、
+$y_0$ を通らないとする。前者のとき
+$\cV_i(y_0)=\thick(E_i)$ と置き、後者のときは零圏とする。
+$\cD$ の部分圏として考えている。
+$h>1$ のときにも、補題\ref{lem:outerforward}と
+補題\ref{lem:pointblock}はそのまま使える。
+
+\begin{lemma}\label{lem:pointmove}
+隣接する二枚の小円板に、外側のブロックが右変異する
+Hurwitz 移動を施す。このとき
+\begin{equation}\label{eq:pointmove}
+ (\cV_1(y_0),\cV_2(y_0))\longmapsto
+       \big(\cV_2(y_0),\mathsf R_{\cV_2(y_0)}\cV_1(y_0)\big)
+\end{equation}
+となる。$1,2$ はここだけ隣接する二項の添字である。
+右辺の変異は、動かす各対象から第二の部分圏への普遍射の
+ファイバーを取ることを指す。全ての対象上にその射影が
+存在することは要しない。逆向きには左変異である。
+さらに $D_1^\circ,D_2^\circ$ は順序だけが変わる。
+\end{lemma}
+
+\begin{proof}
+命題\ref{prop:allwords}の証明の外側の列の議論は、
+小円板内の区別路の本数によらない。
+実際、二群の区別路を互いに通過させる組紐で、
+内側の旗の二群が右変異し、外側の二群も右変異する。
+群の後の旗を共通に通す操作は群の間の射を保つからである。
+
+$B_1\in\cV_1$ とする。補題\ref{lem:outerforward}により
+\[
+        B_1\longrightarrow J_2 S_1 B_1
+\]
+が $\cV_2$ への普遍射である。実際、終域の $\cV_2$ の対象は
+$\cD$ 内への包含で表し、射は
+$S_1 B_1\to S_2 J_2 S_1 B_1$ を持ち上げたものである。
+ファイバーを $M B_1$ とすれば
+\begin{equation}\label{eq:moveS}
+                         R M B_1=H_2 S_1 B_1
+\end{equation}
+である。従って変異したブロックの余捻りと標準射は
+$H_2$ による共役で移る。
+チャート上ではいずれも直線束のテンソルなので零因子は変わらない。
+
+$B_1=E_1$ のとき普遍射の終域は $J_2\kappa$ である。
+従って終域は $\cV_2(y_0)$ に属し、そこへの普遍射そのものでもある。
+また、$M$ は第一ブロックから新しい第二ブロックへの同値であり、
+式\eqref{eq:moveS}によって新しい左随伴は $M J_1 H_2^{-1}$ である。
+$H_2$ は $\kappa$ を保つから、新しい対象は $M E_1$ となる。
+どちらかの部分圏が零のときも同じ式でよい。
+逆の操作では左変異を使う。
+詳しくは、普遍射の三角を $B_1$ が第三項になるように回転すると、
+第二の部分圏からの普遍射を与える。
+これは元の半直交性 $\Hom^*(\cV_2,\cV_1)=0$ による。
+従ってその余錐が必要な逆である。
+\end{proof}
+
+\begin{corollary}\label{cor:onealign}
+一枚の全円板で、$j$ が会う各成分がそれぞれ別の小円板の
+零因子 $D_i^\circ$ をなし、$j$ が含む節点が $o$ ただ一つだとする。
+全円板の圏と挿入を、任意の順序の逐次爆発の例外部分とその挿入に
+あらかじめ同定しておく。
+小円板ごとの Hurwitz 移動により、全ての $y_0\in F\cap j(\Theta)$ で
+$\cV_i(y_0)$ を対応する爆発のブロックの $y_0$ での部分圏に合わせられる。
+ここで $o$ を通る二つのブロックの順序も合わせられる。
+さらにその二つの順序を保つ限り、他のブロックの位置は任意に指定できる。
+\end{corollary}
+
+\begin{proof}
+$F$ の滑らかな点では、式\eqref{eq:diskbrick}による一意性だけでよい。
+節点では、補題\ref{lem:pointmove}で見ている二枚を隣接させ、
+爆発側の二成分の出現順に合わせる。
+その順序で命題\ref{prop:disklift}の整数は $r,r-1$ である。
+第一の枝の接線を指定したから、爆発側の対応する整数と
+$r$ の偶奇は一致する。
+
+ここで二枚を右変異で交換すれば、初めの第二項はそのままで、
+新しい二整数は $r-1,r-2$ となる。
+実際、第二項が第一項に残り、もう一つの整数は半直交性で決まる。
+逆の交換なら $r+1,r$ である。
+従って二回ずつ繰り返すと、順序を保って所要の整数にできる。
+このとき二つの対象は命題\ref{prop:disklift}により
+爆発の二ブロックで取った対象にそれぞれ同型である。
+他の位置の指定には、節点での部分圏の一方が零となる交換だけで足りる。
+これらはその点での対象を動かさない。
+\end{proof}
+
+ここで小円板の圏全体と爆発のブロック全体との同一視は得ていない。
+特に、チャートの外にある二成分の寄与や、
+各小円板の臨界点数を、見えている零因子から推論していない。

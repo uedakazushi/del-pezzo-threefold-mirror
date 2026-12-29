@@ -292,6 +292,58 @@ def pentagonal_page():
     print('Degree 5: Plücker charts, seven attachments, 40 choices in 32 orders.')
 
 
+def disk_shifts(radius=12):
+    """Each nonzero entry is one Hom generator in the periodic quotient."""
+    def hom(a, b, i):
+        return {(s % 2, t % 2) for s in a for t in b
+                if s-t >= i and (s-t-i) % 2 == 0}
+
+    tested = 0
+    for r in range(-radius, radius+1):
+        for d in range(1, 2*radius+1, 2):
+            a = (r, r+d)
+            assert (len(hom(a, a, -1)) == 2) == (d == 1)
+            if d == 1:
+                assert hom(a, a, 1) == {((r+1) % 2, r % 2)}
+            tested += 1
+        for s in range(-radius, radius+1):
+            source, target = (r, r+1), (s, s+1)
+            # The other input has dimensions 0,1,2 in negative, zero,
+            # positive degrees. In degree zero its image is the diagonal.
+            complementary = (
+                len(hom(source, target, 0)) == 1 and
+                all(len(hom(source, target, i)) == (2 if i < 0 else 0)
+                    for i in range(-2*radius-3, 2*radius+4) if i))
+            assert complementary == (s == r+1)
+            tested += 1
+    return tested
+
+
+def pentagonal_cover(h):
+    square = set(product(range(h+1), repeat=2))
+    cube = set(product(range(h+1), repeat=3))
+    columns = set()
+    covered = set()
+    n = 0
+    for path in paths(h, h):
+        # Independent criterion: in each adjacent local chart compare
+        # the two exponent pairs after removing the common monomial.
+        cells = set(path)
+        impossible = {a for a in square if any(
+            (a[0]-b[0])*(a[1]-b[1]) < 0 for b in path)}
+        assert cells == square-impossible
+        family = {a for a in cube if a[:2] in cells}
+        assert len(family) == (2*h+1)*(h+1)
+        assert len({(a, b) for a, b, _ in family if a+b == h}) == 1
+        if len({a for a, b in cells if (a, b+1) in cells}) == 1:
+            columns.add(path[h])
+            covered |= family
+        n += 1
+    assert len(columns) == h+1 and covered == cube
+    assert n == comb(2*h, h)
+    return n
+
+
 def common_prefix(h):
     """A reduced path to every word through each prescribed initial set.
     Group targets by that set. Disjoint inversions certify all pairs at once.
@@ -437,6 +489,9 @@ if __name__ == "__main__":
     print("Flop transport (ordered pairs, edges tested):", counts)
     toric_pages()
     pentagonal_page()
+    print("Disk shift and Hom tests:", disk_shifts())
+    print("Degree five, local words through h=7:",
+          [pentagonal_cover(h) for h in range(1, 8)])
     signed_crossings()
     print("Signed crossings, layers through 128 and intersection counts through 64 turns.")
     print("Prefix comparisons, h<=5:", sum(common_prefix(h) for h in range(1, 6)))

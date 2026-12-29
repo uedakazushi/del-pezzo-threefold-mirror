@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.10}
+\newcommand{\PaperVersion}{0.11}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -67,9 +67,11 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 最小交点数が一往復の差につき十六であることを示す。
 次数五では、切断帯を保つ移送から頁の全ての自己同値を得る。
 特異な頁の二頂点を平滑化し、この作用で移送すると、
-被覆前には五節点の全てで点の実現が決まる。
-五つの標準チャートから得られる四十個の三トーラスのうち、
-一つの同値で全指標を点の層に移せる最大個数は三十である。
+節点での射と円板内の直交性により、巻数被覆でも
+五節点の全てで点の実現が決まる。
+被覆次数を $h$ とすると、五つの標準チャートから得られる
+$5(h+1)^3$ 個の三トーラスのうち、一つの同値で全指標を
+点の層に移せる最大個数は $5(2h+1)(h+1)$ である。
 \end{abstract}
 
 \section{消滅球面の標識}\label{sec:flags}
@@ -480,6 +482,27 @@ $U^\diamond$ の全ての点を実現できる（定理\ref{th:onepent}）。
 四十通りを一つの解消へのちょうど二つの同値で覆える
 （定理\ref{th:forty}）。
 
+\subsection{次数五の被覆での点の判定}
+
+被覆上では、一つの節点の上に $2h-1$ 本の射影直線が現れる。
+各局所列の途中の軌道を指定するため、
+第\ref{sec:chainprobe}節で外部停止を残した二通りの切断を比べる。
+初めの部分を囲む分離円で懸垂すると、鎖の一端を含む部分の
+構造層からの射が、この切断の前後で異なる振る舞いを示す。
+この比較で点の台を一つの軌道に絞れる。
+
+次数五では、懸垂に使う三枚の小円板と爆発の五つのブロックが
+一対一には対応しない。第\ref{sec:pointeddisk}節では、
+一つの節点の層に移る対象を一停止円板の中で調べる。
+二つの自由加群の次数から一つの整数を得て、隣接する二項の
+半直交性が二整数の差を指定する。このため、区別路の交換で
+一点の検査に必要な部分圏を合わせられる。
+これを各長方形で行い、異なる長方形の小円板も交換すると、
+任意の $h$ で定理\ref{th:allpts}第一項が次数五にも成り立つ。
+さらに各節点で三因子の指数を $0$ から $h$ まで独立に指定でき、
+全ての族を覆う同値の最小個数は終域を選べば $h+1$ となる
+（定理\ref{th:pentcover}）。
+
 \subsection{先行結果と論点}
 
 挿入の右随伴を
@@ -660,6 +683,9 @@ $I_n$ 型のときの自己同値群を記述した。
 \input{sections/thpentshift}
 \input{sections/thpentmodel}
 \input{sections/thpentcharts}
+\input{sections/thchainprobe}
+\input{sections/thpointeddisk}
+\input{sections/thpentcover}
 
 \bibliographystyle{alpha}
 \bibliography{references}
