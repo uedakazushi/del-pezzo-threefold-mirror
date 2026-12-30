@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月30日}
-\newcommand{\PaperVersion}{0.16}
+\newcommand{\PaperVersion}{0.17}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -324,14 +324,24 @@ $a$ の既約分母で割り切れることである。
 全成分の重複度のうち同じ割合を分ける全ての場合を実現する
 （系\ref{cor:ratiocover}）。
 定理\ref{th:pieces}では、二つの円錐曲線束で得る
-$H^M G^\nu$ の単項式倍に対して、被覆でも $H,G$ の個数を
-$0$ から $hM,h\nu$ まで独立に指定できる。
-ここで $H=1+s(1+t)^k,\ G=1+t$ である。
+$H_k^p H_{k-1}^q G^\nu$ の単項式倍に対して、
+被覆でも各個数を $0$ から $hp,hq,h\nu$ まで独立に指定できる。
+ここで $H_i=1+s(1+t)^i,\ G=1+t$ であり、
+$k=0$ なら $q=0$ として第二因子を省く。
 法扇が滑らかな四角形は全てこの方法で尽くされる
 （定理\ref{th:quadrangles}）。その四十一の格子同型類から、
 二つの円板ポテンシャルの順序付きの対は七百十通り、
 和だけの三変数の式は三百五十七通り得られる。
 式\eqref{eq:swapweights}では巻数を忘れたために生じる重複を求める。
+同じ法扇の条件で五角形の四十八型も全て扱える
+（定理\ref{th:fivefacets}）。二つの表を合わせると、
+重複を除いて和だけで千八百三十六通りの例を得る。
+
+定理\ref{th:sumwinding}では逆に、任意の辺数と法扇に対して、
+三変数の和から二つのポテンシャルの順序なしの対を復元する。
+復元を妨げ得るのは式\eqref{eq:exceptionalW}の十三通りだけであり、
+どの場合も候補は高々二つである。二種類の巻数を使えると
+$P$ の幅二の方向が得られ、両側の指数を二つの区間で記述できる。
 
 \subsection{被覆の各段の点を同時に指定する}
 
@@ -704,7 +714,7 @@ Cho--Kim--Kim--Park \cite[命題3.25、注意3.26]{CKKPdisk} は
 帯からの最小次数の射の作用で、点の層を仮定せずに配分を求める。
 系\ref{cor:prismpoly}では、二面を区別しにくい平行四辺形も含め、
 三次元の格子同型を判定する。
-\cite[定理37.27]{DPXflags} では Auroux \cite[補題7]{AurR6} の
+\cite[定理37.27、37.31]{DPXflags} では Auroux \cite[補題7]{AurR6} の
 円板の持ち上げの方法を二回用いた。
 第\ref{sub:pieces}小節ではその計数を被覆前にだけ使い、
 任意の巻数被覆への持ち上げでは、臨界値の群ごとに
@@ -795,6 +805,8 @@ $I_n$ 型のときの自己同値群を記述した。
 \input{sections/thproportional}
 \input{sections/thpieces}
 \input{sections/thquadrangles}
+\input{sections/thfivefacets}
+\input{sections/thsumwinding}
 \input{sections/thnormal}
 \input{sections/thpointloc}
 \input{sections/thchartloc}

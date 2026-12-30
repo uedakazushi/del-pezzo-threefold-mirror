@@ -164,5 +164,35 @@ def check():
         print('Degree', d, 'pentagons', len(rows), 'ordered expressions', count)
 
 
+def check_orbits():
+    """Check degree h=1, allowing changes of winding independently of the proof."""
+    from realization import normal3
+    counts = [(28, 294, 994, 1086, 2402, 1203, 1203),
+              (12, 85, 195, 145, 437, 220, 220),
+              (5, 25, 39, 19, 88, 44, 44),
+              (2, 7, 8, 3, 20, 10, 9),
+              (1, 3, 3, 1, 6, 3, 3)]
+    for d, answer in enumerate(counts, 1):
+        ordered, unordered, sums = set(), set(), set()
+        hpoly = Counter()
+        for a, c, b, e, f, p, q, k, nu in pentagons(d):
+            hpoly.update({0: 1, 1: p+q+nu, 2: p*q+(p+q)*nu, 3: p*q*nu})
+            for i, j, ell in product(range(p+1), range(q+1), range(nu+1)):
+                upper = disks(i, j, ell, k)
+                lower = disks(p-i, q-j, nu-ell, k, (-a, -b))
+                poly = {(x, y, 1): v for (x, y), v in upper.items()}
+                poly.update({(x, y, -1): v for (x, y), v in lower.items()})
+                key = normal3(poly, True)
+                flip = normal3({(x, y, -z): v for (x, y, z), v in poly.items()}, True)
+                ordered.add(key)
+                unordered.add(min(key, flip))
+                sums.add(normal3(poly))
+        result = tuple(hpoly[t] for t in range(4)) + (
+            len(ordered), len(unordered), len(sums))
+        print('Degree', d, 'pentagons, coefficients and orbit counts:', result)
+        assert result == answer
+
+
 if __name__ == '__main__':
     check()
+    check_orbits()

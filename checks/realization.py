@@ -321,6 +321,73 @@ def check_quadrilaterals():
         print('Smooth normal fan, d', d, 'raw coefficients and orbit counts:', result)
 
 
+def interval_models():
+    """All unordered pairs of intervals up to simultaneous t reversal."""
+    for b, e in ((2, 2), (2, 1), (1, 1)):
+        intervals = [(l, u) for l in range(-b, e+1) for u in range(l, e+1)]
+        for (l, u), (m, v) in product(intervals, repeat=2):
+            if min(l, m) != -b or max(u, v) != e:
+                continue
+            if (b == 2 and l != m) or (e == 2 and u != v):
+                continue
+            pair = (l, u), (m, v)
+            if pair[0] > pair[1]:
+                continue
+            if b == e and pair > tuple(sorted(((-u, -l), (-v, -m)))):
+                continue
+            r, s = u-l, v-m
+            d = 12-r-s-2//b-2//e
+            yield d, l, r, m, s
+
+
+def split_winding(l, r, m, s, i, j):
+    """W in the basis z, z*x, t. Both positive columns have winding one."""
+    poly = {}
+    for x, y, offset, power in ((1, 0, 0, i), (-1, 0, l, r-i),
+                                 (0, 1, 0, j), (0, -1, m, s-j)):
+        for a in range(power+1):
+            poly[x, y, offset+a] = comb(power, a)
+    # Convert to basis x, t, z for normal3 with winding recorded.
+    f = {(y, t, x+y): n for (x, y, t), n in poly.items()}
+    rev = {(x, y, -z): n for (x, y, z), n in f.items()}
+    return normal3(f), min(normal3(f, True), normal3(rev, True))
+
+
+def check_sum_ambiguity():
+    # d, l, R, m, S, representatives for i,j ; the partner is i,S-j.
+    exceptions = [
+        (2, -2, 4, -2, 4, [(0, 0), (0, 1), (1, 1)]),
+        (3, -2, 3, -2, 3, [(0, 0), (0, 1), (1, 1)]),
+        (4, -1, 2, -1, 2, [(0, 0)]),
+        (4, -2, 2, -2, 3, [(0, 0), (0, 1)]),
+        (5, -1, 1, -1, 2, [(0, 0)]),
+        (5, -2, 1, -2, 3, [(0, 0), (0, 1)]),
+        (6, -1, 1, 0, 1, [(0, 0)]),
+    ]
+    groups = {}
+    raw = 0
+    intervals = list(interval_models())
+    for d, l, r, m, s in intervals:
+        for i, j in product(range(r+1), range(s+1)):
+            raw += 1
+            full, marked = split_winding(l, r, m, s, i, j)
+            groups.setdefault((d, full), set()).add(marked)
+    assert len(intervals) == 12 and raw == 93
+    assert len(groups) == 28 and sum(map(len, groups.values())) == 41
+    collisions = {k: v for k, v in groups.items() if len(v) > 1}
+    assert len(collisions) == 13 and all(len(v) == 2 for v in collisions.values())
+    for d, l, r, m, s, entries in exceptions:
+        for i, j in entries:
+            u, a = split_winding(l, r, m, s, i, j)
+            v, b = split_winding(l, r, m, s, i, s-j)
+            assert u == v and a != b and collisions.pop((d, u)) == {a, b}
+    assert not collisions
+    # For the flag row also identify the second pair in the gap-two coordinates.
+    assert split_winding(-1, 1, 0, 1, 0, 1) == split_winding(-1, 0, -1, 2, 0, 1)
+    print('Width two: 12 interval pairs, 93 choices, 41 unordered pairs, '
+          '28 sums, 13 two-element fibres.')
+
+
 def check_weighted_returns():
     """Triangle symmetries and the three evaluations on the central P^1."""
     # A linear map preserving the kernels at 0, 1, infinity is scalar.
@@ -426,4 +493,5 @@ if __name__ == "__main__":
     check_weighted_returns()
     check_two_equations()
     check_quadrilaterals()
+    check_sum_ambiguity()
     check_lifted_mutations()
