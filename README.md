@@ -1,8 +1,8 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-30 / v0.128　研究中
+2026-12-30 / v0.129　研究中
 
-[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.56](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
+[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.57](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
 滑らかな複素射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、$-K_Z\sim 2H$ とする。$S,T\in\lvert H\rvert$ を互いに横断的な滑らかな二元とする。$S\cap T$ は楕円曲線で、$X=Z\setminus(S\cup T)$ はアフィンな対数 Calabi–Yau 三様体である。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の例を、半反標準系の鉛筆から一様に扱う。
 
@@ -40,7 +40,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 調べたいこと | 入口 |
 |---|---|
 | 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
-| 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 9.4〜命題 9.6](papers/sections/bandswap.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[系 17.6](papers/sections/order.tex) |
+| 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 9.4〜命題 9.6](papers/sections/bandswap.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[命題 15.4](papers/sections/orbitstab.tex)、[系 17.6](papers/sections/order.tex) |
 | 消滅路の対、平面と最小生成系、解消ごとの点の判定、部分移送で戻るトーラス | [消滅路稿](papers/thimbles.tex) |
 | 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
 | 固有対象からの復元と生成の段数、Viterbo 関手 | [反射性稿](papers/reflexivity.tex) |
@@ -62,7 +62,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 - **圏同値の証明案**　$\operatorname{Perf}\mathcal W(X)\simeq\operatorname{Perf}(\widetilde W_d)$ を目標に、[次数 5〜8](papers/sections/high.tex) で節点の剛性、[次数 4](papers/sections/degree-four.tex) で二つの対合、[次数 1〜3](papers/sections/order.tex) で重み付き超曲面の有限群商を使う。圏の貼り合わせ、完全シンプレクティック構造と標識の独立検証、新規性確認を残す。
 - **超平面束の切断**　[切断帯からの包含と挿入](papers/sections/pencil.tex) を同じ関手に移し、円環と円板を貼る。第 9.2 節では内外の消滅円板を芯と余芯に取り、外周の停止を保って生成を示す。第 9.4 節では残す停止の集合ごとに全ての壁の押し幅を変え、商と切断を同時に比較する。図 1 に基づいて例外列の順を指定する。[一臨界点の計算](papers/sections/transport.tex) では図 2 の清浄交叉と円板から来るスピンにより、消滅円を含めて挿入の右随伴を決定する。正の法円を先に置くと、[円板の Euler 形式](papers/sections/variation.tex) は巻数 $h$ の被覆で交線の交点形式の $-h$ 倍である。交線の一次格子は、ミラー楕円曲線の階数と次数の格子に行列式 $-1$ で移る。
-- **帯の移送と球面性**　[三つの商と二つの随伴](papers/sections/bandswap.tex) では、三次の停止解除稿で用いた三つの商から区間反転を決める方法を全型で使う。二停止の圏で挿入の左右両随伴を作り、像による生成を仮定せず $R_J\to C_J L[1]$ が同型となることを示す。命題 9.6 では一周の作用を帯の上で計算し、頁の原始形式に完全項がある場合も扱う。[有限群と安定化](papers/sections/hopf.tex) の補題 15.2 の平均には群の位数の可逆性で足り、これを外すと二対象の例で失敗する。
+- **帯の移送と球面性**　[三つの商と二つの随伴](papers/sections/bandswap.tex) では、三次の停止解除稿で用いた三つの商から区間反転を決める方法を全型で使う。二停止の圏で挿入の左右両随伴を作り、像による生成を仮定せず $R_J\to C_J L[1]$ が同型となることを示す。命題 9.6 では一周の作用を帯の上で計算し、頁の原始形式に完全項がある場合も扱う。[有限群と安定化](papers/sections/hopf.tex) の補題 15.2 の平均には群の位数の可逆性で足り、これを外すと二対象の例で失敗する。幾何的な作用については [命題 15.4](papers/sections/orbitstab.tex) で別の構成を与えた。二停止付き平面の直線を有向圏の順序に従って傾け、原点での交点により全高次積を計算する。原始形式を保ち次数と向きに持ち上がる離散群と停止の解除に対し同時に使え、安定化には標数の制限がない。九型の HMS の証明案には複素係数を使う。
 - **中心からの復元**　[球面関手のモナド](papers/sections/cartier.tex) で現れる関数 $f$ について、[零切断で消える作用](papers/sections/linear.tex) を円板側に延長する。中心が一意分解整域なら $f$ は一次式となる。ここでは射の有限生成性は要らない。さらに [Hochschild コチェインの正方形](papers/sections/centre.tex) により、中心が正規かどうかにかかわらず中心全体が $zv=f(w)$ の関数環となることを示す。解消前の空間への制限は 0、1 次で同型、2 次で単射である。[三次での消滅球面のトレース](papers/sections/hodge.tex) の余核には、一枚を戻した三様体の $H^3$ が現れる。
 - **境界からの復元**　[一周の移送と挿入の Euler 形式](papers/sections/variation.tex) からも一次性を得る。全型で [消滅格子](papers/sections/vanlattice.tex) を $G_0(F_d)$ に同定し、消滅球面の生成する部分圏を求めた。三つの単純楕円型では Keating の式 (7.6) の直和因子完備化後の同値を与える証明案である。[分岐後の三次交点形式](papers/sections/fieldk.tex) の余核は完備化前の特異点圏の $K_0$ となる。
 - **停止付きの同定**　[鎖の変異](papers/sections/hurwitz.tex) を用いると、各成分の重複度が例外対の個数として現れる。全臨界値を含む円板と挿入を逐次爆発によって同定する第二の証明案である。[一超平面補集合](papers/sections/single.tex) の Rabinowitz 深谷圏は零ファイバーの特異点圏に対応する。

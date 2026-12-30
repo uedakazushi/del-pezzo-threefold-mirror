@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月30日}
-\newcommand{\PaperVersion}{0.56}
+\newcommand{\PaperVersion}{0.57}
 \theoremstyle{plain}
 \newtheorem*{cutcompat}{切断と停止解除の補題}
 \newtheorem*{onehandle}{一臨界点の余芯の補題}
@@ -172,7 +172,10 @@ Sylvan の方法を合わせ、本稿で用いる球面性の証明も記した�
 原始形式の変化を伴う場合を含めて頁の標識と比較する（命題\ref{prop:bandmon}）。
 低次数に現れる有限回転では、安定化の増強付き同値を
 最小模型での平均により同変に選ぶ（命題\ref{prop:eqstab}）。
-この方法は \cite[注意8.14]{GPS} にある選択独立性を必要としない。
+また命題\ref{prop:raystab}では、順序に従って傾けた直線と
+式\eqref{eq:rayJ}の概複素構造を用い、二停止付き平面による安定化を
+任意標数で離散群作用および停止解除と同時に両立させる。
+いずれも \cite[注意8.14]{GPS} にある選択独立性を必要としない。
 一臨界点の円板では、Giroux--Pardon \cite[第6.2節]{GiPa} の動径方向の
 構成を用い、平行移送した円板を停止付きのハンドルの余芯として実現する
 （第\ref{subsec:weyl}小節）。この円板と挿入の交叉を停止の手前で計算する。
@@ -539,6 +542,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/tubular}
 \input{sections/milnor}
 \input{sections/hopf}
+\input{sections/orbitstab}
 \input{sections/matching}
 \input{sections/order}
 \input{sections/uniform}
