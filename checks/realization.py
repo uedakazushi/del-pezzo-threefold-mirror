@@ -227,6 +227,100 @@ def check_two_equations():
           'literal expressions with degree fixed:', len(expressions))
 
 
+def normal3(poly, ordered=False):
+    """GL(3,Z) normal form for a positive Laurent sum with spanning support.
+
+    Pick triples greedily by invariant labels, trying every tie. Record all
+    coordinates relative to each triple by Cramer's rule. Equal arrays give
+    a rational change of basis sending the supports onto each other. As the
+    supports generate the lattice, the rational change is integral both ways.
+    """
+    def cross(v, w):
+        a, b, c = v
+        x, y, z = w
+        return b*z-c*y, c*x-a*z, a*y-b*x
+
+    def dot(v, w):
+        return v[0]*w[0] + v[1]*w[1] + v[2]*w[2]
+
+    def det(u, v, w):
+        return dot(u, cross(v, w))
+
+    def least(candidates):
+        items = list(candidates)
+        key = min(labels[w] for w in items)
+        return [w for w in items if labels[w] == key]
+
+    assert hermite_normal_form(sp.Matrix(list(poly)).T) == sp.eye(3)
+    # Adjugate of sum of weighted outer products gives an invariant norm.
+    moment = [[sum(n*u[i]*u[j] for u, n in poly.items())
+               for j in range(3)] for i in range(3)]
+    adj = [cross(moment[j], moment[k]) for j, k in ((1, 2), (2, 0), (0, 1))]
+    labels = {u: (n, dot(u, [dot(r, u) for r in adj])) for u, n in poly.items()}
+    best = None
+    for a in least(poly):
+        for b in least(w for w in poly if any(cross(a, w))):
+            for c in least(w for w in poly if det(a, b, w)):
+                q = det(a, b, c)
+                sign = 1 if q > 0 else -1
+                rows = cross(b, c), cross(c, a), cross(a, b)
+                key = (abs(q), tuple(sorted(
+                    (n, u[2] if ordered else 0, *(sign*dot(r, u) for r in rows))
+                    for u, n in poly.items())))
+                if best is None or key < best:
+                    best = key
+    return best
+
+
+def check_quadrilaterals():
+    """Four smooth normal cones, plus all GL(3,Z) changes for the sum."""
+    def face(i, j, k, a, b, height):
+        return {(p-a, r-b, height): comb(i, p)*comb(j+k*p, r)
+                for p in range(i+1) for r in range(j+k*p+1)}
+
+    expected = {1: (24, 180, 324, 528, 267, 267),
+                2: (11, 56, 68, 135, 69, 67),
+                3: (4, 16, 15, 35, 18, 16),
+                4: (2, 7, 6, 12, 7, 7)}
+    for d, counts in expected.items():
+        shapes = set()
+        for a, c, b, e in product(range(1, 12//d), repeat=4):
+            m, n = a+c, b+e
+            if d*(1+a*c+b*e) != 12 or d*a*b*c*e != m*n:
+                continue
+            if n % a or n % c or m % b or m % e:
+                continue
+            if any(gcd(v, w) != 1 for v in (a, c) for w in (b, e)):
+                continue
+            if b > e:
+                continue
+            if a <= c and (a, c) <= (b, e):
+                shapes.add((a, c, b, e, 0))
+            for k in range(1, (n-1)//a+1):
+                shapes.add((a, c, b, e, k))
+
+        sums = Counter()
+        oriented, unoriented, full = set(), set(), {}
+        for a, c, b, e, k in sorted(shapes):
+            m, nu = a+c, b+e-k*a
+            sums[0] += 1
+            sums[1] += m+nu
+            sums[2] += m*nu
+            for i, j in product(range(m+1), range(nu+1)):
+                p = face(i, j, k, 0, 0, 1)
+                p.update(face(m-i, nu-j, k, a, b, -1))
+                order = normal3(p, True)
+                other = normal3({(x, y, -z): t for (x, y, z), t in p.items()}, True)
+                oriented.add(order)
+                unoriented.add(min(order, other))
+                full.setdefault(normal3(p), set()).add(min(order, other))
+        result = tuple(sums[t] for t in range(3)) + (
+            len(oriented), len(unoriented), len(full))
+        assert result == counts, (d, result)
+        assert max(map(len, full.values())) == (2 if d in (2, 3) else 1)
+        print('Smooth normal fan, d', d, 'raw coefficients and orbit counts:', result)
+
+
 def check_weighted_returns():
     """Triangle symmetries and the three evaluations on the central P^1."""
     # A linear map preserving the kernels at 0, 1, infinity is scalar.
@@ -331,4 +425,5 @@ if __name__ == "__main__":
     check_twists()
     check_weighted_returns()
     check_two_equations()
+    check_quadrilaterals()
     check_lifted_mutations()
