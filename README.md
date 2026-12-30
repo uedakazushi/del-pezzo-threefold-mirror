@@ -1,8 +1,8 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-30 / v0.129　研究中
+2026-12-30 / v0.130　研究中
 
-[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.57](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
+[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.58](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
 滑らかな複素射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、$-K_Z\sim 2H$ とする。$S,T\in\lvert H\rvert$ を互いに横断的な滑らかな二元とする。$S\cap T$ は楕円曲線で、$X=Z\setminus(S\cup T)$ はアフィンな対数 Calabi–Yau 三様体である。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の例を、半反標準系の鉛筆から一様に扱う。
 
@@ -40,7 +40,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 | 調べたいこと | 入口 |
 |---|---|
 | 基本の圏同値と二つの証明経路 | [主原稿](papers/del-pezzo-threefold-mirror.tex) の定理 1.2、[切断](papers/sections/pencil.tex)、[解消](papers/sections/uniform.tex) |
-| 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 9.4〜命題 9.6](papers/sections/bandswap.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[命題 15.4](papers/sections/orbitstab.tex)、[系 17.6](papers/sections/order.tex) |
+| 停止を残す切断、有限回転と帯の安定化を同時に選ぶ | [第 9.4 節](papers/sections/pencil.tex)、[補題 9.4〜命題 9.6](papers/sections/bandswap.tex)、[補題 15.2 と命題 15.3](papers/sections/hopf.tex)、[命題 15.4](papers/sections/orbitstab.tex)、[命題 15.5](papers/sections/raytransport.tex)、[系 17.6](papers/sections/order.tex) |
 | 消滅路の対、平面と最小生成系、解消ごとの点の判定、部分移送で戻るトーラス | [消滅路稿](papers/thimbles.tex) |
 | 同値を仮定せずに九型を区別する | [定理 1.1 の証明](papers/sections/hochschild.tex)、[ミラーでの別計算](papers/sections/hodge.tex) |
 | 固有対象からの復元と生成の段数、Viterbo 関手 | [反射性稿](papers/reflexivity.tex) |
@@ -62,7 +62,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 
 - **圏同値の証明案**　$\operatorname{Perf}\mathcal W(X)\simeq\operatorname{Perf}(\widetilde W_d)$ を目標に、[次数 5〜8](papers/sections/high.tex) で節点の剛性、[次数 4](papers/sections/degree-four.tex) で二つの対合、[次数 1〜3](papers/sections/order.tex) で重み付き超曲面の有限群商を使う。圏の貼り合わせ、完全シンプレクティック構造と標識の独立検証、新規性確認を残す。
 - **超平面束の切断**　[切断帯からの包含と挿入](papers/sections/pencil.tex) を同じ関手に移し、円環と円板を貼る。第 9.2 節では内外の消滅円板を芯と余芯に取り、外周の停止を保って生成を示す。第 9.4 節では残す停止の集合ごとに全ての壁の押し幅を変え、商と切断を同時に比較する。図 1 に基づいて例外列の順を指定する。[一臨界点の計算](papers/sections/transport.tex) では図 2 の清浄交叉と円板から来るスピンにより、消滅円を含めて挿入の右随伴を決定する。正の法円を先に置くと、[円板の Euler 形式](papers/sections/variation.tex) は巻数 $h$ の被覆で交線の交点形式の $-h$ 倍である。交線の一次格子は、ミラー楕円曲線の階数と次数の格子に行列式 $-1$ で移る。
-- **帯の移送と球面性**　[三つの商と二つの随伴](papers/sections/bandswap.tex) では、三次の停止解除稿で用いた三つの商から区間反転を決める方法を全型で使う。二停止の圏で挿入の左右両随伴を作り、像による生成を仮定せず $R_J\to C_J L[1]$ が同型となることを示す。命題 9.6 では一周の作用を帯の上で計算し、頁の原始形式に完全項がある場合も扱う。[有限群と安定化](papers/sections/hopf.tex) の補題 15.2 の平均には群の位数の可逆性で足り、これを外すと二対象の例で失敗する。幾何的な作用については [命題 15.4](papers/sections/orbitstab.tex) で別の構成を与えた。二停止付き平面の直線を有向圏の順序に従って傾け、原点での交点により全高次積を計算する。原始形式を保ち次数と向きに持ち上がる離散群と停止の解除に対し同時に使え、安定化には標数の制限がない。九型の HMS の証明案には複素係数を使う。
+- **帯の移送と球面性**　[三つの商と二つの随伴](papers/sections/bandswap.tex) では、三次の停止解除稿で用いた三つの商から区間反転を決める方法を全型で使う。二停止の圏で挿入の左右両随伴を作り、像による生成を仮定せず $R_J\to C_J L[1]$ が同型となることを示す。命題 9.6 では一周の作用を帯の上で計算し、頁の原始形式に完全項がある場合も扱う。[有限群と安定化](papers/sections/hopf.tex) の補題 15.2 の平均には群の位数の可逆性で足り、これを外すと二対象の例で失敗する。幾何的な作用については [命題 15.4](papers/sections/orbitstab.tex) で別の構成を与えた。二停止付き平面の直線を有向圏の順序に従って傾け、原点での交点により全高次積を計算する。原始形式を保ち次数と向きに持ち上がる離散群と停止の解除に対し同時に使え、安定化には標数の制限がない。[命題 15.5](papers/sections/raytransport.tex) では $k^*\lambda'-\lambda=dF$ で $F$ がコンパクト台の場合も、選んだ安定化 $S$ に対して帯の移送と頁の移送の間に $\Delta(k)S_M\simeq S_{M'}k_*$ を得る。各 $k$ についての関手の同型である。九型の HMS の証明案には複素係数を使う。
 - **中心からの復元**　[球面関手のモナド](papers/sections/cartier.tex) で現れる関数 $f$ について、[零切断で消える作用](papers/sections/linear.tex) を円板側に延長する。中心が一意分解整域なら $f$ は一次式となる。ここでは射の有限生成性は要らない。さらに [Hochschild コチェインの正方形](papers/sections/centre.tex) により、中心が正規かどうかにかかわらず中心全体が $zv=f(w)$ の関数環となることを示す。解消前の空間への制限は 0、1 次で同型、2 次で単射である。[三次での消滅球面のトレース](papers/sections/hodge.tex) の余核には、一枚を戻した三様体の $H^3$ が現れる。
 - **境界からの復元**　[一周の移送と挿入の Euler 形式](papers/sections/variation.tex) からも一次性を得る。全型で [消滅格子](papers/sections/vanlattice.tex) を $G_0(F_d)$ に同定し、消滅球面の生成する部分圏を求めた。三つの単純楕円型では Keating の式 (7.6) の直和因子完備化後の同値を与える証明案である。[分岐後の三次交点形式](papers/sections/fieldk.tex) の余核は完備化前の特異点圏の $K_0$ となる。
 - **停止付きの同定**　[鎖の変異](papers/sections/hurwitz.tex) を用いると、各成分の重複度が例外対の個数として現れる。全臨界値を含む円板と挿入を逐次爆発によって同定する第二の証明案である。[一超平面補集合](papers/sections/single.tex) の Rabinowitz 深谷圏は零ファイバーの特異点圏に対応する。
@@ -144,9 +144,9 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 ## 一枚を戻す操作と係数体
 
 - **二枚と一枚の関手**　[解消の相対特異点圏](papers/sections/excision.tex) を使い、一枚を戻す商と Rabinowitz 圏への標準関手を一つの引き戻し図に記述する。解消からの押し出しで消える部分が、一枚を戻した圏の固有対象に対応する。全 9 型と任意の巡回分岐次数が対象である。
-- **一枚と二枚での反射性の違い**　[反射性稿 v0.3](papers/reflexivity.tex) は、滑らかな圏の射が有限個の負の偶数次の Hochschild 類の上で有限生成なら、固有対象の上の擬完全加群から全体が復元できることを示す。標数零の全九型と全ての分岐次数で [一枚の側の反射性](papers/sections/rfperiod.tex) を HMS を使わずに導く。主稿のミラー同値を用いると、 [一枚を戻す関手](papers/sections/rfpairs.tex) が解消の押し出しの核への制限米田関手になる。これに対し、[二枚での障害](papers/sections/rffinite.tex) は HMS を使わず任意の連結有限被覆の半反射性を否定する。三次の族による復元では基底上の情報も使う。
+- **一枚と二枚での反射性の違い**　[反射性稿 v0.4](papers/reflexivity.tex) は、滑らかな圏の射が有限個の負の偶数次の Hochschild 類の上で有限生成なら、固有対象の上の擬完全加群から全体が復元できることを示す。標数零の全九型と全ての分岐次数で [一枚の側の反射性](papers/sections/rfperiod.tex) を HMS を使わずに導く。主稿のミラー同値を用いると、 [一枚を戻す関手](papers/sections/rfpairs.tex) が解消の押し出しの核への制限米田関手になる。これに対し、[二枚での障害](papers/sections/rffinite.tex) は HMS を使わず任意の連結有限被覆の半反射性を否定する。三次の族による復元では基底上の情報も使う。
 - **Reeb 流の一周と射の増分**　[定理 4.1](papers/sections/rfbesse.tex) は周期的な接触端と閉軌道の次数差から負次数の中心作用を作る。[補題 5.1、5.2 と系 5.3](papers/sections/rfaction.tex) で、一周を加える写像の錐を有限段で計算し、余芯の射の次元の一周ごとの増分を自由階数で表す。[命題 6.3](papers/sections/rfperiod.tex)、[命題 7.2](papers/sections/rfpairs.tex) から、円板のミラー計算を仮定すれば幾何的な周期元は $y^h$ の零次単元倍である。
-- **Viterbo 制限と切断の商**　[反射性稿の定理 1.4](papers/sections/rftransfer.tex) は、一停止円板と正則円環への切断に対し、全九型の一枚を戻す商を増強付き Viterbo 関手と比較する。[有限部分で安定化を揃える命題 9.2](papers/sections/rfstrip.tex) により、両側の安定化を同時に選べば一致するという HMS によらない証明案。任意の積の選択の独立性は仮定しない。閉弦の移送には [円周作用稿の別の比較](papers/sections/cyctransfer.tex) が必要である。
+- **Viterbo 制限と切断の商**　[反射性稿の定理 1.4](papers/sections/rftransfer.tex) は、一停止円板と正則円環への切断に対し、全九型の一枚を戻す商を増強付き Viterbo 関手と比較する。[補題 9.1](papers/sections/rfstrip.tex) では滑らかさだけで関手の同型を有限の有向部分圏で判定する。命題 9.2 と定理 10.2 により、両側の安定化を同時に選べば一致するという HMS によらない証明案。任意の積の選択の独立性は仮定しない。閉弦の移送には [円周作用稿の別の比較](papers/sections/cyctransfer.tex) が必要である。
 - **固有対象の生成の段数**　[定理 2.6](papers/sections/rflength.tex) と [系 8.3](papers/sections/rfgeom.tex) は、負二次の作用が零となる最小の冪で、一枚側の固有対象を作る拡大の段数を上下から評価する。幾何的生成が成り立つ場合、全ての埋め込み閉対象は有限の生成系から一様に有界な段数で作れる。固有対象全体では、全ての埋め込み閉対象と有限階数の局所系を使っても一様な上界がない。
 - **分岐と零因子**　[一枚を戻す操作](papers/sections/branched.tex) と戻す切断に沿う $h$ 重巡回分岐被覆に対して、ミラーの $x^h=0$ の $\mathbb G_m$ 同変特異点圏を用いる。[重みごとの射の比較](papers/sections/weights.tex) から $y\ne0$ への制限が Rabinowitz 圏への標準関手になる。次数 1〜3 では [Brieskorn–Pham 型の別表示](papers/sections/pham.tex) とも比較した。
 - **一枚を戻した後の分類（複素係数）**　[負二次の元の作用](papers/sections/shfill.tex) と [境界の周期軌道](papers/sections/reeb.tex) により、分岐後の Rabinowitz Floer 群の次元は全次数で $3h+n-3$ と得られる。wrapped 圏では各 $h$ で 7 同値類が残る。$I_2$ を持つ 3 型は第二 Betti 数が異なるが同値になる。
