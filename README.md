@@ -1,8 +1,8 @@
 # del Pezzo 三様体の二超平面補集合の HMS
 
-2026-12-30 / v0.122　研究中
+2026-12-30 / v0.123　研究中
 
-[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.53](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
+[研究方針と再開点](00_research_plan.md) ・ [主原稿 v0.54](papers/del-pezzo-threefold-mirror.tex) ・ [研究ノート](01_research_notes.md) ・ [文献](papers/references.bib) ・ [検算](checks/README.md)
 
 滑らかな複素射影三様体 $Z$ に豊富な Cartier 因子 $H$ があり、$-K_Z\sim 2H$ とする。$S,T\in\lvert H\rvert$ を互いに横断的な滑らかな二元とする。$S\cap T$ は楕円曲線で、$X=Z\setminus(S\cup T)$ はアフィンな対数 Calabi–Yau 三様体である。[elliptic-logcy-mirror](https://github.com/uedakazushi/elliptic-logcy/blob/42caae9194fcd123e7f8a6ccd4cbb5dc35594abd/papers/elliptic-logcy-mirror.tex) の例を、半反標準系の鉛筆から一様に扱う。
 
@@ -99,6 +99,7 @@ $d=H^3$ とし、表では稠密トーラス上の $\varphi=\varepsilon_d f_d$ �
 - **頁の点を判定する thimble**　[主稿第 35.8、35.9 節](papers/sections/pagetests.tex) では、次数 8 の四点も含め、$14-d$ 本の thimble からの射がそれぞれ全次元一であることが、点の層のシフトを特徴付ける。これらを一本ずつ保つ自己同値は、一様シフトを除き、次数 1、2、8 の対合以外にはない。さらに一般の指標を付けた二トーラス一つで対合も除ける。帯の移送と安定化を増強付き関手として比較する。[定理 35.25](papers/sections/pagelines.tex) では各段の例外列の巡回から、任意の直線束を一本の thimble で実現する。点の層の判定だけなら二本で足り、複素係数でこの本数は最小である。
 - **三様体の点と解消**　[主稿第 35.10、35.11 節](papers/sections/threepoint.tex) では、解消上の点の層を、巻数被覆と非射影的解消も含め四つの直線束からの射で検査する。$d\ge5$ で元の補集合なら二つでよい。この検査で、同値がスキームの同型から来るかどうかも、直線束とシフトを除いて判定できる。射影的な場合は上の [超平面切断](papers/sections/thcutprobe.tex) で平面三本に減らせる。非射影的な場合の四つは完全包の中の標識である。
 - **完全トーラスの構成**　[成分の選択と円板](papers/sections/realization.tex) で、標準の Laurent 多項式の順序付き分解を九型で計 53 通り、追加の二型で計 6 通り実現する証明案を記した。特異値の内外の選択、最大値原理、量子周期を用いる。HMS の証明案には依存しない。この数は同位類の数を表さない。
+- **二種類の因子を別々に配る**　[主稿定理 37.27](papers/sections/doubleconic.tex) は次数 1〜4 で、標準の三角形または長方形の一辺を変換して得る式の全分解を二つの円錐曲線束によって実現する。例えば次数 2 で $(1+s(1+t))^4(1+t)^2/(st)$ の一方の因子を四分の一、他方を全部 $S$ 側に配れる。点の層の移送を仮定しない。[摂動と円板の計数](01_research_notes.md#二つの円錐曲線束による配分) を参照。
 - **正則な円環と多角形**　[主稿定理 37.4、系 37.8](papers/sections/pagemono.tex) は HMS の証明案から、一方が単項式の対を全チャートで実現し、同じ端での局所系の対応を求める。閉三様体内でシンプレクティック同型で移り合わない無限族を九型で得る。[定理 37.9](papers/sections/polyorbits.tex) では、積 $P_SP_T$ は辺の格子長が高さで割り切れる多角形の正規化された多項式に型ごとの定数を足したものと判定する。長さと高さの比の和は $12-d$、法線の生成する格子の指数は次数 8 で 2、ほかで 1 である。次数 7 ではどの式にも無限個の開集合が対応し、補集合内で Hamilton 同位類を区別できる。両方が非単項式の対を任意の多角形で実現する問題は残る。
 - **両端の点と一つの同値**　[主稿定理 37.11、系 37.15](papers/sections/globalpage.tex) は、一つの大域的な圏同値で、二つの正則円環から作った三トーラスの普遍局所系をミラーの点の層の族に同時に移す証明案である。二つの端で同じ対象を与える条件は、頁の点 $p$ の一致と円周の指標の関係 $zz'=\varepsilon_d f(p)\ne0$。巻数の $h$ 重被覆では右辺が $h$ 乗になる。中心の原点上の点はこの構成の外にある。
 - **二つの円板の間のトーラス**　[主稿定理 37.16](papers/sections/middle.tex) は、両因子が同時に消える場合にも使える十分条件を与える。[消滅路稿系 6.1](papers/sections/thsplit.tex) で零因子 $F_A,F_B$ に合わせて臨界値を二組に分けられる。さらに間の円の移送が頁のトーラスを Hamilton 同位まで保つと仮定する。ミラー側では線束 $\mathcal O_Y(-F_A)$ の零切断を除いた開集合が現れる。$F_A$ 側の成分を先に吹く解消で、局所系はこの開集合の点の層に移り、二つのポテンシャルは $zA,B/z$ となる。

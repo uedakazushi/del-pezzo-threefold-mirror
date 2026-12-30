@@ -163,6 +163,70 @@ def mutation(f, v):
     return result
 
 
+def check_two_equations():
+    """Labelled cases in the one-edge theorem, including the second order."""
+    from periods import WEIGHTS
+
+    def disk(i, j, k, pole):
+        # Pick p of the i zeros of C for a. From the j+kp simple
+        # zeros of the second right side, pick r for b.
+        return {(p+pole[0], r+pole[1]): comb(i, p)*comb(j+k*p, r)
+                for p in range(i+1) for r in range(j+k*p+1)}
+
+    def swap(f):
+        return {(j, i): c for (i, j), c in f.items()}
+
+    cases = Counter()
+    pairs = Counter()
+    mixed = Counter()
+    expressions = set()
+    for d in range(1, 5):
+        weights = WEIGHTS.get(d, (1, 1, 1))
+        for a, b, c in sorted(set(permutations(weights))):
+            m = sum(weights) if d < 4 else 2
+            if d < 4:
+                base = assignments((-a, -b), [triangle]*m)
+                rows = [('I', m, m-a, mutation(base, S)),
+                        ('II', m-b, m, swap(mutation(swap(base), S)))]
+            else:
+                rows = [('III', 2, 2, torus(d, 1))]
+            for label, first, second, expr in rows:
+                deg_L = second-first+a
+                assert deg_L == {'I': 0, 'II': m-c, 'III': 1}[label]
+                assert min(first-a, second-b) > 0
+                if label == 'I':
+                    assert first-a == second and second-b == c
+                if label == 'II':
+                    assert second-b == first and first-a == c
+                for k in range(second//a+1):
+                    if k:
+                        expr = mutation(expr, S)
+                    nu = second-k*a
+                    assert min(nu, deg_L) >= 0 and nu+k*a == second
+                    assert deg_L + first-a == second
+                    assert expr == disk(first, nu, k, (-a, -b))
+                    cases[d] += 1
+                    found = set()
+                    for i in range(first+1):
+                        for j in range(nu+1):
+                            upper = disk(i, j, k, O)
+                            lower = disk(first-i, nu-j, k, (-a, -b))
+                            assert multiply(upper, lower) == expr
+                            found.add((normal(upper), normal(lower)))
+                            pairs[d] += 1
+                            mixed[d] += int(i*nu != j*first)
+                            expressions.add((d, tuple(sorted(upper.items())),
+                                             tuple(sorted(lower.items()))))
+                    assert len(found) == (first+1)*(nu+1)
+    totals = [(d, cases[d], pairs[d], mixed[d]) for d in cases]
+    assert totals == [(1, 50, 1034, 858), (2, 23, 261, 194),
+                      (3, 7, 54, 36), (4, 3, 18, 10)]
+    assert len(expressions) == sum(pairs.values()) == 1367
+    print('Two equations: data, ordered pairs, non-proportional pairs',
+          totals,
+          'literal expressions with degree fixed:', len(expressions))
+
+
 def check_weighted_returns():
     """Triangle symmetries and the three evaluations on the central P^1."""
     # A linear map preserving the kernels at 0, 1, infinity is scalar.
@@ -266,4 +330,5 @@ if __name__ == "__main__":
     check_cones()
     check_twists()
     check_weighted_returns()
+    check_two_equations()
     check_lifted_mutations()

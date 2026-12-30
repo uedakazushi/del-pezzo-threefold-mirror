@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
-\newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.53}
+\newcommand{\PaperDate}{2026年12月30日}
+\newcommand{\PaperVersion}{0.54}
 \theoremstyle{plain}
 \newtheorem*{cutcompat}{切断と停止解除の補題}
 \newtheorem*{onehandle}{一臨界点の余芯の補題}
@@ -464,7 +464,23 @@ Bondal--Orlov \cite[命題4.2]{BOflop} の標準束の条件の代わりに、
 一方、定理\ref{th:partial}で二つのポテンシャルを決めるには
 頁での同位だけでよい。挿入の余捻りの射と一般点での交代長から
 各成分を何回使うかが分かる。系\ref{cor:partialrotation}では
-次数一から四の回転が保ち得るトーラスに、腕の長さによる必要条件を得る。
+次数一から四の回転が保ち得る点の層のチャートに、腕の長さによる必要条件を得る。
+
+これとは別に、定理\ref{th:doubleconic}では次数一から四で
+標準の三角形、およびそこから一回の変換で得る長方形や標準の正方形で
+一辺を選び、その方向に任意の可能な回数だけ変換した後の
+全ての因子分解を、圏同値によらず実現する。
+二つの二次方程式を順に解き、初めの式でどの零点を選んだかに応じて
+次の式の零点数が変わるようにする。
+Auroux \cite[補題7]{AurR6} は $\mathbb R^6$ の単調トーラスの構成で
+判別式に横断的な円板の持ち上げを数えた。
+ここでは補集合内での完全性を保ち、
+二段目で重複零点を分けた後、二つの境界への交数を別々に数える。
+Pascaleff--Tonkonog \cite[定理1.2、5.7]{PTmut} は
+del Pezzo 曲面での変異、および単調なトーリック多様体で
+指定した変異を幾何的に実現した。
+本稿で変換するのは積の二変数表示であり、
+三様体内で二つのトーラスを結ぶ手術の列は仮定しない。
 
 同じポテンシャルに対応するトーラスは一意ではない。
 第\ref{sec:twistedtori}節では、特異値を二つ選んでその間で円を捻る。
@@ -540,6 +556,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/globalpage}
 \input{sections/middle}
 \input{sections/partial}
+\input{sections/doubleconic}
 \input{sections/twisting}
 \input{sections/lattice}
 \input{sections/rootdisk}
