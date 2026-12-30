@@ -1,7 +1,7 @@
 \input{preamble.inc}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\PaperDate}{2026年12月30日}
-\newcommand{\PaperVersion}{0.55}
+\newcommand{\PaperVersion}{0.56}
 \theoremstyle{plain}
 \newtheorem*{cutcompat}{切断と停止解除の補題}
 \newtheorem*{onehandle}{一臨界点の余芯の補題}
@@ -493,6 +493,14 @@ del Pezzo 曲面での変異、および単調なトーリック多様体で
 全て自由に割り当てられるが、もう一方では必ず除くべき零点が一つある。
 この違いが、上側の二辺の傾きの差に対応する。
 
+さらに定理\ref{th:intervalconic}では、二つの円板の和が
+異なる巻数を許すときに現れる二つの区間を扱う。
+十二組の区間に対し、各区間の長さを内外に配る九十三の式を全て実現する。
+対称行列と三つの添字を持つテンソルを用い、
+二段目の円錐曲線束を二乗と三乗で貼り合わせてから、
+次数五の線形切断、次数六の旗と三重積へ変形する。
+和が同じでも二つの境界との交数を記録すると異なる例が得られる。
+
 同じポテンシャルに対応するトーラスは一意ではない。
 第\ref{sec:twistedtori}節では、特異値を二つ選んでその間で円を捻る。
 \begin{theorem}\label{th:infintro}
@@ -569,6 +577,7 @@ $X$ 内で Hamilton 同位でない。
 \input{sections/partial}
 \input{sections/doubleconic}
 \input{sections/pentaconics}
+\input{sections/symmetricconics}
 \input{sections/twisting}
 \input{sections/lattice}
 \input{sections/rootdisk}

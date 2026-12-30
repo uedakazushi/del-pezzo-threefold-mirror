@@ -1,0 +1,526 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\subsection{二つの区間と二次・三次の座標変換}\label{sub:symmetricconics}
+
+二つの円板の和だけを与えたときに、その分け方を変えられるかを考える。
+例えば $G=1+t$ として
+\[
+        uG^i+vG^j+u^{-1}t^lG^{R-i}+v^{-1}t^mG^{N-j}
+\]
+では $v$ を $t^m/v$ に替えると、四項のうち二項が入れ替わる。
+どちらも初めの二項と後の二項に分けるとき、
+この二種類の対を実際の円板から得たい。
+以下で二式の交換が必要なときは、ラベルを交換した滑らかな対に
+構成を適用してから、ラベルを戻す。
+以下では和を比較する前に、個々の対の存在を示す。
+
+\begin{theorem}\label{th:intervalconic}
+表の行ごとに、三変数 $u,v,t$ による二式
+\begin{equation}\label{eq:intervalpair}
+   uG^i+vG^j,\qquad u^{-1}t^l G^{R-i}+v^{-1}t^m G^{N-j},
+   \qquad 0\le i\le R,\quad 0\le j\le N
+\end{equation}
+を考える。$i,j$ は整数とする。
+\begin{equation}\label{eq:intervaltable}
+\begin{array}{c|rr|rr@{\qquad}c|rr|rr}
+ d & l&R&m&N &d&l&R&m&N \\ \hline
+ 2 &-2&4&-2&4 & 6\ \text{旗} &-1&0&-1&2\\
+ 3 &-2&3&-2&3 & 6\ \text{旗} &-1&1&0&1\\
+ 4 &-1&2&-1&2 & 6\ \text{積} &-2&0&-2&3\\
+ 4 &-2&2&-2&3 & 6\ \text{積} &-1&2&0&0\\
+ 5 &-1&1&-1&2 & 7 &-1&0&0&1\\
+ 5 &-2&1&-2&3 & 8 &-1&0&1&0
+\end{array}
+\end{equation}
+表の型の任意の滑らかな対で、$X$ 内の閉完全次数付き埋め込み
+ラグランジュ三トーラスにより、これらを $P_S,P_T$ として実現できる。
+さらに $u=z,\ v=zs$ として二式の積を $\varphi$ とすると、
+$\varphi$ の任意の整数 Laurent 多項式への分解 $A B$ についても
+$P_S=z A,\ P_T=B/z$ とできる。いずれもスピンと単項式座標を選ぶ。
+\end{theorem}
+
+この定理は被覆前の幾何的存在の主張であり、圏同値は用いない。
+表の二つの区間 $[l,l+R],[m,m+N]$ は、積の $s$ の次数零の
+二つの項の台である。
+
+\subsubsection{左端の一致と傾きの差}
+
+まず $l=m=-\beta$ とする。
+$\Delta=N-R,\ k=j-i$ と置く。
+二式を交換し、$(u,v)$ を $(t^{-\beta}/u,t^{-\beta}/v)$ に替えると、
+$(i,j)$ は $(R-i,N-j)$、$k$ は $\Delta-k$ となる。
+よって $k\ge\Delta/2$ としてよい。
+\[
+ \begin{gathered}
+ H_k=1+sG^k,\qquad
+ J_k=\begin{cases}
+           1+sG^{k-\Delta}& (k\ge\Delta),\\
+           s+G^{\Delta-k}& (k<\Delta),
+     \end{cases}
+ \qquad n=N-\max(k,\Delta),\\
+ \varphi=\frac{H_k J_k G^n}{s t^\beta}.
+ \end{gathered}
+\]
+実際、上の二項は $zH_k G^i$、下の二項は
+$J_k G^{n-i}/(zst^\beta)$ である。
+三つの因子は既約で、$\Delta=0$ のときは $H_k=J_k$ である。
+
+$\Delta=0$ では定理\ref{th:doubleconic}を $M=2,\alpha=1$ に使う。
+次数二と三では II、次数四では III である。
+次数三では II の重みは $\beta=1$ であるから、表の左端 $-2$ に
+合わせるため $(s,t)\mapsto(st^k,t^{-1})$ を施す。
+この変換で $H_k$ は不変で、$G^{3-k}/(st)$ は
+$G^{3-k}/(st^2)$ になる。
+$\Delta=1$ では式\eqref{eq:pentdata}で
+$\alpha=\gamma=\delta=\zeta=1,\ p=q=1,\ \nu=N-k$ を取る。
+ここでは $k=N$ も使う。次の二点を確認しておく。
+\begin{enumerate}
+\item $\nu=0$ では $B=1$ とし、$B$ の根についての操作を省く。
+式\eqref{eq:pentpf}の滑らかさ、円板を正則にする二つの垂直枠は同じである。
+格子の生成には $H_k$ の項の差を使える。
+原点を内部に含むことは、積の $s$ の次数零の切片が
+$[-\beta,N-\beta]$ で、両側にも項があることから従う。
+次数四の消去には $M=\beta$ を使える。
+\item 次数五では、$k=1,2$ とも式\eqref{eq:pentmatrix}の成分は全て一次である。
+$C_1$ または $C_2$ が非零の所では補題\ref{lem:pentdeform}と同じ三式を使い、
+全成分を一般の一次式に小さく動かせば
+$\operatorname{Gr}(2,5)$ の一般の $\PP^6$ 切断と
+二つの一般の超平面が得られる。$k=2$ の積は $k=1$ の積で
+$s\mapsto sG$ としたものである。
+\end{enumerate}
+従って定数項の比較も含めて定理\ref{th:pentaconics}の証明を適用できる。
+残る $\Delta=2,3$ では、第二の円錐曲線束の座標を
+それぞれ二乗、三乗によって貼り合わせる。
+
+\subsubsection{二つの列の上の局所式}
+
+$\Delta=2$ は次数五と六の旗、$\Delta=3$ は次数六の積である。
+いずれも $N=\beta+1$ である。斉次座標を
+\[
+             a,a',U,V,u_0,\ldots,u_\Delta,\ b
+\]
+とし、$b$ だけ重み $\beta$ で残りは重み一とする。
+$C_1,C_2$ は $U,V$ の独立な一次式である。
+二つの列 $x,y$ と行列 $D$ を
+\[
+        D=(x,y)=\begin{pmatrix}a&C_1\\ C_2&a'\end{pmatrix}
+\]
+とする。特殊な模型の第一式は $\det D=0$ とし、
+$C_2\ne0$ と $C_1\ne0$ の二つの開集合で次の形を求める。
+$A$ は二変数の次数 $\Delta$ の斉次式で、係数にも重み $N-\Delta$ を持たせる。
+\begin{equation}\label{eq:columnlocal}
+\begin{array}{ll}
+  C_2\ne0\colon & u_r=(a'/C_2)^r u_0,\qquad b u_0=A(x),\\
+  C_1\ne0\colon & u_r=(a/C_1)^{\Delta-r}u_\Delta,\qquad b u_\Delta=A(y).
+\end{array}
+\end{equation}
+ここで $0\le r\le\Delta$ であり、重なりで $y=(a'/C_2)x$ となる。
+次の式で $w=(w_1,w_2)^{\mathsf t}$ は代入前の変数とする。
+\begin{equation}\label{eq:columnA}
+\begin{array}{c|c|l}
+ \Delta & k & A(w)\\ \hline
+ 2&2,3 & B\,a^{k-2} w_1^2+\epsilon L w_2^2\\
+ 2&1   & B\,w_1w_2+\epsilon(L_1 w_1^2+L_2 w_2^2)\\
+ 3&2,3 & w_1^k w_2^{3-k}+\epsilon(w_1^3+w_2^3)
+\end{array}
+\end{equation}
+$k\le N$ とする。$B,L,L_1,L_2$ は $U,V$ の斉次式で
+$\deg B=n,\ \deg L=\deg L_i=\beta-1$ とする。最終行では $B=1$ である。
+次数零は定数一、一次式の根は $C_1,C_2$ も含めて全て相異なり
+$0,\infty$ を避けるように取る。切断は $U,V$ の零、底は $\tau=U/V$ とする。
+
+\begin{lemma}\label{lem:columnsmooth}
+十分小さい $\epsilon\ne0$ について、式\eqref{eq:columnlocal}の三様体は
+軸 $U=V=0$ の外で滑らかであり、$0,\infty$ は正則値である。
+\end{lemma}
+\begin{proof}
+$V=1$ または $U=1$ とし、滑らかな曲面 $aa'=C_1C_2$ の上で
+右辺の零が滑らかな因子を与えることを示す。
+$a C_2\ne0$ では $\tau$ のほかに $a/C_2$ を座標にできる。
+第一行の右辺は $B a^k+\epsilon L C_2^2$ だから零点で $a$ 微分は非零である。
+第三行の二元三次式は相異なる三根を持ち、両座標軸では消えない。
+第二行の二次式も一般には単純根である。重根を持つときは
+$B^2-4\epsilon^2 L_1 L_2$ の単純零点である。実際、次数が正なら
+$B$ の根の近くで二つに分かれ、定数の場合は零がない。
+重根でも平方完成すれば底方向の微分は非零である。
+特に $0,\infty$ はこの重根の値ではない。
+
+$C_1=0$ で $a=0$ のとき、$A(x)$ は非零である。
+$C_2=0$ では $A(y)$ を使う。$a=0$ なら $a,a'$ が曲面の座標である。
+第一行で $k=2$ なら $A(y)=B C_1^2+\epsilon L(a')^2$ であり、
+零点で $a'$ による微分が非零である。
+$k=3$ なら $A(y)=a C_1^2+\epsilon L(a')^2$ で、
+零なら $a=a'=0$ であり $a$ 微分が非零となる。
+第二、三行では $C_2$ の根で二元形式は単純根しか持たず、
+$a=0$ の上で底の値が一定なので $a'$ で微分すればよい。
+$C_2=0,\ a\ne0$ のときは $a'=0$ であり、$A(y)\ne0$ である。
+\end{proof}
+
+\subsubsection{二乗の貼り合わせから Grassmann 多様体と旗多様体へ}
+
+\begin{lemma}\label{lem:columnquad}
+$\Delta=2$ では、式\eqref{eq:columnlocal}を持つ射影的な模型から
+対応する型の滑らかな対へ小さく摂動できる。
+摂動に用いる族は、特殊な模型の軸の外でパラメータへの滑らかな射を与える。
+\end{lemma}
+
+\begin{proof}
+$A(w)=w^{\mathsf t} A w$ と同じ記号で対称行列を表し、
+$Q=\left(\begin{smallmatrix}u_0&u_1\\u_1&u_2\end{smallmatrix}\right)$ とする。
+$\sigma$ は重み $2-\beta$ の式とする。次の式を使う。
+\begin{equation}\label{eq:quadraticmatrix}
+ \begin{gathered}
+   \det D=\sigma b,\qquad
+   \operatorname{adj}(D)^{\mathsf t} Q=\sigma A D,\\
+   b Q=D^{\mathsf t} A D,\qquad
+   \det Q=\sigma^2\det A .
+ \end{gathered}
+\end{equation}
+$\operatorname{adj}$ は古典随伴行列である。
+
+\proofstep{局所的に四つの式でよいこと}
+まず成分を変数とみなし、$x_2$ を可逆とする。
+第一式で $y_1$ を消し、第二式の第一行で $u_1,u_2$ を順に消す。
+第三式の左上 $bu_0=A(x)$ だけを課せば残りの式も出る。
+実際、係数を独立にした環では最後の一式で $A_{22}$ を消去でき、
+整域を得る。$b$ を可逆にすると
+$Q=D^{\mathsf t}AD/b$ は第二式を満たし、$u_0$ と二つの消去式から
+これが唯一の $Q$ である。最後の行列式も従うので、
+分母に $b$ を使わずに全ての式が成り立つ。
+よって各成分に任意の式を代入してもよい。
+$y_1$ が可逆の場合も二行と二列をそれぞれ交換すれば同じである。
+$\sigma=0$ では式\eqref{eq:columnlocal}となり、
+補題\ref{lem:columnsmooth}からこの四式の微分は独立である。
+特に成分を小さく動かした族に陰関数定理を適用できる。
+
+\proofstep{次数五}
+$\sigma$ を小さい非零定数として $b$ を消す。
+$D,Q,A$ の成分はいずれも残る七変数の一次式である。
+$D^{\mathsf t}$ を第二式に左から掛ければ第三式が出る。
+$R_0=(x_1,x_2,y_1,y_2)^{\mathsf t}$ とし、大きさ四の交代行列 $K$ の
+上三角部分を $12,13,14,23,24,34$ の順に
+\[
+      -u_2,\quad -\sigma A_{11},\quad u_1-\sigma A_{12},\quad
+      -u_1-\sigma A_{12},\quad -\sigma A_{22},\quad -u_0
+\]
+とする。残る五式は $K R_0=0,\ \operatorname{Pf}(K)=0$ である。
+$K$ の上三角部分を $(a_1,a_2,a_3,a_4,a_5,a_6)$ と書いたとき、
+$K^\#$ では $(a_6,-a_5,a_4,a_3,-a_2,a_1)$ とする。
+すると五式は
+\[
+                   \begin{pmatrix}
+                      0&R_0^{\mathsf t}\\ -R_0&K^\#
+                   \end{pmatrix}
+\]
+の大きさ四の Pfaffian の消滅に等しい。
+$\sigma\ne0$ を固定した後は、$D,Q,A$ の一次式を動かして、
+この交代行列の全ての一次式を独立に動かせる。
+従って $\operatorname{Gr}(2,5)$ の一般の線形切断を得る。
+
+\proofstep{次数六の旗}
+$A$ は非退化な定数行列である。
+$D\mapsto LD,\ A\mapsto L^{-\mathsf t}A L^{-1},\
+\sigma\mapsto(\det L)\sigma$ で式は同値である。
+従って $A_{11}=A_{22}=0,\ A_{12}=1/2$ としてよい。
+このとき式\eqref{eq:quadraticmatrix}は
+\[
+              \begin{pmatrix}
+                    b & x_1 & y_1\\
+                    x_2 & u_0 & u_1-\sigma/2\\
+                    y_2 & u_1+\sigma/2 & u_2
+              \end{pmatrix}
+\]
+の大きさ二の全小行列式の消滅に等しい。
+例えば $b(u_1-\sigma/2)=x_2y_1,\ b(u_1+\sigma/2)=x_1y_2$ の
+差と和が行列式と第三式の非対角項を与える。
+今度は $\sigma$ も一次式である。全成分を一般の一次式に小さく動かし、
+$\PP^2\times\PP^2$ の Segre 埋め込みの一般の超平面切断を得る。
+これは非退化な双線形形式が定める旗多様体である。
+どちらの型も $U,V$ の小さい摂動も許して、
+一般の横断的な滑らかな二切断を取れる。
+\end{proof}
+
+\subsubsection{三乗の貼り合わせから三重積へ}
+
+\begin{lemma}\label{lem:columncubic}
+$\Delta=3$ では、補題\ref{lem:columnquad}と同じ性質を満たす
+$\PP^1\times\PP^1\times\PP^1$ への摂動がある。
+\end{lemma}
+\begin{proof}
+$\epsilon\ne0$ を先に固定し、
+$A(w)=\ell_1(w)\ell_2(w)\ell_3(w)$ で
+$\ell_1+\ell_2+\ell_3=0$ とする。
+三根が異なるので、一次式の唯一の関係の係数は全て非零であり、
+最後に共通の定数倍を選べばよい。
+\[
+        (p_i,q_i)=W_i=\ell_i D,\qquad
+        c=\det\begin{pmatrix}\ell_1\\ \ell_2\end{pmatrix}\ne0
+\]
+と書く。添字を巡回しても行列式は同じである。
+
+\proofstep{八つの一次式}
+$\sigma$ を定数とする。
+$2\times2\times2$ テンソル $T$ に
+\begin{equation}\label{eq:cubicantisym}
+ \begin{gathered}
+     T_{111}=u_0,\quad T_{112}=u_1,\quad T_{122}=u_2,\quad T_{222}=u_3,\\
+   T_{\alpha12}-T_{\alpha21}=\sigma c (W_1)_\alpha,\qquad
+   T_{2\alpha1}-T_{1\alpha2}=\sigma c (W_2)_\alpha,\qquad
+   T_{12\alpha}-T_{21\alpha}=\sigma c (W_3)_\alpha
+             \quad(\alpha=1,2)
+ \end{gathered}
+\end{equation}
+を課す。各 $\alpha$ で三つの差の和は零だから、
+$T$ は一意に決まり、$\sigma\ne0$ なら
+$D,u_0,\ldots,u_3$ の八変数と可逆な線形変換で結ばれる。
+$\sigma=0$ では $T$ は対称である。
+この段落の $T$ はテンソルを表し、切断 $V=0$ とは区別する。
+
+次の斉次方程式を用いる。
+\begin{equation}\label{eq:cubictensor}
+ \begin{gathered}
+     \det D=\sigma b,\qquad bT=W_1\otimes W_2\otimes W_3,\\
+     p_i T_{\cdots 2\cdots}=q_i T_{\cdots 1\cdots}
+                   \quad(\text{第 }i\text{ 成分だけを替える}),\\
+     T\text{ の一つの添字と他の二つを分けた各行列の階数が一以下}.
+ \end{gathered}
+\end{equation}
+$\sigma\ne0$ なら $b$ を消せる。
+階数の条件によって Segre 埋め込みの三重積を得ることを確かめる。
+実際、$T=v_1\otimes v_2\otimes v_3$ なら巡回順 $(i,j,k)$ で
+$\sigma c W_i=[v_j,v_k]v_i$ となる。角括弧は二つのベクトルの行列式である。
+従って
+\[
+        [W_1,W_2]=c\det D
+           =\frac{[v_1,v_2][v_2,v_3][v_3,v_1]}{(\sigma c)^2}.
+\]
+よって $b=\det D/\sigma$ で残りの全ての式が従う。
+階数の条件は、非零の成分を一つ固定した開集合で、
+他の成分を三つの比とその成分から決定する。
+従って被約であり、消去後に他の式を加えても同じ三重積である。
+偏極は $\OO(1,1,1)$ である。
+
+\proofstep{軸の外での族}
+$C_2\ne0$ の近くでは、ある $p_i$ が可逆である。
+巡回して $p_1$ を可逆とし、$r=q_1/p_1$ と置く。
+$D$ は $W_1,W_2$ と同値な座標なので、第一式は
+\[
+              q_2=r p_2+\sigma c b/p_1,\qquad
+              q_3=r p_3-\sigma c b/p_1
+\]
+を与える。$u_0$ を残し、式\eqref{eq:cubicantisym}と
+式\eqref{eq:cubictensor}の $i=1$ の式から $T$ の全ての成分が決まる。
+実際、$T_{211}=r u_0$ と二つの差で添字に二が一つある成分が決まり、
+次に二が二つある成分、最後に $T_{222}$ が決まる。
+残る条件は $b u_0=p_1p_2p_3$ だけである。
+これを見るには
+\[
+        \frac{1}{b}\bigotimes_{i=1}^3
+                   \big(p_i(1,r)+b(0,e_i)\big),\qquad
+             (e_1,e_2,e_3)=(0,\sigma c/p_1,-\sigma c/p_1)
+\]
+を展開し、$p_1p_2p_3/b$ を $u_0$ で置き換える。
+分母に $b$ は残らず、$b\ne0$ で全式を満たす。
+$p_1$ を可逆とし $p_3=-p_1-p_2$ とした環で
+$b u_0-p_1p_2p_3$ は既約だから、全式は $b=0$ でも成り立つ。
+この消去は方程式のイデアルの等式を与える。
+
+$\sigma=0$ とすると、$r=a'/C_2$ であり、
+$u_j=r^j u_0$ と $b u_0=A(x)$ を得る。
+$C_1\ne0$ なら列と添字 $1,2$ を交換し $\sigma$ の符号を替えて
+同じ議論を行う。従って特殊な模型は軸の外で式\eqref{eq:columnlocal}となる。
+この局所表示と補題\ref{lem:columnsmooth}からパラメータへの滑らかさも従う。
+最後に $\sigma\ne0$ で $U,V$ を一般の一次式へ小さく動かせばよい。
+\end{proof}
+
+\subsubsection{根を二列に分ける}
+
+\begin{proof}[定理\ref{th:intervalconic}の証明、左端が揃う場合の残り]
+$\Delta=2,3$ とする。
+$\epsilon=0$ では式\eqref{eq:columnlocal}を軸の外で用いる。
+$C_1 C_2 B$ の零点を避ければ $a,b$ がトーラス座標であり、
+$a',u_r$ の重みは $(-1,0),(k-r,-1)$ である。
+さらに $a=b=1$ とすると
+\[
+            a'=C_1 C_2,\qquad
+            u_r=C_1^r B C_2^{\max(\Delta-k,0)}
+\]
+が局所有界な切断を与える。
+従って補題\ref{lem:conicloop}の証明によって、
+$0$ と $C_1,C_2,B$ の任意に指定した根だけを囲む曲線を取り、
+$|a|,|b|$ をその上で指定して完全ラグランジュ三トーラスを作れる。
+ここでも小さい $\epsilon$ で境界条件を固定する計量を使う。
+
+\proofstep{二段目で自由に選べる零点}
+$a,a'$ は今までと同じく、$C_1,C_2$ の各根でどちらが消えるかを
+指定すれば一意に決まる。$b$ の零点を選ぶときは、
+$C_1$ の根で $A(x)$、$C_2$ の根で $A(y)$ を使う。
+各根の近くで自由に選べる単純零点の数を表に示す。
+\begin{equation}\label{eq:columnchoices}
+\begin{array}{c|cc}
+                       &a=0&a'=0\\ \hline
+        C_1=0          & k&0\\
+        C_2=0          & \max(k-\Delta,0)&\max(\Delta-k,0)
+\end{array}
+\end{equation}
+実際、$C_1$ の根で $a$ を消せば、
+$\epsilon=0$ の $A(x)$ に重複度 $k$ の零点がある。
+$\epsilon$ の係数はその点で非零なので、
+補題\ref{lem:conicdisk}の座標で $k$ 個の点に分かれる。
+$a'$ を消せば $A(x)$ は非零である。
+$C_2$ の根では $C_1$ が非零で、$\epsilon=0$ での $A(y)$ は
+\[
+            B\,a^{\max(k-\Delta,0)} C_1^{\min(k,\Delta)}
+                            (a')^{\max(\Delta-k,0)}
+\]
+となる。これで第二行も従う。実際、表で正の個数を得るとき、
+$\epsilon$ の係数はいずれも非零である。
+例えば $k=3,\ \Delta=2$ で $a$ の零を選ぶと、$a'$ は消えず、
+一個だけを選べる。$u_0=(a/C_1)^2 u_2$ に現れる二個を
+さらに選ぶことはできない。
+$B$ の根の近くには単純零点が一つずつあり、ほかにはない。
+この結論は境界の標点と位相について一様である。
+
+従って $C_1$ の寄与は $1+sG^k$、
+$C_2$ の寄与は
+\[
+                G^{\max(\Delta-k,0)}+sG^{\max(k-\Delta,0)}=J_k
+\]
+であり、$B$ の根は $G$ を与える。
+$b$ を Blaschke 積と調和拡張で定め、残りの $u_r$ は
+式\eqref{eq:columnlocal}の二つの表示から復元する。
+外側では $U=1$ にして同じ選択を使い、
+$V=1$ に戻すときに $z^{-1}s^{-1}t^{-\beta}$ を掛ける。
+よって $H_k,J_k,G^n$ の全ての配分を得る。
+
+\proofstep{次数と符号}
+二段目の垂直接線の枠は
+$b\partial_b-u_0\partial_{u_0}$ と
+$b\partial_b-u_\Delta\partial_{u_\Delta}$ である。
+右辺の零点が単純なので、いずれも該当する開集合で円板に沿って非零である。
+この二つが重なりで一致するから
+補題\ref{lem:conicdisk}の正則性と評価の横断性が従う。
+$\epsilon\ne0$ を固定してから補題\ref{lem:columnquad}、
+\ref{lem:columncubic}の摂動を使う。
+定理\ref{th:pentaconics}の証明と同じく、
+各円板を先に延長して Maslov 指数二を得る。
+$H_k$ の項の差は $k>0$ により二次元格子を生成し、
+底の巻数一の項もあるから、トーラスは次数付け可能である。
+その後、最大値原理で軸の外の共通コンパクト集合に限定して
+余分な円板がないことを得る。
+切断を動かす場合も、動かした $V$ または $U$ で割って
+同じ重みの斉次式の比を使える。
+実際、これらの斉次式のノルムの最大値に正の下界があるから、
+比の一様な上界は該当する切断のノルムに正の下界を与える。
+
+原点は積の Newton 多角形の内部にある。
+定理\ref{th:realization}の符号の議論のため、全ての冪の定数項を比較する。
+$\Delta=2$ のとき、$s\mapsto sG$ は $k=1$ から $2$、
+許されるとき $2$ から $3$ に移す。
+$k=1$ の式で $t\mapsto t(1+s)$ とすると
+\[
+      \frac{(1+sG)(s+G)G^{\beta-1}}{s t^\beta}
+       \longmapsto
+      \frac{(1+s)^{2-\beta}(1+st)(1+t)(1+t+st)^{\beta-1}}{s t^\beta}.
+\]
+$\beta=1$ なら表\ref{tab:periods}の旗、$\beta=2$ なら
+さらに $s\mapsto s/t$ により次数五の式である。
+$\Delta=3$ では同じ $s\mapsto sG$ で $k=2$ から $3$ に移る。
+$k=2$ の式には次の三変換を使う。
+\[
+ \begin{aligned}
+ \frac{(1+sG^2)(s+G)}{s t^2}
+    &\ \xrightarrow{t\mapsto t(1+s)}\
+       \frac{(1+t)((1+st)^2+st^2)}{s t^2}\\
+    &\ \xrightarrow{s\mapsto s/t}\
+       \frac{(1+t)((1+s)^2+st)}{s t}
+       \ \xrightarrow{t\mapsto t(1+s)}\
+       \frac{(1+t+st)(1+s+st)}{s t}.
+ \end{aligned}
+\]
+従って次数六の積の式と同じ定数項である。
+以上より符号が揃い、各既約因子の根を独立に選べるので
+所要の全ての分解が得られる。
+\end{proof}
+
+\subsubsection{左端が異なる四つの場合}
+
+\begin{proof}[定理\ref{th:intervalconic}の証明の完了]
+$(i,j)$ を $(R-i,N-j)$ に替えてよい。
+次数七と八では $i=j=0$ としてよく、$s\mapsto st$ で
+それぞれ表\ref{tab:periods}の式となる。従って定理\ref{th:realization}を使える。
+旗では $i=0$ とすればよい。
+$j=0$ のとき、$s$ の反転で表\ref{tab:periods}の式である。
+$j=1$ では
+\[
+ \begin{gathered}
+           u'=vt,\qquad v'=v,\qquad t'=u/v,\\
+           u+v+vt=u'+v'(1+t'),\\
+           v^{-1}+u^{-1}+(ut)^{-1}
+                    =(u't')^{-1}+(v't')^{-1}(1+t')
+ \end{gathered}
+\]
+となる。これは左端の揃う旗で $(i,j)=(0,1)$ とした場合であり、
+$(v'/u',t')=(t^{-1},s^{-1})$ だから積の分解の主張も従う。
+
+三重積では $j=0$、$i=0,1$ である。
+$i=1$ の積は $(1+t+s)(s+t+st)/(st)$ で、
+$t\mapsto st$ により標準の式になる。
+最後の $i=0$ については、次の二次曲面と直線の積を使う。
+\begin{equation}\label{eq:productquad}
+   B_0 B_1=x_0^2+\epsilon x_1^2
+           \quad\text{in }\PP^3_{[x_0:x_1:B_0:B_1]}
+                      \times\PP^1_{[y_0:y_1]} .
+\end{equation}
+$\epsilon\ne0$ で三重積であり、偏極は外側からの $\OO(1,1)$ である。
+$C_1=x_0y_1,\ C_2=x_1y_0$ の二つの一般の一次結合を $U,V$ とする。
+軸の外では
+\[
+     a=x_0 y_0,\qquad a'=x_1 y_1,\qquad aa'=C_1 C_2
+\]
+である。$V=1$ のときは各々を $V$ で割る。
+第一式の曲面の上で $[x_0:x_1]$ と $[y_0:y_1]$ は
+階数一の行列から決まる。$(B_0,B_1)$ は $x_0,x_1$ と同じ尺度で測る。
+正則な領域で $b=B_0/x_1$ として
+$\epsilon=0$ でのトーラス座標を $a,b$ とする。
+これも二つの円の作用を持つ。例えば $a$ の位相を変えるには、
+$x_0,y_1,B_1$ に重み $1,-1,2$ を置き、
+$b$ の位相には $B_0,B_1$ に重み $1,-1$ を置けばよい。
+補題\ref{lem:conicloop}での局所的な上界には $V=1$ または $U=1$ で
+\[
+               x_0=y_0=B_0=B_1=1,\qquad x_1=C_2,\quad y_1=C_1
+\]
+を使える。従って前と同じ完全な境界条件を用意できる。
+
+$C_1$ の根で $a$ を消すと $x_0=0$、$a'$ を消すと $y_1=0$ である。
+前者で二個、後者で零個の自由な零点を得る。
+$C_2$ の根で $a$ を消すと $y_0=0$、$a'$ を消すと $x_1=0$ である。
+後者では $b$ に単純極が強制される。
+いずれも式\eqref{eq:productquad}の右辺はその近くで消えない。
+従って二つの根の寄与は
+\[
+             1+sG^2,\qquad s+t^{-1}.
+\]
+実際、$b$ に指定された零点と極を合わせて Blaschke 積の比を使えばよい。
+$x_1=0$ の点では $B_0/x_0=b(x_1/x_0)$ が非零正則となり、
+$B_1/x_0$ も式から決まる。
+外側で $a$ だけに $s^{-1}$ が掛かるので、積は
+\[
+       \frac{(1+sG^2)(s+t^{-1})}{s}
+       \ \xrightarrow{s\mapsto s/t}\
+       \frac{(1+s)(t+sG^2)}{st}.
+\]
+右辺が求める式である。さらに右辺で $s\mapsto s/G$ とすると
+$i=1$ の積になる。
+
+垂直枠は $B_0\partial_{B_0}-B_1\partial_{B_1}$ である。
+右辺の単純零点を一方にだけ割り当てたので、
+補題\ref{lem:conicdisk}の二つの完全列が使える。
+$\epsilon$ を非零に固定して切断を一般に動かせば、
+先と同じ延長、次数付けとコンパクト性の議論が使える。
+ここでは Segre 埋め込みの一次式に最大値原理を適用する。
+$1+sG^2$ の項の差は二次元格子を張る。
+積の $s$ の次数零の切片は $[-1,1]$ で原点は内部にあるから、
+定数項の比較により符号も揃う。
+二因子は互いに素で既約であり、両根の内外は独立に選べる。
+最後に定理\ref{th:realization}と同じ移送で所要の対に移せばよい。
+\end{proof}
