@@ -53,6 +53,37 @@ def paths(a, b):
         yield s
 
 
+def separated_opens(m, n):
+    """Thimbles 28.5. Recover maximal sets directly from positive arc orders."""
+    points = set(product(range(m+1), range(n+1)))
+    graph = {p: set() for p in points}
+    orders = list(product(range(1, n+1), range(1, m+1)))
+    for p, q in combinations(points, 2):
+        r, s = p[0]-q[0], p[1]-q[1]
+        witness = any(r*u+s*v == 0 for u, v in orders)
+        assert witness == (r*s < 0)
+        if witness:
+            assert r*abs(s)+s*abs(r) == 0
+        else:
+            graph[p].add(q)
+            graph[q].add(p)
+
+    def maximal(chosen, allowed, excluded):
+        if not allowed and not excluded:
+            yield frozenset(chosen)
+            return
+        pivot = max(allowed | excluded, key=lambda x: len(allowed & graph[x]))
+        for v in allowed - graph[pivot]:
+            yield from maximal(chosen | {v}, allowed & graph[v], excluded & graph[v])
+            allowed.remove(v)
+            excluded.add(v)
+
+    opens = list(maximal(set(), points.copy(), set()))
+    assert len(opens) == comb(m+n, m)
+    assert set(opens) == set(map(frozenset, paths(m, n)))
+    return len(opens)
+
+
 def check_local(m, n):
     """Unimodularity, coordinate ratios, local flop and chart criterion."""
     A = [(1, 0, v) for v in range(m+1)]
@@ -483,6 +514,8 @@ if __name__ == "__main__":
     for m, n in local:
         check_local(m, n)
     print("Local words, degrees and boxes checked.")
+    print("Maximal separated local choices, 1<=m<=n<=6:",
+          sum(separated_opens(m, n) for n in range(1, 7) for m in range(1, n+1)))
     levels = sum(check_levels(m, n) for m, n in sorted(local | {(i, 0) for i in range(1, 7)}))
     print("Regular local level coordinates for winding 1..16:", levels)
     counts = [flop_defects(h) for h in range(1, 5)]

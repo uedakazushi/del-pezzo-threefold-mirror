@@ -1,6 +1,6 @@
 \input{preamble.inc}
 \newcommand{\PaperDate}{2026年12月30日}
-\newcommand{\PaperVersion}{0.17}
+\newcommand{\PaperVersion}{0.18}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -66,6 +66,13 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 この必要条件と三次元トーラスチャートに入る条件との差も決定する。
 次数六以上では、任意の固有クレパント解消について、
 一つの同値のもとでこの必要条件が十分にもなる。
+同じ同値で、解消の全てのトーラスチャートが
+閉三トーラス上の普遍局所系から得られる。
+特に元の三様体では頁のどのチャートでも、
+積の全ての整数係数分解を二つの円板ポテンシャルとして実現する。
+また、全九型で各解消の非固定点のうち頁のチャートに射影されるものを
+正の交差の同値で比較し、これらを貼った点の層のモジュライを構成する。
+極大な分離開集合は固有クレパント解消と一対一に対応する。
 非射影的な二節点の解消では、どのチャートにも入らない点を
 閉三トーラスで実現する。
 零因子が被約なときは、頁への直像が点の層になる族から、
@@ -339,9 +346,11 @@ $k=0$ なら $q=0$ として第二因子を省く。
 
 定理\ref{th:sumwinding}では逆に、任意の辺数と法扇に対して、
 三変数の和から二つのポテンシャルの順序なしの対を復元する。
-復元を妨げ得るのは式\eqref{eq:exceptionalW}の十三通りだけであり、
-どの場合も候補は高々二つである。二種類の巻数を使えると
+一意に復元できない和は式\eqref{eq:exceptionalW}の十三通りであり、
+各々で二つの対が実現される。二種類の巻数を使えると
 $P$ の幅二の方向が得られ、両側の指数を二つの区間で記述できる。
+存在には、二段目の円錐曲線束の貼り合わせを変える
+\cite[定理37.36]{DPXflags} を用いる。
 
 \subsection{被覆の各段の点を同時に指定する}
 
@@ -477,12 +486,31 @@ $\mathbf a=(a_C)_C$ に対し一つの閉完全次数付きの埋め込まれた
 問わないことが本質的である。例\ref{ex:singletorus}に
 もとの二超平面補集合での違いを示す。
 
+定理\ref{th:highatlas}ではこの第二、三項を頁の任意のチャート $j$ に広げる。
+一つの解消 $U$ に対して同じ $\Psi_U$ のもとで、
+全ての三次元トーラスチャートを普遍局所系で実現する。
+さらに $h=1$ では、\cite[定理37.4、37.9]{DPXflags} が与える
+積の候補 $\varphi_j$ の\emph{全て}の整数係数分解に対し、
+それを二つの円板ポテンシャルに持つ三トーラスが存在する。
+積の Newton 多角形の辺の数、法扇の滑らかさには条件を置かない。
+
+定理\ref{th:pointspace}では全九型について、各解消の $U^\diamond$ を
+点の層の同型により貼り合わせる。解消を変える同値は
+式\eqref{eq:psiu}の規約で固定する。
+得られるスキームは、$0\le D\le hF$ の各因子ごとに
+直線束 $\OO(-D)$ の零切断を除き、二つの因子の差の台の外で
+同一視したものである。極大な分離開集合は各 $U^\diamond$ に一致する。
+次数六以上では、これがちょうど上の閉三トーラスの
+指標の族を貼り合わせた空間になる（系\ref{cor:pointspace}）。
+
 同じトーラスの全指標を点の層に移すことを要求すると、
 同値の個数に下限が生じる。定理\ref{th:freedom}では、
 $(h+1)^n$ 族を覆うのに必要な同値の最小個数を決定する。
 終域も動かせば式\eqref{eq:minhms}の個数で足りるが、
 $h\ge2$ のときはどの一つの解消を固定しても、
 同値を何通りに選び直しても覆い尽くせない。
+系\ref{cor:highatlasbound}により、標準チャートの族から
+全ての $j$ と全ての因数分解に広げても最小個数は変わらない。
 
 \subsection{頁への直像からの復元}
 
@@ -740,10 +768,26 @@ Diogo--Tonkonog--Vianna--Wu \cite[定理A、B]{DTVW} の
 Hacking--Keating \cite[命題6.3]{HK} の付着を比較する。
 第\ref{sec:thtoric}節ではとくに、鉛筆の中で動かしている
 トーラスを付着前の零切断と同定する。
+さらに命題\ref{prop:toricloops}では、軸の局所的な平滑化の偏角で
+一周の作用を計算する。Hacking--Keating \cite[第3、4節]{HKsym} の
+節点の移動と平行移動の比較を使うと、各変異後のトーラスも
+同じ小円板の外で Hamilton 同位まで戻る。
 第\ref{sec:thcluster}節では、個々の消滅球面をあらかじめ指定せず、
 二臨界値をまとめて一周する作用の標準射で成分を指定する。
 第\ref{sec:thallpts}節では、この二本ずつの路を動かす比較と
 帯の上での二つの座標の比較を同時に使う。
+
+Bridgeland \cite[定義3.7、定理3.8]{Bridpoint} は偏屈点層のモジュライを
+フロップの構成に用いた。Lieblich \cite[第2.1節]{LieblichPoint} は
+負次数自己射の消滅による複体の降下を与え、
+Toën--Vaquié \cite[系3.22]{TVCubic} は有限型の dg 圏で
+単純対象のモジュライの代数空間を与えている。
+また Ito \cite[定理4.12、例5.30]{ItoFM} は滑らかな射影多様体の
+Fourier--Mukai パートナーの像を三角圏のスペクトル内で貼り合わせ、
+標準フロップの例を調べた。
+定理\ref{th:pointspace}では非固有の三様体を使い、正の交差で指定した
+点の層の範囲に限る。その遷移写像と、分離性を破る全ての組を
+局所列で求める。
 
 Bridgeland \cite[定義3.4、例3.5]{Bridpoint} は、フロップの両側の
 点と偏屈連接層の関係を与えた。Shimpi \cite[定理B、系3.1]{ShimpiCurve} は
@@ -811,8 +855,11 @@ $I_n$ 型のときの自己同値群を記述した。
 \input{sections/thpointloc}
 \input{sections/thchartloc}
 \input{sections/thtoric}
+\input{sections/thtoricloops}
 \input{sections/thcluster}
 \input{sections/thallpts}
+\input{sections/thhighatlas}
+\input{sections/thpointspace}
 \input{sections/thchartbound}
 \input{sections/thpointflop}
 \input{sections/thmanytwists}

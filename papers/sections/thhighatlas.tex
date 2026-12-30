@@ -1,0 +1,126 @@
+% !TeX root = ../thimbles.tex
+\subsection{頁の全てのチャートと全ての分解}\label{sub:highatlas}
+
+次数六以上の四型を引き続き扱う。
+頁のチャート $j\colon\GG_m^2\hookrightarrow Y$ を像で区別する。
+$\mathcal I_j$ を、その像と交わる $F$ の既約成分全体とし、
+$g_{j,C}$ を $j^{-1}(C)$ の既約 Laurent 方程式とする。
+$\mathbf a\in\{0,\ldots,h\}^{\mathcal I_j}$ に対し、
+\begin{equation}\label{eq:highatlas}
+\begin{gathered}
+          A_{j,\mathbf a}=\prod_{C\in\mathcal I_j} g_{j,C}^{a_C},
+       \qquad
+          \rho_{j,\mathbf a}\colon\GG_m^3\longrightarrow W_h,\\
+          p=j(s,t),\qquad x=zA_{j,\mathbf a},\qquad
+          y=\frac{(j^*f)^h}{zA_{j,\mathbf a}}
+\end{gathered}
+\end{equation}
+と置く。方程式の選択の違いは $z$ に吸収できる。
+これらの射は $j^*f^h$ の全ての順序付き因数分解に対応する。
+実際、$F$ は被約で、一成分とチャートの交わりは空か既約である。
+
+\begin{theorem}\label{th:highatlas}
+定理\ref{th:allpts}の同値 $\Psi_U$ を全てそのまま使える。
+\begin{enumerate}
+\item 各 $(j,\mathbf a)$ に一つずつ、$X^{(h)}$ 内の
+閉完全次数付きスピンの埋め込まれた三トーラス $N_{j,\mathbf a}$ を取れる。
+任意の $U$ について、その指標トーラスの座標を選び次数を合わせると、
+$\rho_{j,\mathbf a}$ が $U$ に持ち上がる最大の開集合上で、
+普遍局所系の像はその持ち上げのグラフの構造層である。
+それ以外の各指標では点の層のシフトにもならない。
+\item $U$ への三次元トーラスの全ての開埋め込みは、
+始域の座標を選べば第一項で全指標を用いるものとして得られる。
+相異なる $(\im j,\mathbf a)$ に対する三トーラスは互いに Hamilton 同位でない。
+\item $h=1$ とし、\cite[第37.4節]{DPXflags} の座標を選んで
+$\varphi_j=j^*(-f)$ とする。
+任意の因数分解
+\[
+             \varphi_j=AB,\qquad A,B\in\ZZ[s^{\pm1},t^{\pm1}]
+\]
+に対して $a_C=\operatorname{ord}_{j^{-1}(C)} A$ とする。
+$N_{j,\mathbf a}$ のスピンとホロノミーの整数基底を選べば
+\[
+                     (P_S,P_T)=(zA,B/z)
+\]
+となる。従って \cite[定理37.4、37.9]{DPXflags} の積の分類と合わせて、
+この四型の全ての可能な対が得られる。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{同じ同値での懸垂}
+命題\ref{prop:toricloops}の同値とトーラスを使う。
+$K_{j_0}=K$ とする。小円板の対応を調べる命題\ref{prop:clusterblock}では、
+$K$ の標準チャートを用いる。これは $F$ の全成分と交わる。
+今の $j$ にこの性質を要求する必要はない。
+
+$\mathcal I_j$ にない成分では $a_C=0$ と補って、
+まず $\mathbf a$ の分だけ並べ、その後に残りを並べた全順序 $w$ を一つ取る。
+補題\ref{lem:otherprefix}の証明で、懸垂するトーラスを $K_j$ に替える。
+実際、二本ずつの路をどの順序に動かしても、懸垂する円の射影は
+命題\ref{prop:toricloops}の $\Sigma$ に取れる。
+基点を移す道もこの中で取る。従って埋め込みは Hamilton 同位まで戻る。
+余捻りは命題\ref{prop:clusterblock}の直線束のテンソルだから、
+指標の全てで点の層をシフトなしに保つ。
+これは同位を閉じる際の次数と局所系の比較も与える。
+よって命題\ref{prop:interior}が使える。
+同補題の途中までの関手、帯の座標、開制限は
+懸垂するトーラスによらない。
+そこで $A_w$ の標準切断を $j$ の上で自明化すると、
+$\Psi_{U_w}$ による像は式\eqref{eq:highatlas}の持ち上げのグラフになる。
+このとき得た三トーラスを $N_{j,\mathbf a}$ とする。
+特に標準チャートでは定理\ref{th:allpts}と同じ選択をする。
+
+\proofstep{解消を変える}
+$j$ の像にある各交点 $o\in C\cap D$ で
+\begin{equation}\label{eq:highcondition}
+             (a_C,a_D)=\lambda_{U,o}(a_C+a_D)
+\end{equation}
+を調べる。一致したときは補題\ref{lem:commonprefix}により
+同じ軌道の同じ点の層に移る。それ以外では
+$[x:P_{a_C+a_D}]$ を約した比が交点における二つの局所変数の
+正冪の比になり、どの $z\ne0$ でも持ち上がらない。
+従って定理\ref{th:allpts}の証明での開性とグラフの議論がそのまま使える。
+除くのは不一致が起きた交点に射影される指標だけである。
+
+\cite[定理35.3、36.3]{DPXflags} によれば、
+三次元トーラスからの広義のチャート、すなわち余次元二以上を
+除いた開埋め込みを与える双有理写像は、座標を選べば
+ちょうど式\eqref{eq:highatlas}の有理的持ち上げである。
+ここでは基準の射影的な解消に適用すればよい。
+どの二解消も余次元一で同型であり、関数 $x,y$ と $Y$ への射影は同じである。
+さらに \cite[命題35.9]{DPXflags} が
+式\eqref{eq:highcondition}を全指標で開埋め込みになる必要十分条件とする。
+
+\proofstep{異なるトーラス}
+二つの三トーラスが Hamilton 同位なら、次数とスピンの差を
+シフトと符号指標で補うと、指標トーラスの同型に沿って対応する対象は同型である。
+一つの $U$ を固定する。両方で $f\ne0$ となる稠密開集合で
+二つの点が一致する。よって $Y$ への二つの射はこの同型のもとで一致する。
+実際、それらは全体で定義されており $Y$ は分離的である。
+特にチャートの像は等しい。各 $C\in\mathcal I_j$ の一般点の上では、
+$a_C$ は点の属する開軌道の番号そのものである。
+これは一変数の列で $x/g_{j,C}^{a_C}$ が単元であることによる。
+従って全ての $a_C$ が等しい。
+
+\proofstep{整数基底への移行}
+$h=1$ とする。\cite[定理34.1]{DPXflags} と
+第\ref{sec:twocoords}節の帯の比較により、
+中心の二つの元 $x_S,x_T$ はそれぞれ $x,y$ の非零定数倍であり、
+積は $-f$ である。$\Psi_{U_w}$ でグラフ上に制限すると、
+指標トーラス上で $P_SP_T=\varphi_j(s,t)$ となり、
+$P_S/z$ の零因子は $A$ の零因子に等しい。
+
+式\eqref{eq:highatlas}での指標トーラスの同型は整数基底の変換と
+非零定数倍からなる。巻数の核の二つの基底を $s,t$ に、
+巻数一の基底を $z$ に取る。実際、$s,t$ は頁の指標、
+$z$ は懸垂の円に一周する向きの指標の単元倍である。
+積が整数係数なので、\cite[補題37.5]{DPXflags} により
+最初の二つの定数は符号だけで、スピンにより合わせられる。
+$A_{j,\mathbf a}/A$ は Laurent 単元だから、
+$z$ の基底をさらに取り直すと、ある定数 $b\ne0$ で
+$P_S=bzA,\ P_T=b^{-1}B/z$ となる。
+$\varphi_j$ の頂点係数は一なので、$A,B$ はともに原始的である。
+従って両円板の計数の整数性から $b=\pm1$ であり、
+最後の符号もスピンにより消せる。
+\end{proof}
