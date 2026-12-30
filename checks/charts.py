@@ -323,6 +323,73 @@ def check_arm_triangles(limit=512):
               len(marked), len(types), sum(types.values()))
 
 
+def check_proportional():
+    """Compare edge lengths with multiplicities computed in QQ[x,y]."""
+    from periods import WEIGHTS
+
+    triples = {
+        1: {(6, 3, 2): 6, (5, 5, 1): 5, (8, 2, 1): 4, (9, 1, 1): 3},
+        2: {(4, 4, 2): 4, (6, 3, 1): 3, (8, 1, 1): 2},
+        3: {(3, 3, 3): 3, (6, 2, 1): 2},
+        4: {(4, 2, 2): 2},
+    }
+    totals = defaultdict(int)
+    triangle_cases = set()
+    for d, rho, _, _, _, ncrit in table():
+        if d in WEIGHTS:
+            weights = WEIGHTS[d]
+            m = sum(weights)
+            powers = [m//b for b in weights]
+            assert m*prod(p-1 for p in powers) == ncrit
+            for i, b in enumerate(weights):
+                n = m-b
+                per_group = powers[i]*prod(p-1 for j, p in enumerate(powers) if j != i)
+                assert n*per_group == ncrit
+                assert n in triples[d].values()
+        # Include every path of up to two edge choices, moving any
+        # positive number of available cuts at once. Compare Laurent
+        # expressions, without quotienting by changes of basis.
+        seen = set()
+        layer = [torus(d, rho)]
+        for depth in range(3):
+            next_layer = []
+            for f in layer:
+                key = frozenset(f.items())
+                if key in seen:
+                    continue
+                seen.add(key)
+                vertices, data = polygon_data(f)
+                assert sum(data.values()) == 12-d
+                if depth < 2:
+                    next_layer.extend(change_chart(f, ray, t)
+                                      for ray, q in data.items()
+                                      for t in range(1, q+1))
+                if len(f) > 144:
+                    continue
+                e = gcd(*(gcd(i-s, j-t) for (i, j), (s, t)
+                          in zip(vertices, vertices[1:]+vertices[:1])))
+                a, b = min(i for i, j in f), min(j for i, j in f)
+                poly = sp.Poly.from_dict({(i-a, j-b): u for (i, j), u in f.items()},
+                                         gens=(x, y), domain=sp.ZZ)
+                unit, parts = poly.sqf_list()
+                assert abs(unit) == 1 and gcd(*(k for _, k in parts)) == e
+                assert d*e <= 9
+                root = prod(g**(k//e) for g, k in parts)
+                assert root**e*unit == poly
+                for t in range(1, e):
+                    assert root**t * (unit * root**(e-t)) == poly
+                if d <= 4 and len(data) == 3:
+                    q = tuple(sorted(data.values(), reverse=True))
+                    assert e == triples[d][q] and len(parts) == 1
+                    assert root.is_irreducible
+                    triangle_cases.add((d, q))
+                totals[e] += 1
+            layer = next_layer
+    assert triangle_cases == {(d, q) for d in triples for q in triples[d]}
+    print('Proportional factorizations by edge gcd:', sorted(totals.items()),
+          'total:', sum(totals.values()), 'triangle rows:', len(triangle_cases))
+
+
 def check_long_edges(d, poly, steps=12):
     """Compute the Laurent transforms, independently of the ray recurrence."""
     start = poly
@@ -535,6 +602,7 @@ def check(d, rho):
 if __name__ == "__main__":
     check_page_cover()
     check_arm_triangles()
+    check_proportional()
     check_missing_nodes()
     cases = [check(d, rho) for d, rho, *_ in table()]
     assert [a for a, _ in cases] == [sp.Rational(i, j) for i, j in [

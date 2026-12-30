@@ -1,6 +1,6 @@
 \input{preamble.inc}
-\newcommand{\PaperDate}{2026年12月29日}
-\newcommand{\PaperVersion}{0.14}
+\newcommand{\PaperDate}{2026年12月30日}
+\newcommand{\PaperVersion}{0.15}
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cE}{\mathcal E}
@@ -54,6 +54,10 @@ Hamilton 同位まで戻る二トーラスで表せるチャートを決定す�
 懸垂で得る三トーラスは、二つの円板ポテンシャルがともに零になるときも
 ミラーの点を区別する。これら四型で両多項式が二次元の Newton 多角形を持ち、
 閉三様体内でも互いに移り合わない無限族を得る。
+ポテンシャルの積の Newton 多角形については、
+辺の格子長の最大公約数が零因子の重複度の最大公約数に等しい。
+全成分を同じ比率で分ける因子分解は全て実現でき、
+次数一から四の三角形ではこれで全ての非自明な分解を尽くす。
 さらに全九型の巻数被覆で、両端に加えて中間の各段に現れる点の層を
 一つの同値で同時に三トーラスに対応させる。
 逆に、どの圏同値でも一点の層が一つの閉ラグランジュで表せれば、
@@ -304,6 +308,22 @@ $Z$ の単調ラグランジュとして互いにシンプレクティック同�
 \end{enumerate}
 \end{theorem}
 
+点の層の条件を外せば、より広い範囲で二つのポテンシャルを指定できる。
+定理\ref{th:proportional}は、任意のチャートで $\varphi_j$ の
+各素因子を同じ割合 $a$ で $A$ に割り当てる問題を解く。
+必要十分条件は積の Newton 多角形の全ての辺長が
+$a$ の既約分母で割り切れることである。
+次数一から四では、三角形なら腕に会うものも含めて全因子分解を得る
+（系\ref{cor:trianglesplit}）。
+同じ標準の一群を何周すれば戻る代表が存在するかを、
+多角形だけを固定して調べると式\eqref{eq:minturn}となる。
+二周で戻っても、全指標の像を与える点の層のチャートが
+第\ref{sec:low}節の頁の同値で存在しない例がある
+（例\ref{ex:notpointreturn}）。
+さらに、巻数の $h$ 重被覆での中心の値についても、
+全成分の重複度のうち同じ割合を分ける全ての場合を実現する
+（系\ref{cor:ratiocover}）。
+
 \subsection{被覆の各段の点を同時に指定する}
 
 再び全ての $h\ge1$ を扱う。$h$ 枚の被覆には、
@@ -330,7 +350,7 @@ $h-1$ 本の例外曲線に対応する。次数一から四では、中央成�
 命題\ref{prop:allweightedpartners}により一つで帰還を実現すれば四つとも実現できる。
 第\ref{sub:trianglesmoothing}小節以下では、三角形ごとに
 回転を保つ平滑化を作り、平滑化した頁でトーラスの円板を調べる。
-これで全ての三角形に対し一つ目の開集合が得られる（定理\ref{th:fixedreturn}）。
+これで腕を避ける各三角形に対し一つ目の開集合が得られる（定理\ref{th:fixedreturn}）。
 この二型でも $Y^\circ$ は腕を除いた開集合、
 $m$ は中央の重複度とする。
 
@@ -666,6 +686,16 @@ Cho--Kim--Kim--Park \cite[命題3.25、注意3.26]{CKKPdisk} は
 さらに Tonkonog \cite[定理1.1、注意1.2]{Ton} の公式で、この凸包を
 あらかじめ固定した圏同値でのチャートに対応させる。
 
+第\ref{sub:proportional}小節以下では、同じ平滑化を全ての辺の
+格子長の最大公約数で使う。$m$ を割らない位数のときは
+式\eqref{eq:otherpencil}の別の鉛筆を用いる。
+\cite[定理37.20、補題37.24]{DPXflags} は点の層の族を仮定して
+二つの余捻りの射から二因子の配分を決めた。
+命題\ref{prop:suspendratio}では、指標にわたる同型と、
+帯からの最小次数の射の作用で、点の層を仮定せずに配分を求める。
+系\ref{cor:prismpoly}では、二面を区別しにくい平行四辺形も含め、
+三次元の格子同型を判定する。
+
 \cite[定理37.11、系37.15]{DPXflags} は、二端の正則な円環の点を
 同じ同値で同定する。途中の段には、中心の作用に加えて、
 頁の引き戻しへの一つの自然変換が必要になる。
@@ -748,6 +778,7 @@ $I_n$ 型のときの自己同値群を記述した。
 \input{sections/thtwocoords}
 \input{sections/thsuspend}
 \input{sections/thinfinite}
+\input{sections/thproportional}
 \input{sections/thnormal}
 \input{sections/thpointloc}
 \input{sections/thchartloc}
