@@ -1,0 +1,417 @@
+% !TeX root = ../del-pezzo-threefold-mirror.tex
+\subsection{法扇が滑らかな五角形の全因子分解}\label{sub:pentaconics}
+
+一段目の零点を二組に分け、一方で $k$ 個、もう一方で $k-1$ 個の
+二段目の交点を作る。これには第二式で用いる変数を、
+底の曲面上の開集合に応じて取り替える。
+得られる三因子の指数は五角形の辺から定まる。
+
+\begin{theorem}\label{th:pentaconics}
+定理\ref{th:polyorbits}の多角形 $P$ が五角形で、
+隣り合うどの二辺の内向き原始法線も格子の基底になるとする。
+このとき $1\le d\le5$ である。
+$\varphi_j$ を $P$ を持つトーラスチャートの正規化した式とする。
+任意の整数 Laurent 多項式への分解 $\varphi_j=A B$ に対し、
+$X$ 内の閉完全次数付き埋め込みラグランジュ三トーラスがあり、
+スピンと単項式座標を選べば
+\[
+                              P_S=zA,\qquad P_T=B/z
+\]
+を満たす。$P$ の線形な格子同型類は、
+次数一から五で順に $28,12,5,2,1$ 通りである。
+\end{theorem}
+
+ここでの正規化は第\ref{sub:pagemono}小節と同じで、各辺の
+原始接ベクトルに対応する座標を $t$ とすれば辺の因子は $1+t$ である。
+五角形から下記の式を定めて円板を数える部分は圏同値を用いない。
+
+\subsubsection{五つの高さと三つの指数}
+
+平面の座標と向きを選ぶと、正の順に並ぶ五本の原始法線と
+その高さは、ある $k\ge1$ に対して
+\begin{equation}\label{eq:pentfan}
+ \begin{array}{c|ccccc}
+      &1&2&3&4&5\\ \hline
+ u_i  &(1,0)&(0,1)&(-1,0)&(k-1,-1)&(k,-1)\\
+ h_i  &\alpha&\beta&\gamma&\zeta&\delta
+ \end{array}
+\end{equation}
+となる。実際、まず向かい合う法線の対が存在する。
+これを見るため $u_{i-1}+u_{i+1}=b_i u_i$ と置く。
+格子基底の条件から $b_i$ は整数である。
+長さ最大の $u_i$ では $|b_i|<2$ である。
+$b_i=0$ なら既に対がある。
+$b_i=1$ ならこの法線を除いて滑らかな四本の扇を得る。
+四本では初めの二本を標準基底にして残りを $(-1,r),(s,-1)$ と書くと
+$rs=0$ だから対がある。
+$b_i=-1$ なら、三本は射影平面の扇をなし、
+残る二本は一つの滑らかな錐を細分する。
+その錐の基底で座標和が最大となる内部の法線を取り、
+同率なら端のものを取ると、両隣の座標和の和は正で最大値の二倍未満となる。
+従ってこの法線の係数は一で、やはり四本に帰着する。
+対の二側に一本と二本があるから、基底を取れば
+式\eqref{eq:pentfan}の法線となる。第一座標の反転で
+$k$ を $1-k$ にできるので $k\ge1$ とする。
+
+以下、大文字と小文字を次の通りに用いる。
+\begin{equation}\label{eq:pentdata}
+\begin{gathered}
+ M=\alpha+\gamma,\quad N=\beta+\delta,\quad
+ p=\alpha+\zeta-\delta,\quad q=\gamma+\delta-\zeta,\quad p+q=M,\\
+ \nu=N-k\alpha,\qquad \lambda=N-q=\beta+\zeta-\gamma .
+\end{gathered}
+\end{equation}
+多角形の下辺は水平で上側の二辺は傾き $k,k-1$ を持つ。
+上側では $\min(\delta+kx,\zeta+(k-1)x)$ が高さの上限である。
+従って五辺の格子長は表の順に
+\begin{equation}\label{eq:pentlength}
+        \nu,\quad M,\quad \nu+kp+(k-1)q,\quad q,\quad p .
+\end{equation}
+
+\begin{lemma}\label{lem:pentlist}
+五つの高さは表\ref{tab:pentheights}で尽くされる。
+表では $\alpha,\gamma,\beta,\delta,\zeta$ の順で一桁ずつ読む。
+各組について $1\le k\le (N-1)/\alpha$ を取り、
+$k=1$ のときだけ $(\alpha,\gamma)\le(\zeta,\beta)$ を
+辞書式順序で課す。これで重複はない。
+$d\le4$ では $M=\beta$ または $\lambda=0$ が成り立つ。
+\end{lemma}
+
+\begin{table}[htbp]
+\centering
+\caption{五角形の高さ。次数五では二つの等式のいずれも課さない。}
+\label{tab:pentheights}
+\begin{tabular}{cclc}
+\toprule
+$d$&$M=\beta$&$\lambda=0$&その他\\
+\midrule
+$1$&$14523,\ 25713,\ 34721,\ 35812$&
+$17235,\ 17423,\ 18325,\ 25134,\ 27314,\ 28513$&\\
+$2$&$13412,\ 23511$&$14123,\ 15213,\ 15312$&\\
+$3$&$12311$&$13112,\ 13211$&\\
+$4$&$11211$&&\\
+$5$&&&$11111$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\proofstep{高さの上限}
+格子長は $h_{i-1}+h_{i+1}-b_i h_i$ である。
+従って頂点の原始性と $T$ 多角形の条件から、
+隣同士の高さは互いに素で、$h_i$ は両隣の和を割る。
+式\eqref{eq:pentfan}で $\sum b_i=3$ だから
+\[
+                 3\cdot5-\sum_i\frac{h_{i-1}+h_{i+1}}{h_i}=d .
+\]
+高さを巡回列として見る。最大値が一より大きければ、
+両隣はそれより小さく、その和は最大値に等しい。
+この一項を除いても、隣同士の互いに素な性質と整除性が保たれる。
+上の和は三だけ減る。実際、除いた項が一、両隣で一ずつ減る。
+長さ二では両隣を同じ項として数える。$(2,1)$ を $(1)$ にするときも
+和は五から二になる。従って長さが $d$ の全て一の列に至る。
+特に $d\le5$ である。
+
+\proofstep{有限列挙}
+逆に長さ $d$ の一の列から隣り合う二数の和をその間に挿入して
+長さ五とすればよい。初めが一項なら $1+1=2$ を挿入する。
+次の手順で表を再現できる。巡回と反転は最後まで全て残す。
+\begin{enumerate}
+\item 長さ五の各列を $(\alpha,\beta,\gamma,\zeta,\delta)$ として
+式\eqref{eq:pentdata}を使う。$p,q>0,\ N>\alpha$ を課す。
+\item $\nu>0$ となる正整数 $k$ で式\eqref{eq:pentlength}の各長さが
+対応する高さで割り切れ、商の和が $12-d$ となることを調べる。
+\item $k=1$ のみ、補題の辞書式順序の条件を課す。
+得た高さの組を表に示した。その各組では、補題の範囲の
+$k$ を全て使える。
+\end{enumerate}
+列は長さ五までであり、例えば巡回と反転を除くと、各長さ
+一から五で次数を全て合わせても $1,2,3,7,15$ 組である。
+$k>1$ なら平行な二辺の対はただ一つで、両側の辺の数も異なる。
+従って上辺と下辺が決まり、左右の反転は $k\ge1$ で除かれている。
+$k=1$ のときはほかに $(x,y)\mapsto(-y,-x)$ があり、
+高さの組は $(\zeta,\beta,\gamma,\delta,\alpha)$ に変わる。
+これが二つの平行な対を交換する唯一の選択である。
+以上より重複がなく、各行で $k$ を数えると定理の個数を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:pentpoly}
+$G=1+t,\ H_i=1+s(1+t)^i$ と置くと、
+五角形の式は単項式座標を選んで
+\begin{equation}\label{eq:pentpoly}
+                   \varphi_j=\frac{H_k^p H_{k-1}^q G^\nu}{s^\alpha t^\beta}
+\end{equation}
+となる。三つの因子 $H_k,H_{k-1},G$ は互いに素で既約である。
+\end{proposition}
+\begin{proof}
+右辺の Newton 多角形は二つの三角形
+（$k=1$ のとき一つは線分）と垂直な線分の和を平行移動したもので、
+式\eqref{eq:pentfan}の五角形である。$s$ に関する次数で既約性も分かる。
+この式を標準の式につなぐ。$s\mapsto s/G$ を $k$ 回行うと
+\begin{equation}\label{eq:pentzero}
+          \frac{(1+s)^p (1+s+t)^q (1+t)^\lambda}{s^\alpha t^\beta}
+\end{equation}
+を得る。途中での $G$ の冪は非負なので Laurent 多項式である。
+
+$\lambda=0$ なら $t\mapsto t(1+s)$ によって
+\[
+                  \frac{(1+s)^{\alpha+\zeta}(1+t)^{\beta+\delta}}
+                       {s^\alpha t^\beta}
+\]
+となる。実際、$\gamma=\beta+\zeta$ である。
+$M=\beta$ なら式\eqref{eq:pentzero}で $t\mapsto t(1+s)$ とし、
+次に $t$ を反転する。$\lambda=\alpha+\zeta$ だから
+\[
+                 \frac{(1+t)^q(1+s+t)^\lambda}{s^\alpha t^\delta}
+       \ \xrightarrow{s\mapsto s(1+t)}\
+                 \frac{(1+s)^{\alpha+\zeta}(1+t)^{\gamma+\delta}}
+                      {s^\alpha t^\delta}
+\]
+を得る。これらの長方形の二組の高さは、それぞれ
+\[
+          (\alpha,\zeta),(\beta,\delta),\qquad
+          (\alpha,\zeta),(\delta,\gamma)
+\]
+である。表\ref{tab:pentheights}に代入すれば、二組の交換と各組の反転を除き、
+式\eqref{eq:coniccases}の $k=0$ の長方形である。
+次数五では $k=1$ であり、式\eqref{eq:pentpoly}で $s$ を反転すれば
+表\ref{tab:periods}の式となる。
+従ってどの場合も全ての冪の定数項が表のものに一致する。
+さらに補題\ref{lem:intmut}と定理\ref{th:polyorbits}の証明から、
+正規化したチャートの式としても一致する。
+\end{proof}
+
+\subsubsection{二番目の変数を貼る五つの方程式}
+
+次数五は定理\ref{th:realization}で得られている。
+以下では次数一から四とする。二つの順序で変数を消去するため、
+五つの関係式を一つの交代行列から取る。
+座標と重みを
+\[
+      (a,a',b,u,v,U,V),\qquad
+       (\alpha,\gamma,\beta,\delta,\zeta,1,1)
+\]
+とする。$U,V$ の斉次式 $C_1,C_2,B,L$ の次数を
+$p,q,\nu,\lambda$ とする。次数零では $1$ を使い、
+正次数の式は単純根だけを持ち、全ての根は異なり $0,\infty$ を避ける。
+$R=-Ba^{k-1},\ D=\epsilon L$ として次の交代行列の
+大きさ四の Pfaffian を用いる。上半分だけを表示した。
+\begin{equation}\label{eq:pentmatrix}
+   \begin{pmatrix}
+      0&R&D&v&u\\
+       &0&b&a'&C_2\\
+       & &0&C_1&a\\
+       & & &0&\sigma\\
+       & & & &0
+   \end{pmatrix}
+\end{equation}
+ここで $\sigma$ の次数は $M-\beta$ である。
+初め $\sigma=0$ とすると、五式は
+\begin{equation}\label{eq:pentpf}
+  \begin{gathered}
+       aa'=C_1 C_2,\qquad av=C_1u,\qquad a'u=C_2v,\\
+       bu=B a^k+\epsilon L C_2,\qquad
+       bv=B a^{k-1}C_1+\epsilon L a' .
+  \end{gathered}
+\end{equation}
+$S,T$ は $U,V$ の零、底の座標は $\tau=U/V$ とする。
+
+\begin{lemma}\label{lem:pentdeform}
+$\epsilon\ne0$ を固定する。
+式\eqref{eq:pentpf}は $U=V=0$ の外で滑らかな三様体を与え、
+$\tau=0,\infty$ は正則値である。
+行列を各成分の重みを保って小さく摂動し、
+指定した型の滑らかな三様体と横断的な滑らかな二切断を取れる。
+摂動前の滑らかな部分のうち $U=V=0$ の外では、
+近傍の族を共通の滑らかな座標で扱える。
+\end{lemma}
+\begin{proof}
+\proofstep{二つの局所表示}
+$V=1$ または $U=1$ にする。
+第一式 $aa'=C_1 C_2$ は滑らかな曲面を与える。
+その上で $C_2\ne0$ なら $v=a'u/C_2$ とし、
+$C_1\ne0$ なら $u=av/C_1$ とすると、残る式は順に
+\begin{equation}\label{eq:pentlocal}
+       bu=B a^k+\epsilon L C_2,\qquad
+       bv=B a^{k-1} C_1+\epsilon L a'
+\end{equation}
+の一つだけになる。両方の分母が同時に消えることはない。
+$a\ne0$ では $v=C_1 u/a$ とすれば最初の表示を使える。
+その右辺が零であれば $BLC_2\ne0$ であり、
+$a$ での微分は非零である。
+$a=0$ で $C_1=0$ なら第一の右辺は非零である。
+$a=0$ で $C_2=0$ なら、$a,a'$ が第一式の曲面の局所座標となり、
+第二の右辺の $a'$ 微分は $\epsilon L\ne0$ である。
+実際、$a=0$ 上で $\tau$ は一定である。
+以上で滑らかさが分かり、$0,\infty$ の上では $a\ne0$ の計算から
+正則値であることも従う。
+
+\proofstep{摂動と消去}
+交代行列の一成分が可逆であれば、その二つの添字を含む三つの
+Pfaffian だけでよい。実際、その二行二列を基本変形で分離すると、
+残る三行三列の交代行列が零という三条件になる。
+従って $C_1$ または $C_2$ が非零の局所表示では、行列を動かしても
+三つの方程式であり、上の滑らかな部分で陰関数定理が使える。
+重みは式\eqref{eq:pentdata}から各 Pfaffian の三項で一致する。
+
+$\lambda=0$ では $D=\epsilon$ が可逆である。
+$b v=-R C_1+D a'$ から $a'$ を消すと、残る二式は
+\[
+                    av=C_1u+D\sigma,\qquad bu=-Ra+D C_2
+\]
+である。従って $a,v,b,u,U,V$ に関して次数
+$\alpha+\zeta,\beta+\delta$ の任意の小さい摂動を
+$\sigma,C_2$ で与えられる。実際、$D$ は定数であり、
+この場合 $M-\beta=\alpha+\zeta,\ q=\beta+\delta$ である。
+
+$M=\beta$ なら、まず $\sigma$ を小さい非零定数とする。
+$aa'=C_1 C_2+b\sigma$ で $b$ を消すと二式は
+\[
+                 av=C_1 u+D\sigma,\qquad a'u=C_2 v-R\sigma .
+\]
+今度は $a,v,a',u,U,V$ に関して次数 $\alpha+\zeta,\gamma+\delta$ の
+任意の小さい摂動を $D,R$ で与えられる。
+実際、$\deg D=\lambda=\alpha+\zeta,\quad
+\deg R=\nu+(k-1)\alpha=\gamma+\delta$ である。
+ここで「小さい」とは、先に非零にした $\sigma$ を固定してから
+任意に小さく取るという意味である。
+両場合とも消去後の座標と次数は、命題\ref{prop:pentpoly}で得た
+長方形に対する式\eqref{eq:coniccases}のものである。
+従って式\eqref{eq:doubleconic}の直後と同じ消去または二次二式の
+一般の摂動で、所要の滑らかな対となる。
+\end{proof}
+
+\subsubsection{消えることが強制される零点}
+
+\begin{proof}[定理\ref{th:pentaconics}の証明]
+$d\le4$ とする。整数
+$0\le i\le p,\ 0\le j'\le q,\ 0\le l\le\nu$ を任意に取る。
+構成する対は
+\begin{equation}\label{eq:pentpair}
+ \begin{gathered}
+        P_S=z H_k^i H_{k-1}^{j'} G^l,\qquad
+        P_T=\dfrac{H_k^{p-i} H_{k-1}^{q-j'}G^{\nu-l}}
+                    {z s^\alpha t^\beta}.
+ \end{gathered}
+\end{equation}
+
+\proofstep{境界条件}
+まず $\epsilon=0$ とする。
+$C_1 C_2 B$ の零点を避けた正則な領域では $V=1$ で
+$a,b$ の二つがトーラス座標である。
+二つの円の作用は $a',u,v$ にそれぞれ
+$(-1,0),(k,-1),(k-1,-1)$ の重みで作用する。
+補題\ref{lem:conicloop}の証明を適用する。
+各零点で最小値が有界であることには $a=b=1$ の切断を使える。
+実際、$a'=C_1 C_2,\ u=B,\ v=B C_1$ である。
+$0,\infty$ の近くもそれぞれのアフィン座標で同様である。
+$C_1,C_2,B$ から $i,j',l$ 個の根をそれぞれ選んで
+$0$ とともに囲む曲線を $\Gamma$ とし、
+\[
+           \tau\in\Gamma,\qquad |a|=r_a(\tau),\qquad |b|=r_b(\tau)
+\]
+を完全なトーラスとする。軌道の近くでは $\tau,a,b$ が共通の座標系で、
+$\epsilon$ を動かしても先の計量の補正でこの境界条件を固定できる。
+この段階では次数付けを仮定しない。
+
+\proofstep{二つの零点の違い}
+$T$ を避けて $S$ に一度会う円板で $V=1$ とする。
+底への双正則な円板の上で、$C_1$ の根のうち $i_1$ 個、
+$C_2$ の根のうち $i_2$ 個を $a$ の零点に割り当てる。
+第一式 $aa'=C_1 C_2$ には、
+補題\ref{lem:conicdisk}と全く同じ境界値問題で、
+境界標点の像を通る解が一意にある。
+その解で
+\[
+                   R_u=B a^k+\epsilon L C_2,\qquad
+                   R_v=B a^{k-1} C_1+\epsilon L a'
+\]
+とする。$a=0$ でない所では $bu=R_u$ を使える。
+$a$ が零のときは次の二つの場合を区別する。
+\begin{enumerate}
+\item $C_1$ の根では $u$ を使う。
+$R_u$ は小さい $\epsilon\ne0$ で近くに異なる $k$ 個の単純零点を持つ。
+これは $a$ が単純零点を持ち $BLC_2$ が非零だからである。
+\item $C_2$ の根では $v$ を使う。
+$a'$ が非零なので $R_v$ は近くに $k-1$ 個の単純零点を持つ。
+$k=1$ では零点がない。
+ここで $R_u=aR_v/C_1$ にはさらに $a$ の零点が一つあるが、
+$u=av/C_1$ によってこの零点は既に $u$ に割り当てられている。
+$b$ に割り当てる選択はない。
+\end{enumerate}
+これらの零点の分離には補題\ref{lem:conicdisk}の局所座標を使える。
+各 $B$ の根の近くでは $R_u$ に単純零点が一つある。
+ほかには零点がない。境界標点に関する一様性も同補題の通りである。
+
+従って $b$ に割り当てるかどうかを自由に選べるのは
+\[
+                           l+k i_1+(k-1)i_2
+\]
+点である。選んだ点で消える $b$ は、Blaschke 積と境界の
+対数絶対値の調和拡張、標点での値で一意に決まる。
+$u$ と $v$ はそれぞれの局所表示で割り算を行って得る。
+二つの表示を使える共通部分では、$C_1 C_2\ne0$ なので
+$a$ も非零であり、$v=C_1 u/a$ によって一意に貼り合わさる。
+これで逆に全ての解を得る。
+最初の二種類の選択を合わせ、境界の三つの巻数を記録すると、
+符号なしの和は
+\[
+ z\sum_{i_1,i_2}\binom{i}{i_1}\binom{j'}{i_2}
+      s^{i_1+i_2}(1+t)^{l+ki_1+(k-1)i_2}
+                =z H_k^i H_{k-1}^{j'}G^l
+\]
+である。$U=1$ の側も補題\ref{lem:conicdisk}の外部の計算と同じで、
+$V=1$ の座標に戻すと $z^{-1}s^{-\alpha}t^{-\beta}$ を得る。
+ここで $z,s,t$ は順に $\tau,a,b$ の巻数の基底に対応する。
+
+\proofstep{正則性と滑らかな三様体への移送}
+二段目の正則な垂直枠は、二つの表示でそれぞれ
+$b\partial_b-u\partial_u,\ b\partial_b-v\partial_v$ である。
+これらは重なりで一致する。持ち上げた解は各表示で
+二変数の同時零点を通らないため、この枠は全体で非零である。
+境界では虚数倍が実直線を与える。
+従って補題\ref{lem:conicdisk}の二つの完全列による全射性の証明が
+そのまま使える。特にパラメータ付きの核の実次元は五、
+標点での評価は全射である。
+
+$\epsilon$ を非零に固定して補題\ref{lem:pentdeform}の摂動を行う。
+軌道の近くは滑らかな族であるから、局所的な完全 Moser 移送を使える。
+上で数えた円板はすべて正則なため、摂動後の円板に一意に延び、
+指数も変わらない。余分な円板を排除する前に次数付けを確認する。
+三次元の正則円板で核の次元が五であるから、今得た各円板の
+Maslov 指数は二である。滑らかな対の対数体積形式で測った
+境界の Maslov 類の値は、この指数から $S+T$ との交数の二倍を引いたもの、
+従って零である。実際、円板上の標準束の枠と比べると、
+対数体積形式は内部の一点に単純極を一つ持つ。
+これらの境界は一次ホモロジーを生成する。
+$G$ と $H_k$ はそれぞれどちらかの和に現れ、
+項の差から二つの座標方向が得られるからである。
+残る一方向には巻数一の項がある。従ってトーラスは次数付け可能である。
+
+これで全ての Maslov 指数二の円板について、
+片方の切断を避けて他方に一度会うことが分かる。
+式\eqref{eq:pentmatrix}の全ての摂動で同じ重み付き射影空間を使っており、
+$V\ne0$ または $U\ne0$ のアフィン座標に最大値原理を使える。
+補題\ref{lem:pentdeform}の初めの局所表示により、
+この一様なコンパクト領域では、極限でのどの点の近くも滑らかな族である。
+従って補題\ref{lem:countsplit}のコンパクト性と陰関数定理の議論が使える。
+特に共通零点に沿って三様体全体の平坦性を仮定する必要はない。
+
+\proofstep{符号と分解}
+積は式\eqref{eq:pentpoly}で、その Newton 多角形は原点を内部に含む。
+命題\ref{prop:pentpoly}の定数項の計算と
+定理\ref{th:realization}の符号の議論から、スピンを選べば
+式\eqref{eq:pentpair}の通りになる。
+三つの既約因子の配分はこれで全て得た。
+与えられた滑らかな対への移送も同じ定理の通りである。
+\end{proof}
+
+\begin{example}
+次数二の $13412$ で $k=2$ を取ると $(p,q,\nu)=(2,2,3)$ である。
+例えば三つの割合を順に $1/2,0,1/3$ として
+\[
+        P_S=zH_2 G,\qquad P_T=H_2H_1^2 G^2/(zs t^4)
+\]
+が得られる。$C_2$ の根の上での強制された零点をもう一度数えると、
+$H_1$ が $H_2$ になり、この五角形を与えない。
+\end{example}
